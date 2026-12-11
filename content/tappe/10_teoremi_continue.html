@@ -1,0 +1,278 @@
+<!--meta {"id": "teoremi_continue", "n": 10, "t": "Teoremi sulle funzioni continue", "fonte": "Lezioni (Sezione 4) · Esercitazione 8 · Biagi-Punzo, funzioni continue", "req": ["continuita"]}-->
+<section data-tappa="capire">
+<p class="apertura">Dall'equazione \(x^3-x-1=0\) non si ricava una formula per \(x\) con i metodi del liceo. Eppure si può dire con certezza che ha una soluzione tra \(1\) e \(2\): per \(x=1\) il primo membro vale \(-1\), per \(x=2\) vale \(5\), e una funzione continua che passa da un numero negativo a uno positivo deve attraversare lo zero. Questa tappa trasforma questa intuizione in quattro teoremi, e per ognuno mostra che cosa si rompe se cade un'ipotesi:</p>
+<ul>
+<li>esistenza degli zeri e valori intermedi: quando un'equazione ha almeno una soluzione;</li>
+<li>Weierstrass: quando una funzione ha massimo e minimo;</li>
+<li>continuità dell'inversa: quando l'inversa di una funzione continua è continua;</li>
+<li>come si usano insieme per contare le soluzioni e trovare l'immagine di una funzione.</li>
+</ul>
+
+<h2>Esistenza degli zeri</h2>
+<p>L'idea è la stessa del gioco «indovina il numero»: si dimezza l'intervallo. Sia \(f\) continua su \([a,b]\) con \(f(a)&lt;0&lt;f(b)\). Guardo il punto medio \(m\): se \(f(m)=0\) ho finito; se \(f(m)<0\), il segno cambia ancora tra \(m\) e \(b\), e continuo lì; se \(f(m)>0\), il segno cambia tra \(a\) e \(m\). Ogni volta l'intervallo si dimezza e contiene ancora un cambio di segno: gli intervalli si stringono verso un punto, e quel punto deve essere uno zero, perché \(f\) è continua.</p>
+<p>Per \(f(x)=x^3-x-1\) su \([1,2]\): \(f(1)=-1\), \(f(2)=5\). Il punto medio \(\tfrac32\) dà \(f(\tfrac32)={{teoremi_continue.b_f15}}>0\), quindi lo zero sta in \([1,\tfrac32]\). Il successivo medio \(\tfrac54\) dà \(f(\tfrac54)={{teoremi_continue.b_f125}}&lt;0\): in \([\tfrac54,\tfrac32]\). Poi \(\tfrac{11}8\) dà \(f(\tfrac{11}8)={{teoremi_continue.b_f1375}}>0\): in \([\tfrac54,\tfrac{11}8]\), un intervallo di lunghezza \({{teoremi_continue.b_len3}}\). Nella figura premi «Passo di bisezione»: l'intervallo (la fascia azzurra) si dimezza e i due estremi, il rosso dove \(f&lt;0\) e il verde dove \(f>0\), si avvicinano allo zero. Le altre scelte mostrano che cosa va storto se cade un'ipotesi: con il salto gli estremi convergono al punto del salto, dove \(f\) cambia segno senza annullarsi; con \(\tfrac1x\) il punto medio \(0\) non è nel dominio e la bisezione si blocca.</p>
+<p class="sympy">Verificato con SymPy.</p>
+<div class="viz" data-viz="zeri_10"><p class="cap">Bisezione: a ogni passo il cambio di segno resta dentro un intervallo dimezzato.</p></div>
+<div class="thm" id="t-zeri" data-tipo="teo" data-star data-req="d-continua t-monotone t-permanenza"><span class="nome">Teorema di esistenza degli zeri</span>
+<div class="enunciato">Sia \(f:[a,b]\to\R\) continua con \(f(a)f(b)&lt;0\) (cioè \(f(a)\) e \(f(b)\) di segno opposto). Allora esiste \(c\in(a,b)\) tale che \(f(c)=0\).</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>Supponiamo \(f(a)&lt;0&lt;f(b)\) (altrimenti si sostituisce \(f\) con \(-f\), che ha gli stessi zeri). Poniamo \(a_0=a\), \(b_0=b\).
+<span class="why">Basta trattare un solo ordine dei segni: \(-f\) è continua e scambia i segni agli estremi.</span></li>
+<li>Dato \([a_n,b_n]\) con \(f(a_n)&lt;0&lt;f(b_n)\), sia \(m=\tfrac{a_n+b_n}2\). Se \(f(m)=0\), abbiamo trovato lo zero e finiamo. Se \(f(m)&lt;0\) poniamo \(a_{n+1}=m\), \(b_{n+1}=b_n\); se \(f(m)>0\), \(a_{n+1}=a_n\), \(b_{n+1}=m\). Così \(f(a_{n+1})&lt;0&lt;f(b_{n+1})\) e \(b_{n+1}-a_{n+1}=\tfrac{b_n-a_n}2\), da cui \(b_n-a_n=\tfrac{b-a}{2^n}\).
+<span class="why">Si sceglie la metà in cui il segno continua a cambiare; la lunghezza dimezza a ogni passo.</span></li>
+<li>La successione \(\{a_n\}\) è crescente e limitata (\(a_n\le b\)), quindi converge a un \(\alpha\); \(\{b_n\}\) è decrescente e limitata (\(b_n\ge a\)), quindi converge a un \(\beta\). Inoltre \(\beta-\alpha=\lim(b_n-a_n)=\lim\tfrac{b-a}{2^n}=0\), cioè \(\alpha=\beta=:c\in[a,b]\).
+<span class="why">Teorema sulle successioni monotone; il limite di una differenza è la differenza dei limiti.</span></li>
+<li>Per la continuità di \(f\) in \(c\): dato \(\eps>0\) esiste \(\delta>0\) con \(|f(x)-f(c)|&lt;\eps\) se \(x\in[a,b]\), \(|x-c|&lt;\delta\). Poiché \(a_n\to c\) e \(b_n\to c\), definitivamente \(|a_n-c|&lt;\delta\) e \(|b_n-c|&lt;\delta\), quindi \(f(a_n)\to f(c)\) e \(f(b_n)\to f(c)\).
+<span class="why">È la definizione di limite di successione applicata ai valori \(f(a_n)\), \(f(b_n)\), usando la continuità (vale anche se \(a_n=c\)).</span></li>
+<li>Da \(f(a_n)&lt;0\) per ogni \(n\) segue \(f(c)\le0\) (permanenza del segno: se fosse \(f(c)>0\) sarebbe \(f(a_n)>0\) definitivamente). Da \(f(b_n)>0\) segue \(f(c)\ge0\). Quindi \(f(c)=0\).
+<span class="why">Le disuguaglianze strette diventano larghe al limite.</span></li>
+<li>Poiché \(f(a)&lt;0\) e \(f(b)>0\), \(c\neq a,b\): \(c\in(a,b)\).
+<span class="why">In \(a\) e in \(b\) la funzione non vale zero.</span></li>
+</ol>
+<ul class="falsi"><li data-perche="La continuità è essenziale: f(x) = x − 2 per x &lt; 1 e f(x) = x + 1 per x ≥ 1 ha f(0) = −2 e f(2) = 3 ma non si annulla mai: salta da −1 a 2.">Basta che \(f\) cambi segno agli estremi di \([a,b]\): non serve che sia continua.</li>
+<li data-perche="Lo zero esiste ma può non essere unico: x^3 − 3x + 1 ha f(−2) = −1 e f(2) = 3 e tre zeri. L'unicità richiede un'ipotesi in più (per esempio la stretta monotonia).">Il teorema dice anche che lo zero è unico.</li>
+<li data-perche="Serve che f sia continua su tutto l'intervallo [a,b]: 1/x ha f(−1) = −1, f(1) = 1 ma non è definita in 0, quindi non è continua su [−1,1] e non ha zeri.">Se \(f\) è continua nel suo dominio e cambia segno tra \(a\) e \(b\), c'è uno zero: per \(f(x)=\tfrac1x\) tra \(-1\) e \(1\).</li></ul></div>
+<div class="qq" data-id="q09b-zeri-ipotesi"><div class="d">Perché nel teorema degli zeri serve che il dominio sia un intervallo \([a,b]\) e non un insieme qualsiasi?</div>
+<div class="r">Perché il grafico deve poter essere percorso senza salti dall'estremo \(a\) all'estremo \(b\): se nel dominio c'è un buco, come in \(\tfrac1x\) su \([-1,1]\), la funzione può passare dal negativo al positivo «saltando» il buco senza mai annullarsi.</div></div>
+
+<h2>I valori intermedi</h2>
+<p>Se una funzione continua passa da \(-1\) a \(5\), non attraversa solo lo \(0\): attraversa ogni valore intermedio. Lo vedi dal teorema degli zeri applicato a \(f-y_0\): trovare \(x\) con \(f(x)=y_0\) è lo stesso che trovare uno zero di \(g(x)=f(x)-y_0\), che ha segni opposti agli estremi se \(y_0\) sta tra \(f(a)\) e \(f(b)\).</p>
+<div class="thm" id="t-valori-intermedi" data-tipo="teo" data-star data-req="t-zeri"><span class="nome">Teorema dei valori intermedi</span>
+<div class="enunciato">Sia \(f\) continua su un intervallo \(I\), e \(x_1,x_2\in I\) con \(x_1&lt;x_2\). Se \(y_0\) sta strettamente tra \(f(x_1)\) e \(f(x_2)\), esiste \(c\in(x_1,x_2)\) con \(f(c)=y_0\). In particolare \(f(I)\) è un intervallo.</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>Sia \(g(x)=f(x)-y_0\) su \([x_1,x_2]\). È continua (differenza di una continua e di una costante).
+<span class="why">L'intervallo \([x_1,x_2]\) è contenuto in \(I\) perché \(I\) è un intervallo.</span></li>
+<li>\(g(x_1)=f(x_1)-y_0\) e \(g(x_2)=f(x_2)-y_0\) hanno segni opposti, perché \(y_0\) è compreso strettamente tra \(f(x_1)\) e \(f(x_2)\).
+<span class="why">Se per esempio \(f(x_1)&lt;y_0&lt;f(x_2)\), allora \(g(x_1)&lt;0&lt;g(x_2)\).</span></li>
+<li>Per il teorema degli zeri esiste \(c\in(x_1,x_2)\) con \(g(c)=0\), cioè \(f(c)=y_0\).
+<span class="why">Si applica il teorema precedente a \(g\) su \([x_1,x_2]\).</span></li>
+<li>Se \(y_1&lt;y_2\) sono due valori di \(f(I)\), per quanto visto ogni \(y\in(y_1,y_2)\) è assunto: \([y_1,y_2]\subseteq f(I)\). Quindi \(f(I)\) non ha «buchi»: è un intervallo.
+<span class="why">Un insieme che contiene l'intero segmento tra due suoi punti qualunque è un intervallo.</span></li>
+</ol>
+<ul class="falsi"><li data-perche="Serve un intervallo: f(x) = 1/x su [−2,−1/2] ∪ [1/2,2] è continua, f(−2) = −1/2 e f(2) = 1/2, ma 0 non è assunto.">Il teorema vale anche se il dominio è l'unione di due intervalli, purché \(f\) sia continua.</li>
+<li data-perche="Il viceversa è falso: f(x) = sin(1/x) per x ≠ 0 e f(0) = 0 assume tutti i valori intermedi su ogni intervallo, ma non è continua in 0.">Se \(f\) assume tutti i valori intermedi allora è continua.</li></ul></div>
+<p>La figura mostra il teorema con la maniglia gialla che regola il livello \(c\). <b>Cosa osservare:</b> con la prima funzione ogni livello tra il minimo e il massimo viene attraversato (anche più volte). Con la funzione con salto, i livelli tra \(0{,}5\) e \(2\) non sono mai assunti: in quel salto cade l'ipotesi di continuità. Con \(\tfrac1x\) su due intervalli il livello \(0\) non è assunto, anche se \(f(-2)&lt;0&lt;f(2)\).</p>
+<div class="viz" data-viz="valori_10"><p class="cap">Il livello \(c\) e i punti in cui il grafico lo attraversa.</p></div>
+
+<h2>Massimo e minimo: il teorema di Weierstrass</h2>
+<p>Una funzione può non avere massimo nemmeno se è limitata: \(f(x)=x\) su \((0,1)\) ha \(\sup=1\) ma il valore \(1\) non è mai assunto. Il teorema di Weierstrass dice quando succede invece il contrario: quando i valori \(\sup f\) e \(\inf f\) sono davvero assunti. Servono tre ipotesi, tutte e tre necessarie: \(f\) <i>continua</i>, dominio <i>chiuso</i> (contiene gli estremi), dominio <i>limitato</i>.</p>
+<div class="thm" id="t-weierstrass" data-tipo="teo" data-star data-req="d-continua t-monotone t-valori-intermedi d-estremo-sup d-massimo"><span class="nome">Teorema di Weierstrass</span>
+<div class="enunciato">Se \(f:[a,b]\to\R\) è continua, allora \(f\) è limitata e ha massimo e minimo assoluti: esistono \(x_m,x_M\in[a,b]\) con \(f(x_m)\le f(x)\le f(x_M)\) per ogni \(x\in[a,b]\).</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li><i>Passo 1: \(f\) è limitata superiormente.</i> Supponiamo di no. Dividiamo \([a,b]\) a metà: su almeno una metà \(f\) non è limitata superiormente (se lo fosse su entrambe lo sarebbe su tutto \([a,b]\)). Chiamiamo \([a_1,b_1]\) questa metà e ripetiamo: otteniamo \([a_n,b_n]\) annidati, di lunghezza \(\tfrac{b-a}{2^n}\), con \(f\) non limitata superiormente su ciascuno.
+<span class="why">Il massimo tra due costanti è ancora una costante: se \(f\le K_1\) su una metà e \(f\le K_2\) sull'altra, allora \(f\le\max\{K_1,K_2\}\) su tutto.</span></li>
+<li>Come nel teorema degli zeri, \(a_n\uparrow\), \(b_n\downarrow\) convergono allo stesso punto \(c\in[a,b]\).
+<span class="why">Successioni monotone limitate, con \(b_n-a_n\to0\).</span></li>
+<li>Per la continuità in \(c\) con \(\eps=1\): esiste \(\delta>0\) tale che \(f(x)&lt;f(c)+1\) per \(x\in[a,b]\), \(|x-c|&lt;\delta\). Per \(n\) grande \(b_n-a_n&lt;\delta\) e \(c\in[a_n,b_n]\), quindi \([a_n,b_n]\subseteq(c-\delta,c+\delta)\) e \(f\) è limitata superiormente da \(f(c)+1\) su \([a_n,b_n]\): contraddizione.
+<span class="why">Il punto \(c\) sta in tutti gli intervalli; quando sono abbastanza corti stanno dentro l'intorno di \(c\) in cui \(f\) è controllata.</span></li>
+<li><i>Passo 2: il massimo.</i> Per il passo 1 l'insieme \(f([a,b])\) è non vuoto e limitato superiormente: esiste \(M=\sup f\in\R\). Supponiamo per assurdo \(f(x)&lt;M\) per ogni \(x\in[a,b]\). Allora \(g(x)=\dfrac1{M-f(x)}\) è ben definita, positiva e continua su \([a,b]\).
+<span class="why">Quoziente di funzioni continue con denominatore mai nullo.</span></li>
+<li>Per il passo 1 applicato a \(g\), esiste \(K>0\) con \(g\le K\), cioè \(M-f(x)\ge\tfrac1K\), cioè \(f(x)\le M-\tfrac1K\) per ogni \(x\): \(M-\tfrac1K\) è un maggiorante di \(f\) più piccolo di \(M\). Assurdo, perché \(M\) è il più piccolo maggiorante. Quindi esiste \(x_M\) con \(f(x_M)=M\).
+<span class="why">È la definizione di estremo superiore: il minimo dei maggioranti.</span></li>
+<li><i>Il minimo e la limitatezza.</i> Applicando quanto visto a \(-f\) (continua) si ottiene che \(f\) è limitata inferiormente e ha minimo. Con il passo 1 segue che \(f\) è limitata.
+<span class="why">\(\min f=-\max(-f)\).</span></li>
+</ol>
+<ul class="falsi"><li data-perche="Su un intervallo aperto il teorema è falso: f(x) = x su (0,1) è continua e limitata, ma sup = 1 e inf = 0 non sono assunti.">Il teorema vale per ogni funzione continua e limitata, anche su \((0,1)\).</li>
+<li data-perche="Serve la continuità: f(x) = x per x &lt; 1 e f(1) = 0 su [0,1] ha sup = 1 non assunto.">Vale per ogni funzione limitata su \([a,b]\).</li>
+<li data-perche="Serve l'intervallo limitato: x/(1+x) su [0,+∞) è continua e limitata ma sup = 1 non è assunto; 1/x su (0,1] non è nemmeno limitata.">Il teorema vale anche su \([0,+\infty)\).</li></ul></div>
+<p>Nella figura sono tracciati \(\sup f\) e \(\inf f\) (rette verdi tratteggiate) e il punto sul grafico che si muove con la maniglia. <b>Cosa osservare:</b> nel primo caso, \(f(x)=x^2-2x\) su \([0,3]\), il grafico tocca entrambe le rette (minimo \({{teoremi_continue.w_min}}\) in \(x=1\), massimo \({{teoremi_continue.w_max}}\) in \(x=3\)). Negli altri quattro casi cade un'ipotesi alla volta, e almeno una delle due rette resta sfiorata ma non toccata, o manca del tutto.</p>
+<div class="viz" data-viz="weierstrass_10"><p class="cap">Massimo e minimo assoluti: il teorema e i controesempi.</p></div>
+<p>Insieme ai valori intermedi, Weierstrass dice di più: se \(f\) è continua su \([a,b]\), allora l'immagine \(f([a,b])\) è esattamente l'intervallo chiuso e limitato \([m,M]\), con \(m=\min f\) e \(M=\max f\). L'immagine è un intervallo (valori intermedi), contiene \(m\) e \(M\) (Weierstrass) e non contiene altro (sono il minimo e il massimo). Per \(x^2-2x\) su \([0,3]\): \([-1,3]\). Per \(x^3+x\) su \([0,2]\): \(f(0)=0\), \(f(2)={{teoremi_continue.v_10}}\) e \(f\) è crescente: \([0,10]\).</p>
+<div class="qq" data-id="q10-weierstrass-ipotesi"><div class="d">Quali delle tre ipotesi di Weierstrass (continua, chiuso, limitato) cadono in \(\tfrac1x\) su \((0,1]\) e in \(\arctan x\) su \(\R\)?</div>
+<div class="r">\(\tfrac1x\) su \((0,1]\): l'intervallo non è chiuso in \(0\) (e la funzione è illimitata, nessun massimo). \(\arctan x\) su \(\R\): il dominio non è limitato: \(\sup=\tfrac\pi2\) e \(\inf=-\tfrac\pi2\) non sono assunti.</div></div>
+
+<h2>La continuità dell'inversa</h2>
+<p>Se \(f\) è invertibile, il grafico di \(f^{-1}\) si ottiene riflettendo quello di \(f\) rispetto alla bisettrice \(y=x\). Se il grafico di \(f\) non ha salti viene da pensare che non ne abbia nemmeno quello dell'inversa, ma non è sempre vero: serve che il dominio sia un intervallo.</p>
+<div class="thm" id="t-continuita-inversa" data-tipo="teo" data-req="d-inversa d-monotona-funzione t-valori-intermedi d-continua"><span class="nome">Continuità della funzione inversa</span>
+<div class="enunciato">Sia \(I\) un intervallo e \(f:I\to\R\) continua e strettamente monotona. Allora \(J=f(I)\) è un intervallo e \(f^{-1}:J\to I\) è continua (e strettamente monotona dello stesso verso).</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>Se \(f\) è strettamente decrescente, \(-f\) è strettamente crescente, e \(f^{-1}(y)=(-f)^{-1}(-y)\): basta trattare il caso crescente. Allora \(f\) è iniettiva, \(g=f^{-1}:J\to I\) esiste ed è strettamente crescente; \(J\) è un intervallo per i valori intermedi.
+<span class="why">Strettamente crescente implica \(x_1&lt;x_2\Rightarrow f(x_1)&lt;f(x_2)\), quindi iniettiva; l'inversa conserva l'ordine.</span></li>
+<li>Fissiamo \(y_0\in J\), \(x_0=g(y_0)\) e \(\eps>0\). Se esiste un punto di \(I\) in \((x_0-\eps,x_0)\), ne scegliamo uno, \(x_1\), e poniamo \(y_1=f(x_1)&lt;y_0\). Analogamente, se esiste un punto di \(I\) in \((x_0,x_0+\eps)\), ne scegliamo uno, \(x_2\), e \(y_2=f(x_2)>y_0\).
+<span class="why">Si «blocca» \(g\) tra \(x_1\) e \(x_2\), che distano meno di \(\eps\) da \(x_0\).</span></li>
+<li>Sia \(\delta\) il minimo tra \(y_0-y_1\) e \(y_2-y_0\) (solo quelli che esistono; \(\delta=1\) se nessuno). Se \(y\in J\) e \(|y-y_0|&lt;\delta\), allora \(y_1&lt;y&lt;y_2\), e per la stretta monotonia di \(g\): \(x_1&lt;g(y)&lt;x_2\), quindi \(|g(y)-x_0|&lt;\eps\).
+<span class="why">\(g\) è crescente: da \(y_1&lt;y\) si ha \(g(y_1)&lt;g(y)\), cioè \(x_1&lt;g(y)\), e lo stesso per \(x_2\).</span></li>
+<li>Resta il caso in cui da una parte non c'è nessun punto di \(I\) in \((x_0-\eps,x_0)\): poiché \(I\) è un intervallo, ciò significa che \(I\) non ha punti a sinistra di \(x_0\) (altrimenti conterrebbe il segmento fra uno di questi e \(x_0\)). Allora \(x_0\) è l'estremo sinistro di \(I\), \(y_0\) è il minimo di \(J\) e nessun \(y\in J\) è minore di \(y_0\): quel lato non va controllato. Lo stesso a destra.
+<span class="why">È qui che serve che \(I\) sia un intervallo.</span></li>
+</ol>
+<ul class="falsi"><li data-perche="Il dominio deve essere un intervallo: f(x) = x su [0,1) e f(x) = x − 1 su [2,3] è continua e strettamente crescente, ma l'inversa vale y per y &lt; 1 e y + 1 per y ≥ 1, con un salto in 1.">Se \(f\) è continua e iniettiva (su qualunque dominio), allora \(f^{-1}\) è continua.</li></ul></div>
+<p>La figura mostra \(f\) (in blu) e \(f^{-1}\) (in giallo) simmetrici rispetto alla bisettrice tratteggiata. <b>Cosa osservare:</b> con \(x^3\) e \(e^x\) il riflesso è una curva senza salti. Nel terzo caso il dominio di \(f\) ha un buco tra \(1\) e \(2\): i due pezzi del grafico di \(f\) riflessi diventano due pezzi dell'inversa che non si toccano, con un salto in \(y=1\).</p>
+<div class="viz" data-viz="inversa_10"><p class="cap">Un grafico e il suo riflesso: continuo se il dominio è un intervallo.</p></div>
+<p>Questo teorema giustifica la continuità di \(\log x\) (inversa di \(e^x\) su \(\R\)), di \(\arctan x\), \(\arcsin x\) e delle radici \(\sqrt[n]x\), che nella tappa precedente erano state solo enunciate.</p>
+
+<h2>Dove cade l'ipotesi: i controesempi in sintesi</h2>
+<ul>
+<li><b>Zeri.</b> Senza continuità: \(x-2\) per \(x&lt;1\), \(x+1\) per \(x\ge1\) su \([0,2]\) cambia segno senza zeri. Senza intervallo: \(\tfrac1x\) su \([-1,1]\).</li>
+<li><b>Valori intermedi.</b> Stessi controesempi; inoltre \(\sin\tfrac1x\) con \(f(0)=0\) assume tutti i valori intermedi pur essendo discontinua, quindi il teorema non si inverte.</li>
+<li><b>Weierstrass.</b> Senza continuità: \(f(x)=x\) per \(x&lt;1\), \(f(1)=0\) su \([0,1]\). Senza chiuso: \(x\) su \((0,1)\). Senza limitato: \(\tfrac x{1+x}\) su \([0,+\infty)\).</li>
+<li><b>Inversa.</b> Senza intervallo: \(f\) su \([0,1)\cup[2,3]\), con inversa discontinua in \(1\).</li>
+</ul>
+
+<h2>Il procedimento d'esame, in ordine</h2>
+<p>Per <b>dimostrare che un'equazione \(f(x)=k\) ha una soluzione</b> in \([a,b]\):</p>
+<ol>
+<li>Controlla che \(f\) sia continua su tutto \([a,b]\) (dominio incluso: nessun punto in cui l'espressione non è definita).</li>
+<li>Calcola \(f(a)\) e \(f(b)\) (o i limiti agli estremi, se l'intervallo non è chiuso) e verifica che \(k\) stia tra i due: valori intermedi; per \(k=0\), cambio di segno: zeri.</li>
+<li>Per localizzare meglio, valuta \(f\) in punti intermedi (bisezione).</li>
+</ol>
+<p>Per <b>contare le soluzioni</b>: cerca i cambi di segno in una griglia di punti (ognuno dà almeno uno zero), poi usa un argomento che limita da sopra il numero (grado del polinomio, stretta monotonia: una funzione strettamente monotona assume ogni valore al più una volta). Per <b>trovare l'immagine</b> di una continua su \([a,b]\): trova il minimo e il massimo (Weierstrass); l'immagine è \([m,M]\). Su un intervallo non chiuso si calcolano i limiti agli estremi per decidere gli estremi dell'immagine.</p>
+
+<h2>In sintesi</h2>
+<ul class="sintesi">
+<li><b>Zeri</b>: \(f\) continua su \([a,b]\) con \(f(a)f(b)&lt;0\) \(\Rightarrow\) esiste \(c\in(a,b)\) con \(f(c)=0\) (bisezione). Lo zero non è detto unico.</li>
+<li><b>Valori intermedi</b>: una continua su un intervallo assume ogni valore compreso tra due suoi valori; l'immagine di un intervallo è un intervallo. Non si inverte.</li>
+<li><b>Weierstrass</b>: una continua su \([a,b]\) è limitata e ha massimo e minimo; l'immagine è \([m,M]\). Servono continuità, chiuso e limitato: se manca una, può fallire.</li>
+<li><b>Inversa</b>: \(f\) continua e strettamente monotona su un intervallo \(\Rightarrow\) \(f^{-1}\) continua. L'ipotesi «intervallo» è necessaria.</li>
+<li>Si combinano: cambi di segno per l'esistenza, monotonia o grado per l'unicità, Weierstrass per le immagini.</li>
+</ul>
+</section>
+
+<section data-tappa="vedere">
+<h2>Quante soluzioni ha \(x^3-3x+1=0\)</h2>
+<p>La funzione \(f(x)=x^3-3x+1\) è continua (un polinomio). Calcoliamo \(f\) in alcuni punti: \(f(-2)=-1\), \(f(-1)=3\), \(f(0)=1\), \(f(1)=-1\), \(f(2)=3\).</p>
+<p><b>Passo 1: i cambi di segno.</b> Da \(-1\) a \(3\) tra \(-2\) e \(-1\): uno zero in \((-2,-1)\). Da \(1\) a \(-1\) tra \(0\) e \(1\): uno zero in \((0,1)\). Da \(-1\) a \(3\) tra \(1\) e \(2\): uno zero in \((1,2)\). Sono tre intervalli disgiunti, quindi tre zeri distinti.</p>
+<p><b>Passo 2: il limite superiore.</b> Un polinomio di grado \(3\) ha al più \(3\) radici reali. Quindi ci sono esattamente \({{teoremi_continue.c_n}}\) soluzioni.</p>
+<p><b>Passo 3: localizzare lo zero più grande.</b> \(f(\tfrac32)={{teoremi_continue.c_15}}&lt;0\) e \(f(2)=3>0\): lo zero sta in \((\tfrac32,2)\).</p>
+<p class="sympy">Verificato con SymPy: i valori e il numero di radici reali.</p>
+<div class="qq tuo"><div class="d">Lo stesso metodo per \(x^4-4x^2+1\): quante radici reali ha? (Suggerimento: valuta in \(-2,-\tfrac32,-1,-\tfrac12,0,\tfrac12,1,\tfrac32,2\).)</div>
+<div class="r">I segni sono \(+,-,-,+,+,+,-,-,+\): cambi di segno in \((-2,-\tfrac32)\), \((-1,-\tfrac12)\), \((\tfrac12,1)\), \((\tfrac32,2)\): quattro zeri. Il grado è \(4\), quindi sono esattamente \({{teoremi_continue.q_n}}\).</div></div>
+
+<h2>Esistenza e unicità con la monotonia</h2>
+<p>Sia \(f(x)=x^3+x\). Per quale \(k\) l'equazione \(f(x)=k\) ha soluzione, e quante? \(f\) è continua; \(\lim_{x\to\pm\infty}f(x)=\pm\infty\); quindi assume valori arbitrariamente negativi e positivi e, per i valori intermedi, <i>tutti</i> i valori reali: ha almeno una soluzione per ogni \(k\). Inoltre \(f\) è strettamente crescente (somma di due funzioni strettamente crescenti), quindi iniettiva: ne ha al più una. In conclusione: esattamente una soluzione per ogni \(k\in\R\).</p>
+<div class="qq tuo"><div class="d">Per \(k=5\), indica un intervallo di lunghezza \(1\) che contiene la soluzione.</div>
+<div class="r">\(f(1)=2&lt;5&lt;f(2)=10\): per i valori intermedi la soluzione sta in \((1,2)\).</div></div>
+<div class="qq tuo"><div class="d">Qual è l'immagine di \(x^3+x\) su \([0,2]\)?</div>
+<div class="r">\(f\) è continua e crescente: minimo \(f(0)=0\), massimo \(f(2)=10\), quindi \([0,10]\) (Weierstrass e valori intermedi).</div></div>
+</section>
+
+<section data-tappa="allenarsi">
+<h2>Esercizi</h2>
+
+<div class="ex" data-id="10.0.1" data-g="0"><div class="titolo"><span class="g">0</span>Un segno</div>
+<div class="testo">Per \(f(x)=x^3-x-1\), qual è il valore \(f(1)\)?</div>
+<div class="auto" data-chiede="f(1):" data-val="-1"></div>
+<div class="hint">\(1-1-1\).</div>
+<div class="sol">\(f(1)={{teoremi_continue.e01}}\) e \(f(2)=5\): cambio di segno, quindi uno zero in \((1,2)\).</div></div>
+
+<div class="ex" data-id="10.0.2" data-g="0"><div class="titolo"><span class="g">0</span>Punto medio</div>
+<div class="testo">Qual è il primo punto medio nella bisezione di \([1,2]\)?</div>
+<div class="auto" data-chiede="m:" data-val="3/2|1.5"></div>
+<div class="sol">\(m=\tfrac{1+2}2={{teoremi_continue.e02}}\).</div></div>
+
+<div class="ex" data-id="10.1.1" data-g="1"><div class="titolo"><span class="g">1</span>Un'equazione senza formula</div>
+<div class="testo">Mostra che \(\cos x=x\) ha una soluzione in \([0,1]\).</div>
+<div class="hint">Considera \(g(x)=\cos x-x\) e calcolala in \(0\) e in \(1\).</div>
+<div class="sol">\(g\) è continua (differenza di continue). \(g(0)=1>0\), \(g(1)=\cos1-1&lt;0\) (perché \(\cos1&lt;1\)). Per il teorema degli zeri esiste \(c\in(0,1)\) con \(\cos c=c\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="10.1.2" data-g="1"><div class="titolo"><span class="g">1</span>Un'immagine</div>
+<div class="testo">Determina \(f([0,2])\) per \(f(x)=x^3+x\): quanto vale l'estremo superiore?</div>
+<div class="auto" data-chiede="max:" data-val="10"></div>
+<div class="hint">\(f\) è continua e strettamente crescente.</div>
+<div class="sol">\(f\) è continua e crescente: \(f([0,2])=[f(0),f(2)]=[0,{{teoremi_continue.e12}}]\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="10.1.3" data-g="1"><div class="titolo"><span class="g">1</span>Massimo e minimo senza derivate</div>
+<div class="testo">Determina minimo e massimo di \(f(x)=x^2-2x\) su \([0,3]\). Quanto vale il minimo?</div>
+<div class="auto" data-chiede="min:" data-val="-1"></div>
+<div class="hint">Completa il quadrato: \(x^2-2x=(x-1)^2-1\).</div>
+<div class="sol">\(f(x)=(x-1)^2-1\ge-1\), con uguaglianza in \(x=1\). Il massimo su \([0,3]\) si ha agli estremi: \(f(0)=0\), \(f(3)=3\): massimo \(3\). Minimo \({{teoremi_continue.e13}}\), massimo \(3\); l'immagine è \([-1,3]\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="10.2.1" data-g="2"><div class="titolo"><span class="g">2</span>Contare le radici</div>
+<div class="testo">Quante radici reali ha \(x^4-4x^2+1\)?</div>
+<div class="auto" data-chiede="numero:" data-val="4"></div>
+<div class="hint">Valuta in \(-2,-\tfrac32,-1,-\tfrac12,0,\tfrac12,1,\tfrac32,2\).</div>
+<div class="sol">I segni sono \(+,-,-,+,+,+,-,-,+\): quattro cambi di segno in quattro intervalli disgiunti, quindi almeno quattro zeri. Il grado è \(4\): al più quattro. Esattamente \({{teoremi_continue.e21}}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="10.2.2" data-g="2"><div class="titolo"><span class="g">2</span>Quale ipotesi manca</div>
+<div class="testo">Per ognuna di queste funzioni dì se il teorema di Weierstrass assicura massimo e minimo, e se no, quale ipotesi manca: (a) \(\sin x\) su \([0,10\pi]\); (b) \(\tfrac1x\) su \([1,5]\); (c) \(\tfrac1x\) su \((0,1]\); (d) \(\arctan x\) su \(\R\); (e) \(f(x)=x\) per \(x&lt;1\), \(f(1)=0\) su \([0,1]\).</div>
+<div class="sol">(a) Sì: continua su un chiuso limitato. (b) Sì: continua su \([1,5]\). (c) No: l'intervallo non è chiuso (e la funzione è illimitata). (d) No: il dominio non è limitato (\(\sup=\tfrac\pi2\) non è assunto). (e) No: \(f\) non è continua in \(1\) e \(\sup f=1\) non è assunto.</div></div>
+
+<div class="ex" data-id="10.2.3" data-g="2"><div class="titolo"><span class="g">2</span>Un punto fisso</div>
+<div class="testo">Mostra che \(\cos x\) ha un punto fisso in \([0,1]\) (cioè \(\cos c=c\)) usando che \(\cos\) manda \([0,1]\) in sé.</div>
+<div class="hint">\(\cos0=1\) e \(0&lt;\cos1&lt;1\).</div>
+<div class="sol">\(\cos0=1\ge0\) e \(\cos1\in(0,1)\) (\(\cos1\approx0{,}54\)): \(g(x)=\cos x-x\) ha \(g(0)=1>0\) e \(g(1)=\cos1-1&lt;0\). Per gli zeri esiste \(c\) con \(g(c)=0\).</div>
+<p class="sympy">Verificato con SymPy: \(\cos1\) tra \(0{,}54\) e \(0{,}55\).</p></div>
+
+<div class="ex" data-id="10.3.1" data-g="3"><div class="titolo"><span class="g">3</span>Grado dispari</div>
+<div class="testo">Dimostra che ogni polinomio di grado dispari ha almeno una radice reale. Verifica con \(x^5+3x^2-7\).</div>
+<div class="hint">\(p(x)=x^n\bigl(1+\tfrac{a_{n-1}}x+\dots\bigr)\): guarda i limiti a \(\pm\infty\).</div>
+<div class="sol">Sia \(p(x)=x^n+a_{n-1}x^{n-1}+\dots+a_0\) con \(n\) dispari (si divide per il coefficiente direttivo). \(p(x)=x^n\bigl(1+\tfrac{a_{n-1}}x+\dots+\tfrac{a_0}{x^n}\bigr)\) e la parentesi tende a \(1\): \(p(x)\to+\infty\) per \(x\to+\infty\) e \(p(x)\to-\infty\) per \(x\to-\infty\) (\(n\) dispari). Quindi esistono \(a\) con \(p(a)&lt;0\) e \(b>a\) con \(p(b)>0\): per il teorema degli zeri esiste una radice in \((a,b)\). Per \(x^5+3x^2-7\): \(p(0)=-7&lt;0\), \(p(2)=37>0\): radice in \((0,2)\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="10.3.2" data-g="3"><div class="titolo"><span class="g">3</span>Punto fisso</div>
+<div class="testo">Sia \(f:[0,1]\to[0,1]\) continua. Dimostra che esiste \(c\in[0,1]\) con \(f(c)=c\).</div>
+<div class="hint">Considera \(g(x)=f(x)-x\) e calcolala in \(0\) e in \(1\).</div>
+<div class="sol">\(g\) è continua. \(g(0)=f(0)\ge0\) e \(g(1)=f(1)-1\le0\). Se \(g(0)=0\) o \(g(1)=0\), \(c=0\) o \(c=1\). Altrimenti \(g(0)>0>g(1)\) e per gli zeri esiste \(c\in(0,1)\) con \(g(c)=0\).</div></div>
+
+<div class="ex" data-id="10.3.3" data-g="3"><div class="titolo"><span class="g">3</span>Inversa discontinua</div>
+<div class="testo">Sia \(f(x)=x\) su \([0,1)\) e \(f(x)=x-1\) su \([2,3]\). Mostra che \(f\) è continua, strettamente crescente, e che \(f^{-1}\) non è continua.</div>
+<div class="sol">\(f([0,1))=[0,1)\) e \(f([2,3])=[1,2]\): immagine \([0,2]\), \(f\) è strettamente crescente (i valori del primo pezzo sono \(&lt;1\), quelli del secondo \(\ge1\)) e continua in ogni punto del suo dominio. L'inversa è \(g(y)=y\) per \(y\in[0,1)\) e \(g(y)=y+1\) per \(y\in[1,2]\): \(\lim_{y\to1^-}g=1\), \(g(1)=2\): discontinuità di salto in \(1\). Non contraddice il teorema perché il dominio non è un intervallo.</div></div>
+
+<div class="ex" data-id="10.F.1" data-g="F" data-esame data-pt="8"><div class="titolo"><span class="g">F</span>Problema d'esame: zeri di un polinomio</div>
+<div class="testo">Sia \(f(x)=x^3-3x+1\).
+(a) Dimostra che \(f\) ha almeno tre zeri reali, localizzandoli in tre intervalli.
+(b) Dimostra che ne ha esattamente tre.
+(c) Dimostra che lo zero maggiore sta in \((\tfrac32,2)\).</div>
+<div class="auto" data-chiede="(b) numero di zeri:" data-val="3"></div>
+<div class="hint">Valuta \(f\) in \(-2,-1,0,1,2\); per (b) pensa al grado; per (c) calcola \(f(\tfrac32)\).</div>
+<div class="sol">(a) \(f(-2)=-1\), \(f(-1)=3\), \(f(0)=1\), \(f(1)=-1\), \(f(2)=3\): cambi di segno in \((-2,-1)\), \((0,1)\), \((1,2)\) e \(f\) è continua: uno zero in ciascuno (teorema degli zeri); gli intervalli sono disgiunti, quindi gli zeri sono distinti. (b) Un polinomio di grado \(3\) ha al più \(3\) radici reali: sono esattamente \({{teoremi_continue.c_n}}\). (c) \(f(\tfrac32)={{teoremi_continue.c_15}}&lt;0\) e \(f(2)=3>0\): uno zero in \((\tfrac32,2)\); poiché gli zeri sono tre e uno è in \((-2,-1)\), uno in \((0,1)\), questo è il maggiore.</div>
+<p class="fonte">Esercizio nello stile dei temi d'esame, costruito per il sito.</p>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="10.F.2" data-g="F" data-esame data-pt="8"><div class="titolo"><span class="g">F</span>Problema d'esame: esistenza, unicità, immagine</div>
+<div class="testo">Sia \(f(x)=x^3+x\).
+(a) Dimostra che \(f\) è continua e strettamente crescente su \(\R\).
+(b) Dimostra che per ogni \(k\in\R\) l'equazione \(f(x)=k\) ha esattamente una soluzione.
+(c) Per \(k=5\), localizza la soluzione in un intervallo di lunghezza \(1\).
+(d) Determina \(f([0,2])\).</div>
+<div class="auto" data-chiede="(b) soluzioni per k=5:" data-val="1"></div>
+<div class="hint">\(\lim_{x\to\pm\infty}f(x)=\pm\infty\). Per l'unicità: stretta monotonia.</div>
+<div class="sol">(a) Polinomio: continua. \(x_1&lt;x_2\Rightarrow x_1^3&lt;x_2^3\) e \(x_1&lt;x_2\): la somma è strettamente crescente. (b) \(f\to\pm\infty\) a \(\pm\infty\): esistono \(a,b\) con \(f(a)&lt;k&lt;f(b)\), quindi per i valori intermedi esiste una soluzione; per la stretta monotonia \(f\) è iniettiva e ne esiste una sola. (c) \(f(1)=2&lt;5&lt;f(2)=10\): in \((1,2)\). (d) Continua e crescente: \([f(0),f(2)]=[0,10]\).</div>
+<p class="fonte">Esercizio nello stile dei temi d'esame, costruito per il sito.</p>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="10.R.1" data-g="R"><div class="titolo"><span class="g">R</span>Ripasso: prolungamento continuo</div>
+<div class="testo">Per \(f(x)=\dfrac{e^{2x}-1}x\) (\(x\neq0\)), quanto vale \(F(0)\) nel prolungamento continuo?</div>
+<div class="auto" data-chiede="F(0):" data-val="2"></div>
+<div class="hint">\(e^{2x}-1\sim2x\).</div>
+<div class="sol">\(\tfrac{e^{2x}-1}x\sim\tfrac{2x}x=2\): eliminabile, \(F(0)={{teoremi_continue.eR1}}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<h2>Crocette</h2>
+<div class="mc" data-id="10.c.1" data-ans="B" data-sim><div class="q">Sia \(f\) continua su \([0,1]\) con \(f(0)=-1\) e \(f(1)=2\). Allora certamente</div>
+<ol><li>\(f\) ha esattamente uno zero</li><li>\(f\) ha almeno uno zero in \((0,1)\)</li><li>\(f\) è crescente</li><li>\(f(\tfrac12)=\tfrac12\)</li></ol>
+<div class="spieg">(B) è il teorema degli zeri. (A): lo zero esiste ma può non essere unico. (C) e (D) non seguono: servono altre ipotesi.</div></div>
+<div class="mc" data-id="10.c.2" data-ans="C" data-sim><div class="q">Il teorema di Weierstrass NON si applica a</div>
+<ol><li>\(x^2\) su \([-1,2]\)</li><li>\(\tfrac1x\) su \([1,2]\)</li><li>\(\tfrac1x\) su \((0,1]\)</li><li>\(\sin x\) su \([0,10\pi]\)</li></ol>
+<div class="spieg">(C): l'intervallo non è chiuso (la funzione è illimitata vicino a \(0\)). Le altre sono continue su un intervallo chiuso e limitato.</div></div>
+<div class="mc" data-id="10.c.3" data-ans="B" data-sim><div class="q">Se \(f\) è continua su \([0,1]\), allora \(f([0,1])\) è</div>
+<ol><li>l'intervallo \([f(0),f(1)]\)</li><li>un intervallo chiuso e limitato</li><li>un intervallo aperto</li><li>un insieme limitato qualsiasi</li></ol>
+<div class="spieg">(B): valori intermedi e Weierstrass: l'immagine è \([m,M]\). (A) vale solo se \(f\) è crescente. (C) è falso: contiene \(m\) e \(M\). (D) è vero ma vago: non cattura l'informazione.</div></div>
+<div class="mc" data-id="10.c.4" data-ans="C" data-sim><div class="q">Il numero di radici reali di \(x^3-3x+1\) è</div>
+<ol><li>\(1\)</li><li>\(2\)</li><li>\(3\)</li><li>\(0\)</li></ol>
+<div class="spieg">I valori in \(-2,-1,0,1,2\) sono \(-1,3,1,-1,3\): tre cambi di segno, quindi almeno tre radici; il grado è \(3\): esattamente tre (C). (A) e (D) ignorano i cambi di segno; (B) non è coerente con i tre cambi di segno trovati: sono tre zeri in intervalli disgiunti, quindi distinti.</div></div>
+<div class="mc" data-id="10.c.5" data-ans="B"><div class="q">Per \(f(x)=\tfrac1x\) su \([-1,1]\) non c'è nessuno zero nonostante \(f(-1)f(1)&lt;0\), perché</div>
+<ol><li>\(f(-1)f(1)>0\)</li><li>\(f\) non è definita in \(0\), quindi non è continua su \([-1,1]\)</li><li>\(f\) è monotona</li><li>il teorema degli zeri è falso</li></ol>
+<div class="spieg">(B): manca l'ipotesi di continuità sull'intervallo. (A) è falsa: \(f(-1)f(1)=-1\). (C) non c'entra. (D) il teorema vale quando le ipotesi sono rispettate.</div></div>
+<div class="mc" data-id="10.c.6" data-ans="B"><div class="q">Quale affermazione è falsa?</div>
+<ol><li>Se \(f\) è continua e strettamente monotona su un intervallo, \(f^{-1}\) è continua</li><li>Se \(f\) è continua e iniettiva su un insieme qualsiasi, \(f^{-1}\) è continua</li><li>\(\log x\) è continua perché inversa di \(e^x\)</li><li>\(\arctan x\) è continua perché inversa della tangente ristretta a \((-\tfrac\pi2,\tfrac\pi2)\)</li></ol>
+<div class="spieg">(B) è falsa: controesempio con dominio \([0,1)\cup[2,3]\). Le altre sono il teorema o sue applicazioni.</div></div>
+<div class="mc" data-id="10.c.7" data-ans="B"><div class="q">Sia \(f\) continua su \(\R\) con \(f(0)=3\) e \(f(5)=-1\). Quale valore è certamente assunto in \((0,5)\)?</div>
+<ol><li>\(4\)</li><li>\(0\)</li><li>\(-2\)</li><li>\(10\)</li></ol>
+<div class="spieg">Per i valori intermedi sono assunti i valori tra \(-1\) e \(3\): \(0\) (B). \(4\), \(-2\) e \(10\) stanno fuori da \([-1,3]\): potrebbero non essere assunti.</div></div>
+
+<h2>Esempi (Parte C)</h2>
+<div class="esc" data-id="10.e.1"><div class="testo">Si dia un esempio di funzione continua e limitata su \((0,1)\) senza massimo né minimo. Quale ipotesi di Weierstrass manca?</div>
+<div class="sol">\(f(x)=x\) su \((0,1)\): \(\sup=1\) e \(\inf=0\) non sono assunti. Manca la chiusura dell'intervallo.</div></div>
+<div class="esc" data-id="10.e.2"><div class="testo">Si dia un esempio di funzione che assume tutti i valori intermedi su ogni intervallo ma non è continua. Che cosa mostra?</div>
+<div class="sol">\(f(x)=\sin\tfrac1x\) per \(x\neq0\), \(f(0)=0\): su ogni intervallo che contiene \(0\) assume tutti i valori di \([-1,1]\) (oscilla infinite volte), ma non è continua in \(0\). Il teorema dei valori intermedi non si inverte.</div></div>
+<div class="esc" data-id="10.e.3"><div class="testo">Si dia una funzione continua su \([0,1]\) con \(f(0)f(1)>0\) che ha comunque degli zeri. Che cosa mostra?</div>
+<div class="sol">\(f(x)=(x-\tfrac12)^2\) ha \(f(0)=f(1)=\tfrac14>0\) e uno zero in \(\tfrac12\). Il teorema degli zeri dà una condizione sufficiente (cambio di segno), non necessaria.</div></div>
+</section>
