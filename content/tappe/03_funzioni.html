@@ -1,0 +1,293 @@
+<!--meta {"id": "funzioni", "n": 3, "t": "Funzioni e grafici", "fonte": "Lezioni (Sezione 2) · Esercitazioni 1-3 · Biagi-Punzo, funzioni", "req": ["insiemi"]}-->
+<section data-tappa="capire">
+<p class="apertura">Una funzione è una regola che a ogni numero di un insieme associa un numero. Ne conosci già tante (\(x^2\), \(\sin x\), \(\log x\)), ma finora le hai usate per calcolare: da qui in poi le userai per <i>studiare</i>. Quasi ogni esercizio dell'esame di Analisi comincia con una funzione e chiede: dove è definita, che valori assume, se si può invertire, com'è fatto il grafico. Questa tappa risponde a tre domande:</p>
+<ul>
+<li>che cosa vuol dire, con precisione, "funzione", "iniettiva", "suriettiva", "inversa", "composta";</li>
+<li>come sono fatte le funzioni elementari e i loro grafici;</li>
+<li>come si ottiene il grafico di \(f(x-2)+1\), \(|f(x)|\), \(f(-x)\) a partire da quello di \(f(x)\) senza rifare i conti.</li>
+</ul>
+
+<h2>Che cos'è una funzione</h2>
+<p>Pensa alla macchina che a ogni numero \(x\) assegna il suo quadrato. Servono tre cose: l'insieme dei numeri che si possono dare in ingresso, l'insieme in cui cadono i risultati, e la regola. Se manca una delle tre, "funzione" non è ben definita: \(x\mapsto\tfrac1x\) non ha senso per \(x=0\).</p>
+<div class="def" id="d-funzione"><span class="nome">Funzione</span>
+Una <i>funzione</i> \(f:A\to B\) è una regola che a ogni elemento \(x\) dell'insieme \(A\) associa <b>uno e un solo</b> elemento \(f(x)\) di \(B\). \(A\) è il <i>dominio</i>, \(B\) il <i>codominio</i>. L'<i>immagine</i> è \(f(A)=\{f(x):\ x\in A\}\subseteq B\), l'insieme dei valori davvero assunti. Se \(C\subseteq B\), la <i>controimmagine</i> di \(C\) è \(f^{-1}(C)=\{x\in A:\ f(x)\in C\}\). Se \(A,B\subseteq\R\), \(f\) è una <i>funzione reale di variabile reale</i> e il suo <i>grafico</i> è \(\{(x,f(x)):\ x\in A\}\subseteq\R^2\).</div>
+<p>Due precisazioni che causano errori. Primo: immagine e codominio sono cose diverse. Per \(f:\R\to\R\), \(f(x)=x^2\), il codominio è \(\R\) ma l'immagine è \([0,+\infty)\), perché un quadrato non è mai negativo. Secondo: la controimmagine non richiede che \(f\) sia invertibile; è solo un insieme. Per la stessa \(f\) la controimmagine di \([1,4]\) è \([-2,-1]\cup[1,2]\) (sono i punti il cui quadrato sta tra \(1\) e \(4\)), mentre quella di \([-4,-1]\) è vuota.</p>
+<div class="qq" data-id="q03-immagine-codominio"><div class="d">Per \(f:\R\to\R\), \(f(x)=e^x\), qual è il codominio e quale l'immagine? Che cosa è \(f^{-1}([-1,0])\)?</div>
+<div class="r">Il codominio è \(\R\) (lo abbiamo dichiarato noi), l'immagine è \((0,+\infty)\): un esponenziale è sempre positivo. La controimmagine di \([-1,0]\) è vuota, perché nessun valore di \(e^x\) è \(\le0\).</div></div>
+<p>Quando l'enunciato dà solo la formula, il dominio è l'<b>insieme di definizione</b>: il più grande insieme di numeri per cui la formula ha senso. Si trova mettendo insieme le condizioni di esistenza della tappa 1: un denominatore non è \(0\); un radicando di indice pari è \(\ge0\); un argomento di logaritmo è \(>0\); l'argomento di \(\arcsin\) sta in \([-1,1]\).
+Per esempio, \(f(x)=\dfrac{\sqrt{x^2-1}}{\log(3-x)}\): serve \(x^2-1\ge0\) (cioè \(x\le-1\) o \(x\ge1\)), \(3-x>0\) (cioè \(x<3\)), e \(\log(3-x)\ne0\) (cioè \(3-x\ne1\), \(x\ne2\)). Mettendo tutto insieme il dominio è \({{funzioni.dom1}}\). Un altro: \(\dfrac{\log(4-x^2)}{\sqrt{x+1}}\) richiede \(-2&lt;x&lt;2\) e \(x>-1\), cioè \((-1,2)\).</p>
+
+<h2>Iniettive, suriettive, biunivoche</h2>
+<p>Una funzione può mandare due ingressi diversi nello stesso risultato (\(x^2\) con \(2\) e \(-2\)) e può lasciare dei valori del codominio non raggiunti (\(x^2\) non assume mai \(-1\)). Le due proprietà opposte hanno un nome.</p>
+<div class="def" id="d-iniettiva-suriettiva" data-req="d-funzione"><span class="nome">Iniettiva, suriettiva, biunivoca</span>
+\(f:A\to B\) è <i>iniettiva</i> se punti diversi hanno immagini diverse: \(x_1\ne x_2\Rightarrow f(x_1)\ne f(x_2)\) (equivalentemente \(f(x_1)=f(x_2)\Rightarrow x_1=x_2\)). È <i>suriettiva</i> se \(f(A)=B\): ogni \(y\in B\) è immagine di almeno un \(x\). È <i>biunivoca</i> (o bigettiva) se è iniettiva e suriettiva: ogni \(y\in B\) è immagine di <b>esattamente</b> un \(x\).</div>
+<p>Per un grafico c'è un test visivo. Traccia le rette orizzontali \(y=c\): \(f\) è iniettiva se nessuna di esse incontra il grafico più di una volta; è suriettiva su \(\R\) se ogni retta orizzontale lo incontra almeno una volta. Il punto in cui la retta \(y=c\) taglia il grafico è un \(x\) con \(f(x)=c\). Nella figura scegli la funzione e trascina la maniglia gialla su e giù. <b>Cosa osservare:</b> per \(x^2\) le rette con \(c>0\) tagliano in due punti (non iniettiva) e quelle con \(c&lt;0\) non tagliano (non suriettiva); per \(x^3\) ogni retta taglia una volta sola; per \(e^x\) le rette con \(c\le0\) non tagliano; per \(x^3-3x\) si arriva fino a tre intersezioni.</p>
+<div class="viz" data-viz="iniettiva_03"><p class="cap">La retta orizzontale \(y=c\) conta le soluzioni di \(f(x)=c\).</p></div>
+<p>Per trovare l'immagine di \(f\) senza il grafico si fa proprio questo: si scrive \(y=f(x)\), si risolve in \(x\) e si guarda per quali \(y\) la soluzione esiste. Esempio: \(y=\dfrac{2x+1}{x-1}\) dà \(y(x-1)=2x+1\), cioè \(x(y-2)=y+1\). Se \(y\ne2\) c'è una sola soluzione, \(x=\tfrac{y+1}{y-2}\). Se \(y=2\) diventa \(0=3\): nessuna soluzione. Dunque l'immagine è \(\R\setminus\{2\}\), e la soluzione unica dice anche che \(f\) è iniettiva.</p>
+
+<h2>Funzione composta</h2>
+<div class="def" id="d-composta" data-req="d-funzione"><span class="nome">Funzione composta</span>
+Date \(g:A\to B\) e \(f:C\to D\) con \(g(A)\subseteq C\) (oppure, per funzioni reali, restringendo il dominio), la <i>composta</i> è \((f\circ g)(x)=f(g(x))\). Il suo dominio è l'insieme degli \(x\) nel dominio di \(g\) tali che \(g(x)\) sta nel dominio di \(f\).</div>
+<p>Prima si applica \(g\), poi \(f\) (si legge "\(f\) dopo \(g\)"). L'ordine conta: con \(f(x)=x+1\), \(g(x)=2x\) si ha \((f\circ g)(x)=2x+1\) ma \((g\circ f)(x)=2x+2\). Conta anche per il dominio: con \(f=\sqrt x\) e \(g(x)=x^2-1\), \((f\circ g)(x)=\sqrt{x^2-1}\) è definita per \(|x|\ge1\), perché serve \(g(x)\ge0\); invece \((g\circ f)(x)=(\sqrt x)^2-1=x-1\) ma solo per \(x\ge0\), non per tutti i reali. Per questo non si "semplifica" \(\sqrt{x^2}\) in \(x\): \(\sqrt{x^2}=|x|\), e \(f(g(3))=\sqrt{8}={{funzioni.comp3}}\).</p>
+<p>Nella figura scegli la coppia \(f,g\) e trascina il punto sull'asse: la curva gialla è \(g\), quella blu è \(f\circ g\). <b>Cosa osservare:</b> dove \(g\) esce dal dominio di \(f\), la curva blu si interrompe.</p>
+<div class="viz" data-viz="composta_03"><p class="cap">\(f\circ g\): il dominio è dove \(g(x)\) cade nel dominio di \(f\).</p></div>
+<div class="qq" data-id="q03-composta-dominio"><div class="d">Perché il dominio di \(f\circ g\) non è semplicemente il dominio di \(g\)?</div>
+<div class="r">Perché \(f\) vede solo il valore \(g(x)\), e deve poterlo accettare. Per \(f=\log\) e \(g(x)=2-x\): \(g\) è definita su tutto \(\R\), ma \(\log(2-x)\) esiste solo per \(2-x>0\), cioè \(x&lt;2\).</div></div>
+
+<h2>Funzioni monotone</h2>
+<p>Una funzione crescente è una che "va sempre verso l'alto" quando si cammina verso destra. Per dirlo in modo utile serve la definizione con due punti.</p>
+<div class="def" id="d-monotona-funzione" data-req="d-funzione"><span class="nome">Funzione monotona</span>
+Sia \(f:A\to\R\), \(A\subseteq\R\). \(f\) è <i>crescente</i> se \(x_1&lt;x_2\Rightarrow f(x_1)\le f(x_2)\), <i>strettamente crescente</i> se \(x_1&lt;x_2\Rightarrow f(x_1)&lt;f(x_2)\). Analogamente <i>decrescente</i> (\(\ge\)) e <i>strettamente decrescente</i> (\(&gt;\)). \(f\) è <i>monotona</i> se è crescente o decrescente.</div>
+<p>In termini di rapporto incrementale: \(f\) è crescente se e solo se \(\dfrac{f(x_2)-f(x_1)}{x_2-x_1}\ge0\) per ogni \(x_1\ne x_2\) (il segno del rapporto è il segno della pendenza della retta per due punti del grafico). Questa è l'idea che porterà alla derivata. Attenzione a due errori: \(\tfrac1x\) è decrescente su \((-\infty,0)\) e su \((0,+\infty)\) separatamente, ma <b>non</b> su \(\R\setminus\{0\}\) (\(-1&lt;1\) ma \(f(-1)=-1&lt;1=f(1)\)); e una funzione può non essere né crescente né decrescente (\(x^2\) su \(\R\)). Somma di crescenti è crescente; composta di due crescenti è crescente; crescente seguita da decrescente è decrescente.</p>
+<div class="thm" id="t-monotona-iniettiva" data-tipo="prop" data-req="d-monotona-funzione d-iniettiva-suriettiva"><span class="nome">Strettamente monotona implica iniettiva</span>
+<div class="enunciato">Se \(f\) è strettamente crescente (o strettamente decrescente), allora \(f\) è iniettiva.</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>Siano \(x_1\ne x_2\). Possiamo supporre \(x_1&lt;x_2\), scambiando i nomi se serve.
+<span class="why">Due numeri diversi sono sempre uno minore dell'altro.</span></li>
+<li>Se \(f\) è strettamente crescente, \(f(x_1)&lt;f(x_2)\), quindi \(f(x_1)\ne f(x_2)\). Se è strettamente decrescente, \(f(x_1)>f(x_2)\), di nuovo diversi.
+<span class="why">È la definizione di stretta monotonia: il confronto è con disuguaglianza stretta.</span></li>
+<li>Dunque punti diversi hanno immagini diverse: \(f\) è iniettiva.
+<span class="why">È la definizione di iniettività.</span></li>
+</ol></div>
+<p>Il viceversa è falso: \(f(x)=\tfrac1x\) è iniettiva su \(\R\setminus\{0\}\) ma non è monotona. Se invece \(f\) è <i>monotona non strettamente</i> (come \(f\equiv5\)) può non essere iniettiva.</p>
+
+<h2>Funzione inversa</h2>
+<p>Se \(f\) manda \(x\) in \(y\), si può tornare indietro da \(y\) a \(x\)? Sì, se da ogni \(y\) dell'immagine esce una sola freccia verso indietro, cioè se \(f\) è iniettiva.</p>
+<div class="def" id="d-inversa" data-req="d-iniettiva-suriettiva"><span class="nome">Funzione inversa</span>
+Se \(f:A\to B\) è biunivoca, la sua <i>inversa</i> \(f^{-1}:B\to A\) associa a ogni \(y\in B\) l'unico \(x\in A\) con \(f(x)=y\). Vale \(f^{-1}(f(x))=x\) per ogni \(x\in A\) e \(f(f^{-1}(y))=y\) per ogni \(y\in B\). Se \(f\) è soltanto iniettiva, è biunivoca come funzione da \(A\) in \(f(A)\), e ha inversa \(f^{-1}:f(A)\to A\).</div>
+<p>Attenzione: \(f^{-1}\) non è \(\tfrac1f\). Il grafico di \(f^{-1}\) si ottiene da quello di \(f\) scambiando i ruoli di \(x\) e \(y\), cioè riflettendolo rispetto alla bisettrice \(y=x\). Nella figura trascina il punto sulla curva blu: il suo simmetrico rispetto alla retta tratteggiata sta sulla curva gialla. <b>Cosa osservare:</b> dove \(f\) cresce ripidamente, \(f^{-1}\) cresce piano, e il dominio di \(f^{-1}\) è l'immagine di \(f\). In \(x^2\) con \(x\ge0\) l'inversa è \(\sqrt x\); senza la restrizione \(x\ge0\) l'inversa non esisterebbe.</p>
+<div class="viz" data-viz="inversa_03"><p class="cap">Il grafico dell'inversa è il simmetrico rispetto a \(y=x\).</p></div>
+<p>Come si trova l'inversa in pratica: si scrive \(y=f(x)\), si risolve rispetto a \(x\), e si scambiano i nomi delle variabili se si vuole che la nuova funzione abbia argomento \(x\). Per \(f(x)=\tfrac{2x+1}{x-1}\) già calcolata sopra: \(f^{-1}(y)=\tfrac{y+1}{y-2}\), definita su \(\R\setminus\{2\}\) (l'immagine di \(f\)); per esempio \(f^{-1}(3)={{funzioni.inv3}}\), perché \(f(4)=\tfrac93=3\).</p>
+<div class="qq" data-id="q03-restrizione"><div class="d">\(f(x)=x^2\) su \(\R\) non è invertibile. Come si rimedia? E se si prende \(x\le0\)?</div>
+<div class="r">Si restringe il dominio a un insieme su cui \(f\) è iniettiva, per esempio \([0,+\infty)\): lì \(f\) è strettamente crescente, l'immagine è \([0,+\infty)\) e l'inversa è \(\sqrt y\). Su \((-\infty,0]\) \(f\) è strettamente decrescente, l'inversa esiste ma è \(-\sqrt y\). La scelta del ramo dipende dal problema.</div></div>
+
+<h2>Funzioni pari, dispari, periodiche</h2>
+<div class="def" id="d-pari-dispari" data-req="d-funzione"><span class="nome">Funzione pari e dispari</span>
+Sia \(f:A\to\R\) con \(A\) simmetrico rispetto a \(0\) (cioè \(x\in A\Rightarrow-x\in A\)). \(f\) è <i>pari</i> se \(f(-x)=f(x)\) per ogni \(x\in A\), <i>dispari</i> se \(f(-x)=-f(x)\) per ogni \(x\in A\).</div>
+<p>Pari vuol dire grafico simmetrico rispetto all'asse \(y\) (\(x^2\), \(|x|\), \(\cos x\)); dispari vuol dire simmetrico rispetto all'origine (\(x^3\), \(\sin x\), \(\tfrac1x\)). La maggior parte delle funzioni non è né l'una né l'altra: \(x^3+x^2\) ha \(f(1)=2\) e \(f(-1)=0\), né uguali né opposti. La verifica si fa sostituendo \(-x\) e confrontando. Utile: se \(f\) è pari o dispari, basta studiarla per \(x\ge0\). Nella figura scegli la funzione e trascina il punto: confronta il valore in \(x\) e in \(-x\).</p>
+<div class="viz" data-viz="parita_03"><p class="cap">\(f(x)\) e \(f(-x)\): uguali (pari), opposti (dispari) o niente.</p></div>
+<div class="def" id="d-periodica" data-req="d-funzione"><span class="nome">Funzione periodica</span>
+\(f:\R\to\R\) è <i>periodica</i> di periodo \(T>0\) se \(f(x+T)=f(x)\) per ogni \(x\). Il più piccolo \(T>0\) per cui vale (se esiste) è il <i>periodo minimo</i>.</div>
+<p>\(\sin x\) e \(\cos x\) hanno periodo minimo \(2\pi\), \(\tan x\) ha periodo \(\pi\). Se \(f\) ha periodo \(T\), \(f(bx)\) ha periodo \(T/|b|\): \(\sin(2x)\) ha periodo \(\pi\). Una somma di funzioni periodiche è periodica se i periodi hanno un multiplo comune: \(\sin3x+\cos2x\) ha periodi \(\tfrac{2\pi}3\) e \(\pi\), il minimo multiplo comune è \({{funzioni.per}}\).</p>
+
+<h2>Funzioni limitate, massimo e minimo di una funzione</h2>
+<p>I concetti della tappa 1 si applicano alle funzioni guardando l'insieme dei valori.</p>
+<div class="def" id="d-limitata-funzione" data-req="d-funzione d-estremo-sup"><span class="nome">Funzione limitata, estremi di una funzione</span>
+\(f:A\to\R\) è <i>limitata superiormente</i> (<i>inferiormente</i>, <i>limitata</i>) se lo è l'insieme immagine \(f(A)\). Si pone \(\sup_Af=\sup f(A)\) e \(\inf_Af=\inf f(A)\). Se \(\sup f(A)\in f(A)\), esso è il <i>massimo</i> di \(f\), e il punto \(x_0\) con \(f(x_0)=\max f\) è un <i>punto di massimo</i>; analogamente per il minimo.</div>
+<p>Esempi: \(f(x)=\dfrac1{1+x^2}\) ha \(0&lt;f(x)\le1\): \(\sup f=\max f=1\) (in \(x=0\)), \(\inf f=0\) non è un minimo (il denominatore non è mai infinito). \(f(x)=\dfrac x{1+|x|}\) ha immagine \((-1,1)\): \(\sup f=1\), \(\inf f=-1\), nessuno dei due è raggiunto. \(x^2\) ha \(\min f=0\) e \(\sup f=+\infty\), quindi non è limitata superiormente. Per vederlo si può risolvere \(y=f(x)\) come per l'immagine.</p>
+
+<h2>Le funzioni elementari e i loro grafici</h2>
+<p>Queste funzioni sono i mattoni di tutto il corso. Di ciascuna devi conoscere <b>dominio, immagine, monotonia, simmetrie e grafico</b>. Nella figura scegli la funzione, leggi dominio e immagine nel testo, e trascina il punto sull'asse per leggere i valori.</p>
+<ul>
+<li><b>Potenze.</b> \(x^n\): pari per \(n\) pari (immagine \([0,+\infty)\)), dispari per \(n\) dispari (immagine \(\R\), strettamente crescente). \(x^{1/2}=\sqrt x\) per \(x\ge0\); \(\tfrac1x\) per \(x\ne0\) (dispari, immagine \(\R\setminus\{0\}\)). Una potenza \(x^\alpha\) con \(\alpha\) reale è definita per \(x>0\).</li>
+<li><b>Valore assoluto.</b> \(|x|\): pari, immagine \([0,+\infty)\).</li>
+<li><b>Esponenziale e logaritmo.</b> \(a^x\) (\(a>0\), \(a\ne1\)) è definito su \(\R\), con immagine \((0,+\infty)\); strettamente crescente se \(a>1\), decrescente se \(0&lt;a&lt;1\). \(\log_ax\) è la sua inversa, definita su \((0,+\infty)\), immagine \(\R\). Nel corso \(\log\) è il logaritmo naturale, base \(e\).</li>
+<li><b>Trigonometriche.</b> \(\sin x\), \(\cos x\) su \(\R\), immagine \([-1,1]\), periodo \(2\pi\); \(\sin\) dispari, \(\cos\) pari. \(\tan x=\tfrac{\sin x}{\cos x}\) esiste per \(x\ne\tfrac\pi2+k\pi\), immagine \(\R\), periodo \(\pi\), dispari.</li>
+<li><b>Inverse delle trigonometriche.</b> Si invertono restringendo il dominio. \(\arcsin:[-1,1]\to[-\tfrac\pi2,\tfrac\pi2]\) è l'inversa di \(\sin\) ristretto a \([-\tfrac\pi2,\tfrac\pi2]\). \(\arccos:[-1,1]\to[0,\pi]\). \(\arctan:\R\to(-\tfrac\pi2,\tfrac\pi2)\) è l'inversa di \(\tan\) su \((-\tfrac\pi2,\tfrac\pi2)\), strettamente crescente, dispari. Attenzione: \(\arcsin(\sin x)=x\) solo se \(x\in[-\tfrac\pi2,\tfrac\pi2]\).</li>
+<li><b>Iperboliche.</b> \(\sinh x=\tfrac{e^x-e^{-x}}2\) (dispari, immagine \(\R\)), \(\cosh x=\tfrac{e^x+e^{-x}}2\) (pari, immagine \([1,+\infty)\)), \(\tanh x=\tfrac{\sinh x}{\cosh x}\) (dispari, immagine \((-1,1)\)).</li>
+</ul>
+<div class="viz" data-viz="elementari_03"><p class="cap">Catalogo delle funzioni elementari: dominio, immagine, simmetrie.</p></div>
+
+<h2>Trasformare un grafico senza rifare i conti</h2>
+<p>Il grafico di \(f(x-2)+1\) non va ricalcolato per punti: è quello di \(f\) spostato. Ogni modifica della formula ha un effetto preciso sul disegno, ed è bene capirne il motivo. Se \(g(x)=f(x-h)\), il valore che \(f\) assume in \(x_0\) lo assume \(g\) in \(x_0+h\): il grafico slitta di \(h\) verso <b>destra</b> (è il contrario di quel che sembra dal segno meno). Se \(g(x)=f(x)+k\) ogni altezza aumenta di \(k\): il grafico sale di \(k\). Se \(g(x)=a\,f(x)\) con \(a>0\) le altezze sono moltiplicate per \(a\): dilatazione verticale (schiacciamento se \(a&lt;1\)). Se \(g(x)=f(bx)\) il valore che \(f\) ha in \(x_0\) lo assume \(g\) in \(x_0/b\): dilatazione orizzontale di fattore \(\tfrac1b\) (per \(\sin(2x)\) i periodi si dimezzano).
+I segni negativi ribaltano: \(-f(x)\) specchia rispetto all'asse \(x\), \(f(-x)\) rispetto all'asse \(y\).</p>
+<p>Nella figura scegli la funzione di base \(f\) (curva verde chiara) e muovi i cursori \(a,b,h,k\) oppure la maniglia gialla (che trascina l'immagine dell'origine, quindi \(h\) e \(k\)). La formula è \(g(x)=a\,f(b(x-h))+k\), e il testo sotto traduce gli effetti in parole. <b>Cosa osservare:</b> con \(a=-1\) il grafico si ribalta, con \(b=-1\) pure, con \(b=2\) si dimezza la larghezza.</p>
+<div class="viz" data-viz="trasforma_03"><p class="cap">\(g(x)=a\,f(b(x-h))+k\): traslazioni, dilatazioni, ribaltamenti.</p></div>
+<p>Un esempio: \(x^2+4x+5\). Si completa il quadrato: \(x^2+4x+5=(x+2)^2+1\), cioè \(f(x+2)+1\) con \(f=x^2\): la parabola \(y=x^2\) spostata di \(2\) a sinistra e di \(1\) in alto, con vertice in \((-2,1)\), minimo \(1\). L'immagine di \(x^2-4x+5=(x-2)^2+1\) è \([1,+\infty)\).</p>
+<p>Restano tre trasformazioni non lineari, molto frequenti nei temi d'esame.</p>
+<ul>
+<li>\(|f(x)|\): le parti di grafico sotto l'asse \(x\) vengono ribaltate sopra.</li>
+<li>\(f(|x|)\): si cancella la parte con \(x&lt;0\) e si sostituisce con lo specchio, rispetto all'asse \(y\), della parte con \(x\ge0\). Il risultato è sempre una funzione pari.</li>
+<li>\(f(x)\) con \(x\) scambiato di verso, \(f(-x)\): specchio rispetto all'asse \(y\).</li>
+</ul>
+<p>Nella figura sotto, per la funzione \(f(x)=\tfrac{x^3}3-x\), scegli la trasformazione. <b>Cosa osservare:</b> per \(|f|\) la zona sotto l'asse sale; per \(f(|x|)\) la parte di sinistra è sostituita da una copia di quella di destra, quindi il grafico è simmetrico rispetto all'asse \(y\); per \(f(-x)\) e \(-f(x)\) i grafici coincidono perché \(f\) è dispari.</p>
+<div class="viz" data-viz="riflessioni_03"><p class="cap">\(-f\), \(f(-x)\), \(|f|\), \(f(|x|)\): i ribaltamenti.</p></div>
+
+<h2>Il procedimento d'esame, in ordine</h2>
+<ol>
+<li><b>Dominio.</b> Elenca le condizioni (denominatore \(\ne0\), radice pari \(\ge0\), logaritmo \(>0\), \(\arcsin\) in \([-1,1]\), \(\tan\) fuori da \(\tfrac\pi2+k\pi\)) e intersecale.</li>
+<li><b>Simmetrie.</b> Controlla che il dominio sia simmetrico, poi calcola \(f(-x)\): se è \(f(x)\) è pari, se è \(-f(x)\) dispari. Controlla periodicità (periodo minimo).</li>
+<li><b>Immagine e iniettività.</b> Risolvi \(y=f(x)\) rispetto a \(x\): per quali \(y\) c'è soluzione? quante? Una sola per ogni \(y\) dell'immagine vuol dire iniettiva e dà subito la formula dell'inversa.</li>
+<li><b>Inversa.</b> Se \(f\) non è iniettiva, restringi il dominio a un intervallo dove è strettamente monotona; il dominio dell'inversa è l'immagine di \(f\).</li>
+<li><b>Grafico.</b> Riconosci \(f\) come trasformazione di una funzione elementare (completa il quadrato, riscrivi la frazione come \(\tfrac{a}{x-h}+k\)) e applica traslazioni, dilatazioni, ribaltamenti nell'ordine: prima \(x\) (dentro), poi \(y\) (fuori).</li>
+<li><b>Composta.</b> Per \(f\circ g\) trova prima il dominio di \(g\), poi gli \(x\) con \(g(x)\) nel dominio di \(f\).</li>
+</ol>
+
+<h2>In sintesi</h2>
+<ul class="sintesi">
+<li>Funzione = dominio, codominio, regola. Immagine \(f(A)\subseteq\) codominio. Controimmagine \(f^{-1}(C)\) non richiede l'inversa.</li>
+<li>Iniettiva: valori diversi per punti diversi (retta orizzontale \(\le1\) volta). Suriettiva: immagine = codominio. Biunivoca: entrambe, allora esiste \(f^{-1}\) con grafico simmetrico rispetto a \(y=x\).</li>
+<li>\((f\circ g)(x)=f(g(x))\), con \(g(x)\) nel dominio di \(f\); l'ordine conta e \(\sqrt{x^2}=|x|\).</li>
+<li>Strettamente monotona \(\Rightarrow\) iniettiva (non il viceversa). Pari: \(f(-x)=f(x)\); dispari: \(f(-x)=-f(x)\). Periodica: \(f(x+T)=f(x)\).</li>
+<li>\(\sup f=\sup f(A)\): massimo se raggiunto.</li>
+<li>Trasformazioni: \(f(x-h)\) a destra, \(f+k\) in alto, \(a f\) verticale, \(f(bx)\) orizzontale, \(-f\) e \(f(-x)\) specchi, \(|f|\) e \(f(|x|)\) ribaltano parti.</li>
+</ul>
+</section>
+
+<section data-tappa="vedere">
+<h2>Dominio, immagine e inversa di \(f(x)=\dfrac{2x+1}{x-1}\)</h2>
+<p><b>Passo 1: dominio.</b> Il denominatore non può annullarsi: \(x\ne1\). Dominio \(\R\setminus\{1\}\).</p>
+<p><b>Passo 2: immagine e iniettività.</b> Si risolve \(y=\tfrac{2x+1}{x-1}\) in \(x\): \(xy-y=2x+1\), \(x(y-2)=y+1\). Per \(y\ne2\): \(x=\tfrac{y+1}{y-2}\) (e questo \(x\) è \(\ne1\), perché \(\tfrac{y+1}{y-2}=1\) darebbe \(y+1=y-2\), impossibile). Per \(y=2\): \(0=3\), nessuna soluzione. L'immagine è \(\R\setminus\{2\}\) e \(f\) è iniettiva, perché a ogni \(y\) corrisponde una sola \(x\).</p>
+<p><b>Passo 3: la forma utile per il grafico.</b> \(\tfrac{2x+1}{x-1}=2+\tfrac3{x-1}\), cioè \(\tfrac3x\) traslata di \(1\) a destra e di \(2\) in alto: iperbole con asintoto verticale \(x=1\) e orizzontale \(y=2\).</p>
+<p><b>Passo 4: inversa.</b> \(f^{-1}(y)=\tfrac{y+1}{y-2}\) da \(\R\setminus\{2\}\) in \(\R\setminus\{1\}\); per esempio \(f^{-1}(3)=4\), e infatti \(f(4)=\tfrac93=3\).</p>
+<p class="sympy">Verificato con SymPy: la soluzione unica in \(x\), \(f(f^{-1}(y))=y\) e \(f^{-1}(f(x))=x\), e la riscrittura \(2+\tfrac3{x-1}\).</p>
+<div class="qq tuo"><div class="d">Passo 5, tocca a te. Qual è il grafico di \(f^{-1}\) rispetto a quello di \(f\)? Che forma ha anche \(f^{-1}\)?</div>
+<div class="r">È il simmetrico rispetto a \(y=x\). Qui anche \(f^{-1}(y)=\tfrac{y+1}{y-2}\) è un'iperbole di asintoti \(y=1\) e \(x=2\): quelli di \(f\) scambiati. Sono due iperboli con centri \((1,2)\) e \((2,1)\), scambiati dalla simmetria rispetto a \(y=x\).</div></div>
+
+<h2>Il grafico di \(|x^2-4x+3|\)</h2>
+<p><b>Passo 1:</b> completa il quadrato: \(x^2-4x+3=(x-2)^2-1\). È la parabola \(x^2\) traslata di \(2\) a destra e di \(1\) in giù: vertice \((2,-1)\), zeri in \(x=1\) e \(x=3\) (\((x-2)^2=1\)).</p>
+<p><b>Passo 2:</b> il modulo ribalta verso l'alto la parte sotto l'asse \(x\), cioè quella tra \(1\) e \(3\) (dove \(x^2-4x+3&lt;0\)). Il vertice \((2,-1)\) diventa \((2,1)\), un massimo locale; fuori da \([1,3]\) il grafico è quello di prima.</p>
+<p><b>Passo 3:</b> l'immagine è \([0,+\infty)\), con minimo \(0\) in \(x=1\) e in \(x=3\). La funzione non è iniettiva su \(\R\), e non è limitata superiormente.</p>
+<p class="sympy">Verificato con SymPy: il completamento del quadrato e il segno di \(x^2-4x+3\) sull'intervallo \((1,3)\).</p>
+<div class="qq tuo"><div class="d">Passo 4, tocca a te. Dove sta il grafico di \(f(|x|)\) con \(f(x)=x^2-4x+3\) rispetto a quello di \(f\)?</div>
+<div class="r">Per \(x\ge0\) coincide con \(f\); per \(x&lt;0\) è lo specchio rispetto all'asse \(y\) della parte con \(x>0\). È pari, e ha minimo \(-1\) in \(x=\pm2\).</div></div>
+
+<h2>Il dominio di una composta</h2>
+<p>Siano \(f(x)=\log x\) e \(g(x)=\dfrac{x-1}{x+2}\). La composta \(\log\bigl(\tfrac{x-1}{x+2}\bigr)\) esiste se \(x\ne-2\) (dominio di \(g\)) e \(\tfrac{x-1}{x+2}>0\) (dominio di \(f\)): vale per \(x&lt;-2\) oppure \(x>1\). Una dimenticanza tipica è di fermarsi a \(x\ne-2\).</p>
+<div class="qq tuo"><div class="d">Passo 2, tocca a te. Calcola il dominio di \(g\circ f\), cioè \(\tfrac{\log x-1}{\log x+2}\).</div>
+<div class="r">Serve \(x>0\) (dominio di \(\log\)) e \(\log x\ne-2\), cioè \(x\ne e^{-2}\). Il dominio è \((0,+\infty)\setminus\{e^{-2}\}\). Si noti che \(g\circ f\ne f\circ g\), anche come dominio.</div></div>
+</section>
+
+<section data-tappa="allenarsi">
+<h2>Esercizi</h2>
+
+<div class="ex" data-id="03.0.1" data-g="0"><div class="titolo"><span class="g">0</span>Una funzione non iniettiva</div>
+<div class="testo">La funzione \(f:\R\to\R\), \(f(x)=x^2\) è iniettiva?</div>
+<div class="auto" data-chiede="sì / no:" data-val="no"></div>
+<div class="hint">Cerca due punti diversi con lo stesso quadrato.</div>
+<div class="sol">No: \(f(2)=f(-2)=4\) con \(2\ne-2\).</div></div>
+
+<div class="ex" data-id="03.0.2" data-g="0"><div class="titolo"><span class="g">0</span>Dominio di una radice</div>
+<div class="testo">Qual è il più piccolo \(x\) nel dominio di \(f(x)=\sqrt{x-2}\)?</div>
+<div class="auto" data-chiede="x =" data-val="2"></div>
+<div class="sol">Serve \(x-2\ge0\), cioè \(x\ge2\): il dominio è \([2,+\infty)\) e il più piccolo \(x\) è \(2\).</div></div>
+
+<div class="ex" data-id="03.1.1" data-g="1"><div class="titolo"><span class="g">1</span>Dominio con un logaritmo</div>
+<div class="testo">Determina il dominio di \(f(x)=\log(x^2-4)\). Il punto \(x=0\) è nel dominio?</div>
+<div class="auto" data-chiede="x = 0 è nel dominio? (sì / no):" data-val="no"></div>
+<div class="sol">\(x^2-4>0\iff x&lt;-2\) oppure \(x>2\). Per \(x=0\): \(-4\), il logaritmo non esiste.</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="03.1.2" data-g="1"><div class="titolo"><span class="g">1</span>Pari o dispari</div>
+<div class="testo">Stabilisci la parità di \(f(x)=x^3-x\).</div>
+<div class="auto" data-chiede="pari / dispari / né l'una né l'altra:" data-val="dispari"></div>
+<div class="hint">Calcola \(f(-x)\).</div>
+<div class="sol">\(f(-x)=-x^3+x=-(x^3-x)=-f(x)\): dispari. Il grafico è simmetrico rispetto all'origine.</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="03.1.3" data-g="1"><div class="titolo"><span class="g">1</span>Un'inversa lineare</div>
+<div class="testo">Trova l'inversa di \(f(x)=3x-5\) e calcola \(f^{-1}(4)\).</div>
+<div class="auto" data-chiede="f⁻¹(4) =" data-val="3"></div>
+<div class="sol">\(y=3x-5\iff x=\tfrac{y+5}3\), quindi \(f^{-1}(y)=\tfrac{y+5}3\) e \(f^{-1}(4)=3\) (infatti \(f(3)=4\)).</div></div>
+
+<div class="ex" data-id="03.2.1" data-g="2"><div class="titolo"><span class="g">2</span>Dominio di un quoziente</div>
+<div class="testo">Determina il dominio di \(f(x)=\dfrac{\sqrt{x^2-1}}{\log(3-x)}\). Il punto \(x=2\) appartiene al dominio?</div>
+<div class="auto" data-chiede="x = 2 è nel dominio? (sì / no):" data-val="no"></div>
+<div class="hint">Tre condizioni: radicando, argomento del logaritmo, denominatore diverso da zero.</div>
+<div class="sol">\(x^2-1\ge0\), \(3-x>0\), \(\log(3-x)\ne0\iff x\ne2\). Dominio \({{funzioni.dom1}}\). In \(x=2\) il denominatore vale \(\log1=0\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="03.2.2" data-g="2"><div class="titolo"><span class="g">2</span>Immagine di una frazione</div>
+<div class="testo">Trova l'immagine di \(f(x)=\dfrac{2x+1}{x-1}\) (definita per \(x\ne1\)).</div>
+<div class="auto" data-chiede="il valore che l'immagine esclude:" data-val="2"></div>
+<div class="hint">Risolvi \(y=f(x)\) rispetto a \(x\).</div>
+<div class="sol">\(y(x-1)=2x+1\iff x(y-2)=y+1\): per \(y\ne2\) c'è soluzione, per \(y=2\) no. Immagine \(\R\setminus\{2\}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="03.2.3" data-g="2"><div class="titolo"><span class="g">2</span>Due composte</div>
+<div class="testo">Siano \(f(x)=\sqrt x\) e \(g(x)=x^2-1\). Scrivi \(f\circ g\) e \(g\circ f\) con i rispettivi domini e calcola \((f\circ g)(3)\).</div>
+<div class="auto" data-chiede="(f∘g)(3) =" data-val="2sqrt(2)|2√2|sqrt(8)|2*sqrt(2)"></div>
+<div class="sol">\((f\circ g)(x)=\sqrt{x^2-1}\) con \(|x|\ge1\); \((g\circ f)(x)=(\sqrt x)^2-1=x-1\) con \(x\ge0\). \((f\circ g)(3)=\sqrt8={{funzioni.comp3}}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="03.3.1" data-g="3"><div class="titolo"><span class="g">3</span>Inversa di un'omografica</div>
+<div class="testo">Trova l'inversa di \(f(x)=\dfrac{2x+1}{x-1}\) e calcola \(f^{-1}(3)\).</div>
+<div class="auto" data-chiede="f⁻¹(3) =" data-val="4"></div>
+<div class="hint">Risolvi \(y=f(x)\) per \(x\).</div>
+<div class="sol">\(f^{-1}(y)=\tfrac{y+1}{y-2}\), con dominio \(\R\setminus\{2\}\); \(f^{-1}(3)=\tfrac41={{funzioni.inv3}}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="03.3.2" data-g="3"><div class="titolo"><span class="g">3</span>Grafico per trasformazioni</div>
+<div class="testo">Descrivi il grafico di \(g(x)=-2|x-1|+3\) a partire da \(|x|\) e determina \(\max g\).</div>
+<div class="auto" data-chiede="max g =" data-val="3"></div>
+<div class="sol">Da \(|x|\): trasla di \(1\) a destra (\(|x-1|\)), dilata verticalmente di \(2\), ribalta (\(-2|x-1|\)), trasla di \(3\) in alto. Il vertice è in \((1,3)\), a forma di "A": \(g(x)\le3\) con uguaglianza solo in \(x=1\), quindi \(\max g=3\).</div></div>
+
+<div class="ex" data-id="03.3.3" data-g="3"><div class="titolo"><span class="g">3</span>Il periodo di una somma</div>
+<div class="testo">Determina il periodo minimo di \(h(x)=\sin(3x)+\cos(2x)\).</div>
+<div class="auto" data-chiede="periodo:" data-val="2π|2pi|2*pi"></div>
+<div class="hint">\(\sin3x\) ha periodi \(\tfrac{2\pi}3m\), \(\cos2x\) ha periodi \(\pi n\).</div>
+<div class="sol">I periodi di \(\sin3x\) sono i multipli di \(\tfrac{2\pi}3\), quelli di \(\cos2x\) i multipli di \(\pi\). Un periodo comune è un multiplo di entrambi: il minimo è \(2\pi\) (\(\tfrac{2\pi}3\cdot3=\pi\cdot2\)). I candidati più piccoli \(\tfrac{2\pi}3,\ \pi,\ \tfrac\pi3\) non funzionano.</div>
+<p class="sympy">Verificato con SymPy: \(h(x+2\pi)=h(x)\) e i candidati più piccoli non sono periodi.</p></div>
+
+<div class="ex" data-id="03.3.4" data-g="3"><div class="titolo"><span class="g">3</span>Monotonia, immagine, inversa</div>
+<div class="testo">Sia \(f(x)=\dfrac x{1+|x|}\). Mostra che è strettamente crescente, trova l'immagine e l'inversa.</div>
+<div class="auto" data-chiede="sup f =" data-val="1"></div>
+<div class="hint">Per \(x\ge0\): \(f(x)=1-\tfrac1{1+x}\). Per \(x&lt;0\): \(f(x)=-1+\tfrac1{1-x}\).</div>
+<div class="sol">Per \(x\ge0\), \(f(x)=1-\tfrac1{1+x}\) è crescente (il sottraendo diminuisce) con valori in \([0,1)\). Per \(x&lt;0\), \(f(x)=-1+\tfrac1{1-x}\) è crescente (\(1-x\) diminuisce quando \(x\) cresce, quindi \(\tfrac1{1-x}\) cresce) con valori in \((-1,0)\). Le due parti si raccordano in \(f(0)=0\), quindi \(f\) è strettamente crescente su \(\R\), immagine \((-1,1)\), \(\sup f=1\), \(\inf f=-1\) non raggiunti. Inversa: per \(y\in[0,1)\), \(x=\tfrac y{1-y}\); per \(y\in(-1,0)\), \(x=\tfrac y{1+y}\); in breve \(f^{-1}(y)=\tfrac y{1-|y|}\).</div>
+<p class="sympy">Verificato con SymPy: crescenza su una griglia, \(|f|&lt;1\) e \(f(f^{-1}(y))=y\).</p></div>
+
+<div class="ex" data-id="03.F.1" data-g="F" data-esame data-pt="8"><div class="titolo"><span class="g">F</span>Problema d'esame: dominio, immagine, inversa</div>
+<div class="testo">Sia \(f(x)=\sqrt{\dfrac{x-1}{x+2}}\).
+(a) Determina il dominio \(D\) di \(f\).
+(b) Dimostra che \(f\) è iniettiva su \(D\).
+(c) Determina l'immagine di \(f\) e l'inversa.</div>
+<div class="auto" data-chiede="(c) f⁻¹ calcolata in y = 1/2:" data-val="2"></div>
+<div class="hint">Riscrivi \(\tfrac{x-1}{x+2}=1-\tfrac3{x+2}\) e studia i due pezzi del dominio separatamente.</div>
+<div class="sol">(a) \(\tfrac{x-1}{x+2}\ge0\): \(x&lt;-2\) oppure \(x\ge1\) (\(x=-2\) escluso). \(D=(-\infty,-2)\cup[1,+\infty)\).
+(b) \(\tfrac{x-1}{x+2}=1-\tfrac3{x+2}\). Su \([1,+\infty)\): \(x+2>0\) cresce, \(\tfrac3{x+2}\) decresce, quindi il rapporto cresce strettamente e vale in \([0,1)\). Su \((-\infty,-2)\): \(x+2&lt;0\) cresce verso \(0\), \(\tfrac1{x+2}\) decresce, quindi \(-\tfrac3{x+2}\) cresce e il rapporto cresce strettamente; inoltre \(-\tfrac3{x+2}>0\), quindi i valori sono \(>1\). La radice conserva l'ordine: \(f\) è strettamente crescente su ciascun pezzo, con valori in \([0,1)\) e in \((1,+\infty)\), insiemi disgiunti. Quindi \(f\) è iniettiva su tutto \(D\).
+(c) Immagine \([0,1)\cup(1,+\infty)=[0,+\infty)\setminus\{1\}\). Da \(y^2=\tfrac{x-1}{x+2}\): \(x={{funzioni.f1_inv}}\) per \(y\ge0\), \(y\ne1\). Per esempio \(f^{-1}(\tfrac12)=2\): \(f(2)=\sqrt{\tfrac14}=\tfrac12\).</div>
+<p class="fonte">Esercizio nello stile dei temi d'esame, costruito per il sito.</p>
+<p class="sympy">Verificato con SymPy: dominio, immagine dei due pezzi e formula dell'inversa.</p></div>
+
+<div class="ex" data-id="03.F.2" data-g="F" data-esame data-pt="8"><div class="titolo"><span class="g">F</span>Problema d'esame: un parametro</div>
+<div class="testo">Per \(a\in\R\) sia \(f_a:[0,2]\to\R\), \(f_a(x)=x^2-2ax\).
+(a) Per quali \(a\) la funzione \(f_a\) è iniettiva?
+(b) Per \(a=1\) determina l'immagine di \(f_1\).
+(c) Per \(a=3\) determina l'immagine e l'inversa di \(f_3\).</div>
+<div class="auto" data-chiede="(b) minimo di f₁:" data-val="-1"></div>
+<div class="hint">\(x^2-2ax=(x-a)^2-a^2\): parabola con vertice in \(x=a\).</div>
+<div class="sol">(a) La parabola ha vertice in \(x=a\) e su un intervallo che non contiene il vertice nell'interno è strettamente monotona: \(f_a\) è iniettiva su \([0,2]\) se \(a\le0\) o \(a\ge2\). Se \(0&lt;a&lt;2\) i punti \(a-t\) e \(a+t\) (con \(t\) piccolo) hanno lo stesso valore: non iniettiva.
+(b) \(f_1=(x-1)^2-1\) su \([0,2]\): minimo \(-1\) in \(x=1\), massimo \(0\) agli estremi. Immagine \([-1,0]\).
+(c) \(f_3=(x-3)^2-9\), strettamente decrescente su \([0,2]\), da \(f_3(0)=0\) a \(f_3(2)=-8\): immagine \([-8,0]\). Da \(y=(x-3)^2-9\) con \(x\le2&lt;3\): \(x=3-\sqrt{y+9}\), quindi \(f_3^{-1}(y)={{funzioni.f2_inv}}\) per \(y\in[-8,0]\).</div>
+<p class="fonte">Esercizio nello stile dei temi d'esame, costruito per il sito.</p>
+<p class="sympy">Verificato con SymPy: completamento del quadrato, minimo e massimo, iniettività sui valori campione e formula dell'inversa.</p></div>
+
+<div class="ex" data-id="03.R.1" data-g="R"><div class="titolo"><span class="g">R</span>Ripasso: estremi di un insieme</div>
+<div class="testo">Sia \(S=\{x\in\R:\ 2\le|x-1|&lt;4\}\). Determina \(\sup S\), \(\inf S\) e stabilisci se esistono \(\max S\) e \(\min S\).</div>
+<div class="auto" data-chiede="sup S:" data-val="5"></div>
+<div class="sol">\(|x-1|&lt;4\iff-3&lt;x&lt;5\); \(|x-1|\ge2\iff x\le-1\) oppure \(x\ge3\). Quindi \(S=(-3,-1]\cup[3,5)\). \(\sup S=5\) e \(\inf S=-3\), nessuno dei due in \(S\): niente \(\max\) né \(\min\).</div>
+<p class="sympy">Verificato con SymPy: l'insieme \(S\).</p></div>
+
+<h2>Crocette</h2>
+<div class="mc" data-id="03.c.1" data-ans="C" data-sim><div class="q">La funzione \(f:\R\to\R\), \(f(x)=x^2\) è</div>
+<ol><li>iniettiva e suriettiva</li><li>iniettiva ma non suriettiva</li><li>né iniettiva né suriettiva</li><li>suriettiva ma non iniettiva</li></ol>
+<div class="spieg">\(f(2)=f(-2)\): non è iniettiva. L'immagine è \([0,+\infty)\ne\R\): non è suriettiva. (D) vale solo come funzione \(\R\to[0,+\infty)\).</div></div>
+<div class="mc" data-id="03.c.2" data-ans="A" data-sim><div class="q">Il dominio di \(f(x)=\dfrac{\log(4-x^2)}{\sqrt{x+1}}\) è</div>
+<ol><li>\((-1,2)\)</li><li>\([-1,2)\)</li><li>\((-2,2)\)</li><li>\((-1,+\infty)\)</li></ol>
+<div class="spieg">Servono \(4-x^2>0\) (\(-2&lt;x&lt;2\)) e \(x+1>0\) (\(x>-1\), la radice è al denominatore, quindi anche \(\ne0\)). (B) include \(x=-1\), dove il denominatore si annulla. (C) dimentica la radice. (D) dimentica il logaritmo.</div></div>
+<div class="mc" data-id="03.c.3" data-ans="B" data-sim><div class="q">Il grafico di \(g(x)=f(x-2)+1\) si ottiene da quello di \(f\) con</div>
+<ol><li>traslazione di \(2\) a sinistra e di \(1\) in alto</li><li>traslazione di \(2\) a destra e di \(1\) in alto</li><li>traslazione di \(2\) a destra e di \(1\) in basso</li><li>traslazione di \(2\) a sinistra e di \(1\) in basso</li></ol>
+<div class="spieg">\(f(x-2)\) assume in \(x\) il valore che \(f\) aveva in \(x-2\): il grafico slitta a destra. \(+1\) alza. (A) e (D) sbagliano il verso orizzontale, (C) e (D) quello verticale.</div></div>
+<div class="mc" data-id="03.c.4" data-ans="D" data-sim><div class="q">Quale funzione \(f:\R\to\R\) non è né pari né dispari?</div>
+<ol><li>\(x^2\)</li><li>\(\sin x\)</li><li>\(|x|\)</li><li>\(x^3+x^2\)</li></ol>
+<div class="spieg">\(x^2\) e \(|x|\) sono pari, \(\sin x\) è dispari. Per \(x^3+x^2\): \(f(1)=2\), \(f(-1)=0\), che non è \(f(1)\) né \(-f(1)\).</div></div>
+<div class="mc" data-id="03.c.5" data-ans="B"><div class="q">Sia \(f(x)=\sqrt x\) e \(g(x)=x^2\). Allora \((f\circ g)(x)\) è</div>
+<ol><li>\(x\) per ogni \(x\in\R\)</li><li>\(|x|\) per ogni \(x\in\R\)</li><li>\(x\) per \(x\ge0\) e non definita altrove</li><li>\(x^2\) per \(x\ge0\)</li></ol>
+<div class="spieg">\(f(g(x))=\sqrt{x^2}=|x|\), definita su \(\R\) (\(x^2\ge0\) sempre). (A) è l'errore tipico: per \(x=-3\) dà \(-3\), mentre \(\sqrt9=3\). (C) è il dominio di \(g\circ f\). (D) è un'altra composizione.</div></div>
+<div class="mc" data-id="03.c.6" data-ans="C"><div class="q">Il periodo minimo di \(f(x)=\sin(2x)\) è</div>
+<ol><li>\(2\pi\)</li><li>\(4\pi\)</li><li>\(\pi\)</li><li>\(\tfrac\pi2\)</li></ol>
+<div class="spieg">\(\sin(2(x+T))=\sin(2x+2T)=\sin(2x)\) se \(2T=2\pi\), \(T=\pi\). (A) è il periodo di \(\sin x\); (B) moltiplica invece di dividere; (D) divide troppo: \(\sin(2x+\pi)=-\sin2x\).</div></div>
+<div class="mc" data-id="03.c.7" data-ans="A"><div class="q">L'immagine di \(f(x)=x^2-4x+5\) su \(\R\) è</div>
+<ol><li>\([1,+\infty)\)</li><li>\([5,+\infty)\)</li><li>\(\R\)</li><li>\([0,+\infty)\)</li></ol>
+<div class="spieg">\(f(x)=(x-2)^2+1\ge1\), con uguaglianza in \(x=2\). (B) è il valore \(f(0)\). (C) ignora il minimo. (D) è l'immagine di \(x^2\).</div></div>
+
+<h2>Esempi (Parte C)</h2>
+<div class="esc" data-id="03.e.1"><div class="testo">Si dia una funzione \(f:\R\to\R\) iniettiva ma non suriettiva. Si giustifichi.</div>
+<div class="hint">Cerca una funzione strettamente monotona con immagine limitata da un lato.</div>
+<div class="sol">\(f(x)=e^x\): strettamente crescente, quindi iniettiva; l'immagine è \((0,+\infty)\ne\R\), quindi non suriettiva (nessun \(x\) dà \(e^x=-1\)).</div></div>
+<div class="esc" data-id="03.e.2"><div class="testo">Si diano \(f,g\) con \(f\circ g\ne g\circ f\).</div>
+<div class="sol">\(f(x)=x+1\), \(g(x)=2x\): \((f\circ g)(x)=2x+1\), \((g\circ f)(x)=2x+2\). Differiscono per ogni \(x\).</div></div>
+<div class="esc" data-id="03.e.3"><div class="testo">Si dia una funzione periodica che non sia né pari né dispari, oppure si spieghi perché è difficile trovarla da \(\sin\) e \(\cos\) soli.</div>
+<div class="sol">\(f(x)=\sin x+\cos x\): periodo \(2\pi\); \(f(-x)=-\sin x+\cos x\) non è \(f(x)\) né \(-f(x)\) (per \(x=\tfrac\pi4\): \(f(\tfrac\pi4)=\sqrt2\), \(f(-\tfrac\pi4)=0\)). La somma di una funzione pari e una dispari non è né l'una né l'altra.</div></div>
+</section>
