@@ -1,0 +1,382 @@
+<!--meta {"id": "derivata", "n": 11, "t": "La derivata", "fonte": "Lezioni (Sezione 5) · Esercitazione 8 · Biagi-Punzo, calcolo differenziale", "req": ["asintotici", "limiti_funzioni", "continuita", "teoremi_continue"]}-->
+<section data-tappa="capire">
+<p class="apertura">Un'auto percorre lo spazio \(s(t)=t^2\) metri in \(t\) secondi. Tra \(t=1\) e \(t=2\) fa \(4-1=3\) metri in un secondo: velocità media \(3\) m/s. Ma il tachimetro non segna una media: segna la velocità <i>in quell'istante</i>. Come si misura una velocità in un istante solo, se in un istante non si percorre nessuno spazio?
+La risposta è la <i>derivata</i>: si calcola la velocità media su intervalli sempre più piccoli attorno a \(t=1\) e si guarda dove vanno i numeri. Lo stesso problema, in geometria, è: qual è la pendenza di un grafico in un punto? Questa tappa risponde a queste domande:</p>
+<ul>
+<li>che cos'è la derivata, e perché è la pendenza della retta tangente?</li>
+<li>quando una funzione ha derivata, e che cosa va storto quando non ce l'ha (punti angolosi, cuspidi, tangenti verticali)?</li>
+<li>come si calcolano le derivate senza tornare ogni volta alla definizione?</li>
+</ul>
+
+<h2>Dalla velocità media alla velocità istantanea</h2>
+<p>Prendiamo \(f(x)=x^2\) e fissiamo il punto \(x_0=1\). Spostiamoci di \(h\) (può essere positivo o negativo) e guardiamo di quanto è cambiato \(f\) rispetto a quanto ci siamo spostati:
+\[\frac{f(x_0+h)-f(x_0)}{h}.\]
+Questo numero si chiama <i>rapporto incrementale</i>: è la velocità media (variazione di \(f\) diviso variazione di \(x\)). Per \(f(x)=x^2\) e \(x_0=1\):</p>
+<ul>
+<li>con \(h=1\): \(\dfrac{2^2-1^2}{1}={{derivata.r_h1}}\);</li>
+<li>con \(h=0{,}1\): \(\dfrac{1{,}1^2-1}{0{,}1}={{derivata.r_h01}}\);</li>
+<li>con \(h=0{,}01\): \(\dfrac{1{,}01^2-1}{0{,}01}={{derivata.r_h001}}\).</li>
+</ul>
+<p>I numeri si avvicinano a \(2\). In generale \(\dfrac{(1+h)^2-1}{h}=\dfrac{2h+h^2}{h}=2+h\), che tende a \(2\) per \(h\to0\). Quel \(2\) è la velocità istantanea: il limite delle velocità medie.
+Nota che nel rapporto incrementale non si può porre \(h=0\) (sarebbe \(\tfrac00\)): si guarda cosa succede <i>avvicinandosi</i> a \(h=0\), ed è esattamente il lavoro dei limiti.</p>
+
+<h2>La pendenza di un grafico: dalla secante alla tangente</h2>
+<p>In geometria il rapporto incrementale ha un volto preciso. Sul grafico di \(f\) prendiamo il punto \(P=(x_0,f(x_0))\) e il punto \(Q=(x_0+h,f(x_0+h))\). La retta per \(P\) e \(Q\), la <i>secante</i>, ha pendenza (cioè \(\tfrac{\Delta y}{\Delta x}\)) proprio uguale al rapporto incrementale.
+Se facciamo avvicinare \(Q\) a \(P\), la secante ruota attorno a \(P\) e si avvicina a una retta limite: la <i>tangente</i>. La pendenza della tangente è il limite delle pendenze delle secanti.</p>
+<p>Nella figura \(P\) è il punto blu e \(Q\) il punto giallo, che si può trascinare lungo il grafico (o si muove \(h\) con il cursore). <b>Cosa osservare:</b> la retta gialla è la secante e la sua pendenza è scritta sotto la figura; la retta verde tratteggiata è la tangente. Porta \(h\) verso \(0\) da destra e da sinistra: la pendenza della secante si avvicina sempre alla stessa del tratteggio verde. Per \(h=0\) la secante non esiste (due punti coincidenti), ma la tangente sì. Cambia funzione con i bottoni: il fenomeno è lo stesso.</p>
+<div class="viz" data-viz="secante_11"><p class="cap">La secante PQ diventa la tangente in P quando \(h\to0\).</p></div>
+<div class="def" id="d-derivata" data-req="d-limite-funzione d-accumulazione"><span class="nome">Derivata</span>
+Sia \(f\) definita in un intorno di \(x_0\in\R\). Si dice che \(f\) è <i>derivabile</i> in \(x_0\) se esiste <b>finito</b> il limite del rapporto incrementale
+\[f'(x_0):=\lim_{h\to0}\frac{f(x_0+h)-f(x_0)}{h}=\lim_{x\to x_0}\frac{f(x)-f(x_0)}{x-x_0}\in\R.\]
+Il numero \(f'(x_0)\) è la <i>derivata</i> di \(f\) in \(x_0\). La retta di equazione \(y=f(x_0)+f'(x_0)(x-x_0)\) è la <i>retta tangente</i> al grafico in \((x_0,f(x_0))\). Se \(f\) è derivabile in ogni punto di un insieme \(A\), la funzione \(x\mapsto f'(x)\) è la <i>funzione derivata</i> di \(f\) su \(A\).</div>
+<p>Le due scritture del limite sono la stessa cosa: basta porre \(x=x_0+h\). La seconda è comoda quando \(f\) è data da una formula in \(x\); la prima quando si vuole disegnare il passo \(h\).
+Come si legge: \(f'(x_0)\) è la <i>pendenza</i> del grafico in \(x_0\) (positiva: il grafico sale; negativa: scende; zero: tangente orizzontale) e anche la <i>velocità di variazione</i> di \(f\) rispetto a \(x\). La retta tangente si scrive con il punto \((x_0,f(x_0))\) e la pendenza \(f'(x_0)\), come ogni retta per un punto con pendenza data.</p>
+<p>Esempio: \(f(x)=x^2\) in un punto qualunque \(x_0\): \(\dfrac{(x_0+h)^2-x_0^2}{h}=2x_0+h\to2x_0\). Quindi \((x^2)'=2x\), e la tangente in \(x_0=1\) è \(y={{derivata.tan_x2}}\), cioè passa per \((1,1)\) con pendenza \(2\).</p>
+<div class="qq" data-id="q11-tangente"><div class="d">Perché la derivata si definisce come limite e non semplicemente come "rapporto incrementale con \(h\) molto piccolo"?</div>
+<div class="r">Perché "molto piccolo" non è un numero: per ogni \(h\neq0\) la secante ha una pendenza diversa e nessuna è la tangente. La tangente è la posizione limite, e un limite si prende con \(h\to0\), senza mai porre \(h=0\) (dove il rapporto sarebbe \(\tfrac00\)).</div></div>
+<div class="qq" data-id="q11-forma00"><div class="d">Il rapporto incrementale è una forma \(\tfrac00\) quando \(f\) è continua in \(x_0\). Perché?</div>
+<div class="r">Se \(f\) è continua, \(f(x_0+h)-f(x_0)\to0\) per \(h\to0\), e anche il denominatore \(h\to0\). Per questo calcolare una derivata è sempre risolvere una forma indeterminata \(\tfrac00\): si fa con le equivalenze asintotiche o con le regole di derivazione che dimostreremo.</div></div>
+
+<h2>Derivata destra e sinistra</h2>
+<p>Provate a calcolare la derivata di \(f(x)=|x|\) in \(x_0=0\). Il rapporto incrementale è \(\dfrac{|h|}{h}\), che vale \(1\) se \(h&gt;0\) e \(-1\) se \(h&lt;0\): due limiti diversi, a seconda del lato da cui si arriva. Il limite bilaterale non esiste, e quindi \(|x|\) non è derivabile in \(0\). Nella figura qui sotto la vedremo: il grafico ha uno spigolo, e uno spigolo non ha una tangente.
+Per descrivere questi casi servono le due derivate unilatere.</p>
+<div class="def" id="d-derivata-unilatera" data-req="d-derivata d-limite-unilatero"><span class="nome">Derivate unilatere</span>
+La <i>derivata destra</i> e la <i>derivata sinistra</i> di \(f\) in \(x_0\) sono (se i limiti esistono)
+\[f'_+(x_0)=\lim_{h\to0^+}\frac{f(x_0+h)-f(x_0)}{h},\qquad f'_-(x_0)=\lim_{h\to0^-}\frac{f(x_0+h)-f(x_0)}{h}.\]
+Possono valere anche \(+\infty\) o \(-\infty\). Se \(x_0\) è un estremo del dominio (come \(0\) per \(\sqrt x\)) ha senso solo una delle due.</div>
+<p>Poiché un limite esiste se e solo se esistono i due limiti unilateri e coincidono, si ha: <b>\(f\) è derivabile in \(x_0\) se e solo se \(f'_+(x_0)\) e \(f'_-(x_0)\) esistono, sono finite e sono uguali</b>, e in tal caso \(f'(x_0)\) è il loro valore comune.
+Questo è il metodo per le funzioni definite a tratti, e per le funzioni con un valore assoluto.</p>
+
+<h2>Quando la derivata non esiste</h2>
+<p>La definizione chiede due cose: che il limite del rapporto incrementale esista, e che sia finito. Si può fallire in più modi, e ognuno ha una forma riconoscibile sul grafico.
+Prendiamo una funzione \(f\) <i>continua</i> in \(x_0\) (se non lo è non c'è niente da classificare: vedremo tra poco che non può essere derivabile).</p>
+<div class="def" id="d-non-derivabilita" data-req="d-derivata-unilatera"><span class="nome">Punti di non derivabilità</span>
+Sia \(f\) continua in \(x_0\) e non derivabile in \(x_0\), con derivate unilatere \(f'_\pm(x_0)\) che esistono (finite o infinite). Si dice che \(x_0\) è
+<ul>
+<li>un <i>punto angoloso</i> se \(f'_+(x_0)\) e \(f'_-(x_0)\) sono entrambe finite e diverse;</li>
+<li>una <i>cuspide</i> se una delle due vale \(+\infty\) e l'altra \(-\infty\);</li>
+<li>un <i>flesso a tangente verticale</i> se entrambe valgono \(+\infty\), oppure entrambe \(-\infty\) (si scrive \(f'(x_0)=\pm\infty\) e la tangente è la retta verticale \(x=x_0\)).</li>
+</ul></div>
+<p>Tre esempi di riferimento, tutti in \(x_0=0\).</p>
+<ul>
+<li>\(f(x)=|x|\): il rapporto incrementale è \(\pm1\) a destra e a sinistra: <b>punto angoloso</b>, \(f'_+(0)=1\), \(f'_-(0)=-1\).</li>
+<li>\(f(x)=\sqrt[3]{x}\): il rapporto incrementale è \(\dfrac{\sqrt[3]{x}}{x}=x^{-2/3}\to+\infty\) da entrambi i lati: <b>flesso a tangente verticale</b>. Il grafico attraversa la retta verticale salendo.</li>
+<li>\(f(x)=\sqrt[3]{x^2}\): il rapporto è \(\dfrac{x^{2/3}}{x}=x^{-1/3}\), che vale \(+\infty\) per \(x\to0^+\) e \(-\infty\) per \(x\to0^-\): <b>cuspide</b>. Il grafico arriva a punta sulla retta verticale e torna indietro.</li>
+</ul>
+<p>Nella figura trascina il punto giallo sul grafico. <b>Cosa osservare:</b> nei punti normali la retta gialla è la tangente e la sua pendenza \(f'(x_0)\) cambia dolcemente, passando per \(0\) nei massimi e minimi. Sposta il punto verso \(x=0\) per \(|x|\), per \(\sqrt[3]{x}\) e per \(\sqrt[3]{x^2}\): ad un certo punto il punto si "aggancia" a \(0\) e la figura mostra le due derivate unilatere (due semirette diverse nel caso angoloso, la retta verticale negli altri due).</p>
+<div class="viz" data-viz="tangente_11"><p class="cap">Retta tangente e pendenza; punti angolosi, cuspidi e flessi verticali.</p></div>
+<div class="qq" data-id="q11-sinuno"><div class="d">Per \(f(x)=x\sin\tfrac1x\) (con \(f(0)=0\)) il rapporto incrementale in \(0\) è \(\sin\tfrac1h\). Che tipo di punto è \(0\)?</div>
+<div class="r">Nessuno dei tre: \(\sin\tfrac1h\) oscilla tra \(-1\) e \(1\) e non ha limite, né destro né sinistro, nemmeno infinito. Non è angoloso, né cuspide, né flesso verticale: la definizione sopra richiede che le derivate unilatere esistano. Esistono dunque punti di non derivabilità che non rientrano nelle tre famiglie.</div></div>
+<p>Una potenza \(x^\alpha\) con \(\alpha>0\), vista come funzione su \([0,+\infty)\), mostra tutti i comportamenti con la derivata destra in \(0\): il rapporto incrementale è \(\dfrac{h^\alpha}{h}=h^{\alpha-1}\), che per \(h\to0^+\) tende a \(0\) se \(\alpha&gt;1\), vale \(1\) se \(\alpha=1\), e tende a \(+\infty\) se \(0&lt;\alpha&lt;1\).
+Quindi \(x^{3/2}\) e \(x^2\) hanno in \(0\) derivata (destra) \(0\), cioè tangente orizzontale, mentre \(\sqrt x\) ha tangente verticale in \(0\).</p>
+
+<h2>Derivabile implica continua</h2>
+<p>Una funzione che ha pendenza in un punto non può saltare in quel punto: se il grafico avesse un salto in \(x_0\), il rapporto incrementale \(\tfrac{f(x_0+h)-f(x_0)}{h}\) avrebbe numeratore che non va a \(0\) e denominatore che va a \(0\), cioè andrebbe all'infinito. Questo si dimostra senza fatica.</p>
+<div class="thm" id="t-derivabile-continua" data-tipo="teo" data-star data-req="d-derivata d-continua"><span class="nome">Derivabile implica continua</span>
+<div class="enunciato">Se \(f\) è derivabile in \(x_0\), allora \(f\) è continua in \(x_0\).</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>Per \(x\neq x_0\) scriviamo \(f(x)-f(x_0)=\dfrac{f(x)-f(x_0)}{x-x_0}\cdot(x-x_0)\).
+<span class="why">È un'identità: si moltiplica e si divide per \(x-x_0\), che è diverso da \(0\).</span></li>
+<li>Per \(x\to x_0\) il primo fattore tende a \(f'(x_0)\), che è un numero reale, e il secondo tende a \(0\). Quindi \(f(x)-f(x_0)\to f'(x_0)\cdot0=0\).
+<span class="why">Prodotto di limiti finiti (algebra dei limiti). Qui serve che \(f'(x_0)\) sia <i>finito</i>.</span></li>
+<li>Dunque \(\lim_{x\to x_0}f(x)=f(x_0)\), cioè \(f\) è continua in \(x_0\).
+<span class="why">È la definizione di continuità in un punto del dominio.</span></li>
+</ol>
+<ul class="falsi"><li data-perche="Il viceversa è falso: f(x) = |x| è continua in 0 ma non è derivabile (i due limiti del rapporto incrementale valgono 1 e -1). Il teorema dice derivabile implica continua, non il contrario.">Se \(f\) è continua in \(x_0\), allora è derivabile in \(x_0\).</li>
+<li data-perche="Con derivata infinita la funzione può comunque essere continua (x^(1/3) in 0), ma il teorema è dimostrato con f'(x0) finito: il prodotto f'(x0)·0 ha senso solo se f'(x0) è un numero.">La dimostrazione funziona anche se \(f'(x_0)=+\infty\), perché \(+\infty\cdot0=0\).</li></ul></div>
+<p>Il teorema si usa al contrario: se \(f\) non è continua in \(x_0\) (per esempio ha un salto, o un limite infinito), allora <i>non è derivabile</i> in \(x_0\), e non serve calcolare nessun rapporto incrementale. Nelle funzioni definite a tratti si controlla prima la continuità e poi, solo se passa, la derivabilità.</p>
+<div class="qq" data-id="q11-contro"><div class="d">Dai un esempio di funzione continua in \(0\) ma non derivabile in \(0\), uno di funzione derivabile in \(0\) ma non derivabile in nessun altro punto, e dì che cosa mostra il secondo.</div>
+<div class="r">Primo esempio: \(|x|\). Secondo: \(f(x)=x^2\) se \(x\in\Q\) e \(f(x)=-x^2\) se \(x\notin\Q\). Il rapporto incrementale in \(0\) vale \(\pm|h|\), che tende a \(0\): \(f'(0)=0\). In ogni \(x_0\neq0\) la funzione è discontinua (due successioni, una razionale e una irrazionale, danno limiti \(x_0^2\) e \(-x_0^2\)), quindi non è derivabile. Mostra che la derivabilità in un punto, da sola, non dice niente su ciò che accade negli altri punti vicini.</div></div>
+
+<h2>Differenziabilità: la miglior approssimazione con una retta</h2>
+<p>Per \(f(x)=x^2\) vicino a \(x_0=1\) sostituiamo il grafico con la tangente \(y=1+2h\) (con \(h=x-1\)). Per \(h=0{,}1\): \(f=1{,}21\), tangente \(1{,}2\), errore \({{derivata.err_01}}\). Con \(h=0{,}01\) l'errore è \({{derivata.err_001}}\). Quando \(h\) si divide per \(10\), l'errore si divide per \(100\): è molto più piccolo di \(h\). Questo è il vero senso della tangente: <i>nessun'altra retta</i> per \(P\) approssima \(f\) altrettanto bene.
+La definizione di differenziabilità dice proprio questo, con la notazione \(o(h)\) di tappa 5.</p>
+<div class="def" id="d-differenziabile" data-req="d-derivata d-o-piccolo"><span class="nome">Differenziabilità</span>
+\(f\) è <i>differenziabile</i> in \(x_0\) se esiste \(m\in\R\) tale che
+\[f(x_0+h)=f(x_0)+m\,h+o(h)\qquad(h\to0).\]
+Cioè \(f(x_0+h)-f(x_0)-mh\) è un infinitesimo di ordine superiore a \(h\): il suo rapporto con \(h\) tende a \(0\).</div>
+<div class="thm" id="t-differenziabile-derivabile" data-tipo="teo" data-star data-req="d-differenziabile d-derivata"><span class="nome">Differenziabile se e solo se derivabile</span>
+<div class="enunciato">\(f\) è differenziabile in \(x_0\) se e solo se è derivabile in \(x_0\), e in tal caso \(m=f'(x_0)\).</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>(\(\Rightarrow\)) Se \(f(x_0+h)=f(x_0)+mh+o(h)\), dividendo per \(h\neq0\): \(\dfrac{f(x_0+h)-f(x_0)}{h}=m+\dfrac{o(h)}{h}\).
+<span class="why">Si porta \(f(x_0)\) a sinistra e si divide per \(h\); il resto è \(o(h)\), cioè \(\tfrac{o(h)}{h}\to0\) per definizione.</span></li>
+<li>Per \(h\to0\) il secondo membro tende a \(m+0=m\), quindi il limite del rapporto incrementale esiste, è finito e vale \(m\): \(f\) è derivabile con \(f'(x_0)=m\).
+<span class="why">È la definizione di derivata.</span></li>
+<li>(\(\Leftarrow\)) Se \(f\) è derivabile, poniamo \(\rho(h):=\dfrac{f(x_0+h)-f(x_0)}{h}-f'(x_0)\) per \(h\neq0\). Per definizione di derivata \(\rho(h)\to0\).
+<span class="why">È lo scarto tra il rapporto incrementale e il suo limite.</span></li>
+<li>Allora \(f(x_0+h)=f(x_0)+f'(x_0)h+\rho(h)\,h\), e \(\rho(h)\,h=o(h)\) perché \(\tfrac{\rho(h)h}{h}=\rho(h)\to0\). Quindi \(f\) è differenziabile con \(m=f'(x_0)\).
+<span class="why">Si moltiplica la definizione di \(\rho\) per \(h\) e si riordina.</span></li>
+</ol>
+<ul class="falsi"><li data-perche="Con m diverso da f'(x0) l'errore f(x0+h) - f(x0) - m h è circa (f'(x0) - m) h, che non è o(h): il suo rapporto con h tende a f'(x0) - m, non a 0. La tangente è la sola retta con questa proprietà.">Ogni retta per \((x_0,f(x_0))\) approssima \(f\) con errore \(o(h)\).</li></ul></div>
+<p>In pratica: \(f(x)=f(x_0)+f'(x_0)(x-x_0)+o(x-x_0)\) per \(x\to x_0\) è lo sviluppo di \(f\) al primo ordine, ed è il primo passo della formula di Taylor che vedrai più avanti. Serve a calcolare limiti: per esempio \(\sin x=0+1\cdot x+o(x)\) dice che \(\sin x\sim x\), il limite notevole che avevamo già.</p>
+
+<h2>Le derivate delle funzioni elementari</h2>
+<p>Con la definizione si calcolano le derivate delle funzioni di base, una volta per tutte. Poi le regole delle sezioni successive permettono di derivare qualunque combinazione.</p>
+<div class="thm" id="t-derivate-elementari" data-tipo="prop" data-req="d-derivata t-notevoli-funz"><span class="nome">Derivate delle funzioni elementari</span>
+<div class="enunciato">Valgono, nei punti in cui le funzioni sono definite (per \(\log\) e per le potenze con esponente reale: \(x&gt;0\)):
+<ul>
+<li>\((c)'=0\), \((x^n)'=nx^{n-1}\) per \(n\in\N\), \((x^\alpha)'=\alpha x^{\alpha-1}\) per \(x&gt;0\), \(\alpha\in\R\);</li>
+<li>\((e^x)'=e^x\), \((a^x)'=a^x\log a\) (\(a&gt;0\)), \((\log x)'=\dfrac1x\) per \(x&gt;0\), \((\log|x|)'=\dfrac1x\) per \(x\neq0\);</li>
+<li>\((\sin x)'=\cos x\), \((\cos x)'=-\sin x\), \((\tan x)'=\dfrac1{\cos^2x}=1+\tan^2x\);</li>
+<li>\((\arctan x)'=\dfrac1{1+x^2}\), \((\arcsin x)'=\dfrac1{\sqrt{1-x^2}}\) e \((\arccos x)'=-\dfrac1{\sqrt{1-x^2}}\) per \(|x|&lt;1\);</li>
+<li>\((\sinh x)'=\cosh x\), \((\cosh x)'=\sinh x\).</li>
+</ul></div>
+<p class="dim-titolo">Dimostrazione (alcuni casi)</p>
+<ol class="dim">
+<li>\((x^n)'\): per \(x\neq x_0\), \(\dfrac{x^n-x_0^n}{x-x_0}=x^{n-1}+x^{n-2}x_0+\dots+x\,x_0^{n-2}+x_0^{n-1}\) (\(n\) addendi). Per \(x\to x_0\) ogni addendo tende a \(x_0^{n-1}\), quindi il limite è \(nx_0^{n-1}\).
+<span class="why">Si usa la fattorizzazione \(a^n-b^n=(a-b)(a^{n-1}+a^{n-2}b+\dots+b^{n-1})\) e la continuità dei prodotti di potenze.</span></li>
+<li>\((e^x)'\): \(\dfrac{e^{x_0+h}-e^{x_0}}{h}=e^{x_0}\cdot\dfrac{e^h-1}{h}\to e^{x_0}\cdot1\).
+<span class="why">Si raccoglie \(e^{x_0}\), che non dipende da \(h\); il limite notevole \(\tfrac{e^h-1}{h}\to1\).</span></li>
+<li>\((\log x)'\): \(\dfrac{\log(x_0+h)-\log x_0}{h}=\dfrac1{x_0}\cdot\dfrac{\log(1+h/x_0)}{h/x_0}\to\dfrac1{x_0}\cdot1\).
+<span class="why">\(\log(x_0+h)-\log x_0=\log(1+\tfrac h{x_0})\), e il limite notevole \(\tfrac{\log(1+t)}{t}\to1\) con \(t=\tfrac h{x_0}\to0\).</span></li>
+<li>\((\sin x)'\): \(\sin(x_0+h)-\sin x_0=\sin x_0(\cos h-1)+\cos x_0\sin h\), da cui \(\dfrac{\sin(x_0+h)-\sin x_0}{h}=\sin x_0\cdot\dfrac{\cos h-1}{h}+\cos x_0\cdot\dfrac{\sin h}{h}\to\sin x_0\cdot0+\cos x_0\cdot1\).
+<span class="why">Formula di addizione del seno; \(\tfrac{\sin h}h\to1\) e \(\tfrac{\cos h-1}{h}=-\tfrac{1-\cos h}{h^2}\cdot h\to-\tfrac12\cdot0=0\).</span></li>
+</ol></div>
+<p>Le altre si ottengono dalle regole che seguono: \(\cos x\) come \(\sin x\); \(\tan x=\tfrac{\sin x}{\cos x}\) con la regola del quoziente; \(a^x=e^{x\log a}\) e \(x^\alpha=e^{\alpha\log x}\) con la derivata della funzione composta; le funzioni inverse (\(\arcsin\), \(\arccos\), \(\arctan\)) con la regola della derivata dell'inversa. Si ricorda che \((\log|x|)'=\tfrac1x\) anche per \(x&lt;0\): \(\log|x|=\log(-x)\) e la derivata è \(\tfrac{-1}{-x}=\tfrac1x\).</p>
+<p class="sympy">Verificato con SymPy: ogni derivata della tabella.</p>
+
+<h2>Calcolare derivate: somma, prodotto, quoziente</h2>
+<p>Nessuno deriva \(x^2e^x\) con il rapporto incrementale. Le regole sono quattro, e quella del prodotto è l'unica che riserva una sorpresa: la derivata del prodotto <i>non</i> è il prodotto delle derivate. Con \(f=g=x\) il prodotto è \(x^2\), derivata \(2x\), mentre \(f'g'=1\).</p>
+<div class="thm" id="t-algebra-derivate" data-tipo="teo" data-req="t-derivabile-continua"><span class="nome">Algebra delle derivate</span>
+<div class="enunciato">Siano \(f\) e \(g\) derivabili in \(x_0\) e \(c\in\R\). Allora \(f+g\), \(cf\), \(fg\) sono derivabili in \(x_0\) e
+\[(f+g)'=f'+g',\qquad(cf)'=cf',\qquad(fg)'=f'g+fg'.\]
+Se \(g(x_0)\neq0\), anche \(\dfrac fg\) è derivabile in \(x_0\) e \(\left(\dfrac fg\right)'=\dfrac{f'g-fg'}{g^2}\).</div>
+<p class="dim-titolo">Dimostrazione (prodotto e reciproco)</p>
+<ol class="dim">
+<li>Aggiungiamo e togliamo \(f(x_0+h)g(x_0)\): \(\dfrac{f(x_0+h)g(x_0+h)-f(x_0)g(x_0)}{h}=f(x_0+h)\cdot\dfrac{g(x_0+h)-g(x_0)}{h}+g(x_0)\cdot\dfrac{f(x_0+h)-f(x_0)}{h}\).
+<span class="why">Verifica diretta: i termini \(\pm f(x_0+h)g(x_0)\) si cancellano, e si raccoglie \(f(x_0+h)\) nei primi due e \(g(x_0)\) nei secondi due.</span></li>
+<li>Per \(h\to0\): \(f(x_0+h)\to f(x_0)\), i due rapporti incrementali tendono a \(g'(x_0)\) e a \(f'(x_0)\). Quindi il limite è \(f(x_0)g'(x_0)+g(x_0)f'(x_0)\).
+<span class="why">\(f\) è continua in \(x_0\) perché derivabile (teorema precedente): è questo che permette di dire \(f(x_0+h)\to f(x_0)\).</span></li>
+<li>Reciproco: se \(g(x_0)\neq0\), \(g\) è non nulla in un intorno di \(x_0\) (permanenza del segno, perché \(g\) è continua) e \(\dfrac{\frac1{g(x_0+h)}-\frac1{g(x_0)}}{h}=-\dfrac{g(x_0+h)-g(x_0)}{h}\cdot\dfrac1{g(x_0+h)\,g(x_0)}\to-\dfrac{g'(x_0)}{g(x_0)^2}\).
+<span class="why">Si riduce allo stesso denominatore: \(\tfrac1a-\tfrac1b=\tfrac{b-a}{ab}\); poi \(g(x_0+h)\to g(x_0)\) per continuità.</span></li>
+<li>Il quoziente è \(f\cdot\tfrac1g\): per la regola del prodotto, \(\left(\tfrac fg\right)'=\tfrac{f'}{g}-\tfrac{fg'}{g^2}=\tfrac{f'g-fg'}{g^2}\).
+<span class="why">Prodotto di \(f\) con il reciproco di \(g\), e si porta tutto a denominatore comune.</span></li>
+</ol>
+<ul class="falsi"><li data-perche="Con f(x) = g(x) = x il prodotto x^2 ha derivata 2x, mentre f'(x)g'(x) = 1. La regola corretta è f'g + fg'.">\((fg)'=f'g'\).</li>
+<li data-perche="Il quoziente si deriva come (f'g - fg')/g^2: il numeratore ha il segno meno e l'ordine conta. Con f = 1 e g = x la derivata di 1/x è -1/x^2, mentre f'/g' = 0.">\(\left(\dfrac fg\right)'=\dfrac{f'}{g'}\).</li></ul></div>
+<p>Somma e prodotto per una costante seguono dalle proprietà del limite. Un esempio: \((x^2e^x)'=2xe^x+x^2e^x=(2x+x^2)e^x\), e \(\left(\dfrac{x^2-2}{x(x+1)}\right)'=\dfrac{x^2+4x+2}{x^2(x+1)^2}\) (si verifica con la formula del quoziente, per esercizio).</p>
+
+<h2>Funzioni composte e funzioni inverse</h2>
+<p>Se \(y=g(f(x))\) e \(x\) cambia un po', prima cambia \(f(x)\), e poi di conseguenza \(g\). Le velocità di cambiamento si moltiplicano, come in una catena di ingranaggi: se \(f\) va il triplo di \(x\) e \(g\) va il doppio di \(f\), allora \(g\circ f\) va sei volte \(x\).</p>
+<div class="thm" id="t-derivata-composta" data-tipo="teo" data-req="d-differenziabile t-differenziabile-derivabile d-composta"><span class="nome">Derivata della funzione composta</span>
+<div class="enunciato">Se \(f\) è derivabile in \(x_0\) e \(g\) è derivabile in \(y_0=f(x_0)\), allora \(g\circ f\) è derivabile in \(x_0\) e
+\[(g\circ f)'(x_0)=g'\bigl(f(x_0)\bigr)\cdot f'(x_0).\]</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>Poniamo \(k=k(h):=f(x_0+h)-f(x_0)\). Per differenziabilità di \(g\) in \(y_0\): \(g(y_0+k)-g(y_0)=g'(y_0)k+\omega(k)\,k\), dove \(\omega(k)\to0\) per \(k\to0\) e \(\omega(0):=0\).
+<span class="why">\(g\) è differenziabile in \(y_0\) (equivale a derivabile) e \(\omega(k):=\tfrac{g(y_0+k)-g(y_0)}{k}-g'(y_0)\) per \(k\neq0\); porre \(\omega(0)=0\) rende la formula vera anche se \(k=0\).</span></li>
+<li>Dividiamo per \(h\neq0\): \(\dfrac{g(f(x_0+h))-g(f(x_0))}{h}=g'(y_0)\dfrac kh+\omega(k)\dfrac kh\).
+<span class="why">Qui \(g(f(x_0+h))=g(y_0+k)\) e \(g(f(x_0))=g(y_0)\).</span></li>
+<li>Per \(h\to0\): \(\tfrac kh\to f'(x_0)\), e \(k\to0\) (\(f\) è continua in \(x_0\)), quindi \(\omega(k)\to0\). Il limite vale \(g'(y_0)f'(x_0)+0\cdot f'(x_0)=g'(y_0)f'(x_0)\).
+<span class="why">Derivabile implica continua: è questo che garantisce \(k\to0\). Il limite di \(\omega(k(h))\) è giustificato perché \(\omega\) è continua in \(0\) (vale \(0\) in \(0\)).</span></li>
+</ol>
+<ul class="falsi"><li data-perche="La derivata della composta è g'(f(x)) f'(x): g' si calcola nel punto f(x), non in x, e c'è il fattore f'(x). Per sin(x^2) la derivata è cos(x^2) · 2x, non cos(x).">\((\sin(x^2))'=\cos x\).</li>
+<li data-perche="Qui non basta dividere e moltiplicare per f(x0+h) - f(x0): questo numero può essere 0 anche per h diverso da 0 e la divisione non è lecita. La dimostrazione corretta usa la differenziabilità di g, che vale anche quando k = 0.">Basta scrivere il rapporto come \(\tfrac{g(f(x))-g(f(x_0))}{f(x)-f(x_0)}\cdot\tfrac{f(x)-f(x_0)}{x-x_0}\).</li></ul></div>
+<p>Esempio: \(\bigl(\cos\sqrt{1+x^2}\bigr)'=-\sin\sqrt{1+x^2}\cdot\dfrac{2x}{2\sqrt{1+x^2}}=-\dfrac{x\sin\sqrt{1+x^2}}{\sqrt{1+x^2}}\). Si deriva dall'esterno verso l'interno, e si moltiplica ogni volta per la derivata di ciò che sta dentro.
+Con \(f^g:=e^{g\log f}\) (per \(f&gt;0\)) la regola della composta dà la <i>derivata logaritmica</i>: \((f^g)'=f^g\left(g'\log f+g\,\dfrac{f'}{f}\right)\). Per esempio \((x^x)'=x^x(\log x+1)\) per \(x&gt;0\).
+Anche il valore assoluto si tratta con la composta: dove \(f\neq0\), \(|f|'=\operatorname{sgn}(f)\,f'\), con \(\operatorname{sgn}\) il segno; nei punti in cui \(f=0\) si torna alla definizione.</p>
+<div class="qq" data-id="q11-ordine-composta"><div class="d">Calcola \(\bigl(e^{\sin x}\bigr)'\) e \(\bigl(\sin(e^x)\bigr)'\). Perché sono diverse?</div>
+<div class="r">\(\bigl(e^{\sin x}\bigr)'=e^{\sin x}\cos x\) (esterna \(e^u\), interna \(\sin x\)); \(\bigl(\sin(e^x)\bigr)'=\cos(e^x)\cdot e^x\) (esterna \(\sin u\), interna \(e^x\)). La composizione non è commutativa: \(e^{\sin x}\neq\sin(e^x)\), e anche le derivate lo sono.</div></div>
+<p>Per la funzione inversa il discorso è geometrico. Il grafico di \(f^{-1}\) è il riflesso di quello di \(f\) rispetto alla bisettrice \(y=x\). La riflessione scambia i ruoli di salita e percorso orizzontale: una tangente con pendenza \(m\) diventa una con pendenza \(\tfrac1m\). Quindi, se \(f'(x_0)\neq0\), l'inversa ha pendenza \(\tfrac1{f'(x_0)}\) nel punto corrispondente.</p>
+<div class="thm" id="t-derivata-inversa" data-tipo="teo" data-req="d-inversa t-continuita-inversa t-derivata-composta"><span class="nome">Derivata della funzione inversa</span>
+<div class="enunciato">Sia \(f\) invertibile e continua su un intervallo, con inversa \(f^{-1}\) continua. Se \(f\) è derivabile in \(x_0\) con \(f'(x_0)\neq0\), allora \(f^{-1}\) è derivabile in \(y_0=f(x_0)\) e
+\[(f^{-1})'(y_0)=\frac1{f'(x_0)}.\]</div>
+<p class="senza">Dimostrazione negli appunti, non richiesta per la prova scritta. La formula si ricorda così: se \(f^{-1}\) è derivabile, derivando \(f\bigl(f^{-1}(y)\bigr)=y\) con la regola della composta si ottiene \(f'\bigl(f^{-1}(y)\bigr)\cdot(f^{-1})'(y)=1\). La parte difficile è dimostrare che \(f^{-1}\) è derivabile, e qui serve la continuità di \(f^{-1}\).</p></div>
+<p>È la regola con cui si ottengono le derivate delle funzioni trigonometriche inverse. Per \(f=\tan\) su \((-\tfrac\pi2,\tfrac\pi2)\): \((\arctan)'(y)=\dfrac1{1+\tan^2x}=\dfrac1{1+y^2}\) con \(y=\tan x\). Per \(f=\sin\) su \([-\tfrac\pi2,\tfrac\pi2]\) e \(|y|&lt;1\): \((\arcsin)'(y)=\dfrac1{\cos x}=\dfrac1{\sqrt{1-y^2}}\) perché \(\cos x>0\) e \(\cos^2x=1-\sin^2x=1-y^2\). Per \(f=\exp\): \((\log)'(y)=\tfrac1{e^x}=\tfrac1y\).
+Si noti la condizione \(f'(x_0)\neq0\): \(\sin\) ha derivata \(0\) in \(\pm\tfrac\pi2\) e infatti \(\arcsin\) ha tangente verticale in \(\pm1\).</p>
+
+<h2>Funzioni definite a tratti e valori assoluti</h2>
+<p>Quando la funzione è definita da formule diverse su intervalli diversi, in ciascun intervallo <i>aperto</i> basta derivare la formula. Resta da studiare ciascun punto di raccordo \(x_0\), dove si cambia formula: lì le regole non si possono usare, perché il rapporto incrementale usa valori da entrambi i lati.</p>
+<p>Esempio: \(f(x)=x^2\) per \(x\le1\) e \(f(x)=ax+b\) per \(x>1\). Per quali \(a,b\) è derivabile in \(x_0=1\)? Prima la continuità (condizione necessaria per il teorema): \(\lim_{x\to1^-}f=1\) e \(\lim_{x\to1^+}f=a+b\), quindi \(a+b=1\). Poi le derivate unilatere: a sinistra \(f'_-(1)=(x^2)'|_{x=1}=2\), a destra \(f'_+(1)=a\) (la derivata della retta). Quindi \(a=2\) e \(b=-1\): \({{derivata.pt_ab}}\).
+Per le derivate unilatere si può calcolare direttamente il rapporto incrementale, oppure calcolare il limite di \(f'(x)\) per \(x\to x_0^\pm\), che sotto ipotesi di continuità dà lo stesso valore (lo dimostreremo nella tappa 12).</p>
+
+<h2>Il procedimento d'esame, in ordine</h2>
+<p>Per <b>stabilire dove una funzione è derivabile e calcolarne la derivata</b>:</p>
+<ol>
+<li>Trova il dominio.</li>
+<li>Scrivi la funzione come combinazione di funzioni elementari (somma, prodotto, quoziente, composta, inversa) e deriva con le regole nei punti dove ogni pezzo è derivabile: questo dà la derivata nel "caso generale".</li>
+<li>Individua i punti sospetti: dove cambia formula, dove c'è un valore assoluto che si annulla, dove c'è una radice di indice pari o una potenza frazionaria con base nulla, dove il denominatore è nullo.</li>
+<li>In ognuno di essi controlla la continuità (se \(f\) non è continua, non è derivabile); poi calcola le derivate unilatere (con il rapporto incrementale o con \(\lim f'\)).</li>
+<li>Classifica: derivabile, punto angoloso, cuspide, flesso a tangente verticale.</li>
+</ol>
+<p>Per <b>calcolare una derivata</b>: riconosci la struttura (prodotto, quoziente, composta), deriva dall'esterno verso l'interno, semplifica solo alla fine. Per <b>potenze con esponente variabile</b> riscrivi \(f^g=e^{g\log f}\).</p>
+
+<h2>In sintesi</h2>
+<ul class="sintesi">
+<li>\(f'(x_0)=\lim_{h\to0}\tfrac{f(x_0+h)-f(x_0)}h\) (se esiste finito) è la pendenza della retta tangente \(y=f(x_0)+f'(x_0)(x-x_0)\): limite delle pendenze delle secanti.</li>
+<li>\(f\) è derivabile in \(x_0\) se e solo se \(f'_+(x_0)\) e \(f'_-(x_0)\) esistono, sono finite e uguali.</li>
+<li><b>Derivabile \(\Rightarrow\) continua</b>, non il contrario (\(|x|\)). Derivabile \(\iff\) differenziabile: \(f(x_0+h)=f(x_0)+f'(x_0)h+o(h)\).</li>
+<li>Punti di non derivabilità (con \(f\) continua): <b>angoloso</b> (\(f'_\pm\) finite e diverse, come \(|x|\)), <b>cuspide</b> (\(\pm\infty\) opposti, come \(\sqrt[3]{x^2}\)), <b>flesso a tangente verticale</b> (\(\pm\infty\) uguali, come \(\sqrt[3]{x}\)).</li>
+<li>Regole: \((fg)'=f'g+fg'\), \(\left(\tfrac fg\right)'=\tfrac{f'g-fg'}{g^2}\), \((g\circ f)'=g'(f)\,f'\), \((f^{-1})'(y_0)=\tfrac1{f'(x_0)}\). Per \(f^g\) si usa \(e^{g\log f}\).</li>
+<li>Nelle funzioni definite a tratti: derivata a pezzi sugli intervalli aperti; nei raccordi prima la continuità, poi le derivate unilatere.</li>
+</ul>
+</section>
+
+<section data-tappa="vedere">
+<h2>Derivare con la definizione</h2>
+<p>Calcoliamo la derivata di \(f(x)=\dfrac1x\) nel punto \(x_0\neq0\), usando solo il rapporto incrementale.</p>
+<p><b>Passo 1.</b> Scriviamo il rapporto: \(\dfrac{f(x_0+h)-f(x_0)}{h}=\dfrac{\frac1{x_0+h}-\frac1{x_0}}h\).</p>
+<p><b>Passo 2.</b> Riduciamo allo stesso denominatore: \(\dfrac1{x_0+h}-\dfrac1{x_0}=\dfrac{x_0-(x_0+h)}{x_0(x_0+h)}=\dfrac{-h}{x_0(x_0+h)}\). Dividendo per \(h\): \(-\dfrac1{x_0(x_0+h)}\).</p>
+<p><b>Passo 3.</b> Per \(h\to0\) il denominatore tende a \(x_0^2\neq0\): il limite è \(-\dfrac1{x_0^2}\). Quindi \((1/x)'=-1/x^2\).</p>
+<p><b>Un controllo numerico.</b> Per \(x_0=2\) la derivata è \({{derivata.v1_d}}\), e la retta tangente al grafico è \(y={{derivata.v1_ret}}\). Con \(h=0{,}1\) il rapporto vale \(-\tfrac1{2\cdot2{,}1}\approx{{derivata.v1_num}}\), vicino a \(-0{,}25\).</p>
+<p class="sympy">Verificato con SymPy.</p>
+<div class="qq tuo"><div class="d">Passo 4: calcola con la definizione la derivata di \(f(x)=\sqrt x\) in \(x_0=4\). (Suggerimento: moltiplica e dividi per \(\sqrt{4+h}+2\).)</div>
+<div class="r">\(\dfrac{\sqrt{4+h}-2}{h}=\dfrac{(4+h)-4}{h(\sqrt{4+h}+2)}=\dfrac1{\sqrt{4+h}+2}\to\dfrac14\). Quindi \(f'(4)={{derivata.v1_rad}}\), in accordo con \((\sqrt x)'=\tfrac1{2\sqrt x}\).</div></div>
+<div class="qq tuo"><div class="d">Passo 5: scrivi la retta tangente a \(y=\sqrt x\) in \(x_0=4\) e dì dove incontra l'asse \(x\).</div>
+<div class="r">Passa per \((4,2)\) con pendenza \(\tfrac14\): \(y=2+\tfrac14(x-4)=\tfrac x4+1\). Incontra l'asse \(x\) quando \(\tfrac x4+1=0\), cioè in \(x={{derivata.v1_zero}}\).</div></div>
+
+<h2>Una funzione con un valore assoluto</h2>
+<p>Studiamo la derivabilità di \(f(x)=|x^2-1|\). Il dominio è \(\R\). Dove \(x^2-1\neq0\) la funzione è derivabile (composta di funzioni derivabili) e \(f'(x)=\operatorname{sgn}(x^2-1)\cdot2x\): vale \(2x\) per \(|x|&gt;1\), \(-2x\) per \(|x|&lt;1\). I punti sospetti sono quelli in cui il valore assoluto cambia formula, \(x=\pm1\).</p>
+<p><b>Continuità.</b> \(f\) è continua su \(\R\) (valore assoluto di una funzione continua). Nei punti sospetti \(f(\pm1)=0\).</p>
+<p><b>Derivate unilatere in \(x_0=1\).</b> A destra \(x^2-1&gt;0\): \(\dfrac{f(x)-f(1)}{x-1}=\dfrac{x^2-1}{x-1}=x+1\to{{derivata.v2_dx}}\). A sinistra \(x^2-1&lt;0\): \(\dfrac{1-x^2}{x-1}=-(x+1)\to{{derivata.v2_sx}}\).
+Le due derivate unilatere sono finite e diverse: \(x_0=1\) è un <b>punto angoloso</b>. Per simmetria (\(f\) è pari) anche \(x_0=-1\) è un punto angoloso, con derivate unilatere \(-2\) a sinistra e \(2\) a destra.</p>
+<p class="sympy">Verificato con SymPy: i quattro limiti.</p>
+<div class="qq tuo"><div class="d">Passo 6: studia la derivabilità di \(g(x)=x|x|\) in \(0\) e calcola \(g'\).</div>
+<div class="r">Per \(x>0\), \(g=x^2\) e \(g'=2x\); per \(x&lt;0\), \(g=-x^2\) e \(g'=-2x\); cioè \(g'(x)=2|x|\) per \(x\neq0\). In \(0\): \(\dfrac{g(h)-g(0)}{h}=\dfrac{h|h|}{h}=|h|\to0\) da entrambi i lati, quindi \(g\) è derivabile in \(0\) con \(g'(0)=0\), e vale \(g'(x)=2|x|\) su tutto \(\R\). Notiamo che \(g'=2|x|\) non è derivabile in \(0\): \(g\) è derivabile una volta ma non due.</div></div>
+
+<h2>Una derivata che non è continua</h2>
+<p>Un'idea comune è che, se \(f\) è derivabile, la funzione derivata \(f'\) sia continua. Non è vero. Sia \(f(x)=x^2\sin\tfrac1x\) per \(x\neq0\) e \(f(0)=0\).</p>
+<p><b>Derivabilità in \(0\).</b> \(\dfrac{f(h)-f(0)}{h}=h\sin\tfrac1h\), che tende a \(0\) perché è infinitesima per limitata (tappa 4: \(|h\sin\tfrac1h|\le|h|\)). Quindi \(f'(0)=0\).</p>
+<p><b>Per \(x\neq0\):</b> \(f'(x)=2x\sin\tfrac1x-\cos\tfrac1x\) (prodotto e composta). Il primo termine tende a \(0\). Il secondo, \(\cos\tfrac1x\), non ha limite per \(x\to0\): lungo \(x_k=\tfrac1{2k\pi}\) vale \(1\), lungo \(x_k=\tfrac1{(2k+1)\pi}\) vale \(-1\).
+Dunque \(\lim_{x\to0}f'(x)\) non esiste, mentre \(f'(0)=0\): <b>\(f\) è derivabile su \(\R\) ma \(f'\) non è continua in \(0\)</b>.</p>
+<p class="sympy">Verificato con SymPy: \(f'(x)\), il limite del rapporto in \(0\), i valori \(\pm1\) sulle due successioni.</p>
+<div class="qq tuo"><div class="d">Passo 7: la regola "derivata del prodotto" dà \(f'(x)\) per \(x\neq0\), ma non in \(x=0\). Perché?</div>
+<div class="r">Le regole dell'algebra delle derivate richiedono che i fattori siano derivabili nel punto: \(\sin\tfrac1x\) non è nemmeno definita in \(0\). In \(0\) l'unico strumento è la definizione, cioè il limite del rapporto incrementale.</div></div>
+
+<h2>Una funzione a tratti con parametri</h2>
+<p>Determiniamo \(a,b\in\R\) in modo che \(f(x)=\begin{cases}e^{x}-1 &amp; x\le0\\ a x^2+b x &amp; x&gt;0\end{cases}\) sia derivabile in \(0\) e calcoliamo \(f'(0)\).</p>
+<p><b>Continuità in 0.</b> \(f(0)=0\), \(\lim_{x\to0^-}f=e^0-1=0\), \(\lim_{x\to0^+}f=0\) per ogni \(a,b\): la continuità non dà condizioni.</p>
+<p><b>Derivata sinistra:</b> \(\dfrac{e^x-1}{x}\to{{derivata.v4_sx}}\). <b>Derivata destra:</b> \(\dfrac{ax^2+bx}{x}=ax+b\to{{derivata.v4_dx}}\).
+Le due uguali: \(b=1\), e \(a\) è qualunque. Per \(b=1\) la funzione è derivabile in \(0\) con \(f'(0)=1\), qualunque sia \(a\).</p>
+<p class="sympy">Verificato con SymPy: i due limiti.</p>
+<div class="qq tuo"><div class="d">Passo 8: per \(b\neq1\), che tipo di punto è \(x_0=0\)? Per \(b=2\), calcola le derivate unilatere.</div>
+<div class="r">\(f\) è continua ma \(f'_-(0)=1\) e \(f'_+(0)=b\) sono diverse: punto angoloso. Per \(b=2\): \(f'_-(0)=1\), \(f'_+(0)=2\).</div></div>
+</section>
+
+<section data-tappa="allenarsi">
+<h2>Esercizi</h2>
+
+<div class="ex" data-id="11.0.1" data-g="0"><div class="titolo"><span class="g">0</span>Un rapporto incrementale</div>
+<div class="testo">Per \(f(x)=x^2\), \(x_0=3\) e \(h=\tfrac12\), calcola il rapporto incrementale \(\dfrac{f(x_0+h)-f(x_0)}{h}\).</div>
+<div class="auto" data-chiede="valore:" data-val="6.5|13/2"></div>
+<div class="hint">\(f(3{,}5)=12{,}25\), \(f(3)=9\).</div>
+<div class="sol">\(\dfrac{3{,}5^2-3^2}{0{,}5}=\dfrac{12{,}25-9}{0{,}5}={{derivata.e01}}\). Il limite per \(h\to0\) sarebbe \(f'(3)=6\): \(\dfrac{(3+h)^2-9}{h}=6+h\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="11.0.2" data-g="0"><div class="titolo"><span class="g">0</span>Derivata di una radice</div>
+<div class="testo">Calcola \(f'(4)\) per \(f(x)=\sqrt x\) usando \((\sqrt x)'=\tfrac1{2\sqrt x}\).</div>
+<div class="auto" data-chiede="f'(4) =" data-val="1/4|0.25"></div>
+<div class="hint">\(\sqrt4=2\).</div>
+<div class="sol">\(f'(4)=\dfrac1{2\sqrt4}={{derivata.e02}}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="11.1.1" data-g="1"><div class="titolo"><span class="g">1</span>Prodotto con un esponenziale</div>
+<div class="testo">Calcola \(f'(1)\) per \(f(x)=x^2e^{-x}\).</div>
+<div class="auto" data-chiede="f'(1) =" data-val="1/e|e^-1|e^(-1)|exp(-1)"></div>
+<div class="hint">Prodotto e composta: \((e^{-x})'=-e^{-x}\).</div>
+<div class="sol">\(f'(x)=2xe^{-x}-x^2e^{-x}=(2x-x^2)e^{-x}\), quindi \(f'(1)={{derivata.e11}}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="11.1.2" data-g="1"><div class="titolo"><span class="g">1</span>Retta tangente</div>
+<div class="testo">Scrivi la retta tangente al grafico di \(f(x)=\log(x^2+1)\) in \(x_0=1\) e calcola la sua ordinata all'origine.</div>
+<div class="auto" data-chiede="ordinata all'origine:" data-val="log(2)-1|ln(2)-1|log 2 - 1|log2-1"></div>
+<div class="hint">\(f'(x)=\tfrac{2x}{x^2+1}\) (composta).</div>
+<div class="sol">\(f(1)=\log2\), \(f'(x)=\dfrac{2x}{x^2+1}\) e \(f'(1)=1\). La tangente è \(y=\log2+(x-1)=x+{{derivata.e12}}\): l'ordinata all'origine è \({{derivata.e12}}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="11.1.3" data-g="1"><div class="titolo"><span class="g">1</span>Composta con arcotangente</div>
+<div class="testo">Calcola \(f'(1)\) per \(f(x)=\arctan\sqrt x\).</div>
+<div class="auto" data-chiede="f'(1) =" data-val="1/4|0.25"></div>
+<div class="hint">\((\arctan u)'=\tfrac1{1+u^2}\cdot u'\) con \(u=\sqrt x\).</div>
+<div class="sol">\(f'(x)=\dfrac1{1+x}\cdot\dfrac1{2\sqrt x}\), quindi \(f'(1)=\dfrac12\cdot\dfrac12={{derivata.e13}}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="11.2.1" data-g="2"><div class="titolo"><span class="g">2</span>Valore assoluto e punti angolosi</div>
+<div class="testo">In quanti punti la funzione \(f(x)=|x^2-4|\) non è derivabile? Che tipo di punti sono?</div>
+<div class="auto" data-chiede="quanti punti?" data-val="2|due"></div>
+<div class="hint">Il valore assoluto cambia formula dove \(x^2-4=0\).</div>
+<div class="sol">Nei punti \(x=\pm2\), dove \(x^2-4\) cambia segno. In \(x=2\): a destra \(\tfrac{x^2-4}{x-2}=x+2\to{{derivata.e21_dx}}\), a sinistra \(-(x+2)\to{{derivata.e21_sx}}\). Le derivate unilatere sono finite e diverse: punto angoloso, e così in \(x=-2\) per simmetria. Negli altri punti \(f\) è derivabile.</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="11.2.2" data-g="2"><div class="titolo"><span class="g">2</span>Cuspide o flesso?</div>
+<div class="testo">Classifica il punto \(x_0=0\) per \(f(x)=\sqrt[3]{x^2}+x\).</div>
+<div class="auto" data-chiede="tipo di punto:" data-val="cuspide"></div>
+<div class="hint">Calcola \(\dfrac{f(x)-f(0)}{x}\) separatamente per \(x\to0^+\) e \(x\to0^-\).</div>
+<div class="sol">\(\dfrac{f(x)}{x}=x^{-1/3}+1\), che tende a \({{derivata.e22_dx}}\) per \(x\to0^+\) e a \({{derivata.e22_sx}}\) per \(x\to0^-\) (perché \(x^{-1/3}\to-\infty\) per \(x\to0^-\)). Derivate unilatere infinite e di segno opposto: <b>cuspide</b>. L'aggiunta del termine \(x\) non cambia il carattere, perché è derivabile.</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="11.3.1" data-g="3"><div class="titolo"><span class="g">3</span>Derivata una volta sola</div>
+<div class="testo">Dimostra che \(f(x)=x|x|\) è derivabile su \(\R\) con \(f'(x)=2|x|\), e che \(f'\) non è derivabile in \(0\).</div>
+<div class="hint">Per \(x\neq0\) usa la formula; in \(0\) usa il rapporto incrementale. Per \(f'\) usa quanto sai su \(|x|\).</div>
+<div class="sol">Per \(x&gt;0\), \(f=x^2\), \(f'=2x\); per \(x&lt;0\), \(f=-x^2\), \(f'=-2x\). In \(0\): \(\dfrac{f(h)-f(0)}h=|h|\to0\), quindi \(f'(0)=0\), e \(f'(x)=2|x|\) per ogni \(x\). Ma \(|x|\) non è derivabile in \(0\) (derivate unilatere \(\pm1\)) e quindi nemmeno \(f'=2|x|\) (derivate unilatere \(\pm{{derivata.e31}}\)).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="11.3.2" data-g="3"><div class="titolo"><span class="g">3</span>Raccordo con parametri</div>
+<div class="testo">Siano \(a,b\in\R\) e \(f(x)=\begin{cases}a x^2+b &amp; x\le1\\ \log x+3 &amp; x&gt;1\end{cases}\). Determina \(a,b\) in modo che \(f\) sia derivabile in \(x_0=1\).</div>
+<div class="auto" data-chiede="valore di b:" data-val="5/2|2.5"></div>
+<div class="hint">Due condizioni: continuità in \(1\) e uguaglianza delle derivate unilatere.</div>
+<div class="sol">Continuità: \(a+b=\log1+3=3\). Derivata sinistra: \(2a\). Derivata destra: \((\log x)'|_{x=1}=1\). Quindi \(a={{derivata.e32_a}}\) e \(b=3-a={{derivata.e32_b}}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="11.F.1" data-g="F" data-esame data-pt="8"><div class="titolo"><span class="g">F</span>Problema d'esame: raccordo e natura del punto</div>
+<div class="testo">Siano \(\alpha,\beta\in\R\) e \(f(x)=\begin{cases}e^{2x}+\beta &amp; x&lt;0\\ \alpha\sin x+x\sqrt x &amp; x\ge0.\end{cases}\)
+(a) Determina \(\beta\) in modo che \(f\) sia continua in \(0\).
+(b) Con tale \(\beta\), determina \(\alpha\) in modo che \(f\) sia derivabile in \(0\) e calcola \(f'(0)\).
+(c) Per \(\beta\) come in (a) e \(\alpha=0\), classifica il punto \(x_0=0\) e scrivi le derivate unilatere.</div>
+<div class="auto" data-chiede="(b) valore di α:" data-val="2"></div>
+<div class="hint">Per \(x\ge0\) \(\dfrac{\alpha\sin x+x\sqrt x}{x}=\alpha\dfrac{\sin x}{x}+\sqrt x\).</div>
+<div class="sol">(a) \(f(0)=0\); \(\lim_{x\to0^-}f=1+\beta\). Quindi \(\beta={{derivata.eF_b}}\).
+(b) A sinistra: \(\dfrac{e^{2x}-1}{x}\to{{derivata.eF_sx}}\). A destra: \(\alpha\dfrac{\sin x}{x}+\sqrt x\to\alpha\). Devono essere uguali: \(\alpha={{derivata.eF_a}}\), e \(f'(0)=2\).
+(c) Con \(\alpha=0\): \(f'_-(0)=2\), \(f'_+(0)=0\). Sono finite e diverse: <b>punto angoloso</b>.</div>
+<p class="fonte">Esercizio nello stile dei temi d'esame, costruito per il sito.</p>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="11.F.2" data-g="F" data-esame data-pt="8"><div class="titolo"><span class="g">F</span>Problema d'esame: punti di non derivabilità</div>
+<div class="testo">Sia \(f(x)=\sqrt[3]{x^2(x-2)}\) (radice cubica reale).
+(a) Determina dominio e punti di continuità.
+(b) Calcola \(f'(x)\) dove \(f\) è derivabile.
+(c) Studia la derivabilità in \(x_0=0\) e in \(x_0=2\), classificando i punti.</div>
+<div class="auto" data-chiede="(c) tipo di punto in x₀=0:" data-val="cuspide"></div>
+<div class="hint">Scrivi \(f(x)=x^{2/3}\sqrt[3]{x-2}\) e valuta il rapporto incrementale con \(f(0)=0\), \(f(2)=0\).</div>
+<div class="sol">(a) La radice cubica è definita su tutto \(\R\): dominio \(\R\), \(f\) è continua su \(\R\) (composta di funzioni continue).
+(b) Per \(x\neq0,2\): \(f'(x)=\dfrac13\bigl(x^3-2x^2\bigr)^{-2/3}(3x^2-4x)={{derivata.eF2_der}}\).
+(c) In \(0\): \(\dfrac{f(x)}{x}=x^{-1/3}\sqrt[3]{x-2}\), e \(\sqrt[3]{x-2}\to-\sqrt[3]2\). Per \(x\to0^+\), \(x^{-1/3}\to+\infty\) e il rapporto va a \(-\infty\); per \(x\to0^-\), \(x^{-1/3}\to-\infty\) e il rapporto va a \(+\infty\). Derivate unilatere infinite e opposte: <b>cuspide</b>. In \(2\): \(\dfrac{f(x)}{x-2}=x^{2/3}(x-2)^{-2/3}\to+\infty\) da entrambi i lati: <b>flesso a tangente verticale</b>.</div>
+<p class="fonte">Esercizio nello stile dei temi d'esame, costruito per il sito.</p>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="11.R.1" data-g="R"><div class="titolo"><span class="g">R</span>Ripasso: discontinuità</div>
+<div class="testo">Classifica il punto di discontinuità \(x_0=0\) di \(f(x)=\dfrac{e^x-1}{|x|}\) (tappa 9).</div>
+<div class="sol">Per \(x&gt;0\): \(\tfrac{e^x-1}x\to1\); per \(x&lt;0\): \(\tfrac{e^x-1}{-x}\to-1\). I limiti unilateri sono finiti e diversi: punto di discontinuità di I specie (salto), di ampiezza \(2\). Non è eliminabile.</div>
+<p class="sympy">Verificato con SymPy: i due limiti.</p></div>
+
+<h2>Crocette</h2>
+<div class="mc" data-id="11.c.1" data-ans="B" data-sim><div class="q">La derivata di \(f\) in \(x_0\) è uguale a</div>
+<ol><li>\(\displaystyle\lim_{h\to0}\frac{f(x_0+h)-f(x_0)}{x_0+h}\)</li><li>\(\displaystyle\lim_{h\to0}\frac{f(x_0+h)-f(x_0)}{h}\)</li><li>\(\displaystyle\lim_{h\to0}\frac{f(x_0+h)}{h}\)</li><li>\(\displaystyle\lim_{h\to0}\frac{f(x_0+h)-f(x_0-h)}{h}\)</li></ol>
+<div class="spieg">(B) è la definizione. (A) divide per \(x_0+h\) invece che per l'incremento \(h\). (C) dimentica di sottrarre \(f(x_0)\). (D) vale \(2f'(x_0)\) quando \(f\) è derivabile (non \(f'(x_0)\)).</div></div>
+<div class="mc" data-id="11.c.2" data-ans="C" data-sim><div class="q">Quale funzione è continua ma non derivabile in \(x_0=0\)?</div>
+<ol><li>\(x|x|\)</li><li>\(\sqrt{1+x^2}\)</li><li>\(|\sin x|\)</li><li>\(x^2\sin\tfrac1x\) con valore \(0\) in \(0\)</li></ol>
+<div class="spieg">(C): vicino a \(0\), \(|\sin x|\sim|x|\) e il rapporto incrementale vale \(\pm1\) da destra e da sinistra: punto angoloso. (A) è derivabile con derivata \(0\); (B) è composta di funzioni derivabili; (D) è derivabile con \(f'(0)=0\).</div></div>
+<div class="mc" data-id="11.c.3" data-ans="D" data-sim><div class="q">La derivata di \(f(x)=\sin(x^2)\) è</div>
+<ol><li>\(\cos(x^2)\)</li><li>\(2x\cos x\)</li><li>\(-2x\cos(x^2)\)</li><li>\(2x\cos(x^2)\)</li></ol>
+<div class="spieg">Composta: \(g'(f(x))f'(x)=\cos(x^2)\cdot2x\). (A) dimentica \(f'(x)=2x\); (B) deriva l'argomento ma non lo mantiene dentro il coseno; (C) ha il segno sbagliato (la derivata del seno è \(+\cos\)).</div></div>
+<div class="mc" data-id="11.c.4" data-ans="A" data-sim><div class="q">Per \(f(x)=\sqrt[3]{x}\) il punto \(x_0=0\) è</div>
+<ol><li>un flesso a tangente verticale</li><li>una cuspide</li><li>un punto angoloso</li><li>un punto di derivabilità con \(f'(0)=0\)</li></ol>
+<div class="spieg">Il rapporto incrementale è \(x^{-2/3}\to+\infty\) da entrambi i lati: (A). Per una cuspide servirebbero limiti infiniti opposti (come \(\sqrt[3]{x^2}\)), per un punto angoloso derivate unilatere finite. \(f'(0)=0\) sarebbe una tangente orizzontale, mentre qui la tangente è verticale.</div></div>
+<div class="mc" data-id="11.c.5" data-ans="D"><div class="q">Se \(f'(x_0)=2\), allora per \(h\to0\) si ha</div>
+<ol><li>\(f(x_0+h)=f(x_0)+2+o(h)\)</li><li>\(f(x_0+h)=2f(x_0)h+o(h)\)</li><li>\(f(x_0+h)=f(x_0)+2h+o(h^2)\)</li><li>\(f(x_0+h)=f(x_0)+2h+o(h)\)</li></ol>
+<div class="spieg">(D) è la differenziabilità con \(m=f'(x_0)=2\). (A) non ha il fattore \(h\); (B) usa \(f(x_0)\) al posto della pendenza; (C) è troppo forte: per \(x^2\) in \(x_0=1\) l'errore è esattamente \(h^2\), che non è \(o(h^2)\).</div></div>
+<div class="mc" data-id="11.c.6" data-ans="B"><div class="q">Quale delle seguenti affermazioni è <i>falsa</i> in generale?</div>
+<ol><li>Se \(f\) è derivabile in \(x_0\), è continua in \(x_0\)</li><li>Se \(f\) è continua in \(x_0\), è derivabile in \(x_0\)</li><li>Se \(f\) non è continua in \(x_0\), non è derivabile in \(x_0\)</li><li>Se \(f\) è derivabile in \(x_0\), il rapporto incrementale ha limite finito</li></ol>
+<div class="spieg">(B) è il viceversa del teorema ed è falsa (\(|x|\) in \(0\)). (A) è il teorema; (C) è la sua contronominale; (D) è la definizione.</div></div>
+
+<h2>Esempi (Parte C)</h2>
+<div class="esc" data-id="11.e.1"><div class="testo">Si dia un esempio di funzione continua in \(0\) con \(f'_+(0)=3\) e \(f'_-(0)=-1\). Che tipo di punto è?</div>
+<div class="hint">Incolla due rette di pendenza diversa in \(0\).</div>
+<div class="sol">\(f(x)=3x\) per \(x\ge0\) e \(f(x)=-x\) per \(x&lt;0\). Continua in \(0\) (entrambi i rami valgono \(0\)), derivate unilatere \(3\) e \(-1\): punto angoloso.</div></div>
+<div class="esc" data-id="11.e.2"><div class="testo">Si dia un esempio di funzione derivabile su \(\R\) la cui derivata non è continua in \(0\). Si giustifichi.</div>
+<div class="sol">\(f(x)=x^2\sin\tfrac1x\) per \(x\neq0\), \(f(0)=0\): \(f'(0)=\lim h\sin\tfrac1h=0\), ma \(f'(x)=2x\sin\tfrac1x-\cos\tfrac1x\) non ha limite per \(x\to0\) (il secondo termine oscilla tra \(-1\) e \(1\)).</div></div>
+<div class="esc" data-id="11.e.3"><div class="testo">Si dia un esempio di funzione continua in \(0\) con \(f'(0)=+\infty\). Perché non è derivabile?</div>
+<div class="sol">\(f(x)=\sqrt[3]{x}\): il rapporto incrementale è \(x^{-2/3}\to+\infty\). La derivata è infinita, e nella definizione di derivabilità il limite deve essere <i>finito</i>: la tangente è la retta verticale \(x=0\), che non ha pendenza.</div></div>
+</section>

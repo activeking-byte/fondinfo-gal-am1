@@ -1,0 +1,369 @@
+<!--meta {"id": "serie1", "n": 6, "t": "Serie numeriche: carattere e confronto", "fonte": "Lezioni (Sezione 3) · Esercitazione 6 · Biagi-Punzo, serie numeriche", "req": ["successioni", "asintotici"]}-->
+<section data-tappa="capire">
+<p class="apertura">Hai una torta. Ne mangi metà, poi metà di quello che resta, poi metà di quello che resta ancora, e così via per sempre. Quanta torta hai mangiato alla fine? Ogni passo ne aggiunge un pezzo, i pezzi sono infiniti, eppure non puoi mangiare più di una torta: la somma di infiniti numeri positivi può essere finita.
+Ma \(1+1+1+\dots\) è chiaramente infinita, e \(1-1+1-1+\dots\) non sa decidersi tra \(0\) e \(1\). Una <i>serie</i> è una somma di infiniti numeri, e il lavoro di questa tappa è capire quando ha senso parlare della sua somma. Rispondiamo a tre domande:</p>
+<ul>
+<li>che cosa vuol dire, in modo preciso, "sommare infiniti numeri", e quali comportamenti sono possibili?</li>
+<li>come si decide se una serie converge senza riuscire a calcolarne la somma?</li>
+<li>quali serie conviene conoscere a memoria per fare i confronti?</li>
+</ul>
+
+<h2>Sommare infiniti numeri: le somme parziali</h2>
+<p>Non si può eseguire una somma infinita "tutta insieme". Quello che si può fare è sommare i primi termini, poi i primi di più, e guardare dove vanno i risultati. Nella torta, dopo un passo hai mangiato \(\tfrac12\), dopo due \(\tfrac12+\tfrac14=\tfrac34\), dopo tre \(\tfrac78\), dopo \(N\) passi \(1-\tfrac1{2^N}\): una successione che si avvicina a \(1\). Dopo \(10\) passi manca già meno di un millesimo ({{serie1.torta_10}} è la prima potenza di \(2\) maggiore di \(1000\)).
+Dire che la somma infinita vale \(1\) significa dire che queste somme finite tendono a \(1\). Tutto il resto è un nome per questa idea.</p>
+<div class="def" id="d-serie" data-req="d-successione d-limite-finito d-limite-infinito"><span class="nome">Serie, somme parziali, carattere</span>
+Sia \(\{a_n\}_{n\ge0}\) una successione (il <i>termine generale</i>). La <i>somma parziale</i> \(N\)-esima è \(s_N:=a_0+a_1+\dots+a_N=\sum_{n=0}^{N}a_n\).
+La <i>serie</i> \(\displaystyle\sum_{n=0}^{+\infty}a_n\) è la successione \(\{s_N\}_{N\in\N}\) delle somme parziali. Si dice che la serie <i>converge</i> e ha <i>somma</i> \(S\in\R\) (e si scrive \(\sum_{n=0}^{+\infty}a_n=S\)) se \(s_N\to S\); <i>diverge</i> a \(+\infty\) (o \(-\infty\)) se \(s_N\to+\infty\) (o \(-\infty\)); è <i>irregolare</i> se \(\{s_N\}\) non ha limite.
+Convergente e divergente si dicono entrambe <i>regolari</i>. Il <i>carattere</i> della serie è quale di questi comportamenti ha.</div>
+<p>Due avvertenze di lettura. Primo: il simbolo \(\sum_{n=0}^{+\infty}a_n\) indica la serie, cioè un oggetto di cui chiediamo il carattere; solo se converge è anche un numero, la somma. Secondo: i termini possono partire da un indice qualsiasi, \(\sum_{n=1}^{+\infty}\) o \(\sum_{n=n_0}^{+\infty}\), e le somme parziali partono da lì. L'indice di partenza non cambia il carattere (cambia la somma).</p>
+<p>Gli esempi della apertura, riletti con le somme parziali. Per \(\sum_{n=1}^{+\infty}2^{-n}\) si ha \(s_N=1-2^{-N}\to1\): converge, e la somma è \(1\). Per \(\sum_{n=0}^{+\infty}1\) si ha \(s_N=N+1\to+\infty\): diverge. Per \(\sum_{n=0}^{+\infty}(-1)^n\) si ha \(s_N=1,0,1,0,\dots\) (\(1\) se \(N\) è pari, \(0\) se è dispari): due sottosuccessioni con limiti diversi, quindi la serie è irregolare.</p>
+<p>Nella figura sono disegnate le somme parziali \(s_k\) al variare di \(k\), con un cursore che decide quanti termini sommare.
+<b>Cosa osservare:</b> per la serie \(\sum 2^{-n}\) e per \(\sum\tfrac1{n(n+1)}\) i punti si fermano contro la retta verde, il limite; per \(\sum\tfrac1n\) salgono senza fermarsi, ma così lentamente da sembrare ferme (dopo \(40\) termini siamo a poco più di \(4\)); per \(\sum(-1)^n\) saltano tra due valori e non si avvicinano a niente. Il cursore sul numero di termini mostra anche che la somma parziale è un numero finito qualunque sia \(N\): la domanda interessante è che cosa fa per \(N\) grande.</p>
+<div class="viz" data-viz="serieSomme06"><p class="cap">Somme parziali \(s_N\) di alcune serie, con il numero di termini a scelta.</p></div>
+<p>Due fatti elementari, che si usano senza pensarci. Le somme parziali di una somma sono la somma delle somme parziali, quindi, per l'algebra dei limiti: se \(\sum a_n=A\) e \(\sum b_n=B\) sono convergenti, allora \(\sum(a_n+b_n)=A+B\) e \(\sum c\,a_n=cA\) per ogni \(c\in\R\). Inoltre se \(\sum a_n\) converge e \(\sum b_n\) diverge a \(+\infty\), la serie somma diverge a \(+\infty\) (un numero più qualcosa che va a \(+\infty\)). Infine, cambiare un numero finito di termini non cambia il carattere (le somme parziali, da un certo \(N\) in poi, cambiano tutte della stessa costante), ma cambia in generale la somma.
+Per una serie con termini \(a_n\le0\) definitivamente si studia \(\sum(-a_n)\), che ha termini non negativi.</p>
+<div class="qq" data-id="q06-indice"><div class="d">Se \(\sum_{n=0}^{+\infty}a_n\) converge, converge anche \(\sum_{n=3}^{+\infty}a_n\)? La somma è la stessa?</div>
+<div class="r">Sì, converge: le due somme parziali differiscono per la costante \(a_0+a_1+a_2\). La somma no: \(\sum_{n=3}^{+\infty}a_n=\sum_{n=0}^{+\infty}a_n-(a_0+a_1+a_2)\).</div></div>
+
+<h2>Se la somma esiste, i termini devono spegnersi</h2>
+<p>Pensa alla torta: se alla fine la somma si stabilizza, ogni nuovo pezzo che aggiungi deve essere sempre più piccolo, altrimenti la somma continuerebbe a muoversi. Proviamo a dirlo con le somme parziali: \(s_N\) e \(s_{N-1}\) differiscono esattamente del termine \(a_N\). Se entrambe tendono allo stesso numero \(S\), la loro differenza tende a \(S-S=0\).</p>
+<div class="thm" id="t-serie-necessaria" data-tipo="teo" data-star data-req="d-serie d-limite-finito t-algebra"><span class="nome">Condizione necessaria per la convergenza</span>
+<div class="enunciato">Se la serie \(\sum_{n=0}^{+\infty}a_n\) converge, allora \(a_n\to0\).</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>Sia \(s_N\to S\in\R\). Per ogni \(N\ge1\) vale \(a_N=s_N-s_{N-1}\).
+<span class="why">Per definizione \(s_N=s_{N-1}+a_N\): la somma di \(N+1\) termini è quella di \(N\) termini più l'ultimo.</span></li>
+<li>Anche \(s_{N-1}\to S\).
+<span class="why">È la stessa successione \(\{s_N\}\) con l'indice spostato di uno: dato \(\eps\), se \(|s_N-S|&lt;\eps\) per \(N\ge N_0\), allora \(|s_{N-1}-S|&lt;\eps\) per \(N\ge N_0+1\).</span></li>
+<li>Quindi \(a_N=s_N-s_{N-1}\to S-S=0\).
+<span class="why">Algebra dei limiti: il limite di una differenza di successioni convergenti è la differenza dei limiti.</span></li>
+</ol>
+<ul class="falsi">
+<li data-perche="Il teorema non si inverte: la serie armonica 1 + 1/2 + 1/3 + ... ha termini che tendono a 0 e diverge a +∞ (lo dimostriamo più sotto). Che il termine si spenga è necessario, non sufficiente.">Se \(a_n\to0\) allora la serie \(\sum a_n\) converge.</li>
+<li data-perche="Se a_n non tende a 0 la serie non converge, ma può non divergere nemmeno: per a_n = (-1)^n il termine non tende a 0 e la serie è irregolare, con somme parziali 1, 0, 1, 0, ... Diverge a +∞ solo se i termini sono definitivamente non negativi.">Se \(a_n\not\to0\) allora la serie diverge a \(+\infty\).</li>
+</ul></div>
+<p>Il teorema si usa nel verso opposto: <b>se \(a_n\) non tende a \(0\), la serie non converge</b>, e si smette di cercare. Per esempio \(\sum\tfrac{n}{2n+1}\) non converge, perché \(\tfrac n{2n+1}\to\tfrac12\ne0\).</p>
+<div class="qq" data-id="q06-necessaria"><div class="d">Che cosa si può concludere sulla serie \(\sum_{n=1}^{+\infty}\bigl(1+\tfrac1n\bigr)^n\)? E su \(\sum_{n=1}^{+\infty}\tfrac1{\sqrt n}\), che ha termine generale infinitesimo?</div>
+<div class="r">Il primo termine tende a \(e\ne0\): la serie non converge, e poiché i termini sono positivi diverge a \(+\infty\). Per la seconda la condizione necessaria è soddisfatta, quindi non si conclude niente: bisogna usare altri strumenti (ma la serie diverge, come si vedrà).</div></div>
+
+<h2>Serie a termini non negativi: niente oscillazioni</h2>
+<p>Se tutti i termini sono \(\ge0\), ogni somma parziale è maggiore o uguale alla precedente: le somme parziali non possono scendere né oscillare, possono solo salire. E una successione che sale o si ferma o va a \(+\infty\): è il teorema sulle successioni monotone della tappa 4. Quindi per queste serie la domanda "il limite esiste?" ha risposta sì, e resta solo da capire se è finito.</p>
+<div class="thm" id="t-serie-positivi" data-tipo="teo" data-req="d-serie t-monotone"><span class="nome">Serie a termini non negativi</span>
+<div class="enunciato">Se \(a_n\ge0\) definitivamente, la serie \(\sum a_n\) è regolare: o converge o diverge a \(+\infty\). Converge se e solo se le somme parziali sono limitate superiormente.</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>Sia \(a_n\ge0\) per \(n\ge N_0\). Per \(N\ge N_0\): \(s_{N+1}=s_N+a_{N+1}\ge s_N\), quindi \(\{s_N\}_{N\ge N_0}\) è crescente.
+<span class="why">Si aggiunge un numero non negativo.</span></li>
+<li>Per il teorema sulle successioni monotone esiste il limite di \(s_N\), ed è \(\sup_{N\ge N_0}s_N\in\R\cup\{+\infty\}\).
+<span class="why">Il limite di una successione non dipende dai primi termini, quindi vale anche per \(\{s_N\}_{N\ge0}\).</span></li>
+<li>Il limite è finito se e solo se l'estremo superiore è finito, cioè se e solo se \(\{s_N\}\) è limitata superiormente.
+<span class="why">\(\sup\) di un insieme è finito se e solo se l'insieme ha un maggiorante; inferiormente le \(s_N\) sono comunque limitate perché crescenti.</span></li>
+</ol></div>
+<p>Di tutte le serie, quelle a termini non negativi sono le più docili, e i criteri di questa tappa riguardano proprio loro. Il carattere si decide con un confronto: <i>la serie va a \(+\infty\) se i termini si spengono troppo piano, converge se si spengono abbastanza in fretta</i>. Per misurare "abbastanza in fretta" servono serie di riferimento.</p>
+
+<h2>La serie geometrica</h2>
+<p>La torta è un caso particolare della serie più importante: quella in cui ogni termine è \(q\) volte il precedente.
+Con \(q=\tfrac12\) i pezzi sono \(1,\tfrac12,\tfrac14,\dots\) e la somma è \(2\). Per trovare la formula generale c'è un trucco: moltiplica \(s_N=1+q+\dots+q^N\) per \(1-q\). Ogni termine \(q^k\) compare una volta con il segno più e una con il segno meno nel termine successivo, e tutto si cancella tranne il primo e l'ultimo: \((1-q)s_N=1-q^{N+1}\).</p>
+<div class="thm" id="t-serie-geometrica" data-tipo="prop" data-req="d-serie t-geometrica t-serie-necessaria"><span class="nome">Serie geometrica</span>
+<div class="enunciato">Sia \(q\in\R\). Allora \(\displaystyle\sum_{n=0}^{+\infty}q^n\) converge se e solo se \(|q|&lt;1\), e in tal caso \(\displaystyle\sum_{n=0}^{+\infty}q^n=\frac1{1-q}\). Se \(q\ge1\) diverge a \(+\infty\); se \(q\le-1\) è irregolare.</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>Per \(q\ne1\): \((1-q)\,s_N=(1+q+\dots+q^N)-(q+q^2+\dots+q^{N+1})=1-q^{N+1}\), quindi \(s_N=\dfrac{1-q^{N+1}}{1-q}\).
+<span class="why">Nel prodotto ogni potenza \(q^k\) con \(1\le k\le N\) compare una volta con il segno \(+\) e una con il segno \(-\): i termini intermedi si cancellano.</span></li>
+<li>Se \(|q|&lt;1\): \(q^{N+1}\to0\), quindi \(s_N\to\dfrac1{1-q}\).
+<span class="why">Limite della successione geometrica (tappa 4) e algebra dei limiti.</span></li>
+<li>Se \(q&gt;1\): \(q^{N+1}\to+\infty\) e \(1-q&lt;0\), quindi \(s_N=\dfrac{q^{N+1}-1}{q-1}\to+\infty\). Se \(q=1\): \(s_N=N+1\to+\infty\).
+<span class="why">Per \(q&gt;1\) il numeratore va a \(+\infty\) e il denominatore \(q-1\) è una costante positiva.</span></li>
+<li>Se \(q\le-1\): \(|q^n|=|q|^n\ge1\), quindi \(q^n\not\to0\) e la serie non converge. Non diverge nemmeno: per \(q=-1\) è \(s_N=1,0,1,0,\dots\); per \(q&lt;-1\), \(q^{N+1}\) va a \(+\infty\) per \(N\) dispari e a \(-\infty\) per \(N\) pari, quindi \(s_N\) ha due sottosuccessioni con limiti diversi.
+<span class="why">Condizione necessaria; poi si esibiscono due sottosuccessioni che vanno in posti diversi (tappa 4), quindi \(\{s_N\}\) non ha limite.</span></li>
+</ol>
+<ul class="falsi"><li data-perche="La formula 1/(1-q) vale solo se la somma parte da n = 0, perché il primo termine è q^0 = 1. Se parte da n = 1 il termine 1 manca e la somma è q/(1-q): per q = 1/2 vale 1, non 2.">\(\displaystyle\sum_{n=1}^{+\infty}\bigl(\tfrac12\bigr)^n=\frac1{1-\frac12}=2\).</li></ul></div>
+<p>La regola pratica: <i>primo termine diviso \(1-q\)</i>, purché \(|q|&lt;1\). Così \(\sum_{n=0}^{+\infty}\bigl(\tfrac23\bigr)^n=\dfrac1{1-\frac23}={{serie1.g1}}\); \(\sum_{n=1}^{+\infty}\bigl(\tfrac12\bigr)^n=\dfrac{\frac12}{1-\frac12}={{serie1.g2}}\) (la torta); \(\sum_{n=2}^{+\infty}\bigl(-\tfrac13\bigr)^n=\dfrac{\frac19}{1+\frac13}={{serie1.g3}}\).</p>
+<p>Nella figura trascina il cursore su \(q\) (o scegli un valore) e guarda le somme parziali di \(\sum q^n\). <b>Cosa osservare:</b> per \(0&lt;q&lt;1\) salgono fino alla retta verde \(\tfrac1{1-q}\), tanto più lentamente quanto più \(q\) è vicino a \(1\); per \(-1&lt;q&lt;0\) si avvicinano allo stesso limite saltando a destra e a sinistra; per \(q=-1\) si alternano tra due valori; per \(|q|>1\) scappano.</p>
+<div class="viz" data-viz="serieGeom06"><p class="cap">Somme parziali di \(\sum q^n\) al variare di \(q\).</p></div>
+<div class="qq" data-id="q06-geom-param"><div class="d">Per quali \(x\in\R\) converge \(\sum_{n=0}^{+\infty}\bigl(\tfrac{x}{3}\bigr)^n\), e quanto vale la somma?</div>
+<div class="r">Con \(q=\tfrac x3\): converge se e solo se \(\bigl|\tfrac x3\bigr|&lt;1\), cioè \(-3&lt;x&lt;3\), e la somma è \(\dfrac1{1-\frac x3}=\dfrac3{3-x}\).</div></div>
+
+<h2>Serie telescopiche</h2>
+<p>Qualche volta le somme parziali si calcolano esplicitamente perché i termini si cancellano a coppie, come nel trucco della geometrica. Succede quando il termine generale è una differenza \(a_n=b_n-b_{n+1}\): allora \(s_N=(b_0-b_1)+(b_1-b_2)+\dots+(b_N-b_{N+1})=b_0-b_{N+1}\). Una tale serie si chiama <i>telescopica</i> e il suo carattere è quello di \(\{b_n\}\): se \(b_n\to\ell\in\R\) la serie converge e la somma è \(b_0-\ell\); se \(b_n\to+\infty\) la serie diverge a \(-\infty\).</p>
+<p>Esempio. \(\dfrac1{n(n+1)}=\dfrac1n-\dfrac1{n+1}\), quindi \(s_N=\sum_{n=1}^N\bigl(\tfrac1n-\tfrac1{n+1}\bigr)=1-\dfrac1{N+1}\to{{serie1.tel_somma}}\): la serie converge a \(1\).
+Un esempio che inganna: \(\log\bigl(1+\tfrac1n\bigr)=\log(n+1)-\log n\), quindi \(s_N=\sum_{n=1}^N\log\bigl(1+\tfrac1n\bigr)=\log(N+1)\to+\infty\). Il termine generale tende a \(0\), ma la serie diverge: un secondo esempio, dopo l'armonica, di condizione necessaria non sufficiente.</p>
+<div class="qq" data-id="q06-telescopica"><div class="d">Scomponi \(\dfrac1{n(n+2)}\) in due frazioni e calcola \(s_N\) per \(\sum_{n=1}^{+\infty}\dfrac1{n(n+2)}\). Che cosa cambia rispetto a \(\tfrac1{n(n+1)}\)?</div>
+<div class="r">\(\dfrac1{n(n+2)}=\dfrac12\Bigl(\dfrac1n-\dfrac1{n+2}\Bigr)\). Ora ci si cancella con due posti di distanza: \(s_N=\dfrac12\Bigl(1+\dfrac12-\dfrac1{N+1}-\dfrac1{N+2}\Bigr)\to\dfrac12\cdot\dfrac32={{serie1.tel2_somma}}\). Restano i primi due e gli ultimi due termini.</div></div>
+
+<h2>La serie armonica</h2>
+<p>La serie \(\sum_{n=1}^{+\infty}\tfrac1n=1+\tfrac12+\tfrac13+\dots\) è la prima da conoscere, perché è il confine tra convergenza e divergenza. I termini tendono a \(0\), ma la serie diverge: ogni pezzo è piccolo, ma i pezzi sono troppi. Non basta fidarsi del calcolatore: dopo mille termini la somma è circa \(7{,}5\), dopo un milione circa \(14\), cresce come \(\log N\) (formulario degli asintotici, punto 15), e per superare \(10\) servono {{serie1.arm_N10}} termini.
+Per vedere perché diverge, raggruppa i termini in blocchi che raddoppiano: \(\tfrac12\); poi \(\tfrac13+\tfrac14\) (due termini, entrambi \(\ge\tfrac14\), quindi la coppia vale almeno \(\tfrac12\)); poi \(\tfrac15+\dots+\tfrac18\) (quattro termini, tutti \(\ge\tfrac18\), almeno \(\tfrac12\)); e così via. Ogni blocco contribuisce almeno \(\tfrac12\), e i blocchi sono infiniti.</p>
+<div class="thm" id="t-serie-armonica" data-tipo="teo" data-req="t-serie-positivi d-serie"><span class="nome">Serie armonica</span>
+<div class="enunciato">\(\displaystyle\sum_{n=1}^{+\infty}\frac1n=+\infty\).</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>I termini sono positivi, quindi la serie è regolare, e basta mostrare che \(\{s_N\}\) non è limitata.
+<span class="why">Serie a termini non negativi: o converge (somme parziali limitate) o diverge a \(+\infty\).</span></li>
+<li>Per \(j\ge1\), il blocco \(B_j\) degli indici \(n=2^{j-1}+1,\dots,2^j\) ha \(2^{j-1}\) termini, ciascuno \(\ge\dfrac1{2^j}\), quindi \(\displaystyle\sum_{n\in B_j}\frac1n\ge2^{j-1}\cdot\frac1{2^j}=\frac12\).
+<span class="why">In \(B_j\) è \(n\le2^j\), quindi \(\tfrac1n\ge\tfrac1{2^j}\); i termini del blocco sono \(2^j-2^{j-1}=2^{j-1}\).</span></li>
+<li>Gli indici da \(1\) a \(2^k\) sono il termine \(n=1\) e i blocchi \(B_1,\dots,B_k\): \(s_{2^k}\ge1+k\cdot\dfrac12\).
+<span class="why">Si sommano il termine \(1\) e le \(k\) disuguaglianze del passo 2.</span></li>
+<li>Poiché \(1+\tfrac k2\to+\infty\) per \(k\to+\infty\), la sottosuccessione \(s_{2^k}\) va a \(+\infty\); essendo \(\{s_N\}\) crescente, tutta \(\{s_N\}\) va a \(+\infty\).
+<span class="why">Una successione crescente con una sottosuccessione illimitata è illimitata, e per il teorema sulle monotone ha limite \(+\infty\).</span></li>
+</ol></div>
+<div class="qq" data-id="q06-armonica"><div class="d">Perché la serie armonica non contraddice la condizione necessaria? E perché non basta guardare che i termini diventano piccoli?</div>
+<div class="r">La condizione necessaria dice che convergenza implica termini infinitesimi, non il contrario, e \(\tfrac1n\to0\) è soddisfatta. Che i termini siano piccoli non basta: conta quanto sono piccoli. \(\tfrac1n\) è troppo grande per una serie convergente, mentre \(\tfrac1{n^2}\), che si spegne più in fretta, dà una serie convergente (lo vediamo tra poco).</div></div>
+
+<h2>Il confronto: più piccolo di un finito è finito</h2>
+<p>Se ogni termine di una serie è più piccolo del termine corrispondente di una serie che sai già convergere, la prima non può crescere più della seconda: converge anch'essa. Se invece è più grande di una serie che diverge, diverge pure lei. È il criterio di confronto. Funziona solo con termini non negativi: se si possono compensare segni diversi, "più piccolo" non basta più a limitare la somma.</p>
+<div class="thm" id="t-serie-confronto" data-tipo="teo" data-star data-req="t-serie-positivi t-limitata d-serie"><span class="nome">Criterio del confronto</span>
+<div class="enunciato">Siano \(0\le a_n\le b_n\) definitivamente.
+(a) Se \(\sum b_n\) converge, allora \(\sum a_n\) converge.
+(b) Se \(\sum a_n\) diverge (a \(+\infty\)), allora \(\sum b_n\) diverge (a \(+\infty\)).</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>Sia \(0\le a_n\le b_n\) per \(n\ge N_0\). Per le serie a termini non negativi, \(\sum a_n\) e \(\sum b_n\) sono regolari. Indichiamo con \(s_N\) e \(t_N\) le somme parziali di \(\sum a_n\) e \(\sum b_n\).
+<span class="why">Teorema sulle serie a termini non negativi, applicato a entrambe: tutte e due non possono oscillare.</span></li>
+<li>Per \(N\ge N_0\): \(s_N-s_{N_0}=\sum_{n=N_0+1}^Na_n\le\sum_{n=N_0+1}^Nb_n=t_N-t_{N_0}\).
+<span class="why">Si sommano le disuguaglianze \(a_n\le b_n\) per gli indici da \(N_0+1\) a \(N\), che sono le stesse da entrambe le parti.</span></li>
+<li>(a) Se \(\sum b_n\) converge, \(\{t_N\}\) è limitata: \(t_N\le K\). Allora \(s_N\le s_{N_0}-t_{N_0}+t_N\le s_{N_0}-t_{N_0}+K\) per ogni \(N\ge N_0\), cioè \(\{s_N\}\) è limitata superiormente: la serie \(\sum a_n\) converge.
+<span class="why">Una successione convergente è limitata (tappa 4); una serie non negativa con somme parziali limitate converge.</span></li>
+<li>(b) È la contronominale di (a): se \(\sum b_n\) convergesse, per (a) convergerebbe anche \(\sum a_n\). Dunque \(\sum b_n\) non converge e, essendo regolare, diverge a \(+\infty\).
+<span class="why">Per il passo 1 una serie a termini non negativi o converge o diverge a \(+\infty\): non c'è un'altra possibilità.</span></li>
+</ol>
+<ul class="falsi">
+<li data-perche="La direzione conta: da 1/n ≥ 1/n^2 e dal fatto che Σ 1/n^2 converge non si conclude nulla su Σ 1/n, che diverge. Per concludere la convergenza serve che la serie incognita sia la più piccola, quella nota la più grande.">Se \(a_n\ge b_n\ge0\) e \(\sum b_n\) converge, allora \(\sum a_n\) converge.</li>
+<li data-perche="Serve a_n ≥ 0. Con a_n = -1 e b_n = 1/n^2 si ha a_n ≤ b_n e Σ b_n converge, ma Σ a_n = -∞ non converge.">Il confronto \(a_n\le b_n\) con \(\sum b_n\) convergente basta anche se i termini \(a_n\) hanno segno qualunque.</li>
+</ul></div>
+<p>Esempio: \(\dfrac1{2^n+n}\le\dfrac1{2^n}\) per ogni \(n\) e \(\sum\bigl(\tfrac12\bigr)^n\) converge, quindi \(\sum_{n\ge0}\tfrac1{2^n+n}\) converge. Oppure \(\dfrac1{\sqrt n}\ge\dfrac1n\) e \(\sum\tfrac1n\) diverge, quindi \(\sum\tfrac1{\sqrt n}\) diverge.
+Nella figura ci sono sempre due serie, con \(a_n\le b_n\) o confrontabili: <b>cosa osservare:</b> quando \(b_n\) ha somma finita, la curva di \(s_N\) resta sotto quella di \(t_N\) e non può salire oltre; quando \(a_n\) sale senza limite, \(t_N\) è spinta in alto con lei. Nelle ultime due coppie i termini non sono ordinati, ma il loro rapporto tende a \(1\): ne parliamo tra poco.</p>
+<div class="viz" data-viz="serieConfronto06"><p class="cap">Somme parziali di due serie confrontate termine a termine.</p></div>
+<div class="qq" data-id="q06-confronto"><div class="d">Si sa che \(0\le a_n\le\dfrac1{n^2}\) per ogni \(n\ge1\). Che cosa si conclude su \(\sum a_n\)? E se invece \(a_n\ge\dfrac1n\)?</div>
+<div class="r">Nel primo caso \(\sum a_n\) converge, per confronto con \(\sum\tfrac1{n^2}\) che converge (lo si dimostra tra poco). Nel secondo diverge, per confronto con la serie armonica. Se fosse \(a_n\le\tfrac1n\) o \(a_n\ge\tfrac1{n^2}\) non si potrebbe concludere nulla.</div></div>
+
+<h2>La serie armonica generalizzata</h2>
+<p>Per usare il confronto servono tante serie "ruler": \(\tfrac1n\) diverge, e ci aspettiamo che \(\tfrac1{n^2}\), che si spegne più in fretta, converga. Qual è l'esponente critico? Si prova tutta la famiglia \(\tfrac1{n^\alpha}\): il confine è proprio \(\alpha=1\), che diverge (appena appena); da \(\alpha>1\) in poi converge.</p>
+<div class="thm" id="t-serie-armonica-gen" data-tipo="teo" data-req="t-serie-confronto t-serie-armonica t-serie-positivi t-serie-geometrica"><span class="nome">Serie armonica generalizzata</span>
+<div class="enunciato">Sia \(\alpha\in\R\). La serie \(\displaystyle\sum_{n=1}^{+\infty}\frac1{n^\alpha}\) converge se e solo se \(\alpha>1\); se \(\alpha\le1\) diverge a \(+\infty\).</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>Sia \(\alpha\le1\). Per ogni \(n\ge1\) è \(n^\alpha\le n\), quindi \(\dfrac1{n^\alpha}\ge\dfrac1n\ge0\). La serie armonica diverge, quindi per il confronto diverge anche \(\sum\tfrac1{n^\alpha}\).
+<span class="why">Con \(n\ge1\) e \(\alpha\le1\) la potenza \(n^\alpha\) non supera \(n\); poi si applica la parte (b) del confronto.</span></li>
+<li>Sia \(\alpha>1\). Raggruppiamo gli indici in blocchi \(C_j=\{2^j,\dots,2^{j+1}-1\}\), per \(j\ge0\): ciascuno ha \(2^j\) termini, e per \(n\in C_j\) è \(n\ge2^j\), quindi \(\dfrac1{n^\alpha}\le\dfrac1{2^{j\alpha}}\).
+<span class="why">\(t\mapsto t^\alpha\) è crescente per \(\alpha>0\): da \(n\ge2^j\) segue \(n^\alpha\ge2^{j\alpha}\).</span></li>
+<li>La somma del blocco \(C_j\) è \(\le2^j\cdot\dfrac1{2^{j\alpha}}=r^j\) con \(r:=2^{1-\alpha}\in(0,1)\).
+<span class="why">\(2^j/2^{j\alpha}=2^{j(1-\alpha)}=(2^{1-\alpha})^j\); poiché \(1-\alpha&lt;0\), \(r&lt;1\).</span></li>
+<li>Per ogni \(N\) esiste \(k\) con \(N\le2^k-1\), e quindi \(s_N\le s_{2^k-1}\le\displaystyle\sum_{j=0}^{k-1}r^j&lt;\dfrac1{1-r}\). Le somme parziali sono limitate, e la serie converge.
+<span class="why">Serie geometrica con ragione \(r\) e teorema sulle serie a termini non negativi: \(\{s_N\}\) è crescente.</span></li>
+</ol></div>
+<p>Come si ricorda: <i>esponente maggiore di \(1\) converge, minore o uguale a \(1\) diverge</i>. \(\sum\tfrac1{n^2}\), \(\sum\tfrac1{n\sqrt n}=\sum\tfrac1{n^{3/2}}\) convergono; \(\sum\tfrac1{\sqrt n}\), \(\sum\tfrac1{\sqrt[3]n}\), \(\sum1\) divergono.
+Nota: per una serie geometrica conta la ragione, per una armonica generalizzata conta l'esponente. Non vanno confuse: \(\tfrac1{2^n}\) è geometrica (converge), \(\tfrac1{n^2}\) è armonica generalizzata (converge), \(\tfrac1{2n}\) è un multiplo della armonica (diverge).</p>
+
+<h2>Il confronto asintotico</h2>
+<p>Il confronto termine a termine richiede di verificare una disuguaglianza, e spesso è scomodo. Ma nella tappa 5 hai visto che per \(n\) grande un'espressione complicata si comporta come una semplice: \(\dfrac{n+1}{n^3+2}\sim\dfrac1{n^2}\). Se \(a_n\) e \(b_n\) sono "della stessa taglia" (\(\tfrac{a_n}{b_n}\to1\)) ci aspettiamo che le serie si comportino allo stesso modo: i termini differiscono, per \(n\) grande, di un fattore vicino a \(1\), e un fattore costante non cambia il carattere. Questo trasforma lo studio di una serie in un problema di asintotici: si riduce il termine generale a \(\tfrac{c}{n^\alpha}\) e si usa la tabella delle armoniche generalizzate.</p>
+<div class="thm" id="t-serie-confr-asintotico" data-tipo="teo" data-star data-req="t-serie-confronto d-asintotico d-serie"><span class="nome">Criterio del confronto asintotico</span>
+<div class="enunciato">Siano \(a_n\) e \(b_n\) positivi definitivamente, con \(a_n\sim b_n\) (cioè \(\tfrac{a_n}{b_n}\to1\)). Allora le serie \(\sum a_n\) e \(\sum b_n\) hanno lo stesso carattere: convergono entrambe o divergono entrambe a \(+\infty\).</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>Poiché \(\tfrac{a_n}{b_n}\to1\), con \(\eps=\tfrac12\) esiste \(N_0\) tale che per \(n\ge N_0\) è \(\tfrac12&lt;\tfrac{a_n}{b_n}&lt;\tfrac32\).
+<span class="why">Definizione di limite con \(\eps=\tfrac12\): il rapporto è in \((1-\tfrac12,1+\tfrac12)\).</span></li>
+<li>Moltiplicando per \(b_n>0\): \(\tfrac12b_n&lt;a_n&lt;\tfrac32b_n\) per \(n\ge N_0\).
+<span class="why">\(b_n\) è positivo, quindi le disuguaglianze non si rovesciano.</span></li>
+<li>Se \(\sum b_n\) converge, converge anche \(\sum\tfrac32b_n\), e per il confronto (\(0\le a_n\le\tfrac32b_n\)) converge \(\sum a_n\).
+<span class="why">Un multiplo di una serie convergente converge (algebra delle serie); poi parte (a) del confronto.</span></li>
+<li>Se \(\sum b_n\) diverge, diverge a \(+\infty\) anche \(\sum\tfrac12b_n\), e per il confronto (\(0\le\tfrac12b_n\le a_n\)) diverge \(\sum a_n\). Lo scambio dei ruoli di \(a_n\) e \(b_n\) (si ha anche \(\tfrac{b_n}{a_n}\to1\)) dà l'implicazione opposta.
+<span class="why">Parte (b) del confronto; la relazione \(a_n\sim b_n\) è simmetrica, quindi ciò che vale per \(\sum b_n\) vale per \(\sum a_n\) e viceversa.</span></li>
+</ol>
+<ul class="falsi">
+<li data-perche="Il criterio dà il carattere, non la somma: 1/(n(n+1)) ~ 1/n^2 ma Σ 1/(n(n+1)) = 1, mentre Σ 1/n^2 è strettamente maggiore perché 1/n^2 > 1/(n(n+1)) per ogni n.">Se \(a_n\sim b_n\) e le serie convergono, hanno anche la stessa somma.</li>
+<li data-perche="Servono termini definitivamente positivi (o almeno dello stesso segno). Con segni alterni si può avere a_n ~ b_n, una serie convergente e l'altra divergente: lo vedremo nella tappa 7, dopo il criterio di Leibnitz.">Il criterio vale per serie con termini di segno qualunque.</li>
+</ul></div>
+<p>Il criterio funziona anche con \(\tfrac{a_n}{b_n}\to\ell\in(0,+\infty)\) (stessa dimostrazione con \(\eps=\tfrac\ell2\)): basta che le due successioni abbiano lo stesso ordine di grandezza, non necessariamente lo stesso valore. Funziona poi in un solo verso se il rapporto tende a \(0\): se \(a_n=o(b_n)\) con \(a_n,b_n\ge0\) e \(\sum b_n\) converge, allora \(a_n\le b_n\) definitivamente e converge anche \(\sum a_n\). Ma se \(\sum b_n\) diverge non si conclude nulla su \(\sum a_n\).</p>
+<p>Un esempio: \(\sum_{n\ge1}\dfrac{n+1}{n^3+2}\). Il termine è positivo e \(\dfrac{n+1}{n^3+2}\sim\dfrac n{n^3}=\dfrac1{n^2}\), perché in un polinomio conta il termine di grado massimo. Quindi la serie ha lo stesso carattere di \(\sum\tfrac1{n^2}\): converge.
+Un secondo esempio con i limiti notevoli: \(\sin\tfrac1n\sim\tfrac1n\) (la tabella: \(\sin\eps_n\sim\eps_n\) con \(\eps_n=\tfrac1n\to0\)), quindi \(\sum\sin\tfrac1n\) diverge come l'armonica. E \(\sum\sin\tfrac1{n^2}\sim\sum\tfrac1{n^2}\) converge.</p>
+<div class="qq" data-id="q06-asintotico-attenzione"><div class="d">Si vuole studiare \(\sum\bigl(\sqrt{n+1}-\sqrt n\bigr)\) con il confronto asintotico. Qual è l'errore nel dire \(\sqrt{n+1}-\sqrt n\sim\sqrt n-\sqrt n=0\)?</div>
+<div class="r">Gli asintotici non si possono sommare né sottrarre: \(\sqrt{n+1}\sim\sqrt n\) è vero, ma \(\sqrt{n+1}-\sqrt n\) non è asintotico a \(0\) (il limite \(0\) è un altro discorso, e un termine \(a_n\sim0\) non ha senso). Si razionalizza: \(\sqrt{n+1}-\sqrt n=\dfrac1{\sqrt{n+1}+\sqrt n}\sim\dfrac1{2\sqrt n}\), che è l'armonica generalizzata con \(\alpha=\tfrac12\): la serie diverge.</div></div>
+
+<h2>Il procedimento d'esame, in ordine</h2>
+<p>Per studiare il carattere di \(\sum a_n\) con \(a_n\) (definitivamente) non negativo:</p>
+<ol>
+<li>Calcola \(\lim a_n\). Se non è \(0\), la serie non converge (condizione necessaria): essendo positiva, diverge a \(+\infty\). Fine.</li>
+<li>Se \(a_n\to0\), cerca il termine che comanda: scrivi \(a_n\sim\dfrac c{n^\alpha}\) (con la tabella degli asintotici: \(\sin\eps_n\sim\eps_n\), \(e^{\eps_n}-1\sim\eps_n\), \(\log(1+\eps_n)\sim\eps_n\), \(1-\cos\eps_n\sim\tfrac{\eps_n^2}2\), potenze di \(n\)), oppure \(a_n\sim cq^n\).</li>
+<li>Applica il confronto asintotico: con \(\dfrac c{n^\alpha}\), \(c>0\), la serie converge se \(\alpha>1\), diverge se \(\alpha\le1\); con \(cq^n\), converge se \(0\le q&lt;1\), diverge se \(q\ge1\).</li>
+<li>Se compare una differenza tra radici o logaritmi, razionalizza o riconosci la serie telescopica, e calcola \(s_N\).</li>
+<li>Se compaiono fattoriali, potenze \(n\)-esime o termini che cambiano segno, il confronto asintotico non basta: servono i criteri della tappa successiva.</li>
+<li>Se c'è un parametro, studia separatamente i valori per cui \(a_n\not\to0\), i valori critici (\(\alpha=1\), \(q=1\)) e il resto.</li>
+</ol>
+
+<h2>In sintesi</h2>
+<ul class="sintesi">
+<li>La serie \(\sum a_n\) è la successione delle somme parziali \(s_N=a_0+\dots+a_N\): converge, diverge o è irregolare a seconda di \(\lim s_N\). Il carattere non cambia se si modificano un numero finito di termini, la somma sì.</li>
+<li><b>Condizione necessaria</b>: se \(\sum a_n\) converge, allora \(a_n\to0\). Non basta: \(\sum\tfrac1n\) e \(\sum\log(1+\tfrac1n)\) divergono.</li>
+<li>Serie a termini \(\ge0\): sono sempre regolari (convergono o divergono a \(+\infty\)), convergono se e solo se le somme parziali sono limitate.</li>
+<li><b>Geometrica</b> \(\sum q^n\): converge a \(\tfrac1{1-q}\) se \(|q|&lt;1\) (primo termine diviso \(1-q\)), diverge se \(q\ge1\), irregolare se \(q\le-1\). <b>Telescopica</b>: \(s_N=b_0-b_{N+1}\).</li>
+<li><b>Armonica generalizzata</b> \(\sum\tfrac1{n^\alpha}\): converge se e solo se \(\alpha>1\).</li>
+<li><b>Confronto</b>: \(0\le a_n\le b_n\); sopra una convergente converge, sotto una divergente diverge. <b>Confronto asintotico</b>: se \(a_n\sim b_n\) positivi, stesso carattere (non la stessa somma).</li>
+</ul>
+</section>
+
+<section data-tappa="vedere">
+<h2>Studiare una serie con gli asintotici</h2>
+<p>Studiamo il carattere di \(\displaystyle\sum_{n=1}^{+\infty}\frac{n\sin\frac1{n^2}}{2+\sqrt n}\).</p>
+<p><b>Passo 1: segno e condizione necessaria.</b> Per \(n\ge1\) è \(0&lt;\tfrac1{n^2}\le1&lt;\pi\), quindi \(\sin\tfrac1{n^2}>0\) e il termine è positivo. Inoltre \(\tfrac1{n^2}\to0\) e il termine tende a \(0\): \(n\sin\tfrac1{n^2}\sim n\cdot\tfrac1{n^2}=\tfrac1n\to0\), mentre il denominatore va a \(+\infty\).</p>
+<p><b>Passo 2: il termine che comanda.</b> Al numeratore \(\sin\tfrac1{n^2}\sim\tfrac1{n^2}\) (tabella, con \(\eps_n=\tfrac1{n^2}\to0\)), quindi \(n\sin\tfrac1{n^2}\sim\tfrac1n\). Al denominatore \(2+\sqrt n\sim\sqrt n\), perché \(2=o(\sqrt n)\). Per le proprietà degli asintotici (prodotti e quozienti sì) il termine generale è \(a_n\sim\dfrac{1/n}{\sqrt n}=\dfrac1{n^{3/2}}\).</p>
+<p><b>Passo 3: conclusione.</b> \(\sum\tfrac1{n^{3/2}}\) è armonica generalizzata con \(\alpha=\tfrac32>1\): converge. Per il confronto asintotico converge anche la serie data.</p>
+<p class="sympy">Verificato con SymPy: il limite del rapporto \(a_n\,n^{3/2}\) vale \({{serie1.vA_lim}}\).</p>
+<div class="qq tuo"><div class="d">Perché nel passo 2 il numeratore si può sostituire con \(\tfrac1n\) ma al denominatore non si può scrivere \(2+\sqrt n\sim2\)?</div>
+<div class="r">\(\sin\eps_n\sim\eps_n\) vale perché \(\eps_n=\tfrac1{n^2}\to0\) e il rapporto tende a \(1\). Per il denominatore, \(\sqrt n\to+\infty\), quindi \(2+\sqrt n\) va a \(+\infty\) e non è asintotico a \(2\): \(\tfrac{2+\sqrt n}{2}\to+\infty\), non \(1\). Conta il termine più grande, \(\sqrt n\).</div></div>
+
+<h2>Una serie telescopica</h2>
+<p>Calcoliamo la somma di \(\displaystyle\sum_{n=1}^{+\infty}\frac1{n(n+1)}\). Si decompone \(\dfrac1{n(n+1)}=\dfrac1n-\dfrac1{n+1}\), perché \(\dfrac1n-\dfrac1{n+1}=\dfrac{(n+1)-n}{n(n+1)}\).
+Le somme parziali sono \(s_N=\bigl(1-\tfrac12\bigr)+\bigl(\tfrac12-\tfrac13\bigr)+\dots+\bigl(\tfrac1N-\tfrac1{N+1}\bigr)=1-\dfrac1{N+1}\). I primi valori sono \(s_1=\tfrac12\), \(s_2=\tfrac23\), \(s_3=\tfrac34\), \(s_4={{serie1.tel_s4}}\): numeratore \(N\), denominatore \(N+1\). Per \(N\to+\infty\), \(s_N\to1\): la serie converge e la somma è \(1\).</p>
+<p class="sympy">Verificato con SymPy: la decomposizione, la formula di \(s_N\) e il limite.</p>
+<div class="qq tuo"><div class="d">Calcola \(s_N\) e la somma di \(\sum_{n=1}^{+\infty}\bigl(\log(n+1)-\log n\bigr)\). Che carattere ha?</div>
+<div class="r">La serie è telescopica con \(b_n=-\log n\): \(s_N=\log(N+1)-\log1=\log(N+1)\to+\infty\). Diverge a \(+\infty\), anche se il termine \(\log\bigl(1+\tfrac1n\bigr)\sim\tfrac1n\) tende a \(0\).</div></div>
+
+<h2>Una serie con parametro</h2>
+<p>Al variare di \(\alpha\in\R\), studiamo \(\displaystyle\sum_{n=1}^{+\infty}\bigl(e^{1/n^\alpha}-1\bigr)\).</p>
+<p><b>Caso \(\alpha&lt;0\).</b> Allora \(\tfrac1{n^\alpha}=n^{|\alpha|}\to+\infty\) e \(e^{1/n^\alpha}-1\to+\infty\): il termine non tende a \(0\), la serie non converge, e poiché i termini sono positivi diverge a \(+\infty\).</p>
+<p><b>Caso \(\alpha=0\).</b> Il termine è costante: \(e^1-1={{serie1.vC_e1}}\ne0\): diverge a \(+\infty\).</p>
+<p><b>Caso \(\alpha>0\).</b> Ora \(\eps_n:=\tfrac1{n^\alpha}\to0\) e \(e^{\eps_n}-1\sim\eps_n\) (tabella, punto 10). Quindi il termine è \(\sim\dfrac1{n^\alpha}\) e la serie ha lo stesso carattere dell'armonica generalizzata: converge se \(\alpha>1\), diverge se \(0&lt;\alpha\le1\).</p>
+<p>Riassunto: la serie converge se e solo se \(\alpha>1\); diverge a \(+\infty\) per \(\alpha\le1\).</p>
+<div class="qq tuo"><div class="d">Perché non si poteva usare \(e^{\eps_n}-1\sim\eps_n\) subito, per ogni \(\alpha\)?</div>
+<div class="r">L'asintotico \(e^{\eps_n}-1\sim\eps_n\) vale solo se \(\eps_n\to0\), cioè solo se \(\alpha>0\). Per \(\alpha\le0\) l'argomento dell'esponenziale non è infinitesimo: il termine non tende a \(0\), e la serie si scarta con la condizione necessaria.</div></div>
+<p class="sympy">Verificato con SymPy: i limiti del termine generale nei vari casi e l'asintotico per \(\alpha>0\).</p>
+</section>
+
+<section data-tappa="allenarsi">
+<h2>Esercizi</h2>
+
+<div class="ex" data-id="06.0.1" data-g="0"><div class="titolo"><span class="g">0</span>Una somma parziale</div>
+<div class="testo">Calcola la somma parziale \(s_4\) della serie \(\displaystyle\sum_{n=1}^{+\infty}\frac1{n(n+1)}\).</div>
+<div class="auto" data-chiede="\(s_4=\)" data-val="4/5|0.8"></div>
+<div class="hint">Somma i primi quattro termini: \(\tfrac12+\tfrac16+\tfrac1{12}+\tfrac1{20}\).</div>
+<div class="sol">\(s_4=\tfrac12+\tfrac16+\tfrac1{12}+\tfrac1{20}={{serie1.e01}}\). Coincide con \(1-\tfrac15\), come dice la formula di serie telescopica \(s_N=1-\tfrac1{N+1}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="06.0.2" data-g="0"><div class="titolo"><span class="g">0</span>La somma di una geometrica</div>
+<div class="testo">Calcola \(\displaystyle\sum_{n=0}^{+\infty}\bigl(\tfrac13\bigr)^n\).</div>
+<div class="auto" data-chiede="somma:" data-val="3/2|1.5"></div>
+<div class="hint">Primo termine diviso \(1-q\), con \(q=\tfrac13\).</div>
+<div class="sol">Serie geometrica di ragione \(q=\tfrac13\), \(|q|&lt;1\), primo termine \(1\): somma \(\dfrac1{1-\frac13}={{serie1.e02}}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="06.1.1" data-g="1"><div class="titolo"><span class="g">1</span>Il termine non si spegne</div>
+<div class="testo">Studia il carattere di \(\displaystyle\sum_{n=1}^{+\infty}\frac{2n^2+1}{n^2+3}\).</div>
+<div class="auto" data-chiede="carattere:" data-val="diverge|diverge a +∞|diverge a +infinito|diverge a più infinito|diverge a +inf"></div>
+<div class="hint">Calcola il limite del termine generale.</div>
+<div class="sol">\(a_n=\dfrac{2n^2+1}{n^2+3}\to{{serie1.e11}}\ne0\): la condizione necessaria non è soddisfatta, quindi la serie non converge. I termini sono positivi: diverge a \(+\infty\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="06.1.2" data-g="1"><div class="titolo"><span class="g">1</span>Geometrica con il primo termine</div>
+<div class="testo">Calcola \(\displaystyle\sum_{n=0}^{+\infty}\frac{2^{n+1}}{3^n}\).</div>
+<div class="auto" data-chiede="somma:" data-val="6"></div>
+<div class="hint">\(\tfrac{2^{n+1}}{3^n}=2\bigl(\tfrac23\bigr)^n\).</div>
+<div class="sol">\(\dfrac{2^{n+1}}{3^n}=2\bigl(\tfrac23\bigr)^n\), quindi la somma è \(2\cdot\dfrac1{1-\frac23}={{serie1.e12}}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="06.1.3" data-g="1"><div class="titolo"><span class="g">1</span>Confronto asintotico semplice</div>
+<div class="testo">Studia il carattere di \(\displaystyle\sum_{n=1}^{+\infty}\frac1{\sqrt{n^3+n}}\).</div>
+<div class="auto" data-chiede="carattere:" data-val="converge"></div>
+<div class="hint">\(n^3+n\sim n^3\), quindi \(\sqrt{n^3+n}\sim n^{3/2}\).</div>
+<div class="sol">Il termine è positivo e \(\dfrac1{\sqrt{n^3+n}}\sim\dfrac1{n^{3/2}}\). Armonica generalizzata con \(\alpha=\tfrac32>1\): converge, e per il confronto asintotico converge anche la serie data.</div>
+<p class="sympy">Verificato con SymPy: \(\lim a_n\,n^{3/2}={{serie1.e13}}\).</p></div>
+
+<div class="ex" data-id="06.2.1" data-g="2"><div class="titolo"><span class="g">2</span>Differenza di radici</div>
+<div class="testo">Studia il carattere di \(\displaystyle\sum_{n=1}^{+\infty}\bigl(\sqrt{n+1}-\sqrt n\bigr)\) in due modi: calcolando le somme parziali, e con il confronto asintotico.</div>
+<div class="auto" data-chiede="carattere:" data-val="diverge|diverge a +∞|diverge a +infinito|diverge a più infinito|diverge a +inf"></div>
+<div class="hint">Telescopica con \(b_n=-\sqrt n\). Per l'altro modo razionalizza.</div>
+<div class="sol">Somme parziali: \(s_N=\sqrt{N+1}-\sqrt1=\sqrt{N+1}-1\to+\infty\). Confronto asintotico: \(\sqrt{n+1}-\sqrt n=\dfrac1{\sqrt{n+1}+\sqrt n}\sim\dfrac1{2\sqrt n}\), e \(\sum\tfrac1{2\sqrt n}\) diverge (armonica generalizzata con \(\alpha=\tfrac12\)). In entrambi i modi la serie diverge a \(+\infty\).</div>
+<p class="sympy">Verificato con SymPy: formula di \(s_N\) e \(\lim a_n\cdot2\sqrt n={{serie1.e21}}\).</p></div>
+
+<div class="ex" data-id="06.2.2" data-g="2"><div class="titolo"><span class="g">2</span>Un coseno da asintotizzare</div>
+<div class="testo">Studia il carattere di \(\displaystyle\sum_{n=1}^{+\infty}\Bigl(1-\cos\frac1n\Bigr)\).</div>
+<div class="auto" data-chiede="carattere:" data-val="converge"></div>
+<div class="hint">\(1-\cos\eps_n\sim\tfrac{\eps_n^2}2\) per \(\eps_n\to0\).</div>
+<div class="sol">Il termine è positivo (\(\cos\tfrac1n&lt;1\)) e, con \(\eps_n=\tfrac1n\to0\), \(1-\cos\tfrac1n\sim\dfrac1{2n^2}\). La serie ha lo stesso carattere di \(\tfrac12\sum\tfrac1{n^2}\): converge.</div>
+<p class="sympy">Verificato con SymPy: \(\lim a_n\cdot2n^2={{serie1.e22}}\).</p></div>
+
+<div class="ex" data-id="06.2.3" data-g="2"><div class="titolo"><span class="g">2</span>Telescopica con salto di due</div>
+<div class="testo">Calcola la somma di \(\displaystyle\sum_{n=1}^{+\infty}\frac1{n(n+2)}\).</div>
+<div class="auto" data-chiede="somma:" data-val="3/4|0.75"></div>
+<div class="hint">\(\dfrac1{n(n+2)}=\dfrac12\Bigl(\dfrac1n-\dfrac1{n+2}\Bigr)\). Che cosa resta nelle somme parziali?</div>
+<div class="sol">\(s_N=\dfrac12\Bigl(1+\dfrac12-\dfrac1{N+1}-\dfrac1{N+2}\Bigr)\): restano i primi due e gli ultimi due termini. Per \(N\to+\infty\), \(s_N\to\dfrac12\cdot\dfrac32={{serie1.e23}}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="06.3.1" data-g="3"><div class="titolo"><span class="g">3</span>Perché \(\sum1/n^2\) converge</div>
+<div class="testo">Dimostra, senza usare il teorema sulle armoniche generalizzate, che \(\displaystyle\sum_{n=1}^{+\infty}\frac1{n^2}\) converge, confrontando \(\tfrac1{n^2}\) con una serie telescopica.</div>
+<div class="hint">Per \(n\ge2\): \(\tfrac1{n^2}\le\tfrac1{n(n-1)}=\tfrac1{n-1}-\tfrac1n\).</div>
+<div class="sol">Per \(n\ge2\) è \(n^2\ge n(n-1)>0\), quindi \(\dfrac1{n^2}\le\dfrac1{n(n-1)}=\dfrac1{n-1}-\dfrac1n\). Le somme parziali: \(s_N=1+\sum_{n=2}^N\dfrac1{n^2}\le1+\sum_{n=2}^N\Bigl(\dfrac1{n-1}-\dfrac1n\Bigr)=1+1-\dfrac1N&lt;2\). Le somme parziali sono crescenti e limitate superiormente da \(2\): la serie converge, e la sua somma è \(\le2\).</div>
+<p class="sympy">Verificato con SymPy: \(\sum_{n=2}^N\bigl(\tfrac1{n-1}-\tfrac1n\bigr)=1-\tfrac1N\) e la disuguaglianza.</p></div>
+
+<div class="ex" data-id="06.3.2" data-g="3"><div class="titolo"><span class="g">3</span>Un parametro nell'esponente</div>
+<div class="testo">Al variare di \(\alpha\in\R\) studia il carattere di \(\displaystyle\sum_{n=1}^{+\infty}\frac{n^\alpha}{n^3+1}\).</div>
+<div class="auto" data-chiede="converge se e solo se \(\alpha&lt;\)" data-val="2"></div>
+<div class="hint">Il termine è positivo per ogni \(\alpha\). Scrivi \(a_n\sim n^{\alpha-3}\).</div>
+<div class="sol">Per ogni \(\alpha\) il termine è positivo e \(\dfrac{n^\alpha}{n^3+1}\sim\dfrac{n^\alpha}{n^3}=\dfrac1{n^{3-\alpha}}\). È armonica generalizzata di esponente \(3-\alpha\), che converge se e solo se \(3-\alpha>1\), cioè \(\alpha&lt;{{serie1.e32}}\). Per \(\alpha\ge2\) la serie diverge a \(+\infty\) (anche per \(\alpha\ge3\), quando il termine non tende a \(0\)).</div>
+<p class="sympy">Verificato con SymPy: \(\lim a_n\,n^{3-\alpha}=1\).</p></div>
+
+<div class="ex" data-id="06.F.1" data-g="F" data-esame data-pt="8"><div class="titolo"><span class="g">F</span>Problema d'esame: logaritmo e parametro</div>
+<div class="testo">Al variare di \(\alpha\in\R\), studia il carattere della serie \(\displaystyle\sum_{n=2}^{+\infty}\frac{\log n}{n^\alpha}\).</div>
+<div class="auto" data-chiede="converge se e solo se \(\alpha&gt;\)" data-val="1"></div>
+<div class="hint">Per \(\alpha\le1\) minora \(\log n\) con \(1\) (per \(n\ge3\)). Per \(\alpha>1\) scegli \(\beta\) con \(1&lt;\beta&lt;\alpha\) e usa \(\log n=o(n^{\alpha-\beta})\).</div>
+<div class="sol">I termini sono positivi per \(n\ge2\).
+\(\alpha\le1\): per \(n\ge3\) è \(\log n\ge1\), quindi \(\dfrac{\log n}{n^\alpha}\ge\dfrac1{n^\alpha}\ge\dfrac1n\). Per il confronto con la serie armonica la serie diverge a \(+\infty\).
+\(\alpha>1\): poniamo \(\beta:=\tfrac{1+\alpha}2\in(1,\alpha)\). Allora \(\dfrac{\log n}{n^\alpha}=\dfrac{\log n}{n^{\alpha-\beta}}\cdot\dfrac1{n^\beta}\). Poiché \(\alpha-\beta=\tfrac{\alpha-1}2>0\), il confronto tra infiniti dà \(\dfrac{\log n}{n^{\alpha-\beta}}\to0\), quindi \(\dfrac{\log n}{n^\alpha}\le\dfrac1{n^\beta}\) definitivamente, e \(\sum\tfrac1{n^\beta}\) converge (\(\beta>1\)): per il confronto converge la serie data.
+Conclusione: la serie converge se e solo se \(\alpha>{{serie1.eF1}}\), e diverge a \(+\infty\) per \(\alpha\le1\).</div>
+<p class="fonte">Esercizio nello stile dei temi d'esame, costruito per il sito.</p>
+<p class="sympy">Verificato con SymPy: i limiti \(\tfrac{\log n}{n^{\alpha-\beta}}\to0\) per valori di \(\alpha\) scelti e la disuguaglianza per \(\alpha\le1\).</p></div>
+
+<div class="ex" data-id="06.F.2" data-g="F" data-esame data-pt="8"><div class="titolo"><span class="g">F</span>Problema d'esame: geometrica con parametro</div>
+<div class="testo">Sia \(\alpha\in\R\), \(\alpha\ne-3\), e sia \(\displaystyle\sum_{n=0}^{+\infty}\Bigl(\frac{\alpha-1}{\alpha+3}\Bigr)^n\).
+(a) Determina per quali \(\alpha\) la serie converge.
+(b) Calcola la somma in funzione di \(\alpha\) quando converge.
+(c) Studia il carattere per i valori di \(\alpha\) per cui non converge.</div>
+<div class="auto" data-chiede="(b) somma per \(\alpha=5\):" data-val="2"></div>
+<div class="hint">È una serie geometrica di ragione \(q=\tfrac{\alpha-1}{\alpha+3}\): serve \(|q|&lt;1\), cioè \((\alpha-1)^2&lt;(\alpha+3)^2\).</div>
+<div class="sol">(a) La serie è geometrica di ragione \(q=\dfrac{\alpha-1}{\alpha+3}\); converge se e solo se \(|q|&lt;1\). Poiché \(|\alpha+3|>0\), \(|q|&lt;1\iff(\alpha-1)^2&lt;(\alpha+3)^2\iff-2\alpha+1&lt;6\alpha+9\iff\alpha>-1\). Converge per \(\alpha>-1\).
+(b) La somma è \(\dfrac1{1-q}=\dfrac1{\frac{(\alpha+3)-(\alpha-1)}{\alpha+3}}=\dfrac{\alpha+3}4\). Per \(\alpha=5\) vale \({{serie1.eF2_5}}\).
+(c) Per \(\alpha=-1\) è \(q=-1\): la serie è irregolare (somme parziali \(1,0,1,0,\dots\)). Per \(-3&lt;\alpha&lt;-1\): \(\alpha+3>0\) e \(\alpha-1&lt;0\), quindi \(q&lt;0\); \(|q|>1\) perché \(\alpha&lt;-1\): \(q&lt;-1\) e la serie è irregolare. Per \(\alpha&lt;-3\): numeratore e denominatore sono negativi, \(q>0\), e \(|q|>1\): \(q>1\) e la serie diverge a \(+\infty\).</div>
+<p class="fonte">Esercizio nello stile dei temi d'esame, costruito per il sito.</p>
+<p class="sympy">Verificato con SymPy: la disequazione, la somma e il segno e il modulo di \(q\) nei tre casi.</p></div>
+
+<div class="ex" data-id="06.R.1" data-g="R"><div class="titolo"><span class="g">R</span>Ripasso: una differenza di radici</div>
+<div class="testo">Calcola \(\displaystyle\lim_{n\to+\infty}n\bigl(\sqrt{n^2+1}-n\bigr)\) (tappa 4).</div>
+<div class="auto" data-chiede="limite:" data-val="1/2|0.5"></div>
+<div class="hint">Razionalizza: moltiplica e dividi per \(\sqrt{n^2+1}+n\).</div>
+<div class="sol">\(n\bigl(\sqrt{n^2+1}-n\bigr)=\dfrac n{\sqrt{n^2+1}+n}=\dfrac1{\sqrt{1+\frac1{n^2}}+1}\to{{serie1.eR1}}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<h2>Crocette</h2>
+<div class="mc" data-id="06.c.1" data-ans="B" data-sim><div class="q">Sia \(\sum_{n=0}^{+\infty}a_n\) una serie. Quale affermazione è vera?</div>
+<ol><li>Se \(a_n\to0\), la serie converge</li><li>Se la serie converge, \(a_n\to0\)</li><li>Se \(a_n\not\to0\), la serie diverge a \(+\infty\)</li><li>Se la serie diverge, \(a_n\not\to0\)</li></ol>
+<div class="spieg">(B) è la condizione necessaria. (A) è il suo viceversa, falso: \(\sum\tfrac1n\). (D) è il viceversa dell'altra implicazione, ugualmente falso, con lo stesso esempio. (C) è falsa: per \(a_n=(-1)^n\) il termine non tende a \(0\) e la serie è irregolare.</div></div>
+<div class="mc" data-id="06.c.2" data-ans="C" data-sim><div class="q">\(\displaystyle\sum_{n=0}^{+\infty}\Bigl(\frac23\Bigr)^n=\)</div>
+<ol><li>\(2\)</li><li>\(\tfrac53\)</li><li>\(3\)</li><li>\(+\infty\)</li></ol>
+<div class="spieg">Geometrica con \(|q|=\tfrac23&lt;1\) e primo termine \(1\): \(\dfrac1{1-\frac23}=3\). (A) sarebbe la somma partendo da \(n=1\), che è \(\dfrac{q}{1-q}=2\). (B) è \(1+q\), le prime due somme parziali. (D) vale solo se \(q\ge1\).</div></div>
+<div class="mc" data-id="06.c.3" data-ans="D" data-sim><div class="q">La serie \(\displaystyle\sum_{n=1}^{+\infty}\log\Bigl(1+\frac1n\Bigr)\)</div>
+<ol><li>converge, perché il termine tende a \(0\)</li><li>converge a \(\log2\)</li><li>è irregolare</li><li>diverge a \(+\infty\)</li></ol>
+<div class="spieg">È telescopica: \(s_N=\log(N+1)\to+\infty\). (A) confonde condizione necessaria e sufficiente. (B) è il primo termine. (C) non può essere: ha termini positivi, quindi è regolare.</div></div>
+<div class="mc" data-id="06.c.4" data-ans="A" data-sim><div class="q">Per quali \(\alpha\in\R\) converge \(\displaystyle\sum_{n=1}^{+\infty}\frac{1}{n^{2\alpha-1}}\)?</div>
+<ol><li>\(\alpha>1\)</li><li>\(\alpha>\tfrac12\)</li><li>\(\alpha>2\)</li><li>per nessun \(\alpha\)</li></ol>
+<div class="spieg">Armonica generalizzata con esponente \(2\alpha-1\): converge se \(2\alpha-1>1\), cioè \(\alpha>1\). (B) è la condizione \(2\alpha-1>0\), che garantisce solo che il termine tende a \(0\). (C) risolve \(2\alpha-1>3\).</div></div>
+<div class="mc" data-id="06.c.5" data-ans="C"><div class="q">Siano \(a_n,b_n>0\) con \(a_n\sim b_n\) e \(\sum b_n\) divergente. Allora \(\sum a_n\)</div>
+<ol><li>converge, perché \(a_n\) può essere più piccola di \(b_n\)</li><li>ha somma uguale a quella di \(\sum b_n\)</li><li>diverge a \(+\infty\)</li><li>può avere un carattere qualsiasi</li></ol>
+<div class="spieg">(C) è il confronto asintotico. (A) e (D) ignorano che il rapporto tende a \(1\). (B) confonde carattere e somma (che qui è \(+\infty\) in entrambi i casi, ma il ragionamento è sbagliato per le serie convergenti).</div></div>
+<div class="mc" data-id="06.c.6" data-ans="D"><div class="q">Sia \(0\le a_n\le\dfrac1{\sqrt n}\) per ogni \(n\ge1\). Allora \(\sum a_n\)</div>
+<ol><li>converge, perché \(a_n\to0\)</li><li>diverge, perché \(\sum\tfrac1{\sqrt n}\) diverge</li><li>converge, perché \(a_n\le\tfrac1{\sqrt n}\)</li><li>non si può concludere in generale</li></ol>
+<div class="spieg">(D): \(a_n\) è minore di una serie divergente, e il confronto non dice nulla in questa direzione (per \(a_n=\tfrac1{n^2}\) converge, per \(a_n=\tfrac1{\sqrt n}\) diverge). (A) usa la condizione necessaria come sufficiente. (B) inverte la direzione del confronto. (C) è falsa per lo stesso motivo.</div></div>
+<div class="mc" data-id="06.c.7" data-ans="B"><div class="q">Quale serie converge?</div>
+<ol><li>\(\displaystyle\sum_{n=1}^{+\infty}\sin\frac1n\)</li><li>\(\displaystyle\sum_{n=1}^{+\infty}\sin\frac1{n^2}\)</li><li>\(\displaystyle\sum_{n=1}^{+\infty}\frac{n+1}{n^2+3}\)</li><li>\(\displaystyle\sum_{n=1}^{+\infty}\frac1{\sqrt{n+1}}\)</li></ol>
+<div class="spieg">(B): \(\sin\tfrac1{n^2}\sim\tfrac1{n^2}\), armonica con \(\alpha=2>1\). (A) \(\sim\tfrac1n\) diverge. (C) \(\sim\tfrac1n\) diverge. (D) \(\sim\tfrac1{\sqrt n}\) diverge.</div></div>
+
+<h2>Esempi (Parte C)</h2>
+<div class="esc" data-id="06.e.1"><div class="testo">Si dia un esempio di serie \(\sum a_n\) con \(a_n\to0\) che non converge. Si giustifichi.</div>
+<div class="hint">Cerca una serie telescopica oppure usa l'armonica.</div>
+<div class="sol">\(a_n=\tfrac1n\): la serie armonica ha \(a_n\to0\) ma diverge a \(+\infty\) (\(s_{2^k}\ge1+\tfrac k2\)). Un altro esempio è \(a_n=\log\bigl(1+\tfrac1n\bigr)\): telescopica, \(s_N=\log(N+1)\to+\infty\). Mostra che la condizione necessaria non è sufficiente.</div></div>
+<div class="esc" data-id="06.e.2"><div class="testo">Sia \(a_n\ge0\) con \(\sum a_n\) convergente. È vero che anche \(\sum a_n^2\) converge? Si giustifichi.</div>
+<div class="hint">Cosa succede a \(a_n\) per \(n\) grande? Confronta \(a_n^2\) con \(a_n\).</div>
+<div class="sol">Sì. La serie converge, quindi \(a_n\to0\), e in particolare \(a_n\le1\) definitivamente. Allora \(a_n^2=a_n\cdot a_n\le a_n\) definitivamente, e \(0\le a_n^2\le a_n\) con \(\sum a_n\) convergente: per il confronto converge \(\sum a_n^2\).</div></div>
+<div class="esc" data-id="06.e.3"><div class="testo">Siano \(a_n,b_n>0\) con \(\sum a_n\) divergente e \(\sum b_n\) convergente. Che cosa si può dire di \(\sum(a_n+b_n)\) e di \(\sum a_nb_n\)? Si diano esempi.</div>
+<div class="hint">La prima si riconduce alle somme parziali. Per la seconda prova \(a_n=1,\ b_n=\tfrac1{n^2}\) e \(a_n=n,\ b_n=\tfrac1{n^2}\).</div>
+<div class="sol">\(\sum(a_n+b_n)\) diverge a \(+\infty\): le somme parziali sono la somma di una successione che va a \(+\infty\) e di una convergente. Per \(\sum a_nb_n\) non si può dire nulla in generale: con \(a_n=1\), \(b_n=\tfrac1{n^2}\) il prodotto \(\tfrac1{n^2}\) converge; con \(a_n=n\) (serie divergente) e \(b_n=\tfrac1{n^2}\) il prodotto è \(\tfrac1n\) e diverge.</div></div>
+</section>

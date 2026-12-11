@@ -1,0 +1,398 @@
+<!--meta {"id": "limiti_funzioni", "n": 8, "t": "Limiti di funzioni", "fonte": "Lezioni (Sezione 4) · Esercitazione 7 · Biagi-Punzo, limiti di funzioni", "req": ["successioni", "asintotici"]}-->
+<section data-tappa="capire">
+<p class="apertura">Per le successioni il limite descrive la lista dei termini «alla fine». Per una funzione \(y=f(x)\) la domanda è un'altra: che cosa fa \(f(x)\) quando \(x\) si avvicina a un punto \(x_0\), oppure quando \(x\) diventa enorme? Un esempio: \(f(x)=\dfrac{\sin x}{x}\) non è definita in \(x=0\), ma per \(x=0{,}1;\ 0{,}01;\ 0{,}001\) i valori sono sempre più vicini a \(1\). Il limite dà un senso preciso a questa frase, anche quando \(f(x_0)\) non esiste. Questa tappa risponde a quattro domande:</p>
+<ul>
+<li>in quali punti ha senso chiedersi il limite, e che cosa vuol dire «\(x\) vicino a \(x_0\)» (punti di accumulazione e intorni)?</li>
+<li>come si scrive, in modo che si possa dimostrare, che \(f(x)\to\ell\), per tutte le combinazioni di \(x_0\) e \(\ell\) finiti o infiniti?</li>
+<li>quali teoremi permettono di non tornare ogni volta alla definizione (unicità, permanenza, confronto, ponte, limiti notevoli)?</li>
+<li>come si leggono i limiti sul grafico: asintoti verticali, orizzontali e obliqui?</li>
+</ul>
+
+<h2>Dove ha senso il limite: i punti di accumulazione</h2>
+<p>Per una successione \(n\) va sempre a \(+\infty\). Per una funzione \(x\) può avvicinarsi a molti punti, e non tutti sono ammessi. Prendiamo \(f\) definita solo su \(A=(0,1)\cup\{2\}\). Nel punto \(2\) la funzione esiste, ma non c'è nessun punto del dominio vicino a \(2\): non si può far avvicinare \(x\) a \(2\) restando nel dominio, quindi chiedere «che cosa fa \(f\) vicino a \(2\)» non ha senso. Per \(x_0=0\) invece sì: \(0\) non appartiene a \(A\), ma ci sono punti di \(A\) arbitrariamente vicini. Per questo servono due parole.</p>
+<p>Un <i>intorno circolare</i> di \(x_0\in\R\) di raggio \(\delta>0\) è l'intervallo \((x_0-\delta,x_0+\delta)\): i punti a distanza minore di \(\delta\) da \(x_0\). Un intorno di \(+\infty\) è una semiretta \((K,+\infty)\), uno di \(-\infty\) una semiretta \((-\infty,K)\). Un intorno è «piccolo» quando \(\delta\) è piccolo, o quando \(K\) è grande.</p>
+<div class="def" id="d-accumulazione" data-req="d-estremo-sup"><span class="nome">Punto di accumulazione</span>
+Sia \(A\subseteq\R\). Un punto \(x_0\in\R\) è di <i>accumulazione</i> per \(A\) se ogni intorno circolare di \(x_0\) contiene almeno un punto di \(A\) diverso da \(x_0\), cioè se \(\bigl((x_0-\delta,x_0+\delta)\setminus\{x_0\}\bigr)\cap A\neq\emptyset\) per ogni \(\delta>0\). \(+\infty\) è di accumulazione per \(A\) se \(A\) non è limitato superiormente; \(-\infty\), se non è limitato inferiormente. Un punto di \(A\) che non è di accumulazione si dice <i>isolato</i>.</div>
+<p>Il punto \(x_0\) può stare dentro o fuori da \(A\): conta solo che si possa arrivare vicino a lui con punti di \(A\) diversi da \(x_0\). Per \(A=(0,1)\cup\{2\}\), ogni punto di \([0,1]\) è di accumulazione, \(2\) è isolato. Per un intervallo, tutti i suoi punti e i suoi estremi sono di accumulazione. Per \(A=\N\), nessun numero reale è di accumulazione, ma lo è \(+\infty\): ecco perché per le successioni si parla solo di \(n\to+\infty\).</p>
+<div class="qq" data-id="q08-accumulazione"><div class="d">Perché nella definizione di punto di accumulazione si chiede un punto di \(A\) diverso da \(x_0\)?</div>
+<div class="r">Perché \(x_0\) stesso, se sta in \(A\), è sempre dentro ogni suo intorno: senza la condizione «diverso da \(x_0\)» ogni punto di \(A\) sarebbe di accumulazione, anche i punti isolati come \(2\) in \((0,1)\cup\{2\}\). Il limite guarda il comportamento vicino a \(x_0\), non in \(x_0\).</div></div>
+
+<h2>La definizione di limite: la tolleranza \(\eps\) e il raggio \(\delta\)</h2>
+<p>Prendiamo \(f(x)=3x-1\) e \(x_0=2\): \(f(2)=5\). Voglio che \(f(x)\) disti da \(5\) meno di \(\eps=\tfrac1{10}\). Poiché \(|f(x)-5|=|3x-6|=3|x-2|\), la condizione è \(|x-2|&lt;\tfrac1{30}\). Allora il raggio è \(\delta={{limiti_funzioni.d1_delta}}\): se \(x\) sta nell'intorno di raggio \(\delta\) attorno a \(2\), il valore \(f(x)\) sta nella fascia di tolleranza attorno a \(5\). Con \(\eps\) più piccolo serve un \(\delta\) più piccolo, ma per ogni \(\eps\) c'è. Questo è il limite. Con una differenza rispetto alle successioni: nella tolleranza sull'ingresso si esclude \(x=x_0\), perché il valore in \(x_0\) non deve influire (può non esistere).</p>
+<p>Nella figura, la striscia orizzontale è la tolleranza \(\eps\) attorno al candidato limite \(\ell\); la striscia verticale è il raggio \(\delta\) massimo tale che, per ogni \(x\) in essa (escluso \(x_0\)), il grafico stia dentro la striscia orizzontale. <b>Cosa osservare:</b> riduci \(\eps\) con il cursore: \(\delta\) si riduce, ma esiste. Il cerchio vuoto segna un punto escluso: la funzione può non essere definita in \(x_0\), ed è lo stesso. Poi scegli l'ultima funzione, che ha un salto: sotto una certa tolleranza nessun \(\delta\) funziona, e il candidato non è il limite.</p>
+<div class="viz" data-viz="epsdelta_08"><p class="cap">Fascia \(\eps\) attorno a \(\ell\) e raggio \(\delta\) attorno a \(x_0\).</p></div>
+<p>Ora la definizione in generale. La stessa frase vale per tutte le combinazioni (\(x_0\) finito o infinito, \(\ell\) finito o infinito) se si scrive con gli intorni.</p>
+<div class="def" id="d-limite-funzione" data-req="d-accumulazione d-funzione d-limite-finito d-limite-infinito"><span class="nome">Limite di una funzione</span>
+Sia \(f:A\to\R\), \(x_0\) (finito, o \(\pm\infty\)) di accumulazione per \(A\), e \(\ell\in\R\cup\{\pm\infty\}\). Si scrive \(\displaystyle\lim_{x\to x_0}f(x)=\ell\) se
+<br>\(\forall\,V\) intorno di \(\ell\)\ \ \(\exists\,U\) intorno di \(x_0\) tale che \(\forall x\in A\cap U\), \(x\neq x_0\): \(f(x)\in V\).
+<br>Scritto per esteso, nei casi che si incontrano:
+<br>(a) \(x_0,\ell\in\R\): \(\forall\eps>0\ \exists\delta>0\) tale che \(0&lt;|x-x_0|&lt;\delta\Rightarrow|f(x)-\ell|&lt;\eps\).
+<br>(b) \(x_0\in\R\), \(\ell=+\infty\): \(\forall M\ \exists\delta>0\) tale che \(0&lt;|x-x_0|&lt;\delta\Rightarrow f(x)>M\) (con \(\ell=-\infty\): \(f(x)&lt;M\)).
+<br>(c) \(x_0=+\infty\), \(\ell\in\R\): \(\forall\eps>0\ \exists K\) tale che \(x>K\Rightarrow|f(x)-\ell|&lt;\eps\) (con \(x_0=-\infty\): \(x&lt;K\)).
+<br>(d) \(x_0=+\infty\), \(\ell=+\infty\): \(\forall M\ \exists K\) tale che \(x>K\Rightarrow f(x)>M\) (e le altre tre combinazioni di segni).</div>
+<p>Come si legge: qualcuno sceglie un intorno \(V\) di \(\ell\) (la tolleranza: \(\eps\) o la soglia \(M\)), anche piccolissimo; noi rispondiamo con un intorno \(U\) di \(x_0\) (il raggio \(\delta\) o la soglia \(K\)) tale che i punti del dominio in \(U\), tranne \(x_0\), vengono mandati dentro \(V\). Il caso (a) è la definizione \(\eps\)-\(\delta\); (b), (c), (d) sono la stessa frase in cui un intorno è una semiretta. Tre verifiche, una per ogni ruolo dell'infinito.</p>
+<ul>
+<li><b>(a)</b> \(\displaystyle\lim_{x\to2}(3x-1)=5\): \(|f(x)-5|=3|x-2|&lt;\eps\iff|x-2|&lt;\tfrac\eps3\). Basta \(\delta=\tfrac\eps3\).</li>
+<li><b>(b)</b> \(\displaystyle\lim_{x\to0}\tfrac1{x^2}=+\infty\): \(\tfrac1{x^2}>M\iff x^2&lt;\tfrac1M\iff|x|&lt;\tfrac1{\sqrt M}\) (per \(M>0\)). Per \(M=10^4\) si ha \(\delta={{limiti_funzioni.d2_delta}}\).</li>
+<li><b>(c)</b> \(\displaystyle\lim_{x\to+\infty}\tfrac1x=0\): \(\tfrac1x&lt;\eps\iff x>\tfrac1\eps\) (con \(x>0\)). Per \(\eps=\tfrac1{100}\): \(K={{limiti_funzioni.d3_K}}\).</li>
+</ul>
+<p>Quando \(f(x)\) non è così semplice, si maggiora. Per \(x^2\to9\) in \(x_0=3\): \(|x^2-9|=|x-3|\,|x+3|\). Se si lavora in \(|x-3|&lt;1\), allora \(x\in(2,4)\) e \(|x+3|&lt;7\), quindi \(|x^2-9|&lt;7|x-3|\), che è minore di \(\eps\) se \(|x-3|&lt;\tfrac\eps7\). Basta \(\delta=\min\{1,\tfrac\eps7\}\); per \(\eps=\tfrac1{10}\) viene \(\delta={{limiti_funzioni.d4_delta}}\). Il \(\min\) serve perché i due requisiti (\(|x-3|&lt;1\) e \(|x-3|&lt;\tfrac\eps7\)) devono valere insieme.</p>
+<p class="sympy">Verificato con SymPy.</p>
+<div class="qq" data-id="q08-ordine-quantificatori"><div class="d">Nella definizione (a), perché \(\delta\) può dipendere da \(\eps\) ma non da \(x\)?</div>
+<div class="r">\(\delta\) viene scelto <i>dopo</i> \(\eps\) e <i>prima</i> di \(x\): è un raggio valido per tutti gli \(x\) dell'intorno. Se dipendesse da \(x\) la frase sarebbe vera per ogni funzione (basta prendere \(\delta\) minuscolo ogni volta). Per \(f(x)=3x-1\) il \(\delta=\tfrac\eps3\) funziona per ogni \(x\) vicino a \(2\) insieme.</div></div>
+
+<h2>Da destra e da sinistra: i limiti unilateri</h2>
+<p>Alcune funzioni si comportano diversamente se ci si avvicina a \(x_0\) da una parte o dall'altra. \(f(x)=\tfrac{|x|}{x}\) vale \(1\) per \(x>0\) e \(-1\) per \(x&lt;0\): avvicinandosi a \(0\) da destra i valori sono tutti \(1\), da sinistra tutti \(-1\). Nessun numero può essere «il» limite. Si guardano allora separatamente i due lati.</p>
+<div class="def" id="d-limite-unilatero" data-req="d-limite-funzione"><span class="nome">Limiti destro e sinistro</span>
+\(\displaystyle\lim_{x\to x_0^+}f(x)=\ell\) (limite <i>destro</i>) se vale la definizione di limite con gli intorni destri \((x_0,x_0+\delta)\), cioè \(\forall V\ \exists\delta>0\): \(x_0&lt;x&lt;x_0+\delta\Rightarrow f(x)\in V\). Analogamente il limite <i>sinistro</i> \(\displaystyle\lim_{x\to x_0^-}f(x)=\ell\) con gli intorni \((x_0-\delta,x_0)\). Si chiede che \(x_0\) sia di accumulazione per \(A\cap(x_0,+\infty)\), rispettivamente \(A\cap(-\infty,x_0)\).</div>
+<div class="thm" id="t-limite-unilateri" data-tipo="prop" data-req="d-limite-unilatero"><span class="nome">Limite e limiti unilateri</span>
+<div class="enunciato">Sia \(x_0\in\R\) di accumulazione per entrambi i lati del dominio. Allora \(\displaystyle\lim_{x\to x_0}f(x)=\ell\) se e solo se \(\displaystyle\lim_{x\to x_0^+}f(x)=\lim_{x\to x_0^-}f(x)=\ell\).</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>(\(\Rightarrow\)) Se \(f(x)\to\ell\) per \(x\to x_0\), dato \(V\) esiste \(\delta\) con \(f(x)\in V\) per \(0&lt;|x-x_0|&lt;\delta\). Questo vale in particolare per \(x_0&lt;x&lt;x_0+\delta\) e per \(x_0-\delta&lt;x&lt;x_0\).
+<span class="why">Gli intorni destro e sinistro sono parti dell'intorno circolare bucato.</span></li>
+<li>(\(\Leftarrow\)) Dato \(V\), esistono \(\delta_1\) per il limite destro e \(\delta_2\) per il sinistro. Poniamo \(\delta=\min\{\delta_1,\delta_2\}\).
+<span class="why">Con il minimo valgono entrambi i requisiti.</span></li>
+<li>Se \(0&lt;|x-x_0|&lt;\delta\), allora \(x>x_0\) (e vale il limite destro) oppure \(x&lt;x_0\) (e vale il sinistro): in ogni caso \(f(x)\in V\).
+<span class="why">Un punto diverso da \(x_0\) sta o a destra o a sinistra.</span></li>
+</ol></div>
+<p>Si usa soprattutto al contrario: se i due limiti unilateri esistono e sono <b>diversi</b> (o uno non esiste), il limite non esiste. Con \(\tfrac{|x|}{x}\) è \(1\) da destra e \(-1\) da sinistra. Si usa anche ogni volta che compare un valore assoluto, come \(|x^2-4|\) vicino a \(2\): il segno di \(x^2-4\) dipende dal lato. Nella figura sposta la maniglia gialla sull'asse \(x\): il punto sul grafico e il valore \(f(x)\) letto sull'asse \(y\) mostrano da che parte il grafico «va a finire».</p>
+<div class="viz" data-viz="unilateri_08"><p class="cap">Avvicinarsi a \(x_0\) da destra e da sinistra: il valore \(f(x)\) letto in verticale.</p></div>
+<p><b>Cosa osservare:</b> con \(\tfrac{\sin x}{x}\) i due lati portano allo stesso valore \(1\), anche se in \(0\) non c'è il punto. Con \(\tfrac{|x|}{x}\) i due lati portano a valori diversi. Con \(\tfrac1x\) da destra \(f\) cresce senza fermarsi, da sinistra decresce: \(+\infty\) e \(-\infty\). Con \(\tfrac1{x^2}\) i due lati portano entrambi a \(+\infty\), e il limite esiste e vale \(+\infty\). Con \(\sin\tfrac1x\) il grafico oscilla sempre più fitto: nessun limite, nemmeno unilatero.</p>
+
+<h2>Che cosa si può dire di un limite</h2>
+<p>I teoremi sono gli stessi delle successioni, ma ora la scelta degli intorni deve rispettare il punto di accumulazione: è lì che si usa l'ipotesi. Nelle dimostrazioni conta questo fatto: <i>l'intersezione di due intorni di \(x_0\) è ancora un intorno di \(x_0\)</i> (si prende il raggio minore o la soglia maggiore).</p>
+<div class="thm" id="t-unicita-funz" data-tipo="teo" data-req="d-limite-funzione d-estremo-sup"><span class="nome">Unicità del limite</span>
+<div class="enunciato">Se \(f(x)\to\ell_1\) e \(f(x)\to\ell_2\) per \(x\to x_0\), con \(\ell_1,\ell_2\in\R\cup\{\pm\infty\}\), allora \(\ell_1=\ell_2\).</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>Supponiamo per assurdo \(\ell_1\neq\ell_2\). Esistono due intorni disgiunti \(V_1\) di \(\ell_1\) e \(V_2\) di \(\ell_2\): se sono entrambi finiti, di raggio \(\tfrac{|\ell_1-\ell_2|}3\); se \(\ell_1\) è finito e \(\ell_2=+\infty\), \(V_1=(\ell_1-1,\ell_1+1)\) e \(V_2=(\ell_1+1,+\infty)\) (simmetrico per \(-\infty\)); se \(\ell_1=-\infty\) e \(\ell_2=+\infty\), \(V_1=(-\infty,0)\) e \(V_2=(0,+\infty)\).
+<span class="why">Con questi raggi i due intorni non hanno punti in comune: è il fatto che porta alla contraddizione.</span></li>
+<li>Per la definizione esistono \(U_1,U_2\) intorni di \(x_0\) con \(f(x)\in V_i\) per ogni \(x\in A\cap U_i\), \(x\neq x_0\).
+<span class="why">Definizione di limite, applicata una volta per \(\ell_1\) e una per \(\ell_2\).</span></li>
+<li>\(U=U_1\cap U_2\) è un intorno di \(x_0\). Poiché \(x_0\) è di accumulazione per \(A\), esiste \(x\in A\cap U\), \(x\neq x_0\).
+<span class="why">È qui che serve l'ipotesi di accumulazione: se \(x_0\) fosse isolato potrebbe non esistere nessun \(x\), e ogni \(\ell\) sarebbe «limite».</span></li>
+<li>Per quel \(x\) si ha \(f(x)\in V_1\cap V_2=\emptyset\): assurdo.
+<span class="why">\(x\) sta in \(U_1\) e in \(U_2\), quindi \(f(x)\) sta in entrambi gli intorni, che sono disgiunti.</span></li>
+</ol>
+<ul class="falsi"><li data-perche="Il punto isolato non è di accumulazione: nessun x diverso da x0 sta vicino a x0, la condizione della definizione è vuota e ogni numero la soddisfa. Per questo il limite si definisce solo nei punti di accumulazione.">Il limite è unico anche in un punto isolato del dominio.</li></ul></div>
+<div class="thm" id="t-permanenza-funz" data-tipo="teo" data-req="d-limite-funzione"><span class="nome">Permanenza del segno</span>
+<div class="enunciato">Se \(f(x)\to\ell\) per \(x\to x_0\) con \(\ell>0\) (anche \(\ell=+\infty\)), allora esiste un intorno \(U\) di \(x_0\) tale che \(f(x)>0\) per ogni \(x\in A\cap U\), \(x\neq x_0\).</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>Se \(\ell\in\R\), \(\ell>0\), si sceglie \(V=\bigl(\tfrac\ell2,\tfrac{3\ell}2\bigr)\), intorno di \(\ell\) che contiene solo numeri positivi.
+<span class="why">\(\tfrac\ell2\) è la metà della distanza di \(\ell\) da \(0\): la fascia non arriva a toccare lo zero.</span></li>
+<li>Se \(\ell=+\infty\), si sceglie \(V=(0,+\infty)\).
+<span class="why">È un intorno di \(+\infty\) e contiene solo numeri positivi.</span></li>
+<li>Per la definizione esiste un intorno \(U\) di \(x_0\) con \(f(x)\in V\) per \(x\in A\cap U\), \(x\neq x_0\): quindi \(f(x)>0\).
+<span class="why">Tutti i valori di \(V\) sono positivi.</span></li>
+</ol>
+<ul class="falsi"><li data-perche="Da f(x) > 0 si ricava solo ℓ ≥ 0: f(x) = x^2 è positiva per x diverso da 0 e tende a 0.">Se \(f(x)>0\) vicino a \(x_0\) e \(f(x)\to\ell\), allora \(\ell>0\).</li></ul></div>
+<div class="thm" id="t-confronto-funz" data-tipo="teo" data-req="d-limite-funzione t-permanenza-funz"><span class="nome">Confronto e teorema dei due carabinieri</span>
+<div class="enunciato">Siano \(g(x)\le f(x)\le h(x)\) per ogni \(x\in A\cap U\), \(x\neq x_0\) (\(U\) intorno di \(x_0\)). (a) Se \(g(x)\to\ell\) e \(h(x)\to\ell\) con \(\ell\in\R\), allora \(f(x)\to\ell\). (b) Se \(g(x)\to+\infty\), allora \(f(x)\to+\infty\); se \(h(x)\to-\infty\), allora \(f(x)\to-\infty\).</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>(a) Fissato \(\eps>0\), esistono intorni \(U_1,U_2\) di \(x_0\) con \(g(x)>\ell-\eps\) in \(U_1\) e \(h(x)&lt;\ell+\eps\) in \(U_2\) (\(x\neq x_0\)).
+<span class="why">Definizione di limite per \(g\) e per \(h\); si usa una sola metà di ciascuna disuguaglianza.</span></li>
+<li>In \(A\cap U\cap U_1\cap U_2\), \(x\neq x_0\): \(\ell-\eps&lt;g(x)\le f(x)\le h(x)&lt;\ell+\eps\).
+<span class="why">L'intersezione di tre intorni è un intorno, e vi valgono insieme le tre condizioni.</span></li>
+<li>Quindi \(|f(x)-\ell|&lt;\eps\) in quell'intorno: \(f(x)\to\ell\).
+<span class="why">È la definizione (a) del limite.</span></li>
+<li>(b) Fissato \(M\), esiste un intorno con \(g(x)>M\); da \(f\ge g\) segue \(f(x)>M\). Il caso \(-\infty\) è simmetrico, con \(f\le h\).
+<span class="why">Basta una delle due funzioni: nel caso \(+\infty\) non serve \(h\).</span></li>
+</ol>
+<ul class="falsi"><li data-perche="Con limiti diversi la funzione in mezzo non ha limite: sin(1/x) sta tra -1 e 1 e non ha limite in 0.">Basta che \(g\) e \(h\) abbiano limite, anche diverso, perché \(f\) ne abbia uno.</li></ul></div>
+<p>Una conseguenza che si usa continuamente: se \(f(x)\to0\) e \(g\) è <i>limitata</i> vicino a \(x_0\) (\(|g|\le K\)), allora \(f(x)g(x)\to0\): \(-K|f|\le fg\le K|f|\), e si applicano i due carabinieri. Così \(x\sin\tfrac1x\to0\) per \(x\to0\), anche se \(\sin\tfrac1x\) non ha limite. Valgono anche l'algebra dei limiti (somma, prodotto, quoziente, con le stesse sette forme indeterminate delle successioni: \(\infty-\infty\), \(0\cdot\infty\), \(\tfrac00\), \(\tfrac\infty\infty\), \(1^\infty\), \(0^0\), \(\infty^0\)) e i teoremi di confronto: lo vediamo tra poco con il teorema ponte.</p>
+
+<h2>Il teorema ponte: dalle funzioni alle successioni</h2>
+<p>Un limite di funzione si può ridurre a limiti di successioni. Se \(f(x)\to\ell\) per \(x\to x_0\) e prendo una qualsiasi successione di punti \(x_n\) che tende a \(x_0\), allora i valori \(f(x_n)\) tendono a \(\ell\). Il viceversa è il punto utile: se per <i>ogni</i> successione \(x_n\to x_0\) i valori \(f(x_n)\) tendono a \(\ell\), allora vale il limite. Vale in tutti i casi finiti e infiniti.</p>
+<div class="thm" id="t-ponte" data-tipo="teo" data-req="d-limite-funzione d-limite-finito d-limite-infinito d-definitivamente"><span class="nome">Teorema ponte</span>
+<div class="enunciato">Sia \(x_0\) di accumulazione per \(A\) e \(\ell\in\R\cup\{\pm\infty\}\). Allora \(\displaystyle\lim_{x\to x_0}f(x)=\ell\) se e solo se per ogni successione \(\{x_n\}\subseteq A\setminus\{x_0\}\) con \(x_n\to x_0\) si ha \(f(x_n)\to\ell\).</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>(\(\Rightarrow\)) Sia \(x_n\to x_0\), \(x_n\in A\), \(x_n\neq x_0\). Dato un intorno \(V\) di \(\ell\), esiste un intorno \(U\) di \(x_0\) con \(f(x)\in V\) per \(x\in A\cap U\), \(x\neq x_0\).
+<span class="why">Definizione di limite di funzione.</span></li>
+<li>Poiché \(x_n\to x_0\), definitivamente \(x_n\in U\); essendo \(x_n\in A\) e \(x_n\neq x_0\), definitivamente \(f(x_n)\in V\). Quindi \(f(x_n)\to\ell\).
+<span class="why">La definizione di limite di successione (finito o infinito) dice proprio: ogni intorno contiene definitivamente i termini.</span></li>
+<li>(\(\Leftarrow\)) Per contrapposizione: supponiamo che \(f(x)\to\ell\) sia falso. Esiste allora un intorno \(V_0\) di \(\ell\) tale che per ogni intorno \(U\) di \(x_0\) esiste \(x\in A\cap U\), \(x\neq x_0\), con \(f(x)\notin V_0\).
+<span class="why">È la negazione della definizione: \(\exists V\ \forall U\ \exists x\) con \(f(x)\notin V\).</span></li>
+<li>Per ogni \(n\) applichiamo questo fatto all'intorno \(U_n\) di \(x_0\) «di dimensione \(n\)» (\(U_n=(x_0-\tfrac1n,x_0+\tfrac1n)\) se \(x_0\in\R\); \((n,+\infty)\) se \(x_0=+\infty\); \((-\infty,-n)\) se \(x_0=-\infty\)) e scegliamo \(x_n\in A\cap U_n\), \(x_n\neq x_0\), con \(f(x_n)\notin V_0\).
+<span class="why">Si ottiene una successione, un termine per ogni \(n\); la scelta è possibile perché \(x_0\) è di accumulazione e vale il passo precedente.</span></li>
+<li>Allora \(x_n\to x_0\), perché ogni intorno di \(x_0\) contiene \(U_n\) per \(n\) grande, e quindi contiene \(x_n\). Ma \(f(x_n)\notin V_0\) per ogni \(n\): \(f(x_n)\) non tende a \(\ell\). Questo contraddice l'ipotesi.
+<span class="why">L'ipotesi dice che per <i>ogni</i> successione \(x_n\to x_0\) i valori tendono a \(\ell\): la successione costruita è un controesempio.</span></li>
+</ol>
+<ul class="falsi"><li data-perche="Una sola successione non basta: per f(x) = sin(1/x) e x_n = 1/(n π) si ha f(x_n) = 0 per ogni n, ma il limite per x che tende a 0 non esiste. Bisogna controllare tutte le successioni.">Se esiste una successione \(x_n\to x_0\) con \(f(x_n)\to\ell\), allora \(f(x)\to\ell\).</li></ul></div>
+<p>Due usi, entrambi d'esame. <b>Primo uso: non esistenza.</b> Per mostrare che \(\lim_{x\to x_0}f(x)\) non esiste, basta trovare <i>due</i> successioni \(x_n,y_n\to x_0\) con \(f(x_n)\) e \(f(y_n)\) che hanno limiti diversi (o una con \(f(x_n)\) senza limite). Esempio: \(f(x)=\sin\tfrac1x\) in \(0\). Per \(x_n=\tfrac1{n\pi}\) si ha \(f(x_n)=\sin(n\pi)=0\); per \(y_n=\tfrac1{\pi/2+2n\pi}\) si ha \(f(y_n)=\sin\bigl(\tfrac\pi2+2n\pi\bigr)=1\). Entrambe le successioni tendono a \(0\) con termini diversi da \(0\), ma i valori tendono a \(0\) e a \(1\): il limite non esiste. Lo stesso per \(\cos x\) per \(x\to+\infty\), con \(x_n=2n\pi\) (valori \(1\)) e \(y_n=2n\pi+\pi\) (valori \(-1\)). La figura seguente mostra le due successioni sul grafico.</p>
+<div class="viz" data-viz="ponte_08"><p class="cap">Due successioni \(x_n\to0\) con \(f(x_n)\) che tendono a valori diversi.</p></div>
+<p><b>Cosa osservare:</b> con \(\sin\tfrac1x\) i punti blu (ascisse \(\tfrac1{n\pi}\)) stanno tutti a quota \(0\), i punti rossi (ascisse \(\tfrac1{\pi/2+2n\pi}\)) a quota \(1\): due «ponti» che portano a valori diversi, quindi nessun limite. Con \(x\sin\tfrac1x\) tutti i punti sono schiacciati verso \(0\): qualunque successione dà \(0\), ed è il limite. Controlla che non basti una successione sola.</p>
+<p><b>Secondo uso: trasportare i teoremi.</b> Tutto ciò che sai sulle successioni (algebra dei limiti, forme indeterminate, carabinieri, permanenza) si applica ai limiti di funzione: un limite di funzione è un limite di successioni, per ogni successione che si avvicina a \(x_0\). È così che l'algebra dei limiti passa dalle successioni alle funzioni.</p>
+<div class="qq" data-id="q08-ponte"><div class="d">Perché per la non esistenza servono due successioni con limiti diversi, e perché non basta dire «\(f(x_n)\) oscilla»?</div>
+<div class="r">Per il teorema ponte, se il limite esistesse e valesse \(\ell\), tutte le successioni \(x_n\to x_0\) darebbero \(f(x_n)\to\ell\), con lo stesso \(\ell\). Due successioni con limiti diversi (o una senza limite) smentiscono questo, e quindi il limite non esiste. Va bene anche una sola successione \(x_n\) tale che \(f(x_n)\) non ha limite.</div></div>
+
+<h2>Funzioni monotone</h2>
+<p>Una funzione monotona su un intervallo non può oscillare: se cresce, deve avvicinarsi a qualcosa, il suo estremo superiore. Il caso tipico: \(\arctan x\) cresce e non supera \(\tfrac\pi2\), e infatti \(\arctan x\to\tfrac\pi2\) per \(x\to+\infty\).</p>
+<div class="thm" id="t-limiti-monotone" data-tipo="teo" data-req="d-limite-funzione d-monotona-funzione t-completezza d-estremo-sup"><span class="nome">Limiti di funzioni monotone</span>
+<div class="enunciato">Sia \(f\) crescente (cioè \(x_1&lt;x_2\Rightarrow f(x_1)\le f(x_2)\)) in \((a,b)\), con \(a&lt;b\) e \(b\in\R\cup\{+\infty\}\). Allora \(\displaystyle\lim_{x\to b^-}f(x)=\sup_{(a,b)}f\) (che può essere \(+\infty\)). Analogamente \(\displaystyle\lim_{x\to a^+}f(x)=\inf_{(a,b)}f\). Per una funzione decrescente i ruoli di \(\sup\) e \(\inf\) si scambiano.</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>Sia \(S=\sup_{(a,b)}f\). Se \(S\in\R\): fissato \(\eps>0\) esiste \(x_1\in(a,b)\) con \(f(x_1)>S-\eps\).
+<span class="why">Caratterizzazione dell'estremo superiore con \(\eps\).</span></li>
+<li>Per \(x_1&lt;x&lt;b\): \(S-\eps&lt;f(x_1)\le f(x)\le S\).
+<span class="why">\(f\) è crescente e \(S\) maggiora tutti i valori.</span></li>
+<li>Quindi \(|f(x)-S|&lt;\eps\) per ogni \(x\) nell'intorno sinistro \((x_1,b)\) di \(b\): il limite è \(S\).
+<span class="why">Definizione di limite sinistro (o in \(+\infty\) se \(b=+\infty\)): l'intorno cercato è \((x_1,b)\).</span></li>
+<li>Se \(S=+\infty\): fissato \(M\), esiste \(x_1\) con \(f(x_1)>M\), e per \(x>x_1\) si ha \(f(x)\ge f(x_1)>M\): il limite è \(+\infty\).
+<span class="why">Un insieme illimitato superiormente supera ogni \(M\); la monotonia mantiene il valore sopra \(M\).</span></li>
+<li>Il caso di \(\inf\) in \(a^+\) e il caso decrescente si ottengono allo stesso modo (o applicando il risultato a \(-f\)).
+<span class="why">Cambiare segno scambia crescente con decrescente e \(\sup\) con \(\inf\).</span></li>
+</ol></div>
+<p>Serve per dire che un limite esiste senza calcolarlo: \(f(x)=\tfrac x{1+x}\) è crescente su \((0,+\infty)\) e \(f(x)&lt;1\), quindi ha limite per \(x\to+\infty\), e il limite è l'estremo superiore: vale \(1\).</p>
+
+<h2>Limiti notevoli di funzioni</h2>
+<p>Sono gli stessi dei formulari degli asintotici, con una variabile continua \(x\) al posto di \(n\) e con \(x\to x_0\) al posto di \(n\to+\infty\). La regola generale: se \(\eps(x)\to0\) per \(x\to x_0\), si può mettere \(\eps(x)\) al posto di \(x\).</p>
+<div class="thm" id="t-seno-su-x" data-tipo="prop" data-req="t-confronto-funz t-ponte"><span class="nome">Il limite di \(\tfrac{\sin x}{x}\)</span>
+<div class="enunciato">\(\displaystyle\lim_{x\to0}\frac{\sin x}x=1\).</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>Per \(0&lt;x&lt;\tfrac\pi2\), nella circonferenza di raggio \(1\) l'area del triangolo \(OAP\) (\(\tfrac12\sin x\)) è minore di quella del settore (\(\tfrac12x\)), che è minore di quella del triangolo \(OAT\) (\(\tfrac12\tan x\)). Quindi \(\sin x&lt;x&lt;\tan x\).
+<span class="why">Il settore sta tra i due triangoli, uno contenuto in esso e l'altro che lo contiene.</span></li>
+<li>Dividendo per \(\sin x>0\): \(1&lt;\dfrac x{\sin x}&lt;\dfrac1{\cos x}\), cioè \(\cos x&lt;\dfrac{\sin x}x&lt;1\).
+<span class="why">Si passa ai reciproci, che invertono le disuguaglianze tra numeri positivi.</span></li>
+<li>Da \(\sin x&lt;x\) segue \(1-\cos x=2\sin^2\tfrac x2&lt;\tfrac{x^2}2\), quindi \(1-\tfrac{x^2}2&lt;\cos x\) e \(\cos x\to1\) per \(x\to0^+\) per i due carabinieri.
+<span class="why">Si usa la disuguaglianza del passo 1 con \(\tfrac x2\) al posto di \(x\).</span></li>
+<li>Per i due carabinieri, \(\tfrac{\sin x}x\to1\) per \(x\to0^+\). La funzione \(\tfrac{\sin x}x\) è pari, quindi lo stesso limite vale per \(x\to0^-\), e per il teorema sui limiti unilateri \(\tfrac{\sin x}x\to1\).
+<span class="why">\(\tfrac{\sin(-x)}{-x}=\tfrac{\sin x}x\): i valori a sinistra sono uguali a quelli a destra.</span></li>
+</ol></div>
+<div class="thm" id="t-notevoli-funz" data-tipo="teo" data-req="t-seno-su-x t-nepero t-ponte d-asintotico"><span class="nome">Limiti notevoli di funzioni</span>
+<div class="enunciato">Per \(x\to0\): \(\dfrac{\sin x}x\to1\), \(\dfrac{\tan x}x\to1\), \(\dfrac{\arcsin x}x\to1\), \(\dfrac{\arctan x}x\to1\), \(\dfrac{1-\cos x}{x^2}\to\dfrac12\), \(\dfrac{e^x-1}x\to1\), \(\dfrac{\log(1+x)}x\to1\), \(\dfrac{(1+x)^\alpha-1}x\to\alpha\) (\(\alpha\in\R\)), \((1+x)^{1/x}\to e\). Per \(x\to\pm\infty\): \(\bigl(1+\tfrac1x\bigr)^x\to e\). In forma di equivalenze asintotiche, se \(\eps(x)\to0\) per \(x\to x_0\): \(\sin\eps(x)\sim\eps(x)\), \(1-\cos\eps(x)\sim\tfrac{\eps(x)^2}2\), \(e^{\eps(x)}-1\sim\eps(x)\), \(\log(1+\eps(x))\sim\eps(x)\), \((1+\eps(x))^\alpha-1\sim\alpha\,\eps(x)\), e così per le righe 1-12 del formulario.</div>
+<p class="senza">Senza dimostrazione qui. Si ottengono dal teorema ponte e dai limiti analoghi per successioni (tappa precedente): per ogni successione \(x_n\to0\) con \(x_n\neq0\) il limite del quoziente è lo stesso della tabella dei successioni, quindi il limite di funzione esiste ed è lo stesso. Per \(x\to\pm\infty\) si passa da \(\bigl(1+\tfrac1n\bigr)^n\to e\), anche per \(x\to-\infty\) con il cambio \(x=-y\).</p></div>
+<p>Una raccomandazione sulle equivalenze, ripetuta dal formulario: le equivalenze asintotiche si usano nei <b>prodotti, quozienti e potenze</b>, non nelle somme. Se due termini della somma si elidono (come in \(e^x-\cos x-x\)), sostituire ciascuno con la sua equivalenza dà un risultato sbagliato. Quando c'è una somma, si scrivono i termini con l'\(o\)-piccolo: \(e^x=1+x+o(x)\), \(\cos x=1+o(x)\), e si osserva quali termini restano.</p>
+<p>Il cambio di variabile \(t=g(x)\) è lecito se \(g(x)\to t_0\) e \(g(x)\neq t_0\) vicino a \(x_0\): allora \(\lim_{x\to x_0}F(g(x))=\lim_{t\to t_0}F(t)\). Per esempio, per \(x\to1\) il cambio \(t=x-1\) trasforma \(\log x\) in \(\log(1+t)\) con \(t\to0\), da cui \(\log x\sim x-1\). Così si riconducono i limiti in \(x_0\neq0\) ai limiti notevoli in \(0\).</p>
+
+<h2>Infiniti e infinitesimi</h2>
+<div class="def" id="d-infinitesimi-infiniti" data-req="d-limite-funzione d-asintotico d-o-piccolo"><span class="nome">Infinitesimo e infinito</span>
+Per \(x\to x_0\), \(f\) è un <i>infinitesimo</i> se \(f(x)\to0\); è un <i>infinito</i> se \(|f(x)|\to+\infty\). Se \(f,g\) sono infinitesimi (o infiniti) e \(g(x)\neq0\) vicino a \(x_0\): \(f=o(g)\) se \(\tfrac{f(x)}{g(x)}\to0\) (\(f\) è di ordine <i>superiore</i> a \(g\) se infinitesimi, <i>inferiore</i> se infiniti); \(f\sim g\) se \(\tfrac fg\to1\); \(f\) e \(g\) hanno <i>lo stesso ordine</i> se \(\tfrac fg\to c\neq0\), \(c\in\R\).</div>
+<p>Il confronto serve a decidere chi comanda in un rapporto. Per \(x\to0\): \(x^2\) è un infinitesimo di ordine superiore a \(x\) (\(\tfrac{x^2}x=x\to0\)): \(x^2=o(x)\), vicino a \(0\) \(x^2\) è molto più piccolo di \(x\). Per \(x\to+\infty\) il verso si inverte: \(x\) è \(o(x^2)\), cioè \(x^2\) è un infinito di ordine superiore. Usa la figura: la maniglia gialla muove \(x\) verso il punto in cui si fa il confronto, e il rapporto \(\tfrac fg\) è mostrato.</p>
+<div class="viz" data-viz="ordini_08"><p class="cap">Confronto di due funzioni vicino a \(0\): grafici e rapporto \(\tfrac fg\).</p></div>
+<p><b>Cosa osservare:</b> con \(x^2\) e \(x\) il grafico di \(x^2\) è molto più basso di quello di \(x\) vicino a \(0\) e il rapporto va a \(0\). Con \(1-\cos x\) e \(\tfrac{x^2}2\) le due curve sono quasi sovrapposte vicino a \(0\) e il rapporto va a \(1\): sono asintotiche. Con \(\sin x\) e \(x\) idem, ma \(\sin x\) e \(2x\) hanno rapporto \(\tfrac12\): stesso ordine, non asintotiche.</p>
+<p>Le gerarchie di sempre valgono anche per funzioni. Per \(x\to+\infty\): \(\log^\beta x=o(x^\alpha)\) e \(x^\alpha=o(e^{\gamma x})\), per ogni \(\alpha,\beta,\gamma>0\) (esempio: \(\tfrac{\log x}{\sqrt x}\to0\), \(\tfrac{x^3}{e^x}\to0\)). Per \(x\to0^+\): \(x^\alpha|\log x|^\beta\to0\) per ogni \(\alpha>0\) (esempio: \(x\log x\to0\), e di conseguenza \(x^x=e^{x\log x}\to e^0={{limiti_funzioni.h_xx}}\)). Sono gli stessi enunciati della tappa degli asintotici (il caso \(x\to0^+\) segue dal cambio \(t=\tfrac1x\)).</p>
+<p class="sympy">Verificato con SymPy.</p>
+
+<h2>Asintoti</h2>
+<p>Un asintoto è una retta alla quale il grafico si avvicina quando ci si allontana (verso l'infinito, o verso un punto in cui la funzione esplode). Ce ne sono tre tipi.</p>
+<div class="def" id="d-asintoti" data-req="d-limite-funzione d-limite-unilatero"><span class="nome">Asintoti</span>
+<i>Verticale</i>: la retta \(x=x_0\) è un asintoto verticale per \(f\) se almeno uno tra \(\lim_{x\to x_0^+}f(x)\) e \(\lim_{x\to x_0^-}f(x)\) vale \(+\infty\) o \(-\infty\).
+<i>Orizzontale</i>: \(y=\ell\) è un asintoto orizzontale per \(x\to+\infty\) (o \(-\infty\)) se \(\lim_{x\to+\infty}f(x)=\ell\in\R\).
+<i>Obliquo</i>: \(y=mx+q\), con \(m\neq0\), è un asintoto obliquo per \(x\to+\infty\) (o \(-\infty\)) se \(\lim_{x\to+\infty}\bigl(f(x)-mx-q\bigr)=0\), cioè se \(f(x)=mx+q+o(1)\).</div>
+<p>Per cercare un asintoto obliquo non si può «indovinare» \(m\) e \(q\): si ricavano. Se \(f(x)=mx+q+o(1)\), dividendo per \(x\): \(\tfrac{f(x)}x=m+\tfrac qx+o\bigl(\tfrac1x\bigr)\to m\); e poi \(f(x)-mx\to q\). Quindi: \(m=\displaystyle\lim_{x\to\pm\infty}\frac{f(x)}x\in\R\setminus\{0\}\), e solo dopo \(q=\displaystyle\lim_{x\to\pm\infty}\bigl(f(x)-mx\bigr)\in\R\). Se uno dei due limiti non è finito (o \(m=0\), caso già orizzontale), l'asintoto obliquo non c'è. Gli asintoti si studiano separatamente a \(+\infty\) e a \(-\infty\): possono essere diversi, o esserci da una parte sola. Se c'è un asintoto orizzontale da una parte, da quella parte non c'è l'obliquo.</p>
+<p>Nella figura sono disegnati il grafico, in blu, e gli asintoti, in verde tratteggiati. <b>Cosa osservare:</b> muovi la maniglia gialla verso destra: la distanza tra la curva e la retta tratteggiata si riduce. Cambia funzione: \(\tfrac{x^2+1}{x-1}\) ha un asintoto verticale e uno obliquo; \(e^{1/(9-x^2)}\) ha due verticali (ma solo da un lato ciascuno) e uno orizzontale; \(2x+3\arctan x\) ha due asintoti obliqui diversi (uno per \(+\infty\), uno per \(-\infty\)).</p>
+<div class="viz" data-viz="asintoti_08"><p class="cap">Grafico e asintoti; la maniglia misura la distanza dall'asintoto.</p></div>
+<div class="qq" data-id="q08-asintoto-oriz-obliquo"><div class="d">Una funzione può avere un asintoto orizzontale a \(+\infty\) e uno obliquo a \(+\infty\)?</div>
+<div class="r">No: se \(f(x)\to\ell\in\R\), allora \(\tfrac{f(x)}x\to0\), cioè \(m=0\), e l'obliquo richiede \(m\neq0\). Per \(x\to+\infty\) e \(x\to-\infty\) si possono invece avere tipi diversi (per esempio orizzontale da una parte e obliquo dall'altra).</div></div>
+<div class="qq" data-id="q08-asintoto-vert"><div class="d">Se \(f\) è definita in \(x_0\), può avere un asintoto verticale \(x=x_0\)?</div>
+<div class="r">Sì, se uno dei limiti unilateri in \(x_0\) è infinito: il valore \(f(x_0)\) non interviene. Per esempio \(f(x)=\tfrac1x\) per \(x\neq0\) e \(f(0)=0\) ha l'asintoto \(x=0\). Se \(x_0\) è un estremo del dominio, si guarda il limite dal lato in cui \(f\) è definita.</div></div>
+
+<h2>Il procedimento d'esame, in ordine</h2>
+<p>Per <b>calcolare un limite</b> di funzione:</p>
+<ol>
+<li>Sostituisci il valore di \(x_0\) (o l'infinito): se non è una forma indeterminata, hai finito.</li>
+<li>Se \(x_0\neq0\) e non è \(\pm\infty\), cambia variabile \(t=x-x_0\) per portarti in \(t\to0\).</li>
+<li>Riconosci la forma: \(\tfrac00\) con funzioni trigonometriche, esponenziali e logaritmi: usa le equivalenze asintotiche nei prodotti e quozienti; per le somme, scrivi gli sviluppi con l'\(o\)-piccolo e guarda i termini che sopravvivono.</li>
+<li>Forme \(1^\infty\), \(0^0\), \(\infty^0\): scrivi \(f^g=e^{g\log f}\), calcola il limite di \(g\log f\) (con \(\log(1+\eps)\sim\eps\)) e poi esponenzia.</li>
+<li>Se compare un valore assoluto, o la funzione cambia espressione, calcola separatamente il limite destro e il sinistro.</li>
+<li>Se c'è un fattore limitato che oscilla (\(\sin\tfrac1x\)), usa i due carabinieri; per dimostrare che il limite non esiste, usa due successioni (teorema ponte) o due limiti unilateri diversi.</li>
+</ol>
+<p>Per <b>trovare gli asintoti</b> di \(f\): (1) dominio; (2) limiti agli estremi del dominio, e ai punti in cui \(f\) non è definita: se infinito, asintoto verticale; (3) limite per \(x\to\pm\infty\): se finito, orizzontale; (4) se infinito, \(m=\lim\tfrac fx\) e poi \(q=\lim(f-mx)\) (separatamente per \(+\infty\) e \(-\infty\)).</p>
+
+<h2>In sintesi</h2>
+<ul class="sintesi">
+<li>Il limite si definisce in un <b>punto di accumulazione</b> del dominio e ignora il valore in \(x_0\): \(\forall V\ \exists U\) tale che \(f(A\cap U\setminus\{x_0\})\subseteq V\). Con \(\eps\)-\(\delta\): \(0&lt;|x-x_0|&lt;\delta\Rightarrow|f(x)-\ell|&lt;\eps\).</li>
+<li>Il limite esiste se e solo se destro e sinistro esistono e coincidono. È <b>unico</b> (si usa l'accumulazione); vale la <b>permanenza del segno</b> e il confronto con i <b>due carabinieri</b>; infinitesima per limitata è infinitesima.</li>
+<li>Il <b>teorema ponte</b> riduce il limite di funzione ai limiti di successioni: due successioni con valori che vanno in posti diversi provano che il limite non esiste.</li>
+<li>Una funzione <b>monotona</b> ha limiti agli estremi: \(\sup\) o \(\inf\).</li>
+<li>Limiti notevoli e equivalenze asintotiche: nei prodotti e quozienti sì, nelle somme no. \(1^\infty\): \(e^{g\log f}\).</li>
+<li>Asintoti: verticale (limite infinito in un punto), orizzontale (limite finito a \(\pm\infty\)), obliquo (\(m=\lim\tfrac fx\), \(q=\lim(f-mx)\), da \(+\infty\) e da \(-\infty\) separatamente).</li>
+</ul>
+</section>
+
+<section data-tappa="vedere">
+<h2>Calcolare un limite con le equivalenze</h2>
+<p>Calcoliamo \(\displaystyle\lim_{x\to0}\frac{\log(\cos2x)}{\sin(x-\pi)\,(e^x-1)}\), forma \(\tfrac00\).</p>
+<p><b>Passo 1: il numeratore.</b> \(\log(\cos2x)=\log\bigl(1+(\cos2x-1)\bigr)\) con \(\cos2x-1\to0\), quindi \(\sim\cos2x-1=-(1-\cos2x)\sim-\tfrac12(2x)^2=-2x^2\).</p>
+<p><b>Passo 2: il denominatore.</b> \(\sin(x-\pi)=-\sin x\sim-x\) (formula di sottrazione: \(\sin(x-\pi)=\sin x\cos\pi-\cos x\sin\pi=-\sin x\)); \(e^x-1\sim x\). Il prodotto è \(\sim-x^2\).</p>
+<p><b>Passo 3: il rapporto.</b> Si possono sostituire le equivalenze perché si tratta di un quoziente: \(\dfrac{-2x^2}{-x^2}=2\). Il limite vale \({{limiti_funzioni.v1}}\).</p>
+<p class="sympy">Verificato con SymPy.</p>
+<div class="qq tuo"><div class="d">Calcola \(\displaystyle\lim_{x\to0}\frac{\sin(3x)}{\tan(2x)}\) usando le equivalenze.</div>
+<div class="r">\(\sin3x\sim3x\) e \(\tan2x\sim2x\) (\(3x\to0\), \(2x\to0\)), quindi il rapporto è \(\sim\tfrac{3x}{2x}=\tfrac32\). Il limite vale \(\tfrac32\).</div></div>
+
+<h2>Una forma \(1^\infty\)</h2>
+<p>Calcoliamo \(\displaystyle\lim_{x\to+\infty}\Bigl(\frac{x-1}{x+1}\Bigr)^x\). La base tende a \(1\) e l'esponente a \(+\infty\): forma \(1^\infty\).</p>
+<p><b>Passo 1.</b> Si scrive la base come \(1+\eps(x)\): \(\dfrac{x-1}{x+1}=1-\dfrac2{x+1}\), con \(\eps(x)=-\dfrac2{x+1}\to0\).</p>
+<p><b>Passo 2.</b> \(\Bigl(1-\tfrac2{x+1}\Bigr)^x=\exp\bigl(x\log(1+\eps(x))\bigr)\) e \(\log(1+\eps)\sim\eps\). Quindi \(x\log(1+\eps(x))\sim-\dfrac{2x}{x+1}\to-2\).</p>
+<p><b>Passo 3.</b> Per il cambio di variabile nell'esponenziale, il limite è \(e^{-2}\), cioè \({{limiti_funzioni.v2}}\).</p>
+<p class="sympy">Verificato con SymPy.</p>
+<div class="qq tuo"><div class="d">Calcola \(\displaystyle\lim_{x\to+\infty}\Bigl(1+\frac2x\Bigr)^{3x}\).</div>
+<div class="r">Qui \(\eps(x)=\tfrac2x\) e \(3x\log\bigl(1+\tfrac2x\bigr)\sim3x\cdot\tfrac2x=6\): il limite è \(e^6\).</div></div>
+
+<h2>Valore assoluto: limiti unilateri</h2>
+<p>Studiamo \(\displaystyle\lim_{x\to3}\frac{\tan(x-3)}{|x^2-9|}\). Qui \(x^2-9=(x-3)(x+3)\) e vicino a \(3\) il fattore \(x+3\) è positivo, quindi il segno di \(x^2-9\) è quello di \(x-3\). Allora \(|x^2-9|=(x-3)(x+3)\) se \(x\to3^+\) e \(|x^2-9|=(3-x)(x+3)\) se \(x\to3^-\). Inoltre \(\tan(x-3)\sim x-3\).</p>
+<p>Per \(x\to3^+\): \(\dfrac{x-3}{(x-3)(x+3)}=\dfrac1{x+3}\to{{limiti_funzioni.u_dx}}\). Per \(x\to3^-\): \(\dfrac{x-3}{(3-x)(x+3)}=-\dfrac1{x+3}\to{{limiti_funzioni.u_sx}}\). I due limiti unilateri esistono e sono diversi: il limite non esiste (la funzione ha un salto in \(x=3\)).</p>
+<p class="sympy">Verificato con SymPy.</p>
+<div class="qq tuo"><div class="d">Perché per \(f(x)=e^{1/x}\) in \(x_0=0\) il limite non esiste?</div>
+<div class="r">Per \(x\to0^+\), \(\tfrac1x\to+\infty\) e \(e^{1/x}\to+\infty\); per \(x\to0^-\), \(\tfrac1x\to-\infty\) e \(e^{1/x}\to0\). Due limiti unilateri diversi, uno anche infinito: il limite non esiste.</div></div>
+
+<h2>Gli asintoti di una radice cubica</h2>
+<p>Cerchiamo gli asintoti di \(f(x)=\sqrt[3]{x^3+6x^2+x}\). Il dominio è \(\R\) (la radice cubica è definita per ogni numero). Non ci sono punti da escludere: nessun asintoto verticale. Per \(x\to\pm\infty\), \(x^3+6x^2+x\sim x^3\) e quindi \(f(x)\to\pm\infty\): nessun orizzontale; si cerca l'obliquo.</p>
+<p><b>Passo 1: \(m\).</b> \(f(x)\sim\sqrt[3]{x^3}=x\), quindi \(\tfrac{f(x)}x\to{{limiti_funzioni.as_m}}\), a \(+\infty\) e a \(-\infty\).</p>
+<p><b>Passo 2: \(q\).</b> \(f(x)-x=x\Bigl(\sqrt[3]{1+\tfrac6x+\tfrac1{x^2}}-1\Bigr)\) e \((1+\eps)^{1/3}-1\sim\tfrac\eps3\) con \(\eps=\tfrac6x+\tfrac1{x^2}\sim\tfrac6x\): quindi \(f(x)-x\sim x\cdot\tfrac13\cdot\tfrac6x=2\). Perciò \(q={{limiti_funzioni.as_q}}\), a \(+\infty\) e a \(-\infty\).</p>
+<p>L'asintoto obliquo è \(y=x+2\), sia a \(+\infty\) sia a \(-\infty\).</p>
+<p class="sympy">Verificato con SymPy.</p>
+<div class="qq tuo"><div class="d">Trova gli asintoti di \(f(x)=\dfrac{x^2+1}{x-1}\).</div>
+<div class="r">Dominio \(\R\setminus\{1\}\). Per \(x\to1^\pm\) il numeratore tende a \(2\) e il denominatore a \(0^\pm\): \(f\to\pm\infty\), asintoto verticale \(x=1\). Poi \(\tfrac{f}{x}\to1\) e \(f(x)-x=\tfrac{x+1}{x-1}\to{{limiti_funzioni.as2_q}}\): obliquo \(y=x+1\) a \(\pm\infty\) (si scrive \(f(x)=x+1+\tfrac2{x-1}\)).</div></div>
+</section>
+
+<section data-tappa="allenarsi">
+<h2>Esercizi</h2>
+
+<div class="ex" data-id="08.0.1" data-g="0"><div class="titolo"><span class="g">0</span>Quanto vicino</div>
+<div class="testo">Per \(\displaystyle\lim_{x\to2}(3x-1)=5\) e \(\eps=\tfrac1{10}\), qual è il più grande \(\delta\) tale che \(0&lt;|x-2|&lt;\delta\Rightarrow|3x-1-5|&lt;\eps\)?</div>
+<div class="auto" data-chiede="δ:" data-val="1/30"></div>
+<div class="hint">\(|3x-6|=3|x-2|&lt;\tfrac1{10}\).</div>
+<div class="sol">\(3|x-2|&lt;\tfrac1{10}\iff|x-2|&lt;\tfrac1{30}\): il più grande \(\delta\) è \({{limiti_funzioni.e01}}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="08.0.2" data-g="0"><div class="titolo"><span class="g">0</span>Limite infinito in un punto</div>
+<div class="testo">Per \(\displaystyle\lim_{x\to0}\tfrac1{x^2}=+\infty\) e \(M=10^4\), per quali \(x\) vale \(\tfrac1{x^2}>M\)? Scrivi il \(\delta\) tale che \(0&lt;|x|&lt;\delta\).</div>
+<div class="auto" data-chiede="δ:" data-val="1/100|0.01"></div>
+<div class="hint">\(\tfrac1{x^2}>10^4\iff x^2&lt;10^{-4}\).</div>
+<div class="sol">\(x^2&lt;\tfrac1{10^4}\iff|x|&lt;\tfrac1{100}\): \(\delta={{limiti_funzioni.e02}}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="08.1.1" data-g="1"><div class="titolo"><span class="g">1</span>Seno e una costante</div>
+<div class="testo">Calcola \(\displaystyle\lim_{x\to0}\frac{\sin5x}{2x}\).</div>
+<div class="auto" data-chiede="limite:" data-val="5/2|2.5"></div>
+<div class="hint">\(\sin5x\sim5x\).</div>
+<div class="sol">\(\dfrac{\sin5x}{2x}\sim\dfrac{5x}{2x}\to{{limiti_funzioni.e11}}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="08.1.2" data-g="1"><div class="titolo"><span class="g">1</span>Esponenziale su logaritmo</div>
+<div class="testo">Calcola \(\displaystyle\lim_{x\to0}\frac{e^{3x}-1}{\log(1+2x)}\).</div>
+<div class="auto" data-chiede="limite:" data-val="3/2|1.5"></div>
+<div class="hint">\(e^{3x}-1\sim3x\), \(\log(1+2x)\sim2x\).</div>
+<div class="sol">Il rapporto è \(\sim\dfrac{3x}{2x}\to{{limiti_funzioni.e12}}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="08.1.3" data-g="1"><div class="titolo"><span class="g">1</span>Un coseno</div>
+<div class="testo">Calcola \(\displaystyle\lim_{x\to0}\frac{1-\cos4x}{x^2}\).</div>
+<div class="auto" data-chiede="limite:" data-val="8"></div>
+<div class="hint">\(1-\cos\eps\sim\tfrac{\eps^2}2\) con \(\eps=4x\).</div>
+<div class="sol">\(1-\cos4x\sim\tfrac{(4x)^2}2=8x^2\): il limite è \({{limiti_funzioni.e13}}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="08.2.1" data-g="2"><div class="titolo"><span class="g">2</span>Forma \(1^\infty\)</div>
+<div class="testo">Calcola \(\displaystyle\lim_{x\to+\infty}\Bigl(1+\frac2x\Bigr)^{3x}\).</div>
+<div class="auto" data-chiede="limite:" data-val="e^6|exp(6)"></div>
+<div class="hint">\(3x\log\bigl(1+\tfrac2x\bigr)\sim3x\cdot\tfrac2x\).</div>
+<div class="sol">\(\bigl(1+\tfrac2x\bigr)^{3x}=\exp\bigl(3x\log(1+\tfrac2x)\bigr)\) e l'esponente \(\to6\): il limite è \({{limiti_funzioni.e21}}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="08.2.2" data-g="2"><div class="titolo"><span class="g">2</span>Limiti unilateri</div>
+<div class="testo">Studia \(\displaystyle\lim_{x\to0^+}e^{1/x}\) e \(\displaystyle\lim_{x\to0^-}e^{1/x}\). Esiste il limite per \(x\to0\)?</div>
+<div class="auto" data-chiede="esiste il limite? (sì / no):" data-val="no|non esiste"></div>
+<div class="hint">Guarda il segno di \(\tfrac1x\) nei due casi.</div>
+<div class="sol">Per \(x\to0^+\): \(\tfrac1x\to+\infty\), quindi \(e^{1/x}\to{{limiti_funzioni.e22_dx}}\). Per \(x\to0^-\): \(\tfrac1x\to-\infty\), \(e^{1/x}\to{{limiti_funzioni.e22_sx}}\). I limiti unilateri sono diversi: il limite non esiste. La retta \(x=0\) è asintoto verticale (da destra).</div></div>
+
+<div class="ex" data-id="08.2.3" data-g="2"><div class="titolo"><span class="g">2</span>Asintoto obliquo con \(\arctan\)</div>
+<div class="testo">Trova gli asintoti di \(f(x)=2x+3\arctan x\). Quanto vale \(q\) a \(+\infty\)?</div>
+<div class="auto" data-chiede="q a +∞:" data-val="3π/2|3*pi/2|3pi/2|1.5π"></div>
+<div class="hint">\(m=\lim\tfrac fx\), poi \(q=\lim(f-mx)\); \(\arctan x\to\pm\tfrac\pi2\).</div>
+<div class="sol">Dominio \(\R\): niente verticali, nessun orizzontale (\(f\to\pm\infty\)). \(m=\lim\bigl(2+\tfrac{3\arctan x}x\bigr)=2\) a \(\pm\infty\). \(q=\lim3\arctan x\): a \(+\infty\) vale \({{limiti_funzioni.e23_qp}}\), a \(-\infty\) vale \({{limiti_funzioni.e23_qm}}\). Due asintoti obliqui diversi: \(y=2x+\tfrac{3\pi}2\) e \(y=2x-\tfrac{3\pi}2\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="08.2.4" data-g="2"><div class="titolo"><span class="g">2</span>Somma di due termini</div>
+<div class="testo">Calcola \(\displaystyle\lim_{x\to0}\frac{e^{2x^2}-\cos x}{x^2}\).</div>
+<div class="auto" data-chiede="limite:" data-val="5/2|2.5"></div>
+<div class="hint">Scrivi \(e^{2x^2}-\cos x=(e^{2x^2}-1)+(1-\cos x)\) e dividi ogni pezzo per \(x^2\).</div>
+<div class="sol">\(\dfrac{e^{2x^2}-1}{x^2}\to2\) e \(\dfrac{1-\cos x}{x^2}\to\tfrac12\). La somma dei limiti è \({{limiti_funzioni.e24}}\). Qui non si sostituisce l'equivalenza di una somma: si spezza la somma in pezzi di cui si conosce il limite.</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="08.3.1" data-g="3"><div class="titolo"><span class="g">3</span>Non esistenza con il teorema ponte</div>
+<div class="testo">Dimostra che \(\displaystyle\lim_{x\to+\infty}\sin(x^2)\) non esiste.</div>
+<div class="hint">Cerca \(x_n\to+\infty\) con \(x_n^2=n\pi\) e \(y_n\to+\infty\) con \(y_n^2=\tfrac\pi2+2n\pi\).</div>
+<div class="sol">Sia \(x_n=\sqrt{n\pi}\to+\infty\): \(\sin(x_n^2)=\sin(n\pi)=0\). Sia \(y_n=\sqrt{\tfrac\pi2+2n\pi}\to+\infty\): \(\sin(y_n^2)=\sin\bigl(\tfrac\pi2+2n\pi\bigr)=1\). Per il teorema ponte, se il limite esistesse e valesse \(\ell\), entrambe le successioni dei valori tenderebbero a \(\ell\): ma i limiti sono \(0\) e \(1\). Il limite non esiste.</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="08.3.2" data-g="3"><div class="titolo"><span class="g">3</span>Un limite all'infinito con la definizione</div>
+<div class="testo">Dimostra con la definizione che \(\displaystyle\lim_{x\to+\infty}\frac{2x+1}{x-1}=2\). Trova \(K\) per \(\eps=\tfrac1{10}\).</div>
+<div class="auto" data-chiede="K per ε=1/10:" data-val="31"></div>
+<div class="hint">\(\dfrac{2x+1}{x-1}-2=\dfrac3{x-1}\).</div>
+<div class="sol">\(\left|\dfrac{2x+1}{x-1}-2\right|=\dfrac3{x-1}\) per \(x>1\), e \(\dfrac3{x-1}&lt;\eps\iff x>1+\dfrac3\eps\). Basta \(K=1+\tfrac3\eps\): per ogni \(x>K\) la distanza è minore di \(\eps\). Per \(\eps=\tfrac1{10}\): \(K={{limiti_funzioni.d5_K}}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="08.3.3" data-g="3"><div class="titolo"><span class="g">3</span>\(x^x\) in \(0^+\)</div>
+<div class="testo">Calcola \(\displaystyle\lim_{x\to0^+}x^x\), giustificando il limite dell'esponente.</div>
+<div class="auto" data-chiede="limite:" data-val="1"></div>
+<div class="hint">\(x^x=e^{x\log x}\) e \(x^\alpha|\log x|^\beta\to0\).</div>
+<div class="sol">\(x^x=e^{x\log x}\). Con \(t=\tfrac1x\to+\infty\): \(x\log x=-\tfrac{\log t}t\to0\) (il logaritmo è un infinito di ordine inferiore a \(t\)). Quindi \(x^x\to e^0={{limiti_funzioni.h_xx}}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="08.F.1" data-g="F" data-esame data-pt="8"><div class="titolo"><span class="g">F</span>Problema d'esame: asintoti con parametro</div>
+<div class="testo">Per \(\alpha\in\R\setminus\{0\}\) sia \(f_\alpha(x)=x\,e^{\alpha/x}\), definita per \(x\neq0\).
+(a) Calcola i limiti di \(f_\alpha\) per \(x\to0^\pm\) e deduci per quali \(\alpha\) esiste un asintoto verticale.
+(b) Trova gli asintoti obliqui a \(\pm\infty\).
+(c) Per \(\alpha=3\), scrivi l'equazione dell'asintoto obliquo.</div>
+<div class="auto" data-chiede="(c) q:" data-val="3"></div>
+<div class="hint">(a) Per \(\alpha>0\), \(\tfrac\alpha x\to+\infty\) se \(x\to0^+\). (b) \(m=\lim e^{\alpha/x}\), \(q=\lim x(e^{\alpha/x}-1)\) con \(\eps=\tfrac\alpha x\).</div>
+<div class="sol">(a) Se \(\alpha>0\): per \(x\to0^+\), \(\tfrac\alpha x\to+\infty\) e \(xe^{\alpha/x}=\tfrac{e^{t}}{t}\alpha\) (con \(t=\tfrac\alpha x\)) \(\to+\infty\); per \(x\to0^-\), \(e^{\alpha/x}\to0\) e \(xe^{\alpha/x}\to0\). Quindi \(x=0\) è asintoto verticale (solo da destra). Se \(\alpha&lt;0\): da destra \(\to0\), da sinistra \(\alpha/x\to+\infty\) e \(f\to-\infty\): asintoto verticale (da sinistra). Per ogni \(\alpha\neq0\) c'è un asintoto verticale.
+(b) \(\tfrac{f(x)}x=e^{\alpha/x}\to1\), \(m=1\) a \(\pm\infty\). \(f(x)-x=x\bigl(e^{\alpha/x}-1\bigr)\sim x\cdot\tfrac\alpha x=\alpha\), quindi \(q=\alpha\) a \(\pm\infty\): asintoto \(y=x+\alpha\) a \(+\infty\) e a \(-\infty\).
+(c) Per \(\alpha=3\): \(y=x+{{limiti_funzioni.eF1_q}}\).</div>
+<p class="fonte">Esercizio nello stile dei temi d'esame, costruito per il sito.</p>
+<p class="sympy">Verificato con SymPy per \(\alpha=3\) e \(\alpha=-3\), e \(q=\alpha\) in generale.</p></div>
+
+<div class="ex" data-id="08.F.2" data-g="F" data-esame data-pt="8"><div class="titolo"><span class="g">F</span>Problema d'esame: limite al variare di \(\alpha\)</div>
+<div class="testo">Al variare di \(\alpha\in\R\) calcola \(\displaystyle\lim_{x\to0^+}\frac{\log(1+x^2)+1-\cos x}{x^\alpha}\).</div>
+<div class="auto" data-chiede="limite per α = 2:" data-val="3/2|1.5"></div>
+<div class="hint">\(\log(1+x^2)=x^2+o(x^2)\) e \(1-\cos x=\tfrac{x^2}2+o(x^2)\): i due termini non si elidono.</div>
+<div class="sol">\(\log(1+x^2)\sim x^2\) e \(1-\cos x\sim\tfrac{x^2}2\). Entrambi positivi: \(\log(1+x^2)+1-\cos x=x^2+\tfrac{x^2}2+o(x^2)=\tfrac32x^2+o(x^2)\sim\tfrac32x^2\). Il limite è quello di \(\tfrac32x^{2-\alpha}\): vale \(0\) se \(\alpha&lt;2\); vale \({{limiti_funzioni.eF2}}\) se \(\alpha=2\); vale \(+\infty\) se \(\alpha>2\).</div>
+<p class="fonte">Esercizio nello stile dei temi d'esame, costruito per il sito.</p>
+<p class="sympy">Verificato con SymPy per \(\alpha=1,2,3\).</p></div>
+
+<div class="ex" data-id="08.R.1" data-g="R"><div class="titolo"><span class="g">R</span>Ripasso: limite di successione</div>
+<div class="testo">Calcola \(\displaystyle\lim_{n\to+\infty}\Bigl(\frac{n+1}{n-2}\Bigr)^n\).</div>
+<div class="auto" data-chiede="limite:" data-val="e^3|exp(3)"></div>
+<div class="hint">\(\tfrac{n+1}{n-2}=1+\tfrac3{n-2}\).</div>
+<div class="sol">\(\bigl(1+\tfrac3{n-2}\bigr)^n=\exp\bigl(n\log(1+\tfrac3{n-2})\bigr)\) e l'esponente \(\sim\tfrac{3n}{n-2}\to3\): il limite è \({{limiti_funzioni.eR1}}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<h2>Crocette</h2>
+<div class="mc" data-id="08.c.1" data-ans="C" data-sim><div class="q">\(\displaystyle\lim_{x\to x_0}f(x)=\ell\in\R\) significa</div>
+<ol><li>\(\forall\eps>0\ \exists\delta>0:\ |x-x_0|&lt;\delta\Rightarrow|f(x)-\ell|&lt;\eps\)</li><li>\(\exists\delta>0\ \forall\eps>0:\ 0&lt;|x-x_0|&lt;\delta\Rightarrow|f(x)-\ell|&lt;\eps\)</li><li>\(\forall\eps>0\ \exists\delta>0:\ 0&lt;|x-x_0|&lt;\delta\Rightarrow|f(x)-\ell|&lt;\eps\)</li><li>\(\forall\delta>0\ \exists\eps>0:\ 0&lt;|x-x_0|&lt;\delta\Rightarrow|f(x)-\ell|&lt;\eps\)</li></ol>
+<div class="spieg">(C) è la definizione. (A) include \(x=x_0\) e darebbe la continuità in \(x_0\), non il limite. (B) scambia l'ordine: un unico \(\delta\) per ogni \(\eps\) renderebbe \(f\) costante vicino a \(x_0\). (D) è sempre vera con \(\eps\) grande.</div></div>
+<div class="mc" data-id="08.c.2" data-ans="B" data-sim><div class="q">\(\displaystyle\lim_{x\to0}\frac{1-\cos x}{x\sin x}=\)</div>
+<ol><li>\(0\)</li><li>\(\tfrac12\)</li><li>\(1\)</li><li>\(+\infty\)</li></ol>
+<div class="spieg">\(1-\cos x\sim\tfrac{x^2}2\) e \(x\sin x\sim x^2\): il rapporto tende a \(\tfrac12\) (B). (C) dimentica il fattore \(\tfrac12\); (A) confonde \(1-\cos x\) con un infinitesimo di ordine superiore a \(x^2\); (D) pensa che \(\tfrac00\) dia sempre infinito.</div></div>
+<div class="mc" data-id="08.c.3" data-ans="D" data-sim><div class="q">Quale funzione ha limite per \(x\to0\)?</div>
+<ol><li>\(\dfrac{|x|}x\)</li><li>\(\sin\dfrac1x\)</li><li>\(\dfrac1x\)</li><li>\(x\sin\dfrac1x\)</li></ol>
+<div class="spieg">(D) \(\to0\) per i due carabinieri (\(|x\sin\tfrac1x|\le|x|\)). (A) ha limiti unilateri \(1\) e \(-1\). (B) oscilla: \(\sin(n\pi)\) e \(\sin(\tfrac\pi2+2n\pi)\) danno \(0\) e \(1\). (C) ha limiti unilateri \(+\infty\) e \(-\infty\).</div></div>
+<div class="mc" data-id="08.c.4" data-ans="A" data-sim><div class="q">Gli asintoti di \(f(x)=\dfrac{x^2+1}{x-1}\) sono</div>
+<ol><li>\(x=1\) e \(y=x+1\)</li><li>\(x=1\) e \(y=x\)</li><li>\(x=1\) e \(y=1\)</li><li>solo \(y=x+1\)</li></ol>
+<div class="spieg">\(f=x+1+\tfrac2{x-1}\): verticale in \(x=1\), obliquo \(y=x+1\) (A). (B) dimentica \(q=1\); (C) è un orizzontale che non c'è (\(f\to\pm\infty\)); (D) ignora il verticale, dove \(f\to\pm\infty\).</div></div>
+<div class="mc" data-id="08.c.5" data-ans="C"><div class="q">\(\displaystyle\lim_{x\to+\infty}x\sin\frac1x=\)</div>
+<ol><li>\(0\)</li><li>non esiste</li><li>\(1\)</li><li>\(+\infty\)</li></ol>
+<div class="spieg">Con \(t=\tfrac1x\to0\): \(\tfrac{\sin t}t\to1\) (C). (A) vedrebbe \(\sin\tfrac1x\to0\) senza guardare il fattore \(x\to+\infty\) (forma \(0\cdot\infty\)). (B) confonde con \(\sin x\). (D) considera solo il fattore \(x\).</div></div>
+<div class="mc" data-id="08.c.6" data-ans="B"><div class="q">Per dimostrare che \(\displaystyle\lim_{x\to+\infty}\cos x\) non esiste, il teorema ponte richiede</div>
+<ol><li>una successione \(x_n\to+\infty\) con \(\cos x_n\to1\)</li><li>due successioni \(x_n,y_n\to+\infty\) con \(\cos x_n\) e \(\cos y_n\) che tendono a valori diversi</li><li>una successione con \(\cos x_n\) limitata</li><li>che \(\cos x\) sia periodica</li></ol>
+<div class="spieg">(B): con \(x_n=2n\pi\) e \(y_n=2n\pi+\pi\) si hanno \(1\) e \(-1\). (A) da sola non prova niente: ogni successione può dare lo stesso valore senza che il limite esista. (C) è vero ma non dice nulla sul limite. (D) è vero ma non basta (le funzioni periodiche non costanti non hanno limite, ma bisogna provarlo).</div></div>
+<div class="mc" data-id="08.c.7" data-ans="D"><div class="q">Il limite \(\displaystyle\lim_{x\to2}\frac{x^2-4}{x-2}\) vale</div>
+<ol><li>\(0\)</li><li>non esiste perché la funzione non è definita in \(2\)</li><li>\(+\infty\)</li><li>\(4\)</li></ol>
+<div class="spieg">Per \(x\neq2\), \(\tfrac{x^2-4}{x-2}=x+2\to4\) (D). (B) confonde il limite con il valore in \(2\): il limite ignora \(x_0\). (A) e (C) leggono \(\tfrac00\) come \(0\) o \(\infty\).</div></div>
+
+<h2>Esempi (Parte C)</h2>
+<div class="esc" data-id="08.e.1"><div class="testo">Si dia un esempio di funzione definita su \(\R\setminus\{0\}\) che ha limite finito in \(0\) ma non è definita in \(0\), e uno di funzione definita in \(0\) con limite diverso da \(f(0)\).</div>
+<div class="hint">Il valore in \(x_0\) non conta nel limite.</div>
+<div class="sol">\(f(x)=\tfrac{\sin x}x\) per \(x\neq0\): \(f(x)\to1\), e \(f\) non è definita in \(0\). Per il secondo: \(g(x)=\tfrac{\sin x}x\) per \(x\neq0\) e \(g(0)=5\): \(g(x)\to1\neq g(0)\).</div></div>
+<div class="esc" data-id="08.e.2"><div class="testo">Si dia un esempio di funzione con asintoto orizzontale che il grafico interseca infinite volte. Si dia anche una funzione con asintoto verticale e definita nel punto.</div>
+<div class="sol">\(f(x)=1+\tfrac{\sin x}x\): \(f\to1\) per \(x\to+\infty\) (infinitesima per limitata), e \(f(x)=1\) in tutti i punti \(x=k\pi\), \(k\ge1\): il grafico interseca la retta \(y=1\) infinite volte. Per il secondo: \(f(x)=\tfrac1x\) per \(x\neq0\), \(f(0)=0\): asintoto \(x=0\) anche se \(f(0)\) esiste.</div></div>
+<div class="esc" data-id="08.e.3"><div class="testo">Si dia un esempio di due funzioni \(f,g\) senza limite per \(x\to0\) tali che \(f+g\) abbia limite, e uno in cui \(fg\) ha limite.</div>
+<div class="sol">\(f(x)=\sin\tfrac1x\), \(g(x)=-\sin\tfrac1x\): nessuna ha limite per \(x\to0\), ma \(f+g=0\) ha limite \(0\). Per il prodotto: \(f(x)=g(x)=\tfrac{|x|}x\): nessuna ha limite per \(x\to0\), ma \(fg=1\) per \(x\neq0\) e ha limite \(1\). Mostra che l'algebra dei limiti vale solo se i limiti dei fattori esistono.</div></div>
+</section>
