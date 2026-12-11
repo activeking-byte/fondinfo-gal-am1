@@ -55,6 +55,8 @@
 <li data-perche="Il viceversa è falso: f(x) = sin(1/x) per x ≠ 0 e f(0) = 0 assume tutti i valori intermedi su ogni intervallo, ma non è continua in 0.">Se \(f\) assume tutti i valori intermedi allora è continua.</li></ul></div>
 <p>La figura mostra il teorema con la maniglia gialla che regola il livello \(c\). <b>Cosa osservare:</b> con la prima funzione ogni livello tra il minimo e il massimo viene attraversato (anche più volte). Con la funzione con salto, i livelli tra \(0{,}5\) e \(2\) non sono mai assunti: in quel salto cade l'ipotesi di continuità. Con \(\tfrac1x\) su due intervalli il livello \(0\) non è assunto, anche se \(f(-2)&lt;0&lt;f(2)\).</p>
 <div class="viz" data-viz="valori_10"><p class="cap">Il livello \(c\) e i punti in cui il grafico lo attraversa.</p></div>
+<div class="qq" data-id="q10-valori-viceversa"><div class="d">Una funzione assume tutti i valori compresi tra \(f(x_1)\) e \(f(x_2)\), per ogni coppia \(x_1&lt;x_2\). Segue che è continua?</div>
+<div class="r">No: il teorema dei valori intermedi non si inverte. Controesempio: \(\sin\tfrac1x\) con \(f(0)=0\) assume su ogni intervallo tutti i valori intermedi, ma non è continua in \(0\), perché il limite in \(0\) non esiste.</div></div>
 
 <h2>Massimo e minimo: il teorema di Weierstrass</h2>
 <p>Una funzione può non avere massimo nemmeno se è limitata: \(f(x)=x\) su \((0,1)\) ha \(\sup=1\) ma il valore \(1\) non è mai assunto. Il teorema di Weierstrass dice quando succede invece il contrario: quando i valori \(\sup f\) e \(\inf f\) sono davvero assunti. Servono tre ipotesi, tutte e tre necessarie: \(f\) <i>continua</i>, dominio <i>chiuso</i> (contiene gli estremi), dominio <i>limitato</i>.</p>
@@ -102,6 +104,8 @@
 <ul class="falsi"><li data-perche="Il dominio deve essere un intervallo: f(x) = x su [0,1) e f(x) = x − 1 su [2,3] è continua e strettamente crescente, ma l'inversa vale y per y &lt; 1 e y + 1 per y ≥ 1, con un salto in 1.">Se \(f\) è continua e iniettiva (su qualunque dominio), allora \(f^{-1}\) è continua.</li></ul></div>
 <p>La figura mostra \(f\) (in blu) e \(f^{-1}\) (in giallo) simmetrici rispetto alla bisettrice tratteggiata. <b>Cosa osservare:</b> con \(x^3\) e \(e^x\) il riflesso è una curva senza salti. Nel terzo caso il dominio di \(f\) ha un buco tra \(1\) e \(2\): i due pezzi del grafico di \(f\) riflessi diventano due pezzi dell'inversa che non si toccano, con un salto in \(y=1\).</p>
 <div class="viz" data-viz="inversa_10"><p class="cap">Un grafico e il suo riflesso: continuo se il dominio è un intervallo.</p></div>
+<div class="qq" data-id="q10-inversa-intervallo"><div class="d">Perché nel teorema sulla continuità dell'inversa serve che il dominio di \(f\) sia un intervallo?</div>
+<div class="r">Perché se il dominio ha un buco, i valori di \(f\) sui due pezzi possono essere «attaccati» tra loro: l'inversa allora salta dall'uno all'altro. Esempio: \(f(x)=x\) su \([0,1)\), \(f(x)=x-1\) su \([2,3]\), con inversa discontinua in \(y=1\).</div></div>
 <p>Questo teorema giustifica la continuità di \(\log x\) (inversa di \(e^x\) su \(\R\)), di \(\arctan x\), \(\arcsin x\) e delle radici \(\sqrt[n]x\), che nella tappa precedente erano state solo enunciate.</p>
 
 <h2>Dove cade l'ipotesi: i controesempi in sintesi</h2>
@@ -253,8 +257,8 @@
 <ol><li>\(x^2\) su \([-1,2]\)</li><li>\(\tfrac1x\) su \([1,2]\)</li><li>\(\tfrac1x\) su \((0,1]\)</li><li>\(\sin x\) su \([0,10\pi]\)</li></ol>
 <div class="spieg">(C): l'intervallo non è chiuso (la funzione è illimitata vicino a \(0\)). Le altre sono continue su un intervallo chiuso e limitato.</div></div>
 <div class="mc" data-id="10.c.3" data-ans="B" data-sim><div class="q">Se \(f\) è continua su \([0,1]\), allora \(f([0,1])\) è</div>
-<ol><li>l'intervallo \([f(0),f(1)]\)</li><li>un intervallo chiuso e limitato</li><li>un intervallo aperto</li><li>un insieme limitato qualsiasi</li></ol>
-<div class="spieg">(B): valori intermedi e Weierstrass: l'immagine è \([m,M]\). (A) vale solo se \(f\) è crescente. (C) è falso: contiene \(m\) e \(M\). (D) è vero ma vago: non cattura l'informazione.</div></div>
+<ol><li>l'intervallo \([f(0),f(1)]\)</li><li>un intervallo chiuso e limitato</li><li>un intervallo aperto</li><li>un intervallo limitato, non necessariamente chiuso</li></ol>
+<div class="spieg">(B): valori intermedi e Weierstrass: l'immagine è \([m,M]\). (A) vale solo se \(f\) è crescente. (C) è falso: contiene \(m\) e \(M\). (D) un intervallo limitato non è necessariamente chiuso.</div></div>
 <div class="mc" data-id="10.c.4" data-ans="C" data-sim><div class="q">Il numero di radici reali di \(x^3-3x+1\) è</div>
 <ol><li>\(1\)</li><li>\(2\)</li><li>\(3\)</li><li>\(0\)</li></ol>
 <div class="spieg">I valori in \(-2,-1,0,1,2\) sono \(-1,3,1,-1,3\): tre cambi di segno, quindi almeno tre radici; il grado è \(3\): esattamente tre (C). (A) e (D) ignorano i cambi di segno; (B) non è coerente con i tre cambi di segno trovati: sono tre zeri in intervalli disgiunti, quindi distinti.</div></div>

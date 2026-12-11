@@ -36,7 +36,7 @@ Sia \(\{a_n\}\) una successione e \(\ell\in\R\). Si dice che \(a_n\) <i>converge
 \[\forall\,\eps>0\ \ \exists\,N\in\N\ \text{ tale che }\ \forall\,n\ge N:\quad |a_n-\ell|&lt;\eps.\]
 Equivalentemente, per ogni \(\eps>0\) vale definitivamente \(a_n\in(\ell-\eps,\ell+\eps)\). Se \(\ell=0\), \(\{a_n\}\) si dice <i>infinitesima</i>.</div>
 <p>La frase va letta da sinistra a destra, e l'ordine conta. "Per ogni \(\eps>0\)": qualcuno sceglie la tolleranza, anche piccolissima, e non possiamo scegliere noi. "Esiste \(N\)": noi rispondiamo con un indice, e può (deve, in generale) dipendere da \(\eps\). "Per ogni \(n\ge N\)": da lì in poi non ci devono essere eccezioni.
-Il limite non dice dove sta la successione all'inizio, né se arriva a toccare \(\ell\): \(a_n=\tfrac{(-1)^n}{n}\) tocca la retta e la oltrepassa mille volte, eppure tende a \(0\).</p>
+Il limite non dice dove sta la successione all'inizio, né da che parte si avvicina a \(\ell\): \(a_n=\tfrac{(-1)^n}{n}\) passa da un lato all'altro di \(0\) infinite volte, eppure tende a \(0\).</p>
 <div class="qq" data-id="q04-ordine"><div class="d">Nella definizione di limite, che cosa cambierebbe se scambiassimo l'ordine: "\(\exists N\ \forall\eps>0\ \forall n\ge N\)"?</div>
 <div class="r">Un unico \(N\) valido per ogni tolleranza: da \(N\) in poi \(|a_n-\ell|&lt;\eps\) per ogni \(\eps>0\), quindi \(a_n=\ell\) per \(n\ge N\). Resterebbero solo le successioni definitivamente costanti. Nella definizione vera \(N\) dipende da \(\eps\).</div></div>
 <p>Per verificare un limite con la definizione si risolve la disuguaglianza \(|a_n-\ell|&lt;\eps\) rispetto a \(n\). Per \(a_n=\tfrac n{n+1}\) e \(\ell=1\): \(\tfrac1{n+1}&lt;\eps\iff n>\tfrac1\eps-1\). Quindi basta prendere un \(N\) maggiore di \(\tfrac1\eps\): per ogni \(n\ge N\) la disuguaglianza è vera, e \(a_n\to1\).
@@ -132,7 +132,7 @@ Se non ha limite (come \((-1)^n\)) si dice <i>irregolare</i> o oscillante. Non e
 <div class="viz" data-viz="carabinieri"><p class="cap">\(-\tfrac1n\le c_n\le\tfrac1n\), quindi \(c_n\to0\).</p></div>
 
 <p><b>5. Infinitesima per limitata.</b> Un numero piccolissimo moltiplicato per un numero che resta sotto controllo è ancora piccolissimo. Attenzione: il fattore limitato non deve avere limite, e infatti \(\sin n\) non ce l'ha.</p>
-<div class="thm" id="t-inf-limitata" data-tipo="prop" data-req="t-carabinieri d-limitata"><span class="nome">Infinitesima per limitata</span>
+<div class="thm" id="t-inf-limitata" data-tipo="prop" data-star data-req="t-carabinieri d-limitata"><span class="nome">Infinitesima per limitata</span>
 <div class="enunciato">Se \(a_n\to0\) e \(\{b_n\}\) è limitata, allora \(a_nb_n\to0\).</div>
 <p class="dim-titolo">Dimostrazione</p>
 <ol class="dim">
@@ -361,7 +361,7 @@ Quindi \(E=\bigl(-\sqrt{5+e},-\sqrt5\bigr)\cup\bigl(\sqrt5,\sqrt{5+e}\bigr)\). \
 <h2>Crocette</h2>
 <div class="mc" data-id="04.c.1" data-ans="B" data-sim><div class="q">Quale delle seguenti affermazioni è equivalente a \(a_n\to\ell\in\R\)?</div>
 <ol><li>\(\exists N\ \forall\eps>0\ \forall n\ge N:\ |a_n-\ell|&lt;\eps\)</li><li>\(\forall\eps>0\ \exists N\ \forall n\ge N:\ |a_n-\ell|&lt;\eps\)</li><li>\(\forall\eps>0\ \forall N\ \exists n\ge N:\ |a_n-\ell|&lt;\eps\)</li><li>\(\forall N\ \exists\eps>0\ \forall n\ge N:\ |a_n-\ell|&lt;\eps\)</li></ol>
-<div class="spieg">(B) è la definizione. (A) esprime \(a_n=\ell\) definitivamente. (C) dice che per ogni \(\eps\) infiniti termini stanno nella fascia (non tutti da un certo punto in poi): è vera per \((-1)^n\) con \(\ell=1\). (D) è sempre vera con \(\eps\) grande.</div></div>
+<div class="spieg">(B) è la definizione. (A) esprime \(a_n=\ell\) definitivamente. (C) dice che per ogni \(\eps\) infiniti termini stanno nella fascia (non tutti da un certo punto in poi): è vera per \((-1)^n\) con \(\ell=1\). (D) vale per ogni successione limitata, scegliendo \(\eps\) grande, anche se non converge.</div></div>
 <div class="mc" data-id="04.c.2" data-ans="C" data-sim><div class="q">\(\displaystyle\lim_{n\to+\infty}\frac{3n^2-n+1}{n^2+5}=\)</div>
 <ol><li>\(0\)</li><li>\(+\infty\)</li><li>\(3\)</li><li>\(\tfrac15\)</li></ol>
 <div class="spieg">\(\infty/\infty\): si raccoglie \(n^2\) e restano i coefficienti dei termini di grado massimo, \(3/1\). (D) è il rapporto dei termini noti, che non conta nel limite.</div></div>
