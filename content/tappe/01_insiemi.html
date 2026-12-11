@@ -1,0 +1,404 @@
+<!--meta {"id": "insiemi", "n": 1, "t": "Numeri reali, disequazioni, estremi", "fonte": "Lezioni (Sezione 1) · Esercitazioni 1-2 · Biagi-Punzo, numeri reali", "req": []}-->
+<section data-tappa="capire">
+<p class="apertura">Prova a rispondere: qual è il numero più grande tra quelli minori di \(1\)? Qualunque risposta tu dia, per esempio \(0{,}99\), esiste un numero più grande che è ancora minore di \(1\) (come \(0{,}995\)). Eppure \(1\) è lì, e segna il confine. Questa tappa serve a dare un nome preciso a quel confine e a darti gli strumenti per trovarlo.
+Quasi tutto ciò che viene dopo (limiti, continuità, derivate) lavora sui numeri reali e passa da una disequazione: dove una funzione è definita, dove è positiva, dove cresce. Questa tappa risponde a tre domande:</p>
+<ul>
+<li>che cosa sono i numeri reali, e perché i razionali non bastano;</li>
+<li>come si risolve una disequazione nel campo reale senza sbagliare i segni;</li>
+<li>come si descrive un insieme di numeri quando "il più grande" non esiste: massimo, minimo, estremo superiore, estremo inferiore.</li>
+</ul>
+<p>In fondo c'è il principio di induzione, lo strumento per dimostrare una frase che vale per tutti i numeri naturali, con la disuguaglianza di Bernoulli come primo uso serio.</p>
+
+<h2>Gli insiemi numerici</h2>
+<p>I numeri si sono allargati ogni volta che un'operazione non era più sempre possibile. I naturali \(\N=\{0,1,2,3,\dots\}\) servono a contare, ma \(3-5\) non è un naturale: servono gli interi \(\Z=\{\dots,-2,-1,0,1,2,\dots\}\). In \(\Z\) non si può sempre dividere (\(1:2\)): servono i razionali
+\[\Q=\left\{\frac pq:\ p,q\in\Z,\ q\neq0\right\}.\]
+Un razionale si scrive in infiniti modi (\(\tfrac12=\tfrac24=\tfrac36\)), ma ha una scrittura <i>ridotta</i>, in cui \(p\) e \(q\) non hanno divisori comuni (si dividono per il loro massimo comune divisore). Quando serve useremo quella.</p>
+<p>In cifre decimali i razionali sono i numeri con allineamento decimale finito o periodico: \(\tfrac14=0{,}25\), \(\tfrac13=0{,}333\ldots\), \(\tfrac17=0{,}142857142857\ldots\). I <i>numeri reali</i> \(\R\) sono tutti gli allineamenti decimali, anche quelli senza periodo. I reali che non sono razionali si dicono <i>irrazionali</i>: \(\sqrt2=1{,}41421356\ldots\), \(\pi=3{,}14159\ldots\). I reali si disegnano come punti di una retta, la <i>retta reale</i>: a ogni punto corrisponde un numero e viceversa, e \(a&lt;b\) vuol dire che \(a\) sta a sinistra di \(b\).</p>
+<p>Un dettaglio che sorprende: due allineamenti diversi possono essere lo stesso numero.</p>
+<div class="qq" data-id="q01-nove"><div class="d">Perché \(0{,}999\ldots=1\), e non "quasi \(1\)"?</div>
+<div class="r">Sia \(x=0{,}999\ldots\). Allora \(10x=9{,}999\ldots=9+x\), da cui \(9x=9\) e \(x=1\). Oppure: la differenza \(1-x\) è più piccola di \(10^{-k}\) per ogni \(k\), e l'unico numero non negativo più piccolo di ogni \(10^{-k}\) è \(0\). Non c'è nessun numero tra \(0{,}999\ldots\) e \(1\), quindi sono lo stesso punto della retta.</div></div>
+
+<h2>Perché i razionali non bastano</h2>
+<p>I razionali sono "densi": tra due razionali distinti ce n'è sempre un altro (la media). Verrebbe da pensare che riempiano la retta. Non è così. Il quadrato di lato \(1\) ha la diagonale \(d\) con \(d^2=1^2+1^2=2\), ed è una lunghezza vera. Però nessun razionale ha quadrato \(2\): provando \(1{,}41\) si ottiene \({{insiemi.q141}}\) e con \(1{,}42\) si ottiene \({{insiemi.q142}}\), uno sotto e uno sopra \(2\), e così per ogni coppia di decimali che stringe il bersaglio. Non è una questione di pazienza, è un fatto che si dimostra, ed è uno dei teoremi da saper fare all'esame.</p>
+<p>L'idea: se \(\tfrac pq\) al quadrato desse \(2\), numeratore e denominatore dovrebbero essere pari. Ma una frazione ridotta non può avere entrambi pari. Serve soltanto sapere che il quadrato di un dispari è dispari.</p>
+<div class="thm" id="t-radice2-irrazionale" data-tipo="teo" data-star><span class="nome">\(\sqrt2\) è irrazionale</span>
+<div class="enunciato">Non esiste nessun numero razionale \(r\) con \(r^2=2\). In altre parole \(\sqrt2\notin\Q\).</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>Lemma (parità dei quadrati): se \(p\in\Z\) e \(p^2\) è pari, allora \(p\) è pari. Infatti, se \(p\) fosse dispari, \(p=2k+1\) e \(p^2=4k^2+4k+1=2(2k^2+2k)+1\) sarebbe dispari.
+<span class="why">Si dimostra il contrapposto: "\(p\) dispari \(\Rightarrow p^2\) dispari" è equivalente a "\(p^2\) pari \(\Rightarrow p\) pari".</span></li>
+<li>Supponiamo per assurdo che esista \(r=\tfrac pq\in\Q\) con \(r^2=2\), scritto in forma ridotta: \(p,q\in\Z\), \(q\neq0\), senza divisori comuni.
+<span class="why">Ogni razionale ha una scrittura ridotta. Questa è l'ipotesi che alla fine sarà contraddetta.</span></li>
+<li>Da \(\tfrac{p^2}{q^2}=2\) segue \(p^2=2q^2\), quindi \(p^2\) è pari.
+<span class="why">È il doppio di un intero.</span></li>
+<li>Per il lemma \(p\) è pari: \(p=2m\) con \(m\in\Z\). Sostituendo, \(4m^2=2q^2\), cioè \(q^2=2m^2\).
+<span class="why">Si semplifica per \(2\) la relazione \(p^2=2q^2\) dopo aver sostituito \(p=2m\).</span></li>
+<li>Quindi \(q^2\) è pari e, ancora per il lemma, \(q\) è pari.
+<span class="why">Stesso ragionamento del passo precedente, scambiando i ruoli di \(p\) e \(q\).</span></li>
+<li>Allora \(p\) e \(q\) sono entrambi pari e hanno il divisore comune \(2\): contraddice che la frazione fosse ridotta. L'assurdo mostra che un tale \(r\) non esiste.
+<span class="why">Una frazione ridotta non può avere numeratore e denominatore pari: sarebbe divisibile per \(2\).</span></li>
+</ol>
+<ul class="falsi">
+<li data-perche="Guardare qualche cifra non dimostra niente: un periodo potrebbe essere lunghissimo. Serve un argomento che valga per ogni frazione p/q, non un'osservazione sulle prime cifre.">Si scrive \(\sqrt2=1{,}41421356\ldots\), le cifre non si ripetono, quindi \(\sqrt2\) è irrazionale.</li>
+<li data-perche="Da p² = 2q² segue che p² è pari, quindi è p a essere pari, non q. Su q si può dire qualcosa solo dopo aver scritto p = 2m, ed è per questo che servono due passaggi.">Da \(p^2=2q^2\) si ottiene subito che \(q\) è pari.</li>
+</ul></div>
+<p>Quindi la retta dei razionali ha dei "buchi", e \(\R\) è l'insieme che li riempie. In che senso lo fa si vede nella sezione sull'estremo superiore. Useremo senza dimostrarlo anche questo fatto: tra due reali diversi c'è sempre un razionale (e anche un irrazionale).</p>
+
+<h2>Valore assoluto e distanza</h2>
+<p>Sulla retta reale \(3\) e \(-3\) hanno lo stesso "peso" \(3\): sono alla stessa distanza da \(0\). Il valore assoluto è questa distanza.</p>
+<div class="def" id="d-valore-assoluto"><span class="nome">Valore assoluto</span>
+Per \(x\in\R\) il <i>valore assoluto</i> di \(x\) è
+\[|x|=\begin{cases}x&amp;\text{se }x\ge0,\\-x&amp;\text{se }x&lt;0.\end{cases}\]
+La distanza tra due punti \(x\) e \(a\) della retta è \(|x-a|\).</div>
+<p>Si legge così: se \(x\) è negativo, \(-x\) è positivo, e \(|{-3}|=3\). Il valore assoluto non è "togli il segno meno": \(|x-3|\) per \(x=1\) vale \(|-2|=2\), non \(x-3\) senza segno. Le proprietà da tenere a mente: \(|x|\ge0\); \(|x|=0\) solo per \(x=0\); \(|xy|=|x||y|\); \(-|x|\le x\le|x|\); e soprattutto
+\[\sqrt{x^2}=|x|\qquad\text{(non } x\text{!)}.\]</p>
+<div class="qq" data-id="q01-radice-quadrato"><div class="d">Quanto vale \(\sqrt{x^2}\) per \(x=-3\)? Perché non è \(-3\)?</div>
+<div class="r">\(\sqrt{(-3)^2}=\sqrt9=3=|{-3}|\). La radice quadrata aritmetica è per definizione il numero non negativo il cui quadrato è il radicando: \(-3\) ha il quadrato giusto ma non è non negativo. Per questo \(\sqrt{x^2}=|x|\) e non \(x\).</div></div>
+<p>Le disuguaglianze con il valore assoluto si traducono con la distanza. Per \(r>0\):</p>
+<ul>
+<li>\(|x-a|&lt;r\iff a-r&lt;x&lt;a+r\): "\(x\) dista da \(a\) meno di \(r\)" vuol dire che \(x\) sta nell'intervallo di centro \(a\) e raggio \(r\). Per esempio \(|x-3|&lt;2\iff1&lt;x&lt;5\).</li>
+<li>\(|x-a|>r\iff x&lt;a-r\ \text{ oppure }\ x>a+r\): \(x\) sta fuori da quell'intervallo. Per esempio \(|x-3|>2\iff x&lt;1\) o \(x>5\).</li>
+<li>\(|x|\le|y|\iff x^2\le y^2\), perché \(x^2=|x|^2\) e il quadrato conserva l'ordine tra numeri non negativi.</li>
+</ul>
+<p>Nella figura trascina la maniglia del centro \(a\) e quella del raggio \(r\): la parte colorata è l'insieme dei \(x\) che soddisfano la disuguaglianza, cioè dove la V di \(y=|x-a|\) sta sotto (o sopra) la retta orizzontale \(y=r\). <b>Cosa osservare:</b> la larghezza dell'intervallo è sempre \(2r\), e cambiando \(a\) si sposta soltanto.</p>
+<div class="viz" data-viz="assoluto_01"><p class="cap">\(|x-a|\) contro \(r\): la parte colorata è l'insieme delle soluzioni.</p></div>
+<p>Il valore assoluto di una somma non è la somma dei valori assoluti: \(|(-3)+2|=1\), mentre \(|-3|+|2|=5\). Quello che resta vero è una disuguaglianza, fondamentale in tutta l'analisi.</p>
+<div class="thm" id="t-triangolare" data-tipo="teo" data-req="d-valore-assoluto"><span class="nome">Disuguaglianza triangolare</span>
+<div class="enunciato">Per ogni \(x,y\in\R\): \(|x+y|\le|x|+|y|\). Ne seguono \(|x-z|\le|x-y|+|y-z|\) e \(\bigl||x|-|y|\bigr|\le|x-y|\).</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>Valgono \(-|x|\le x\le|x|\) e \(-|y|\le y\le|y|\).
+<span class="why">Se \(x\ge0\) è \(x=|x|\ge-|x|\); se \(x&lt;0\) è \(x=-|x|\le|x|\).</span></li>
+<li>Sommando membro a membro: \(-(|x|+|y|)\le x+y\le|x|+|y|\).
+<span class="why">Si possono sommare disuguaglianze dello stesso verso.</span></li>
+<li>Quindi \(|x+y|\le|x|+|y|\).
+<span class="why">Un numero compreso tra \(-c\) e \(c\) (con \(c=|x|+|y|\ge0\)) ha valore assoluto al più \(c\): è la traduzione \(|s|\le c\iff-c\le s\le c\).</span></li>
+<li>Per la seconda: si applica la prima con \(x-y\) e \(y-z\): \(|x-z|=|(x-y)+(y-z)|\le|x-y|+|y-z|\). Per la terza: \(|x|=|(x-y)+y|\le|x-y|+|y|\), cioè \(|x|-|y|\le|x-y|\); scambiando \(x\) e \(y\) si ha \(|y|-|x|\le|x-y|\). Il numero \(|x|-|y|\) è quindi compreso tra \(-|x-y|\) e \(|x-y|\).
+<span class="why">È la stessa tecnica del passo 3, applicata due volte con la scelta giusta degli addendi.</span></li>
+</ol>
+<ul class="falsi"><li data-perche="L'uguaglianza vale solo se x e y hanno lo stesso segno (o uno dei due è nullo). Per x = -3, y = 2 si ha |x+y| = 1 ma |x|+|y| = 5.">Vale sempre \(|x+y|=|x|+|y|\).</li></ul></div>
+<p>La forma \(|x-z|\le|x-y|+|y-z|\) dice una cosa intuitiva: andare da \(x\) a \(z\) passando per \(y\) non accorcia la strada. La userai tutte le volte che dovrai far comparire un numero intermedio, per esempio per dimostrare che un limite è unico.</p>
+
+<h2>Disequazioni nel campo reale</h2>
+<p>Risolvere una disequazione vuol dire trovare <b>tutti</b> i numeri reali \(x\) che la rendono vera. La risposta è un insieme, quasi sempre un'unione di intervalli. Conviene lavorare sempre in tre mosse: (1) scrivere le condizioni di esistenza, cioè dove l'espressione ha senso; (2) trasformare la disequazione in una equivalente più semplice; (3) intersecare le soluzioni con le condizioni del punto 1.</p>
+<p>Le condizioni di esistenza sono poche: un denominatore non può essere \(0\); sotto una radice di indice pari il radicando deve essere \(\ge0\); l'argomento di un logaritmo deve essere \(>0\) (e la base \(>0\), diversa da \(1\)); \(\tan x\) non esiste in \(\tfrac\pi2+k\pi\).</p>
+<p>Poi le regole di manipolazione, con gli errori che causano:</p>
+<ul>
+<li>Si può sommare la stessa quantità a entrambi i membri. Moltiplicando per un numero <b>positivo</b> il verso resta; per un numero <b>negativo</b> si inverte: \(-2x&lt;6\iff x>-3\).</li>
+<li>Mai moltiplicare per un'espressione di cui non si conosce il segno. \(\dfrac1{x-1}>2\) non equivale a \(1>2(x-1)\): per \(x&lt;1\) il denominatore è negativo e il verso cambia. Si porta tutto da una parte e si studia il segno della frazione. (Le soluzioni giuste sono \(1&lt;x&lt;\tfrac32\); l'altra disequazione dà tutto \(x&lt;\tfrac32\).)</li>
+<li>Si può elevare al quadrato solo se entrambi i membri sono non negativi: per \(s,t\ge0\) si ha \(s&lt;t\iff s^2&lt;t^2\). Con numeri di segno qualunque no: \(-3&lt;2\) ma \((-3)^2>2^2\).</li>
+<li>Funzione crescente conserva il verso, decrescente lo inverte. \(2^s&lt;2^t\iff s&lt;t\), mentre con base minore di \(1\) il verso cambia: \(\left(\tfrac12\right)^3={{insiemi.mezzo3}}\) è minore di \(\left(\tfrac12\right)^2={{insiemi.mezzo2}}\), pur essendo \(3>2\). Lo stesso vale per i logaritmi: \(\log_as&lt;\log_at\iff s&lt;t\) se \(a>1\), \(s>t\) se \(0&lt;a&lt;1\) (sempre con \(s,t>0\)).</li>
+</ul>
+<p>Due pezzi che ritornano ovunque. Il <b>segno di un polinomio di secondo grado</b> \(ax^2+bx+c\) si legge dalla parabola: fuori dalle radici ha il segno di \(a\), tra le radici il segno opposto, e se \(\Delta=b^2-4ac&lt;0\) ha sempre il segno di \(a\). Il <b>segno di una frazione</b> è il prodotto dei segni di numeratore e denominatore, e gli zeri del denominatore sono esclusi.</p>
+<p>La radice richiede più attenzione perché ci si arriva con due casi. \(\sqrt A\) è sempre \(\ge0\) dove esiste.</p>
+<ul>
+<li>\(\sqrt A>B\): se \(B&lt;0\), basta che \(\sqrt A\) esista (un numero non negativo è maggiore di un negativo): \(A\ge0\). Se \(B\ge0\), i due membri sono non negativi e si può elevare al quadrato: \(A>B^2\). Le soluzioni sono l'<b>unione</b> dei due casi.</li>
+<li>\(\sqrt A&lt;B\): serve \(B>0\) (una radice non è mai minore di un numero \(\le0\)), poi si eleva al quadrato: \(0\le A&lt;B^2\). È un unico sistema.</li>
+</ul>
+<p><b>Esempio 1.</b> Risolviamo \(\sqrt{3-2x-x^2}>x+1\). La radice esiste se \(3-2x-x^2\ge0\), cioè \(x^2+2x-3\le0\), che dà \(-3\le x\le1\).
+Primo caso, \(x+1&lt;0\), cioè \(x&lt;-1\): il membro destro è negativo e la radice no, quindi la disequazione è vera per tutti gli \(x\) del dominio con \(x&lt;-1\): \(-3\le x&lt;-1\).
+Secondo caso, \(x\ge-1\): entrambi i membri sono non negativi, si eleva al quadrato: \(3-2x-x^2>(x+1)^2\), cioè \(2x^2+4x-2&lt;0\), cioè \(x^2+2x-1&lt;0\), con soluzioni \({{insiemi.e1_r1}}&lt;x&lt;{{insiemi.e1_x}}\). Intersecando con \(-1\le x\le1\) resta \(-1\le x&lt;{{insiemi.e1_x}}\approx{{insiemi.e1_dec}}\).
+Unendo i due casi: \(x\in{{insiemi.e1_sol}}\).</p>
+<p>Nella figura (prima scelta) sono disegnati i due membri: il blu è la radice, il giallo la retta \(y=x+1\). La zona colorata è dove il blu sta sopra il giallo. <b>Cosa osservare:</b> a sinistra di \(x=-1\) la retta è sotto l'asse, la radice no, e si vince sempre; a destra la retta sale e a un certo punto il blu la incontra. Trascina il punto sull'asse orizzontale: il testo dice quale membro è più grande e se sei nel dominio. Con le altre due scelte la stessa figura mostra gli esempi seguenti.</p>
+<div class="viz" data-viz="diseq_01"><p class="cap">Dove una disequazione è vera: grafico dei due membri e zona delle soluzioni.</p></div>
+<p><b>Esempio 2.</b> Risolviamo \(\dfrac{\log_{1/3}(x^2-3)}{3^x-\frac1{\sqrt3}}>0\). Condizione di esistenza: \(x^2-3>0\), cioè \(x&lt;-\sqrt3\) oppure \(x>\sqrt3\) (con \(\sqrt3\approx{{insiemi.e2_dec}}\)); il denominatore si annulla per \(3^x=3^{-1/2}\), cioè \(x=-\tfrac12\), che non è nel dominio.
+<b>Numeratore.</b> La base \(\tfrac13\) è minore di \(1\), quindi il logaritmo è una funzione decrescente: \(\log_{1/3}(x^2-3)>0\iff x^2-3&lt;1\iff x^2&lt;4\iff-2&lt;x&lt;2\). In modo analogo il numeratore è negativo se \(x^2-3>1\), cioè \(|x|>2\). Con il dominio: il numeratore è positivo per \(\sqrt3&lt;|x|&lt;2\), negativo per \(|x|>2\), nullo per \(|x|=2\).
+<b>Denominatore.</b> \(3^x>3^{-1/2}\iff x>-\tfrac12\) (base \(3>1\), l'esponenziale è crescente), negativo se \(x&lt;-\tfrac12\).
+<b>Segni.</b> Per \(x&lt;-2\): numeratore \(-\), denominatore \(-\) (perché \(x&lt;-\tfrac12\)): frazione \(+\), vera. Per \(-2&lt;x&lt;-\sqrt3\): numeratore \(+\), denominatore \(-\): frazione negativa. Per \(\sqrt3&lt;x&lt;2\): numeratore \(+\), denominatore \(+\): vera. Per \(x>2\): numeratore \(-\), denominatore \(+\): negativa. In \(x=\pm2\) il numeratore è \(0\): non è \(>0\).
+Soluzione: \(x\in{{insiemi.e2_sol}}\).</p>
+<p>Il segno dell'ultima scelta della figura mostra lo stesso risultato: il grafico della frazione sta sopra l'asse proprio nelle due zone trovate.</p>
+<p><b>Esempio 3: due valori assoluti.</b> \(|2x-1|\ge|x+3|\). Entrambi i membri sono non negativi, quindi equivale a \((2x-1)^2\ge(x+3)^2\), cioè \((2x-1)^2-(x+3)^2\ge0\). La differenza di quadrati si scompone: \((2x-1-x-3)(2x-1+x+3)=(x-4)(3x+2)\ge0\), vero per \(x\le-\tfrac23\) oppure \(x\ge4\). Verifica: per \(x=0\) è \(1\ge3\), falso (\(0\) è fuori dalle soluzioni); per \(x=5\) è \(9\ge8\), vero.
+Con un solo modulo: \(|f|&lt;g\iff-g&lt;f&lt;g\) e \(|f|>g\iff f&lt;-g\) oppure \(f>g\).</p>
+
+<h2>Il più grande e il più piccolo di un insieme</h2>
+<p>Guarda l'insieme \(S=(0,1)\). Quali sono i numeri \(M\) tali che nessun elemento di \(S\) supera \(M\)? Sono \(1\), \(2\), \(100\), tutti i numeri \(\ge1\). Il numero \(0{,}99\) non va bene, perché \(0{,}995\in S\) lo supera. Tra i numeri che stanno sopra \(S\) ce n'è uno più piccolo di tutti: \(1\). È il confine di cui parlavamo all'inizio. Ora lo diciamo con precisione.</p>
+<div class="def" id="d-maggiorante"><span class="nome">Maggiorante, minorante, insieme limitato</span>
+Sia \(S\subseteq\R\). Un numero \(M\in\R\) è un <i>maggiorante</i> di \(S\) se \(x\le M\) per ogni \(x\in S\). Un numero \(m\in\R\) è un <i>minorante</i> di \(S\) se \(x\ge m\) per ogni \(x\in S\). \(S\) è <i>limitato superiormente</i> se ha almeno un maggiorante, <i>limitato inferiormente</i> se ha almeno un minorante, <i>limitato</i> se è limitato sia superiormente sia inferiormente.</div>
+<p>Un maggiorante non deve stare in \(S\) e ce ne sono sempre infiniti (se \(M\) lo è, lo è anche \(M+1\)). Dire che \(S\) è limitato equivale a dire che esiste \(K\) con \(|x|\le K\) per ogni \(x\in S\): tutto \(S\) sta in \([-K,K]\).</p>
+<div class="def" id="d-massimo" data-req="d-maggiorante"><span class="nome">Massimo e minimo</span>
+Si dice che \(M\) è il <i>massimo</i> di \(S\), e si scrive \(M=\max S\), se \(M\in S\) e \(M\) è un maggiorante di \(S\). Si dice che \(m\) è il <i>minimo</i>, \(m=\min S\), se \(m\in S\) e \(m\) è un minorante di \(S\).</div>
+<p>Il massimo è il maggiorante che appartiene all'insieme. Se esiste è unico. Ma può non esistere: \((0,1)\) ha tanti maggioranti e nessuno di loro sta in \((0,1)\) (il più piccolo, \(1\), è escluso). Serve un oggetto che esista sempre, anche quando il massimo non c'è.</p>
+<div class="def" id="d-estremo-sup" data-req="d-maggiorante d-massimo"><span class="nome">Estremo superiore e inferiore</span>
+Se \(S\) è limitato superiormente, l'<i>estremo superiore</i> \(\sup S\) è il <b>più piccolo dei maggioranti</b> di \(S\) (il minimo dell'insieme dei maggioranti). Se \(S\) è limitato inferiormente, l'<i>estremo inferiore</i> \(\inf S\) è il <b>più grande dei minoranti</b>. Se \(S\) non è limitato superiormente si pone \(\sup S=+\infty\); se non è limitato inferiormente \(\inf S=-\infty\).</div>
+<p>Per \(S=(0,1)\): \(\sup S=1\) e \(\inf S=0\), nessuno dei due appartiene a \(S\), quindi \(S\) non ha né massimo né minimo. Per \(S=[0,1]\): \(\sup S=1=\max S\) e \(\inf S=0=\min S\). Il legame è questo: se \(\max S\) esiste, allora \(\sup S=\max S\); e \(\sup S\) è un massimo se e solo se \(\sup S\in S\).</p>
+<div class="qq" data-id="q01-sup-appartiene"><div class="d">Il \(\sup S\) appartiene sempre a \(S\)? Perché se \(\max S\) esiste allora \(\sup S=\max S\)?</div>
+<div class="r">No: per \(S=(0,1)\) è \(\sup S=1\notin S\). Se \(M=\max S\) esiste, \(M\) è un maggiorante; ogni altro maggiorante \(M'\) è \(\ge M\) perché \(M\in S\). Quindi \(M\) è il più piccolo dei maggioranti, cioè \(M=\sup S\).</div></div>
+<p>Ma c'è un problema da risolvere: l'insieme dei maggioranti ha sempre un più piccolo elemento? Per i reali sì, ed è questa la proprietà che distingue \(\R\) da \(\Q\).</p>
+<div class="thm" id="t-completezza" data-tipo="prop" data-req="d-estremo-sup"><span class="nome">Completezza di \(\R\)</span>
+<div class="enunciato">Ogni sottoinsieme non vuoto di \(\R\) limitato superiormente ha estremo superiore (in \(\R\)). Ogni sottoinsieme non vuoto di \(\R\) limitato inferiormente ha estremo inferiore (in \(\R\)).</div>
+<p class="senza">Non si dimostra: è la proprietà che si assume per definire \(\R\) (insieme ai suoi postulati di ordine e di operazioni).</p></div>
+<p>In \(\Q\) è falsa, ed è proprio per questo che \(\Q\) ha dei buchi. L'insieme \(A=\{q\in\Q:\ q^2&lt;2\}\) è non vuoto e ha il maggiorante \(2\). In \(\R\) il suo estremo superiore è \(\sqrt2\) (e questo ci dice che l'insieme dei maggioranti razionali non ha un più piccolo elemento: \(\sqrt2\) non è razionale, e per ogni razionale maggiore di \(\sqrt2\) ce n'è uno più piccolo ancora maggiore di \(\sqrt2\)). In \(\Q\) l'estremo superiore di \(A\) non esiste.</p>
+<p><b>Come si dimostra che un numero è il sup.</b> Il metodo è sempre lo stesso: due condizioni. Il candidato \(s\) deve essere un maggiorante, e nessun numero più piccolo deve esserlo, cioè sotto \(s\) a distanza piccola a piacere si trovano elementi di \(S\).</p>
+<div class="thm" id="t-sup-eps" data-tipo="teo" data-req="d-estremo-sup"><span class="nome">Caratterizzazione di sup e inf con \(\eps\)</span>
+<div class="enunciato">Sia \(S\subseteq\R\) non vuoto e \(s\in\R\). Allora \(s=\sup S\) se e solo se
+(i) \(x\le s\) per ogni \(x\in S\);
+(ii) per ogni \(\eps>0\) esiste \(x\in S\) con \(x>s-\eps\).
+Analogamente \(m=\inf S\) se e solo se \(x\ge m\) per ogni \(x\in S\) e per ogni \(\eps>0\) esiste \(x\in S\) con \(x&lt;m+\eps\).</div>
+<p class="dim-titolo">Dimostrazione (per il sup)</p>
+<ol class="dim">
+<li>Supponiamo \(s=\sup S\). La (i) dice che \(s\) è un maggiorante, ed è vera per definizione.
+<span class="why">\(\sup S\) è un maggiorante, perché è un elemento dell'insieme dei maggioranti.</span></li>
+<li>Per la (ii): fissato \(\eps>0\), il numero \(s-\eps\) è minore di \(s\), quindi non è un maggiorante di \(S\). Esiste dunque \(x\in S\) con \(x>s-\eps\).
+<span class="why">\(s\) è il più piccolo dei maggioranti: ogni numero minore di \(s\) non è un maggiorante, cioè qualche elemento di \(S\) lo supera.</span></li>
+<li>Viceversa, valgano (i) e (ii). Per (i) \(s\) è un maggiorante. Sia \(M\) un altro maggiorante e supponiamo per assurdo \(M&lt;s\).
+<span class="why">Per concludere che \(s\) è il più piccolo bisogna mostrare \(M\ge s\); si procede per assurdo.</span></li>
+<li>Poniamo \(\eps:=s-M>0\). Per (ii) esiste \(x\in S\) con \(x>s-\eps=M\). Ma \(M\) è un maggiorante, quindi \(x\le M\): assurdo.
+<span class="why">La (ii) applicata proprio a quell'\(\eps\) produce un elemento di \(S\) che supera \(M\), contro l'ipotesi che \(M\) sia un maggiorante.</span></li>
+<li>Quindi ogni maggiorante \(M\) soddisfa \(M\ge s\): \(s\) è il più piccolo maggiorante, cioè \(s=\sup S\). Per l'inf si scambiano i versi delle disuguaglianze.
+<span class="why">È la definizione di estremo superiore.</span></li>
+</ol>
+<ul class="falsi">
+<li data-perche="La condizione (ii) da sola non basta: vale per ogni numero s minore o uguale al sup. Per S = (0,1) e s = 1/2, per ogni eps esiste x in S con x > 1/2 - eps, ma 1/2 non è un maggiorante (0,9 sta in S) e quindi non è il sup. Serve anche la (i).">Per provare che \(\tfrac12=\sup(0,1)\) basta far vedere che per ogni \(\eps>0\) esiste \(x\in(0,1)\) con \(x>\tfrac12-\eps\).</li>
+<li data-perche="Il sup non deve necessariamente appartenere all'insieme: per S = (0,1) è sup S = 1 che non sta in S. Quando sup S sta in S allora è anche il massimo.">Se \(s=\sup S\), allora \(s\in S\).</li>
+</ul></div>
+<p><b>Esempio.</b> \(S=\left\{1-\tfrac1n:\ n\ge1\right\}=\{0,\tfrac12,\tfrac23,\tfrac34,\dots\}\). Ogni elemento è \(&lt;1\): (i) vale per \(s=1\). Per la (ii) fissato \(\eps>0\) scegliamo \(n>\tfrac1\eps\): allora \(\tfrac1n&lt;\eps\) e \(1-\tfrac1n>1-\eps\). Con \(\eps=\tfrac1{100}\) basta \(n>{{insiemi.sup_eps_N}}\). Quindi \(\sup S=1\), che non è in \(S\) (nessun \(n\) dà \(1\)): niente massimo. Il minimo invece c'è: per \(n=1\) si ha \(0\) e tutti gli altri termini sono \(>0\), quindi \(\min S=\inf S=0\).</p>
+<p>La figura mostra insiemi di questo tipo sulla retta. Scegli la forma dell'insieme (intervallo con estremi chiusi o aperti, oppure i due insiemi di punti \(\{1-\tfrac1n\}\) e \(\{\tfrac1n\}\)), poi trascina gli estremi \(a\) e \(b\). <b>Cosa osservare:</b> \(\sup\) e \(\inf\) restano sempre gli estremi \(b\) e \(a\), qualunque sia la forma; cambia solo se questi stanno nell'insieme (punto pieno) o no (punto vuoto), e quindi se max e min esistono. Il cursore \(\eps\) fa vedere la condizione (ii): nell'intervallo \((\sup-\eps,\sup]\) cade sempre un elemento dell'insieme.</p>
+<div class="viz" data-viz="estremi_01"><p class="cap">Estremi di un insieme: \(\sup\), \(\inf\), \(\max\), \(\min\) e la fascia \(\eps\).</p></div>
+<p><b>Esercizi tipici alla Esercitazione 1-2.</b> Spesso l'insieme \(S\) è dato da una condizione, e il lavoro è tradurla nei suoi elementi: l'estremo superiore si legge solo dopo aver risolto la disequazione.</p>
+<ul>
+<li><b>Un parametro.</b> \(S=\{a\in\R:\ \log(x^2+2ax+3a)\text{ è definita per ogni }x\in\R\}\). Bisogna che \(x^2+2ax+3a>0\) per ogni \(x\): una parabola con la concavità verso l'alto sta sempre sopra l'asse se e solo se \(\Delta&lt;0\). Qui \(\tfrac\Delta4=a^2-3a&lt;0\), cioè \(0&lt;a&lt;3\). Quindi \(S=(0,3)\): \(\sup S=3\), \(\inf S=0\), nessun massimo e nessun minimo. (Se si chiedesse \(\ge0\), per esempio con una radice, sarebbe \(\Delta\le0\), cioè \(S=[0,3]\) e allora max e min esistono.)</li>
+<li><b>Un insieme in \(\Q\).</b> \(S=\{x\in\Q:\ x\ge0\text{ e }x^2-3\le(3-x)(x+\sqrt3)\}\). In \(\R\) la disequazione \((x+\sqrt3)(2x-3-\sqrt3)\le0\) ha soluzioni \([-\sqrt3,\tfrac{3+\sqrt3}2]\), che con \(x\ge0\) diventano \(\left[0,\tfrac{3+\sqrt3}2\right]\). Ma \(S\) contiene soltanto i razionali di quell'intervallo. Allora \(\inf S=\min S=0\) (\(0\in\Q\)). L'estremo superiore è \(\tfrac{3+\sqrt3}2={{insiemi.s2_sup}}\approx{{insiemi.s2_dec}}\): è un maggiorante, ed è il più piccolo perché sotto di esso, a distanza piccola a piacere, c'è sempre un razionale (tra due reali c'è un razionale), che appartiene a \(S\). Ma \(\tfrac{3+\sqrt3}2\notin\Q\), perché altrimenti \(\sqrt3=2\cdot\tfrac{3+\sqrt3}2-3\) sarebbe razionale, contro l'irrazionalità di \(\sqrt3\) (si dimostra come quella di \(\sqrt2\)). Quindi \(\max S\) non esiste.</li>
+</ul>
+<div class="qq" data-id="q01-sup-razionali"><div class="d">Nell'ultimo esempio, perché \(\sup S\) è irrazionale ma si calcola comunque in \(\R\)?</div>
+<div class="r">\(\sup\) si calcola sempre in \(\R\), anche se \(S\subseteq\Q\), perché \(\R\) è completo. Il valore \(\tfrac{3+\sqrt3}2\) è irrazionale, quindi non appartiene a \(S\): ecco perché non c'è il massimo pur essendoci il sup.</div></div>
+
+<h2>Il principio di induzione</h2>
+<p>Vogliamo dimostrare che una frase \(P(n)\) è vera per ogni numero naturale \(n\): infinite verifiche da fare in una volta. L'idea è quella dei tasselli del domino: se cade il primo, e se ogni tassello che cade fa cadere il successivo, allora cadono tutti.</p>
+<div class="thm" id="t-induzione" data-tipo="prop"><span class="nome">Principio di induzione</span>
+<div class="enunciato">Sia \(P(n)\) una proprietà dei numeri naturali e sia \(n_0\in\N\). Se (a) \(P(n_0)\) è vera (<i>base</i>) e (b) per ogni \(n\ge n_0\), \(P(n)\Rightarrow P(n+1)\) (<i>passo induttivo</i>), allora \(P(n)\) è vera per ogni \(n\ge n_0\).</div>
+<p class="senza">È una proprietà di \(\N\) che si assume (è equivalente al fatto che ogni sottoinsieme non vuoto di \(\N\) ha un minimo): non si dimostra.</p></div>
+<p>Nel passo induttivo si assume \(P(n)\) (<i>ipotesi induttiva</i>) e si dimostra \(P(n+1)\): non si deve dimostrare che \(P(n)\) è vera, ma che <i>se</i> lo è allora lo è anche la successiva. Sono due cose diverse, e la base non è una formalità.</p>
+<div class="qq" data-id="q01-base"><div class="d">Mostra che la frase "\(n^2+n+1\) è pari" supera il passo induttivo ma è falsa per ogni \(n\).</div>
+<div class="r">Passo: \((n+1)^2+(n+1)+1-(n^2+n+1)=2n+2\) è pari, quindi se \(n^2+n+1\) è pari lo è anche il successivo. Ma la base è falsa: per \(n=0\) si ha \(1\), dispari (anzi \(n^2+n+1\) è dispari sempre, perché \(n^2+n=n(n+1)\) è pari). Senza la base il passo induttivo non dimostra niente.</div></div>
+<p><b>Un primo esempio.</b> Dimostriamo che \(1+2+\dots+n=\dfrac{n(n+1)}2\) per ogni \(n\ge1\). Base: \(n=1\), \(1=\tfrac{1\cdot2}2\). Passo: se \(1+\dots+n=\tfrac{n(n+1)}2\), allora
+\(1+\dots+n+(n+1)=\tfrac{n(n+1)}2+(n+1)=\tfrac{(n+1)(n+2)}2\), che è la formula per \(n+1\). Quindi la formula vale per ogni \(n\ge1\).</p>
+<p><b>Un secondo esempio: la progressione geometrica.</b> Per \(q\neq1\): \(1+q+q^2+\dots+q^n=\dfrac{1-q^{n+1}}{1-q}\). Base \(n=0\): \(1=\tfrac{1-q}{1-q}\). Passo: \(\tfrac{1-q^{n+1}}{1-q}+q^{n+1}=\tfrac{1-q^{n+1}+q^{n+1}-q^{n+2}}{1-q}=\tfrac{1-q^{n+2}}{1-q}\). (Si può anche vedere direttamente moltiplicando la somma per \(1-q\): tutti i termini intermedi si cancellano a coppie, e restano \(1-q^{n+1}\).)</p>
+<p>Il risultato più importante da dimostrare per induzione è una disuguaglianza che, in apparenza modesta, regge i limiti di successioni geometriche e quindi gran parte dell'analisi che viene dopo: se \(x\) è un numero che ci porta "poco sotto \(1\)" o "sopra \(1\)", la potenza \((1+x)^n\) cresce almeno quanto la retta \(1+nx\).</p>
+<div class="thm" id="t-bernoulli" data-tipo="teo" data-star data-req="t-induzione"><span class="nome">Disuguaglianza di Bernoulli</span>
+<div class="enunciato">Per ogni \(x\ge-1\) e ogni \(n\in\N\): \((1+x)^n\ge1+nx\).</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>Fissiamo \(x\ge-1\) e facciamo l'induzione su \(n\). Base \(n=0\): \((1+x)^0=1\ge1+0\cdot x=1\).
+<span class="why">La disuguaglianza è vera con il segno \(=\); per \(n=1\) sarebbe ancora \(1+x\ge1+x\).</span></li>
+<li>Ipotesi induttiva: \((1+x)^n\ge1+nx\). Moltiplichiamo i due membri per \(1+x\), che è \(\ge0\): \((1+x)^{n+1}\ge(1+nx)(1+x)\).
+<span class="why">Moltiplicare per un numero non negativo conserva la disuguaglianza. È qui che serve \(x\ge-1\): se \(1+x\) fosse negativo il verso si invertirebbe.</span></li>
+<li>Sviluppiamo: \((1+nx)(1+x)=1+(n+1)x+nx^2\).
+<span class="why">Si moltiplica \(1\cdot1+1\cdot x+nx\cdot1+nx\cdot x\) e si raccoglie.</span></li>
+<li>Poiché \(nx^2\ge0\), vale \(1+(n+1)x+nx^2\ge1+(n+1)x\). Messi insieme i passi 2 e 3: \((1+x)^{n+1}\ge1+(n+1)x\), che è la tesi per \(n+1\).
+<span class="why">Un quadrato è non negativo, e \(n\ge0\).</span></li>
+<li>Per il principio di induzione la disuguaglianza vale per ogni \(n\in\N\).
+<span class="why">Base e passo induttivo sono stati dimostrati per ogni \(x\ge-1\).</span></li>
+</ol>
+<ul class="falsi">
+<li data-perche="Per x &lt; -1 la disuguaglianza può essere falsa: x = -4, n = 3 dà (1-4)^3 = -27 che è minore di 1 + 3(-4) = -11. L'ipotesi x ≥ -1 serve nel passo in cui si moltiplica per 1 + x.">Bernoulli vale per ogni \(x\in\R\).</li>
+<li data-perche="Si può moltiplicare una disuguaglianza per 1 + x conservando il verso solo se 1 + x ≥ 0. Con x < -1 il verso si inverte e il passo induttivo non funziona.">Si moltiplica \((1+x)^n\ge1+nx\) per \(1+x\) senza controllare il segno di \(1+x\): il verso resta sempre.</li>
+</ul></div>
+<div class="qq" data-id="q01-bernoulli-uso"><div class="d">Usa Bernoulli per mostrare che \(\left(1+\tfrac1n\right)^n\ge2\), e per stimare \(1{,}01^{100}\).</div>
+<div class="r">Con \(x=\tfrac1n\ge-1\): \(\left(1+\tfrac1n\right)^n\ge1+n\cdot\tfrac1n=2\). Con \(x=0{,}01\) e \(n=100\): \(1{,}01^{100}\ge1+100\cdot0{,}01=2\). Il valore vero è circa \({{insiemi.bern_1001}}\): la stima è larga, ma garantisce che le potenze di una base \(>1\) superano ogni soglia, ed è così che si dimostra \(q^n\to+\infty\) per \(q>1\).</div></div>
+<p>Nella figura sono disegnate la curva \(y=(1+x)^n\) e la retta \(y=1+nx\), che è tangente alla curva in \(x=0\). Con il cursore scegli \(n\); la zona colorata è \(x\ge-1\). <b>Cosa osservare:</b> nella zona colorata la curva sta sempre sopra (o sulla) retta, e le due si toccano solo in \(x=0\) (per \(n=1\) coincidono). A sinistra di \(-1\), per \(n=3\) o \(n=5\), la curva può scendere sotto la retta: Bernoulli non vale più.</p>
+<div class="viz" data-viz="bernoulli_01"><p class="cap">\((1+x)^n\) contro \(1+nx\): la disuguaglianza di Bernoulli per \(x\ge-1\).</p></div>
+
+<h2>Il procedimento d'esame, in ordine</h2>
+<p>Per <b>risolvere una disequazione</b>:</p>
+<ol>
+<li>Scrivi le condizioni di esistenza (denominatori, radici pari, argomenti dei logaritmi) e risolvile.</li>
+<li>Riconosci la forma: polinomio (segno della parabola), frazione (porta tutto a sinistra, un'unica frazione, segno di numeratore e denominatore), valore assoluto (togli il modulo con le due scelte di segno, o eleva al quadrato se ci sono due moduli), radice (i due casi di \(\sqrt A>B\), il sistema di \(\sqrt A&lt;B\)), esponenziale e logaritmo (verso conservato se base \(>1\), invertito se base \(&lt;1\)).</li>
+<li>Risolvi ogni pezzo e intersecalo con le condizioni di esistenza.</li>
+<li>Controlla con un numero: scegli un punto in ciascuna zona trovata e uno fuori, e sostituisci nella disequazione di partenza.</li>
+</ol>
+<p>Per <b>trovare sup, inf, max, min</b> di un insieme:</p>
+<ol>
+<li>Scrivi gli elementi di \(S\): risolvi la disequazione, o scrivi i primi termini di una successione e guarda dove vanno.</li>
+<li>Disegna \(S\) sulla retta e individua i suoi estremi \(a\) (a sinistra) e \(b\) (a destra), anche infiniti.</li>
+<li>\(\sup S=b\) e \(\inf S=a\); se \(S\) non è limitato superiormente \(\sup S=+\infty\), se non è limitato inferiormente \(\inf S=-\infty\).</li>
+<li>Controlla se \(b\in S\): se sì \(\max S=b\), se no il massimo non esiste. Stesso controllo per \(a\) e \(\min S\). Se \(S\subseteq\Q\) ricorda di controllare che l'estremo sia davvero razionale.</li>
+<li>Se devi dimostrare che \(s=\sup S\): verifica (i) \(s\) è un maggiorante e (ii) per ogni \(\eps\) c'è un elemento di \(S\) sopra \(s-\eps\).</li>
+</ol>
+<p>Per <b>dimostrare per induzione</b>: enuncia \(P(n)\); verifica la base; scrivi l'ipotesi induttiva; parti dal membro di \(P(n+1)\), usa l'ipotesi nel punto giusto, e arriva alla forma richiesta; concludi.</p>
+
+<h2>In sintesi</h2>
+<ul class="sintesi">
+<li>\(\N\subset\Z\subset\Q\subset\R\). I razionali sono i decimali periodici e hanno dei buchi: \(\sqrt2\notin\Q\) (assurdo con \(p^2=2q^2\) e frazione ridotta).</li>
+<li>\(|x|\) è la distanza da \(0\); \(\sqrt{x^2}=|x|\); \(|x-a|&lt;r\iff a-r&lt;x&lt;a+r\). Disuguaglianza triangolare: \(|x+y|\le|x|+|y|\).</li>
+<li>Disequazioni: prima le condizioni di esistenza; verso invertito se si moltiplica per un negativo o con una funzione decrescente (base \(&lt;1\)); quadrato solo con membri non negativi; \(\sqrt A>B\) è l'unione di due casi.</li>
+<li>\(\max S\) è un maggiorante che sta in \(S\). \(\sup S\) è il più piccolo dei maggioranti e \(\inf S\) il più grande dei minoranti: esistono sempre in \(\R\) (completezza), ma possono non appartenere a \(S\).</li>
+<li>\(s=\sup S\) se e solo se \(s\) è un maggiorante e per ogni \(\eps>0\) c'è \(x\in S\) con \(x>s-\eps\).</li>
+<li>Induzione: base e passo. Bernoulli: \((1+x)^n\ge1+nx\) per \(x\ge-1\).</li>
+</ul>
+</section>
+
+<section data-tappa="vedere">
+<h2>Un insieme con un parametro</h2>
+<p>Sia \(S=\{a\in\R:\ \log(x^2+2ax+3a)\text{ è definita per ogni }x\in\R\}\). Vogliamo \(\sup S\), \(\inf S\) e sapere se esistono \(\max S\) e \(\min S\).</p>
+<p><b>Passo 1: traduci la condizione.</b> Il logaritmo è definito se il suo argomento è positivo. Per ogni \(x\), quindi: \(x^2+2ax+3a>0\) per ogni \(x\in\R\). Il parametro \(a\) cambia la parabola; vogliamo i valori di \(a\) per cui la parabola sta sempre sopra l'asse.</p>
+<p><b>Passo 2: usa il discriminante.</b> Il coefficiente di \(x^2\) è \(1>0\): la parabola è rivolta verso l'alto. Sta sempre sopra l'asse se e solo se non lo incontra, cioè se \(\Delta&lt;0\). Si calcola \(\Delta={{insiemi.s1_D}}\), cioè \(\Delta=4a(a-3)\).</p>
+<p><b>Passo 3: risolvi in \(a\).</b> \(4a(a-3)&lt;0\) vale tra le radici \(0\) e \(3\): \(S={{insiemi.s1_sol}}\).</p>
+<p><b>Passo 4: gli estremi.</b> \(\sup S=3\), \(\inf S=0\). Né \(0\) né \(3\) stanno in \(S\), quindi \(S\) non ha né massimo né minimo.</p>
+<p class="sympy">Verificato con SymPy: il discriminante, l'insieme \((0,3)\), e il segno del polinomio per valori di \(a\) dentro e fuori.</p>
+<div class="qq tuo"><div class="d">Passo 5, tocca a te. Cambia la funzione: \(S'=\{a\in\R:\ \sqrt{x^2+2ax+3a}\text{ è definita per ogni }x\}\). Che cosa cambia nel passo 2, e che estremi ottieni?</div>
+<div class="r">Ora basta \(x^2+2ax+3a\ge0\) per ogni \(x\): la parabola può toccare l'asse, quindi \(\Delta\le0\), cioè \(4a(a-3)\le0\), \(0\le a\le3\). \(S'=[0,3]\): \(\sup S'=\max S'=3\), \(\inf S'=\min S'=0\). I due estremi ora appartengono all'insieme.</div></div>
+<div class="qq tuo"><div class="d">Passo 6, tocca a te. Per \(a=0\) quale funzione si ottiene? Perché \(0\notin S\) e \(0\in S'\)?</div>
+<div class="r">Per \(a=0\) è \(\log(x^2)\) (definito solo per \(x\neq0\): non per ogni \(x\), quindi \(0\notin S\)) e \(\sqrt{x^2}=|x|\) (definito per ogni \(x\), quindi \(0\in S'\)). La differenza tra il caso stretto e quello largo sta tutta nell'argomento che può annullarsi.</div></div>
+
+<h2>Dimostrare per induzione una formula</h2>
+<p>Dimostriamo che \(1^2+2^2+\dots+n^2=\dfrac{n(n+1)(2n+1)}6\) per ogni \(n\ge1\).</p>
+<p><b>Base.</b> \(n=1\): a sinistra \(1\), a destra \(\tfrac{1\cdot2\cdot3}6=1\). Controllo con \(n=5\): \(1+4+9+16+25={{insiemi.somma_q5}}\), e \(\tfrac{5\cdot6\cdot11}6=55\).</p>
+<p><b>Ipotesi induttiva.</b> Vale la formula per \(n\): \(1^2+\dots+n^2=\tfrac{n(n+1)(2n+1)}6\).</p>
+<p><b>Passo.</b> Aggiungiamo \((n+1)^2\) a entrambi i membri:
+\[1^2+\dots+n^2+(n+1)^2=\frac{n(n+1)(2n+1)}6+(n+1)^2=\frac{(n+1)\bigl[n(2n+1)+6(n+1)\bigr]}6=\frac{(n+1)(2n^2+7n+6)}6.\]
+Ora \(2n^2+7n+6=(n+2)(2n+3)\), quindi il risultato è \(\tfrac{(n+1)(n+2)(2n+3)}6\), che è la formula con \(n+1\) al posto di \(n\) (\(2(n+1)+1=2n+3\)).</p>
+<p class="sympy">Verificato con SymPy: la formula, la scomposizione \(2n^2+7n+6=(n+2)(2n+3)\), e il passo.</p>
+<div class="qq tuo"><div class="d">Passo 4, tocca a te. Dimostra per induzione che \(1+3+5+\dots+(2n-1)=n^2\) (la somma dei primi \(n\) dispari).</div>
+<div class="r">Base \(n=1\): \(1=1^2\). Passo: se \(1+3+\dots+(2n-1)=n^2\), allora \(1+3+\dots+(2n-1)+(2n+1)=n^2+2n+1=(n+1)^2\), che è la formula per \(n+1\).</div></div>
+<div class="qq tuo"><div class="d">Passo 5, tocca a te. Dove, nella dimostrazione della somma dei quadrati, viene usata l'ipotesi induttiva?</div>
+<div class="r">Nella prima uguaglianza del passo: la somma \(1^2+\dots+n^2\) è sostituita da \(\tfrac{n(n+1)(2n+1)}6\). È l'unico punto in cui serve: il resto è algebra.</div></div>
+
+<h2>Una disequazione con un valore assoluto e una radice</h2>
+<p>Risolviamo \(|x^2-4|&lt;3x\). Il membro destro deve essere positivo, perché il sinistro è \(\ge0\): quindi \(x>0\). Con \(x>0\) la disequazione \(|f|&lt;g\) equivale a \(-g&lt;f&lt;g\), cioè \(-3x&lt;x^2-4&lt;3x\). Si risolvono le due: \(x^2-4&lt;3x\iff x^2-3x-4&lt;0\iff-1&lt;x&lt;4\); e \(x^2-4>-3x\iff x^2+3x-4>0\iff x&lt;-4\) oppure \(x>1\). Intersecando con \(x>0\): \(1&lt;x&lt;4\).</p>
+<p class="sympy">Verificato con SymPy: l'insieme delle soluzioni e le due disequazioni intermedie.</p>
+<div class="qq tuo"><div class="d">Passo 3, tocca a te. Verifica la soluzione con un numero dentro e uno fuori: \(x=2\) e \(x=5\).</div>
+<div class="r">Per \(x=2\): \(|4-4|=0&lt;6\), vera. Per \(x=5\): \(|25-4|=21&lt;15\), falsa: \(5\) è fuori da \((1,4)\).</div></div>
+</section>
+
+<section data-tappa="allenarsi">
+<h2>Esercizi</h2>
+
+<div class="ex" data-id="01.0.1" data-g="0"><div class="titolo"><span class="g">0</span>Un estremo superiore</div>
+<div class="testo">Per \(S=(-1,3]\) quanto vale \(\sup S\)? Appartiene a \(S\)?</div>
+<div class="auto" data-chiede="sup S:" data-val="3"></div>
+<div class="hint">È il più piccolo dei maggioranti: guarda l'estremo destro.</div>
+<div class="sol">\(\sup S=3\). Appartiene a \(S\) (l'intervallo è chiuso a destra), quindi \(3=\max S\). Per l'estremo sinistro: \(\inf S=-1\notin S\), niente minimo.</div></div>
+
+<div class="ex" data-id="01.0.2" data-g="0"><div class="titolo"><span class="g">0</span>Distanza</div>
+<div class="testo">Scrivi l'insieme dei \(x\in\R\) con \(|x-2|&lt;3\) come intervallo.</div>
+<div class="auto" data-chiede="intervallo:" data-val="(-1,5)|(-1;5)|]-1,5[|-1<x<5"></div>
+<div class="hint">\(|x-a|&lt;r\iff a-r&lt;x&lt;a+r\), con \(a=2\) e \(r=3\).</div>
+<div class="sol">\(2-3&lt;x&lt;2+3\), cioè \((-1,5)\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="01.1.1" data-g="1"><div class="titolo"><span class="g">1</span>Un polinomio di secondo grado</div>
+<div class="testo">Risolvi \(x^2-5x+6\le0\).</div>
+<div class="auto" data-chiede="soluzioni:" data-val="[2,3]|2<=x<=3|[2;3]"></div>
+<div class="hint">Le radici di \(x^2-5x+6\) sono \(2\) e \(3\); la parabola ha la concavità verso l'alto.</div>
+<div class="sol">\(x^2-5x+6=(x-2)(x-3)\le0\) tra le radici, estremi inclusi: \(2\le x\le3\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="01.1.2" data-g="1"><div class="titolo"><span class="g">1</span>Un valore assoluto contro un numero</div>
+<div class="testo">Risolvi \(|3x-2|&lt;4\).</div>
+<div class="auto" data-chiede="soluzioni:" data-val="(-2/3,2)|-2/3<x<2|(-2/3;2)"></div>
+<div class="hint">\(|f|&lt;4\iff-4&lt;f&lt;4\).</div>
+<div class="sol">\(-4&lt;3x-2&lt;4\iff-2&lt;3x&lt;6\iff-\tfrac23&lt;x&lt;2\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="01.1.3" data-g="1"><div class="titolo"><span class="g">1</span>Un insieme con un punto isolato</div>
+<div class="testo">Sia \(S=(-2,5]\cup\{7\}\). Determina \(\sup S\), \(\inf S\), e dì se esistono \(\max S\) e \(\min S\).</div>
+<div class="auto" data-chiede="sup S:" data-val="7"></div>
+<div class="hint">Il punto isolato \(7\) sta sopra l'intervallo.</div>
+<div class="sol">\(\sup S=7=\max S\) (\(7\in S\) e tutti gli altri elementi sono \(\le5\)). \(\inf S=-2\), ma \(-2\notin S\): niente \(\min S\).</div></div>
+
+<div class="ex" data-id="01.2.1" data-g="2"><div class="titolo"><span class="g">2</span>Una frazione</div>
+<div class="testo">Risolvi \(\dfrac{x+3}{x-1}-\dfrac2{x+1}\le1\).</div>
+<div class="auto" data-chiede="il punto x = 0 è soluzione? (sì / no):" data-val="sì|si"></div>
+<div class="hint">Porta tutto a sinistra e riducilo a un'unica frazione: il numeratore diventa molto semplice.</div>
+<div class="sol">\(\dfrac{(x+3)(x+1)-2(x-1)-(x^2-1)}{(x-1)(x+1)}=\dfrac{2x+6}{(x-1)(x+1)}\le0\). Segno del numeratore: \(\ge0\) per \(x\ge-3\). Denominatore: positivo per \(x&lt;-1\) o \(x>1\), negativo per \(-1&lt;x&lt;1\), nullo (escluso) in \(\pm1\). Frazione \(\le0\): \(x\le-3\) (numeratore \(\le0\), denominatore \(>0\)) oppure \(-1&lt;x&lt;1\) (numeratore \(>0\), denominatore \(&lt;0\)). Soluzione: \({{insiemi.e21}}\). Quindi \(x=0\) è soluzione: \(\tfrac3{-1}-2=-5\le1\).</div>
+<p class="sympy">Verificato con SymPy: scomposizione del numeratore e insieme delle soluzioni.</p></div>
+
+<div class="ex" data-id="01.2.2" data-g="2"><div class="titolo"><span class="g">2</span>Due valori assoluti</div>
+<div class="testo">Risolvi \(|2x-1|\ge|x+3|\).</div>
+<div class="auto" data-chiede="il punto x = 0 è soluzione? (sì / no):" data-val="no"></div>
+<div class="hint">Eleva al quadrato (entrambi i membri sono non negativi) e scomponi la differenza di quadrati.</div>
+<div class="sol">\((2x-1)^2-(x+3)^2=(x-4)(3x+2)\ge0\), che vale per \(x\le-\tfrac23\) oppure \(x\ge4\): \({{insiemi.abs_sol}}\). Per \(x=0\): \(1\ge3\) è falsa.</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="01.2.3" data-g="2"><div class="titolo"><span class="g">2</span>Parametro e segno sempre positivo</div>
+<div class="testo">Sia \(S=\{a\in\R:\ ax^2+2x+a>0\text{ per ogni }x\in\R\}\). Determina \(\sup S\), \(\inf S\), \(\max S\), \(\min S\).</div>
+<div class="auto" data-chiede="inf S:" data-val="1"></div>
+<div class="hint">Attenzione al caso \(a=0\): non è un polinomio di secondo grado. Poi servono \(a>0\) e \(\Delta&lt;0\).</div>
+<div class="sol">Per \(a=0\) l'espressione è \(2x\), che non è positiva per ogni \(x\): \(0\notin S\). Per \(a\neq0\): il polinomio è sempre positivo se e solo se \(a>0\) e \(\Delta=4-4a^2&lt;0\), cioè \(a^2>1\). Con \(a>0\): \(a>1\). Quindi \(S=(1,+\infty)\): \(\inf S=1\) (non appartiene a \(S\): niente minimo), \(\sup S=+\infty\) (niente massimo).</div>
+<p class="sympy">Verificato con SymPy: il discriminante e il segno del polinomio per valori di \(a\) dentro e fuori.</p></div>
+
+<div class="ex" data-id="01.3.1" data-g="3"><div class="titolo"><span class="g">3</span>Una radice</div>
+<div class="testo">Risolvi \(x-1>\sqrt{5-x}\).</div>
+<div class="auto" data-chiede="il punto x = 5 è soluzione? (sì / no):" data-val="sì|si"></div>
+<div class="hint">Il membro destro è \(\ge0\), quindi serve \(x-1>0\); poi si può elevare al quadrato.</div>
+<div class="sol">Esistenza: \(5-x\ge0\), cioè \(x\le5\). Poiché \(\sqrt{5-x}\ge0\), occorre \(x-1>0\), cioè \(x>1\). Con \(1&lt;x\le5\) elevando al quadrato: \(x^2-2x+1>5-x\), cioè \(x^2-x-4>0\), con radici \(\tfrac{1\pm\sqrt{17}}2\). Vale per \(x>{{insiemi.e31_r}}\approx2{,}56\) (l'altra radice è negativa). Soluzione: \({{insiemi.e31}}\). In \(x=5\): \(4>0\), vera.</div>
+<p class="sympy">Verificato con SymPy: l'insieme delle soluzioni.</p></div>
+
+<div class="ex" data-id="01.3.2" data-g="3"><div class="titolo"><span class="g">3</span>Estremi con la definizione</div>
+<div class="testo">Sia \(S=\left\{\dfrac n{n+2}:\ n\ge1\right\}\). Dimostra che \(\sup S=1\) usando la caratterizzazione con \(\eps\), e stabilisci se esistono \(\max S\) e \(\min S\).</div>
+<div class="auto" data-chiede="min S:" data-val="1/3"></div>
+<div class="hint">\(\tfrac n{n+2}=1-\tfrac2{n+2}\). Scrivi i primi termini per vedere dove sono.</div>
+<div class="sol">I termini sono \(\tfrac13,\tfrac24,\tfrac35,\dots\). Poiché \(\tfrac n{n+2}=1-\tfrac2{n+2}&lt;1\), \(1\) è un maggiorante. Dato \(\eps>0\), \(1-\tfrac2{n+2}>1-\eps\iff n+2>\tfrac2\eps\): basta prendere \(n\) grande. Quindi \(\sup S=1\), che non è un termine: niente massimo. I termini crescono, quindi il più piccolo è il primo: \(\min S=\inf S={{insiemi.e34_min}}\).</div>
+<p class="sympy">Verificato con SymPy: crescenza e minimo sui primi termini.</p></div>
+
+<div class="ex" data-id="01.3.3" data-g="3"><div class="titolo"><span class="g">3</span>Induzione con un fattoriale</div>
+<div class="testo">Dimostra per induzione che \(\sum_{k=1}^nk\cdot k!=(n+1)!-1\) per ogni \(n\ge1\).</div>
+<div class="hint">Nel passo, \((n+1)\cdot(n+1)!+(n+1)!=(n+2)\,(n+1)!\).</div>
+<div class="sol">Base: \(1\cdot1!=1=2!-1\). Passo: \(\sum_{k=1}^{n+1}k\cdot k!=\bigl((n+1)!-1\bigr)+(n+1)(n+1)!=(n+1)!\,(1+n+1)-1=(n+2)!-1\), che è la formula per \(n+1\).</div>
+<p class="sympy">Verificato con SymPy: la formula per \(n\le14\).</p></div>
+
+<div class="ex" data-id="01.F.1" data-g="F" data-esame data-pt="8"><div class="titolo"><span class="g">F</span>Problema d'esame: un insieme definito da una disequazione</div>
+<div class="testo">Sia \(S=\left\{x\in\R:\ \dfrac{\log_2(x+3)}{|x|-2}\le0\right\}\).
+(a) Determina \(S\).
+(b) Determina \(\sup S\), \(\inf S\) e stabilisci se esistono \(\max S\) e \(\min S\).
+(c) Sia \(T=S\cap(-\infty,1]\). Determina \(\sup T\), \(\inf T\), \(\max T\), \(\min T\).</div>
+<div class="auto" data-chiede="(b) sup S:" data-val="2"></div>
+<div class="hint">Esistenza: \(x+3>0\) e \(|x|\neq2\). Studia separatamente il segno del numeratore (\(\log_2(x+3)\le0\iff x+3\le1\), base \(2>1\)) e del denominatore.</div>
+<div class="sol">(a) Esistenza: \(x>-3\), \(x\neq\pm2\). Numeratore: \(\log_2(x+3)>0\iff x>-2\); \(&lt;0\iff-3&lt;x&lt;-2\); \(=0\) per \(x=-2\) (escluso perché annulla anche il denominatore). Denominatore: \(|x|-2>0\iff|x|>2\), cioè (con \(x>-3\)) \(-3&lt;x&lt;-2\) oppure \(x>2\); \(&lt;0\) per \(-2&lt;x&lt;2\). Frazione \(\le0\): numeratore \(&lt;0\) e denominatore \(>0\) per \(-3&lt;x&lt;-2\); numeratore \(>0\) e denominatore \(&lt;0\) per \(-2&lt;x&lt;2\). Per \(x>2\) entrambi positivi: no. Quindi \(S=(-3,-2)\cup(-2,2)\).
+(b) \(\sup S=2\), \(\inf S=-3\): nessuno dei due appartiene a \(S\), quindi non esistono né \(\max S\) né \(\min S\).
+(c) \(T=(-3,-2)\cup(-2,1]\): \(\sup T=\max T=1\), \(\inf T=-3\) e niente \(\min T\).</div>
+<p class="fonte">Esercizio nello stile dei temi d'esame, costruito per il sito.</p>
+<p class="sympy">Verificato con SymPy: il segno della frazione su una griglia di punti e le soluzioni.</p></div>
+
+<div class="ex" data-id="01.F.2" data-g="F" data-esame data-pt="8"><div class="titolo"><span class="g">F</span>Problema d'esame: induzione, Bernoulli, minimo</div>
+<div class="testo">(a) Dimostra per induzione che \(1+3+5+\dots+(2n-1)=n^2\) per ogni \(n\ge1\).
+(b) Dimostra, usando la disuguaglianza di Bernoulli, che \(\left(1+\tfrac1n\right)^n\ge2\) per ogni \(n\ge1\).
+(c) Sia \(A=\left\{\left(1+\tfrac1n\right)^n:\ n\ge1\right\}\). Stabilisci se \(A\) ha minimo e quanto vale \(\inf A\).</div>
+<div class="auto" data-chiede="(c) inf A:" data-val="2"></div>
+<div class="hint">Per (b) scegli \(x=\tfrac1n\). Per (c) guarda il termine \(n=1\).</div>
+<div class="sol">(a) Base \(n=1\): \(1=1^2\). Passo: \(1+\dots+(2n-1)+(2n+1)=n^2+2n+1=(n+1)^2\).
+(b) \(x=\tfrac1n\ge-1\) e Bernoulli dà \(\left(1+\tfrac1n\right)^n\ge1+n\cdot\tfrac1n=2\).
+(c) Per (b) \(2\) è un minorante di \(A\). Per \(n=1\) il termine vale \(\left(1+1\right)^1=2\in A\). Quindi \(\min A=\inf A=2\). Per \(n=2\) il termine è \({{insiemi.f2_a2}}\), per \(n=3\) è \({{insiemi.f2_a3}}\): sono più grandi di \(2\).</div>
+<p class="fonte">Esercizio nello stile dei temi d'esame, costruito per il sito.</p>
+<p class="sympy">Verificato con SymPy: la formula in (a), il passo, e \(\left(1+\tfrac1n\right)^n\ge2\) per i primi indici.</p></div>
+
+<div class="ex" data-id="01.R.1" data-g="R"><div class="titolo"><span class="g">R</span>Ripasso: un'equazione esponenziale</div>
+<div class="testo">Risolvi \(2^{2x}-3\cdot2^x+2&lt;0\).</div>
+<div class="auto" data-chiede="soluzioni:" data-val="(0,1)|0<x<1|(0;1)"></div>
+<div class="hint">Poni \(t=2^x>0\): si ottiene una disequazione di secondo grado in \(t\).</div>
+<div class="sol">\(t^2-3t+2=(t-1)(t-2)&lt;0\iff1&lt;t&lt;2\iff1&lt;2^x&lt;2\). La base è \(2>1\), l'esponenziale è crescente: \(0&lt;x&lt;1\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<h2>Crocette</h2>
+<div class="mc" data-id="01.c.1" data-ans="B" data-sim><div class="q">Sia \(S=(0,1)\cup\{2\}\). Allora</div>
+<ol><li>\(\sup S=1\) e \(S\) non ha massimo</li><li>\(\sup S=\max S=2\) e \(\inf S=0\), ma \(S\) non ha minimo</li><li>\(\max S=2\) e \(\min S=0\)</li><li>\(S\) non è limitato superiormente</li></ol>
+<div class="spieg">(B) \(2\in S\) è un maggiorante, quindi è il massimo. L'estremo inferiore è \(0\), escluso: niente minimo. (A) dimentica il punto isolato \(2\). (C) confonde \(\inf\) con \(\min\): \(0\notin S\). (D) \(S\subseteq[0,2]\) è limitato.</div></div>
+<div class="mc" data-id="01.c.2" data-ans="C" data-sim><div class="q">L'insieme delle soluzioni di \(\sqrt{x+2}>x\) è</div>
+<ol><li>\((-2,2)\)</li><li>\([0,2)\)</li><li>\([-2,2)\)</li><li>\((-\infty,2)\)</li></ol>
+<div class="spieg">Esistenza: \(x\ge-2\). Per \(-2\le x&lt;0\) la radice è \(\ge0>x\): vero. Per \(x\ge0\): \(x+2>x^2\iff-1&lt;x&lt;2\), cioè \([0,2)\). Unione: \([-2,2)\). (A) esclude il punto \(-2\), dove \(0>-2\) è vera. (B) dimentica il caso \(x&lt;0\). (D) dimentica la condizione di esistenza.</div></div>
+<div class="mc" data-id="01.c.3" data-ans="A" data-sim><div class="q">La disuguaglianza \(|x-1|\le3\) equivale a</div>
+<ol><li>\(-2\le x\le4\)</li><li>\(-3\le x\le3\)</li><li>\(x\le-2\) oppure \(x\ge4\)</li><li>\(1\le x\le3\)</li></ol>
+<div class="spieg">\(|x-1|\le3\iff-3\le x-1\le3\iff-2\le x\le4\). (B) è \(|x|\le3\), dimenticando il centro \(1\). (C) è il complementare (\(|x-1|\ge3\)). (D) usa \(3\) come estremo invece che come raggio.</div></div>
+<div class="mc" data-id="01.c.4" data-ans="B" data-sim><div class="q">Quale affermazione sulla disuguaglianza di Bernoulli \((1+x)^n\ge1+nx\) è corretta?</div>
+<ol><li>Vale per ogni \(x\in\R\) e ogni \(n\in\N\)</li><li>Vale per ogni \(x\ge-1\) e ogni \(n\in\N\)</li><li>Vale se e solo se \(x\ge0\)</li><li>Vale per ogni \(x\le-1\) e ogni \(n\in\N\)</li></ol>
+<div class="spieg">(B) è l'enunciato. (A) è falsa: \(x=-4\), \(n=3\) dà \(-27\ge-11\), falso. (C) è falsa perché vale anche per \(-1\le x&lt;0\), per esempio \(x=-\tfrac12\), \(n=2\): \(\tfrac14\ge0\). (D) è falsa per lo stesso controesempio di (A).</div></div>
+<div class="mc" data-id="01.c.5" data-ans="B"><div class="q">Sia \(A=\{q\in\Q:\ q^2&lt;2\}\). Allora</div>
+<ol><li>\(A\) ha massimo</li><li>\(A\) è limitato superiormente, ma non ha estremo superiore in \(\Q\)</li><li>\(A\) non è limitato superiormente</li><li>\(\sup A=1{,}5\)</li></ol>
+<div class="spieg">\(2\) è un maggiorante. In \(\R\) il sup è \(\sqrt2\notin\Q\), quindi in \(\Q\) non c'è. (A) è falsa: per ogni razionale con quadrato \(&lt;2\) ce n'è uno più grande. (C) è falsa. (D) \(1{,}5^2=2{,}25>2\): \(1{,}5\) non appartiene ad \(A\) e non è il più piccolo maggiorante.</div></div>
+<div class="mc" data-id="01.c.6" data-ans="B"><div class="q">Sia \(S=\left\{1+\tfrac{(-1)^n}n:\ n\ge1\right\}\). Allora</div>
+<ol><li>\(\sup S=1\) e \(S\) non ha massimo</li><li>\(\max S=\tfrac32\) e \(\min S=0\)</li><li>\(\max S=\tfrac32\) e \(\inf S=1\)</li><li>\(S\) non ha né massimo né minimo</li></ol>
+<div class="spieg">I termini sono \(0,\tfrac32,\tfrac23,\tfrac54,\dots\): \(n=1\) dà \(0\) e \(n=2\) dà \(\tfrac32\). I termini di indice pari sono \(1+\tfrac1n\le\tfrac32\), quelli di indice dispari \(1-\tfrac1n\ge0\). Quindi \(\max S=\tfrac32\) e \(\min S=0\). (A) guarda solo il limite \(1\). (C) confonde \(\inf\) con il limite. (D) non vede che i valori estremi sono attinti.</div></div>
+<div class="mc" data-id="01.c.7" data-ans="C"><div class="q">Quale disuguaglianza vale per ogni \(x,y\in\R\)?</div>
+<ol><li>\(|x+y|=|x|+|y|\)</li><li>\(|x-y|\le|x|-|y|\)</li><li>\(\bigl||x|-|y|\bigr|\le|x-y|\)</li><li>\(|x+y|\ge|x|+|y|\)</li></ol>
+<div class="spieg">(C) è la forma inversa della disuguaglianza triangolare. (A) e (D) falliscono con \(x=-3\), \(y=2\): \(|x+y|=1\) mentre \(|x|+|y|=5\). (B) fallisce con \(x=0\), \(y=1\): \(1\le-1\) è falsa.</div></div>
+
+<h2>Esempi (Parte C)</h2>
+<div class="esc" data-id="01.e.1"><div class="testo">Si dia un esempio di insieme \(S\subseteq\R\) limitato superiormente, con \(\sup S=5\), che non ha massimo.</div>
+<div class="hint">Cerca un insieme che si avvicina a \(5\) senza mai raggiungerlo.</div>
+<div class="sol">\(S=(0,5)\), oppure \(S=\left\{5-\tfrac1n:\ n\ge1\right\}\). Il numero \(5\) è un maggiorante e non appartiene a \(S\): per ogni \(\eps>0\) esiste un elemento di \(S\) maggiore di \(5-\eps\), quindi \(5\) è il più piccolo maggiorante. Ma non è un elemento di \(S\), quindi non c'è massimo.</div></div>
+<div class="esc" data-id="01.e.2"><div class="testo">Si dia un esempio di sottoinsieme non vuoto di \(\Q\) limitato superiormente il cui estremo superiore (in \(\R\)) non è razionale.</div>
+<div class="hint">Pensa ai troncamenti decimali di \(\sqrt2\).</div>
+<div class="sol">\(A=\{q\in\Q:\ q^2&lt;2\}\), oppure \(\{1;\ 1{,}4;\ 1{,}41;\ 1{,}414;\dots\}\) (i troncamenti decimali di \(\sqrt2\)). Entrambi hanno \(\sup=\sqrt2\notin\Q\). Mostra che \(\Q\) non è completo.</div></div>
+<div class="esc" data-id="01.e.3"><div class="testo">Si dia un esempio di insieme infinito \(S\subseteq\R\) con \(\max S\) ma senza \(\min S\), e si giustifichi.</div>
+<div class="sol">\(S=(0,1]\). Il massimo è \(1\): \(1\in S\) ed è un maggiorante. Il minimo non esiste: \(\inf S=0\notin S\), e per ogni \(x\in S\) il punto \(\tfrac x2\in S\) è più piccolo, quindi nessun elemento è un minorante di \(S\) che stia in \(S\).</div></div>
+</section>

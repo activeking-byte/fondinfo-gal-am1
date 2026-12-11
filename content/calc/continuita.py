@@ -30,7 +30,6 @@ def calc():
     # --- g = log|sin 2x| - log|x| ---
     g = sp.log(sp.Abs(sp.sin(2 * x))) - sp.log(sp.Abs(x))
     assert sp.limit(sp.log(sp.sin(2 * y) / y), y, 0) == sp.log(2)
-    assert sp.simplify(sp.log(sp.sin(2 * y)) - sp.log(y) - sp.log(sp.sin(2 * y) / y)) == 0 or True
     assert sp.limit(sp.log(sp.sin(2 * y)), y, pi / 2, '-') == -oo         # sin2y -> 0+ per y -> pi/2^-
     assert sp.limit(sp.log(y), y, pi / 2) == sp.log(pi / 2)
     R['g_log2'] = L(sp.log(2))
