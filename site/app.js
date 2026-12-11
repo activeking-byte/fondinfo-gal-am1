@@ -82,7 +82,7 @@ function route() {
   if (a === 'palestra') return vistaPalestra();
   if (a === 'misto') return vistaMisto();
   if (a === 'esame') return mostra('v-esame');
-  if (a === 'sim' && (b === 'ab' || b === 'c' || b === 'itinere')) return vistaSim(b);
+  if (a === 'sim' && (b === 'appello' || b === 'c' || b === 'itinere')) return vistaSim(b);
   return vistaHome();
 }
 
@@ -531,22 +531,35 @@ function pesca(sel, n) { return mescola($$(sel)).slice(0, n); }
 function vistaSim(tipo) {
   const corpo = $('#sim-corpo');
   corpo.innerHTML = '';
+  /* formato dei documenti del corso: Parte 1 quiz (14 punti, soglia 7), Parte 2 teoria (10, soglia 5), Parte 3 esercizi (8) */
   const FORMATI = {
-    ab: { titolo: 'Simulazione Parte A/B (1 h 45 min)', min: 105, mc: 10, ex: 3, pt: 22 },
-    itinere: { titolo: 'Simulazione prova in itinere (60 min)', min: 60, mc: 5, ex: 1, pt: 11 },
+    appello: { titolo: 'Simulazione appello completo (2 ore, 32 punti)', min: 120, pt1: [2, 2, 2, 2, 2, 2, 2], ex: 1, tot: 18 },
+    itinere: { titolo: 'Simulazione prova in itinere (1 ora, 32 punti)', min: 60, pt1: [3, 3, 3, 3, 2], ex: 1, tot: 15 },
   };
   if (tipo === 'c') return simC(corpo);
   const f = FORMATI[tipo];
   $('#sim-titolo').textContent = f.titolo;
-  const mcs = pesca('#sorgenti .mc[data-sim]', f.mc);
+  const mcs = pesca('#sorgenti .mc[data-sim]', f.pt1.length);
   const exs = pesca('#sorgenti .ex[data-esame]', f.ex);
-  corpo.insertAdjacentHTML('beforeend', `<p>Parte A: ${mcs.length} crocette, 1 punto ciascuna, una sola risposta corretta.
-    Parte B: ${exs.length} esercizi per ${f.pt} punti. Niente appunti né calcolatrice.
-    ${mcs.length < f.mc || exs.length < f.ex ? '<br><b>Le tappe pubblicate finora non bastano per una prova completa: la simulazione usa quello che c\'è.</b>' : ''}</p>
-    <h2>Parte A</h2>`);
-  mcs.forEach(m => { const c = m.cloneNode(true); prepMc(c, true); corpo.appendChild(c); });
-  corpo.insertAdjacentHTML('beforeend', '<h2>Parte B</h2>');
-  const scala = f.pt / exs.reduce((s, e) => s + (+e.dataset.pt || 1), 0);
+  const esc = pesca('#sorgenti .esc, #sorgenti .def', 1);
+  const dim = pesca('#sorgenti .thm[data-star]', 1);
+  const p1max = mcs.reduce((s, _, i) => s + f.pt1[i], 0);
+  const teoria = [];
+  esc.forEach(e => teoria.push({ pt: 4, q: e.classList.contains('def') ? `Si dia la definizione: ${$('.nome', e).innerHTML}.` : $('.testo', e).innerHTML,
+    r: () => { if (e.classList.contains('esc')) return $('.sol', e).cloneNode(true); const c = e.cloneNode(true); $('.nome', c).remove(); return c; } }));
+  dim.forEach(t => teoria.push({ pt: 6, q: `Si enunci e dimostri: ${$('.nome', t).innerHTML}.`, r: () => { const c = t.cloneNode(true); $('.nome', c).remove(); return c; } }));
+  const p2max = teoria.reduce((s, d) => s + d.pt, 0);
+  corpo.insertAdjacentHTML('beforeend', `<p>Prima parte: ${mcs.length} crocette (${p1max} punti), una sola risposta corretta. Seconda parte: teoria (${p2max} punti).
+    Terza parte: esercizio con svolgimento (${exs.length ? 8 : 0} punti). Niente appunti né calcolatrice.
+    ${mcs.length < f.pt1.length || !exs.length || teoria.length < 2 ? '<br><b>Le tappe pubblicate finora non bastano per una prova completa: la simulazione usa quello che c\'è.</b>' : ''}</p>
+    <h2>Prima parte</h2>`);
+  mcs.forEach((m, i) => { const c = m.cloneNode(true); prepMc(c, true); c.dataset.pt = f.pt1[i]; $('.q', c).insertAdjacentHTML('afterbegin', `<b>[${f.pt1[i]} pt]</b> `); corpo.appendChild(c); });
+  corpo.insertAdjacentHTML('beforeend', '<h2>Seconda parte: teoria</h2>');
+  teoria.forEach((d, i) => corpo.insertAdjacentHTML('beforeend',
+    `<div class="esc" data-pt="${d.pt}"><div class="titolo">Domanda ${i + 1} [${d.pt} punti]</div><div>${d.q}</div><textarea></textarea><div class="ris" hidden></div></div>`));
+  $$('.esc .ris', corpo).forEach((r, i) => { r.appendChild(teoria[i].r()); $$('.sol', r).forEach(x => x.classList.add('vis')); });
+  corpo.insertAdjacentHTML('beforeend', '<h2>Terza parte: esercizi</h2>');
+  const scala = 8 / (exs.reduce((s, e) => s + (+e.dataset.pt || 1), 0) || 1);
   exs.forEach(e => {
     const c = e.cloneNode(true);
     $$('.hint, .sol, .sympy', c).forEach(x => x.style.display = 'none');
@@ -558,27 +571,34 @@ function vistaSim(tipo) {
   avviaTimer(f.min);
   $('#consegna').onclick = () => {
     fermaTimer();
-    let a = 0;
-    $$('.mc', corpo).forEach(m => { if (correggiMc(m, m.dataset.scelta, true)) a++; });
+    let p1 = 0;
+    $$('.mc', corpo).forEach(m => { if (correggiMc(m, m.dataset.scelta, true)) p1 += +m.dataset.pt; });
+    $$('.esc', corpo).forEach(e => {
+      $('.ris', e).hidden = false;
+      e.insertAdjacentHTML('beforeend', `<p>Punti che ti assegni (teoria): <input class="punti p2" type="number" min="0" max="${e.dataset.pt}" value="0"> / ${e.dataset.pt}</p>`);
+    });
     $$('.ex', corpo).forEach(e => {
       $$('.sol, .sympy', e).forEach(x => { x.style.display = ''; x.classList.add('vis'); });
-      $('.sol', e).insertAdjacentHTML('afterend', `<p>Punti che ti assegni: <input class="punti" type="number" min="0" max="${e.dataset.max}" value="0"> / ${e.dataset.max}</p>`);
+      $('.sol', e).insertAdjacentHTML('afterend', `<p>Punti che ti assegni: <input class="punti p3" type="number" min="0" max="${e.dataset.max}" value="0"> / ${e.dataset.max}</p>`);
     });
     $('#consegna').remove();
-    $('#sim-esito').innerHTML = `<p class="esito">Parte A: ${a}/${mcs.length}. Correggi la Parte B con le soluzioni e assegna i punti.</p><button id="registra">Calcola il voto</button>`;
+    $('#sim-esito').innerHTML = `<p class="esito">Prima parte: ${p1}/${p1max}. Correggi teoria ed esercizi con le soluzioni e assegna i punti.</p><button id="registra">Calcola il voto</button>`;
     $('#registra').onclick = () => {
-      const b = $$('.punti', corpo).reduce((s, x) => s + Math.min(+x.max, Math.max(0, +x.value || 0)), 0);
-      const tot = a + b, max = mcs.length + f.pt;
+      const somma = sel => $$(sel, corpo).reduce((s, x) => s + Math.min(+x.max, Math.max(0, +x.value || 0)), 0);
+      const p2 = somma('.p2'), p3 = somma('.p3'), tot = p1 + p2 + p3, max = p1max + p2max + exs.length * 8 / Math.max(1, exs.length);
       S.sim.push({ tipo, data: Date.now(), punti: tot, max }); salva();
-      const soglia = tipo === 'ab' ? ' (serve almeno 16/32 per far correggere la Parte C)' : '';
-      $('#sim-esito').innerHTML = `<p class="esito ${tot >= max / 2 ? 'ok' : 'ko'}">Totale ${tot}/${max}${soglia}.</p>`;
+      const manca = [];
+      if (tot < f.tot) manca.push(`totale ${tot} &lt; ${f.tot}`);
+      if (p1 < 7) manca.push(`prima parte ${p1} &lt; 7`);
+      if (p2 < 5) manca.push(`teoria ${p2} &lt; 5`);
+      $('#sim-esito').innerHTML = `<p class="esito ${manca.length ? 'ko' : 'ok'}">Totale ${tot}/${max} (parte 1: ${p1}, teoria: ${p2}, esercizi: ${p3}). ${manca.length ? 'Non superata: ' + manca.join(', ') + '.' : 'Soglie superate.'}</p>`;
     };
   };
   mostra('v-sim');
 }
 
 function simC(corpo) {
-  $('#sim-titolo').textContent = 'Simulazione Parte C (40 min)';
+  $('#sim-titolo').textContent = 'Simulazione solo teoria (40 min)';
   const defs = pesca('#sorgenti .def', 2);
   const dim = pesca('#sorgenti .thm[data-star]', 1);
   const esc = pesca('#sorgenti .esc', 2);

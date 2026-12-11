@@ -101,7 +101,7 @@ ok(await p.evaluate(t => !!JSON.parse(localStorage.getItem('an1:v1')).dim[t][1],
 // 8. Ripasso misto non vuoto; simulazioni si aprono.
 await vai(p, 'misto');
 ok(await p.locator('#misto-lista > *').count() > 0, 'ripasso misto con problemi');
-for (const s of ['ab', 'itinere', 'c']) {
+for (const s of ['appello', 'itinere', 'c']) {
   await vai(p, 'sim/' + s);
   ok(await p.locator('#sim-corpo > *').count() > 0 && (await p.locator('#sim-timer').innerText()).length > 0, `simulazione ${s} avviata`);
 }

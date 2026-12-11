@@ -9,20 +9,18 @@ const require = createRequire(import.meta.url);
 const katex = require('katex');
 const [, , input, output] = process.argv;
 
-// Notazione del corso: vettori sottolineati, campo K, ker/im/rango.
+// Notazione del docente: insiemi numerici, ε, o-piccolo, equivalenza asintotica.
 const macros = {
-  '\\vv': '\\underline{#1}',
-  '\\K': '\\mathbb{K}',
   '\\R': '\\mathbb{R}',
   '\\C': '\\mathbb{C}',
   '\\N': '\\mathbb{N}',
-  '\\M': '\\mathcal{M}',
-  '\\ker': '\\operatorname{ker}',
-  '\\im': '\\operatorname{im}',
-  '\\rk': '\\operatorname{r}',
-  '\\span': '\\operatorname{span}',
-  '\\tr': '\\operatorname{tr}',
-  '\\diag': '\\operatorname{diag}',
+  '\\Z': '\\mathbb{Z}',
+  '\\Q': '\\mathbb{Q}',
+  '\\eps': '\\varepsilon',
+  '\\oo': '+\\infty',
+  '\\Re': '\\operatorname{Re}',
+  '\\Im': '\\operatorname{Im}',
+  '\\sgn': '\\operatorname{sgn}',
 };
 
 let html = fs.readFileSync(input, 'utf8');

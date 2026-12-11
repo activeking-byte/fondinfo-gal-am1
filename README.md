@@ -1,6 +1,7 @@
 # Analisi 1 a piramide
 
-Sito di studio per l'esame di **Analisi 1**, costruito sul motore di [gal](https://github.com/activeking-byte/gal). Lavori in corso: vedi `BRIEF.md`.
+Sito di studio per l'esame di **Analisi Matematica 1**, costruito sul motore di [gal](https://github.com/activeking-byte/gal).
+Ogni tappa ha tre parti (*Capire*, *Vedere*, *Allenarsi*), figure interattive per grafici e successioni, schede, dimostrazioni a gradini e simulazioni d'esame con il formato d'esame.
 
 ## Sviluppo
 

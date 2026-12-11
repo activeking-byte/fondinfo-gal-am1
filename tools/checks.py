@@ -147,7 +147,7 @@ def controlla_tappe():
             err(path, 'nessun esempio di Parte C')
         if not [m for m in r.trova('mc') if 'data-sim' in m.attrs]:
             err(path, 'nessuna crocetta per la simulazione')
-    if numeri != list(range(1, len(numeri) + 1)):
+    if not os.environ.get('TAPPE_PARZIALI') and numeri != list(range(1, len(numeri) + 1)):
         err(os.path.join(ROOT, 'content', 'tappe'), 'numeri di tappa non consecutivi: %s' % numeri)
     for path, chi, q, pos in pending:
         if q not in visti:

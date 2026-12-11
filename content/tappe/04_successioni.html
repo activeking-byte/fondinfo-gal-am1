@@ -1,0 +1,389 @@
+<!--meta {"id": "successioni", "n": 4, "t": "Successioni e limiti", "fonte": "Lezioni (Sezione 2) · Esercitazioni 4-5 · Biagi-Punzo, successioni", "req": []}-->
+<section data-tappa="capire">
+<p class="apertura">Guarda tre liste di numeri: \(\tfrac12,\ \tfrac23,\ \tfrac34,\ \tfrac45,\dots\) si avvicina a \(1\); \(1,\ -1,\ 1,\ -1,\dots\) non si avvicina a niente; \(1,\ 4,\ 9,\ 16,\dots\) cresce senza fermarsi.
+Una <i>successione</i> è una lista infinita di numeri e il <i>limite</i> è il modo preciso di dire che cosa fa la lista "alla fine". Tutto il seguito del corso (serie, limiti di funzioni, derivate) poggia su questa idea. Questa tappa risponde a tre domande:</p>
+<ul>
+<li>che cosa vuol dire, in modo che si possa dimostrare, "si avvicina a \(1\)"?</li>
+<li>perché un limite, se esiste, è uno solo, e che cosa si può dire di una successione che ha limite?</li>
+<li>come si calcola un limite senza tornare ogni volta alla definizione?</li>
+</ul>
+
+<h2>Una successione è una lista infinita</h2>
+<div class="def" id="d-successione"><span class="nome">Successione</span>
+Una <i>successione di numeri reali</i> è una funzione \(a:\N\to\R\). Si scrive \(a_n:=a(n)\) e la successione si indica con \(\{a_n\}_{n\in\N}\) (o, se il primo indice è \(n_0\), \(n\ge n_0\)).</div>
+<p>Una successione si può dare con una formula (\(a_n=\tfrac1n\)), con una regola che calcola ogni termine dal precedente (\(a_1=1,\ a_{n+1}=\sqrt{2+a_n}\)), oppure a parole.
+Il suo grafico non è una curva: sono punti isolati \((n,a_n)\), uno per ogni indice. Nelle figure di questa tappa i termini sono disegnati così, con \(n\) sull'asse orizzontale.</p>
+<p>Servono tre aggettivi. Una successione è <i>limitata</i> se non scappa all'infinito, <i>monotona</i> se va sempre nello stesso verso. E poi c'è una parola che userai di continuo: "definitivamente".</p>
+<div class="def" id="d-limitata" data-req="d-successione"><span class="nome">Successione limitata</span>
+\(\{a_n\}\) è <i>limitata</i> se esiste \(K\ge0\) tale che \(|a_n|\le K\) per ogni \(n\). È <i>limitata superiormente</i> (<i>inferiormente</i>) se esiste \(K\) con \(a_n\le K\) (\(a_n\ge K\)) per ogni \(n\).</div>
+<div class="def" id="d-monotona" data-req="d-successione"><span class="nome">Successione monotona</span>
+\(\{a_n\}\) è <i>crescente</i> se \(a_{n+1}\ge a_n\) per ogni \(n\), <i>decrescente</i> se \(a_{n+1}\le a_n\) per ogni \(n\); <i>monotona</i> se è crescente o decrescente.</div>
+<div class="def" id="d-definitivamente" data-req="d-successione"><span class="nome">Definitivamente</span>
+Una proprietà \(P(n)\) vale <i>definitivamente</i> se esiste \(N\in\N\) tale che \(P(n)\) è vera per ogni \(n\ge N\).</div>
+<p>"Definitivamente" vuol dire "da un certo punto in poi, qualunque sia il punto". Per esempio \(n^2>100n\) non vale per tutti gli \(n\) (per \(n=5\) è falsa) ma vale definitivamente, da \(n=101\) in poi.
+È la parola giusta per i limiti, perché il limite guarda solo la coda della lista: i primi cento, mille o un milione di termini non contano.</p>
+
+<h2>Avvicinarsi a un numero: la tolleranza \(\eps\)</h2>
+<p>Prendiamo \(a_n=\dfrac{n}{n+1}\) e chiediamoci quanto è vicina a \(1\). La distanza è \(|a_n-1|=\dfrac1{n+1}\). Se la tolleranza è \(0{,}01\) (voglio essere più vicino di \(0{,}01\)) devo avere \(\tfrac1{n+1}&lt;0{,}01\), cioè \(n+1>100\):
+da \(n={{successioni.n1_N}}\) in poi ci sono tutti. Il termine \(a_{99}=0{,}99\) è a distanza esattamente \(0{,}01\), che non è <i>minore</i> di \(0{,}01\): per questo si parte da \(100\) e non da \(99\).
+Con tolleranza \(0{,}001\) bisogna aspettare \(n={{successioni.n1_N3}}\). Più la tolleranza è piccola, più bisogna aspettare, ma per ogni tolleranza prima o poi la successione entra e non esce più.
+Questa è l'idea di limite: <b>per ogni tolleranza esiste un indice oltre il quale i termini stanno entro la tolleranza</b>.</p>
+<p>Nella figura sono disegnati i termini \(a_n\) e la fascia di semiampiezza \(\eps\) attorno al candidato limite \(\ell\) (la retta verde tratteggiata). I punti blu sono dentro la fascia, quelli rossi fuori. La linea tratteggiata viola segna da dove in poi sono tutti dentro.
+<b>Cosa osservare:</b> trascina la maniglia gialla verso il basso (o usa il cursore): più \(\eps\) diminuisce, più la linea viola si sposta a destra, ma c'è sempre. Poi passa all'ultima successione, \((-1)^n\): qui i punti escono dalla fascia infinite volte, qualunque sia il candidato \(\ell\) che provi, e non c'è nessun indice oltre il quale stiano dentro.</p>
+<div class="viz" data-viz="eps"><p class="cap">Fascia di semiampiezza \(\eps\) e indice \(N\).</p></div>
+<div class="def" id="d-limite-finito" data-req="d-definitivamente"><span class="nome">Limite finito</span>
+Sia \(\{a_n\}\) una successione e \(\ell\in\R\). Si dice che \(a_n\) <i>converge</i> a \(\ell\), e si scrive \(\lim_{n\to+\infty}a_n=\ell\) o \(a_n\to\ell\), se
+\[\forall\,\eps>0\ \ \exists\,N\in\N\ \text{ tale che }\ \forall\,n\ge N:\quad |a_n-\ell|&lt;\eps.\]
+Equivalentemente, per ogni \(\eps>0\) vale definitivamente \(a_n\in(\ell-\eps,\ell+\eps)\). Se \(\ell=0\), \(\{a_n\}\) si dice <i>infinitesima</i>.</div>
+<p>La frase va letta da sinistra a destra, e l'ordine conta. "Per ogni \(\eps>0\)": qualcuno sceglie la tolleranza, anche piccolissima, e non possiamo scegliere noi. "Esiste \(N\)": noi rispondiamo con un indice, e può (deve, in generale) dipendere da \(\eps\). "Per ogni \(n\ge N\)": da lì in poi non ci devono essere eccezioni.
+Il limite non dice dove sta la successione all'inizio, né se arriva a toccare \(\ell\): \(a_n=\tfrac{(-1)^n}{n}\) tocca la retta e la oltrepassa mille volte, eppure tende a \(0\).</p>
+<div class="qq" data-id="q04-ordine"><div class="d">Nella definizione di limite, che cosa cambierebbe se scambiassimo l'ordine: "\(\exists N\ \forall\eps>0\ \forall n\ge N\)"?</div>
+<div class="r">Un unico \(N\) valido per ogni tolleranza: da \(N\) in poi \(|a_n-\ell|&lt;\eps\) per ogni \(\eps>0\), quindi \(a_n=\ell\) per \(n\ge N\). Resterebbero solo le successioni definitivamente costanti. Nella definizione vera \(N\) dipende da \(\eps\).</div></div>
+<p>Per verificare un limite con la definizione si risolve la disuguaglianza \(|a_n-\ell|&lt;\eps\) rispetto a \(n\). Per \(a_n=\tfrac n{n+1}\) e \(\ell=1\): \(\tfrac1{n+1}&lt;\eps\iff n>\tfrac1\eps-1\). Quindi basta prendere un \(N\) maggiore di \(\tfrac1\eps\): per ogni \(n\ge N\) la disuguaglianza è vera, e \(a_n\to1\).
+Un'osservazione utile: \(a_n\to\ell\) equivale a \(a_n-\ell\to0\) e anche a \(|a_n-\ell|\to0\), perché la definizione guarda solo \(|a_n-\ell|\). Spesso conviene ricondursi a una successione infinitesima.</p>
+<div class="qq" data-id="q04-infinitesima"><div class="d">Se \(a_n\to\ell\), perché \(a_n-\ell\) è infinitesima?</div>
+<div class="r">La definizione di \(a_n-\ell\to0\) richiede \(|(a_n-\ell)-0|&lt;\eps\) definitivamente, che è proprio \(|a_n-\ell|&lt;\eps\): la stessa condizione.</div></div>
+
+<h2>Quando cresce senza fermarsi</h2>
+<p>Se la successione non si avvicina a un numero può comunque avere un comportamento ordinato: superare ogni soglia. \(a_n=n^2\) supera \(1000\) da \(n=32\) in poi, supera un milione da \(n=1001\) in poi, e così via. La soglia ha preso il ruolo della tolleranza.</p>
+<div class="def" id="d-limite-infinito" data-req="d-definitivamente"><span class="nome">Limite infinito</span>
+\(\lim_{n\to+\infty}a_n=+\infty\) se \(\forall M\in\R\ \exists N\in\N\) tale che \(a_n>M\) per ogni \(n\ge N\), cioè se per ogni \(M\) vale definitivamente \(a_n>M\).
+\(\lim_{n\to+\infty}a_n=-\infty\) se \(\forall M\in\R\ \exists N\) tale che \(a_n&lt;M\) per ogni \(n\ge N\).</div>
+<p>Nella figura \(M\) è la retta tratteggiata verde. <b>Cosa osservare:</b> alza \(M\) (maniglia gialla): \(N\) si sposta a destra ma esiste sempre. Con la terza successione, \(n(2+(-1)^n)\), i punti oscillano ma restano comunque sempre più in alto: anche lei va a \(+\infty\), anche se non è monotona.</p>
+<div class="viz" data-viz="emme"><p class="cap">Soglia \(M\) e indice \(N\) oltre il quale \(a_n&gt;M\).</p></div>
+<p>Ricapitolando i comportamenti possibili. Una successione è <i>convergente</i> se ha limite finito, <i>divergente</i> se ha limite \(+\infty\) o \(-\infty\); in questi due casi si dice che è <i>regolare</i>.
+Se non ha limite (come \((-1)^n\)) si dice <i>irregolare</i> o oscillante. Non esistono altre possibilità: una successione o ha limite, finito o infinito, o non ce l'ha.</p>
+<p>Un esempio di verifica con \(M\): \(a_n=\dfrac{n^2}{n+5}\). Poiché \(n^2=(n+5)(n-5)+25\), si ha \(a_n=n-5+\dfrac{25}{n+5}>n-5\), e \(n-5>M\) se \(n>M+5\). Quindi per ogni \(M\) basta prendere \(N>M+5\): \(a_n\to+\infty\).</p>
+
+<h2>Che cosa si può dire di un limite</h2>
+<p>Se una successione ha limite, questo limite ha proprietà che userai ogni volta. Sono cinque, e hanno tutte la stessa tecnica di dimostrazione: scegliere un \(\eps\) (o un \(M\)) furbo e usare la definizione. Ti conviene saperle dimostrare perché sono tra quelle chieste all'esame (⊛).</p>
+
+<p><b>1. Il limite è uno solo.</b> Se due numeri diversi fossero entrambi limite, la successione dovrebbe stare definitivamente vicino a tutti e due, e due numeri diversi hanno fasce disgiunte quando \(\eps\) è abbastanza piccolo.</p>
+<div class="thm" id="t-unicita" data-tipo="teo" data-star data-req="d-limite-finito d-limite-infinito"><span class="nome">Unicità del limite</span>
+<div class="enunciato">Se \(a_n\to\ell_1\) e \(a_n\to\ell_2\), con \(\ell_1,\ell_2\in\R\cup\{+\infty,-\infty\}\), allora \(\ell_1=\ell_2\).</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>Supponiamo per assurdo \(\ell_1\neq\ell_2\) e consideriamo prima il caso in cui sono entrambi finiti. Poniamo \(\eps:=\tfrac{|\ell_1-\ell_2|}{3}>0\).
+<span class="why">Con questa scelta le fasce \((\ell_1-\eps,\ell_1+\eps)\) e \((\ell_2-\eps,\ell_2+\eps)\) sono disgiunte, ed è questo che porterà alla contraddizione.</span></li>
+<li>Esiste \(N_1\) con \(|a_n-\ell_1|&lt;\eps\) per \(n\ge N_1\), ed esiste \(N_2\) con \(|a_n-\ell_2|&lt;\eps\) per \(n\ge N_2\).
+<span class="why">Definizione di limite finito, applicata due volte allo stesso \(\eps\).</span></li>
+<li>Per \(n\ge\max\{N_1,N_2\}\): \(|\ell_1-\ell_2|\le|\ell_1-a_n|+|a_n-\ell_2|&lt;2\eps=\tfrac23|\ell_1-\ell_2|\).
+<span class="why">Disuguaglianza triangolare: \(|x+y|\le|x|+|y|\) con \(x=\ell_1-a_n\), \(y=a_n-\ell_2\).</span></li>
+<li>Ne segue \(|\ell_1-\ell_2|&lt;\tfrac23|\ell_1-\ell_2|\), impossibile perché \(|\ell_1-\ell_2|>0\).
+<span class="why">Un numero positivo non può essere minore dei suoi due terzi.</span></li>
+<li>Se \(\ell_1\) è finito e \(\ell_2=+\infty\): per \(n\) grande \(a_n&lt;\ell_1+1\) (limite finito con \(\eps=1\)) e \(a_n>\ell_1+1\) (limite \(+\infty\) con \(M=\ell_1+1\)), assurdo. Il caso \(-\infty\) è simmetrico; con \(\ell_1=+\infty\), \(\ell_2=-\infty\) si prende \(M=0\): \(a_n>0\) e \(a_n&lt;0\).
+<span class="why">Nei casi con l'infinito basta trovare due disuguaglianze incompatibili valide definitivamente.</span></li>
+</ol>
+<ul class="falsi"><li data-perche="Con eps = |l1 - l2| le due fasce si sovrappongono: i punti compresi tra l1 e l2 stanno in entrambe. Per averle disgiunte serve eps al più pari a metà della distanza, per esempio un terzo.">Si prende \(\eps:=|\ell_1-\ell_2|\): le due fasce sono allora disgiunte.</li></ul></div>
+
+<p><b>2. Se converge, non scappa via.</b> Da \(N\) in poi i termini sono tutti vicini a \(\ell\); i termini prima di \(N\) sono in numero finito, e un numero finito di numeri ha sempre un massimo.</p>
+<div class="thm" id="t-limitata" data-tipo="teo" data-star data-req="d-limite-finito d-limitata"><span class="nome">Una successione convergente è limitata</span>
+<div class="enunciato">Se \(\{a_n\}\) converge, allora è limitata.</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>Sia \(a_n\to\ell\in\R\). Applichiamo la definizione con \(\eps=1\): esiste \(N\) tale che \(|a_n-\ell|&lt;1\) per \(n\ge N\).
+<span class="why">\(\eps=1\) è una scelta qualunque: serve soltanto una fascia di ampiezza finita.</span></li>
+<li>Per \(n\ge N\): \(|a_n|=|a_n-\ell+\ell|\le|a_n-\ell|+|\ell|&lt;1+|\ell|\).
+<span class="why">Disuguaglianza triangolare.</span></li>
+<li>Poniamo \(K:=\max\{|a_0|,|a_1|,\dots,|a_{N-1}|,\ 1+|\ell|\}\).
+<span class="why">È il massimo di un numero finito di numeri, quindi esiste.</span></li>
+<li>Allora \(|a_n|\le K\) per ogni \(n\): per \(n&lt;N\) perché \(K\) è maggiore di quei valori, per \(n\ge N\) per il passo 2.
+<span class="why">È la definizione di successione limitata.</span></li>
+</ol>
+<ul class="falsi"><li data-perche="Il viceversa è falso: a_n = (-1)^n è limitata ma non ha limite. Il teorema dice che convergente implica limitata, non il contrario.">Il teorema si inverte: se \(\{a_n\}\) è limitata allora converge.</li></ul></div>
+<p>Il teorema si usa al contrario: una successione illimitata, come \(n^2\) o \((-1)^nn\), non può convergere. Una successione può invece essere divergente senza che questo contraddica niente: \(+\infty\) non è un numero.</p>
+
+<p><b>3. Il segno si conserva.</b> Se il limite è positivo, i termini devono essere positivi da un certo punto: altrimenti non potrebbero avvicinarsi a un numero positivo.</p>
+<div class="thm" id="t-permanenza" data-tipo="teo" data-star data-req="d-limite-finito d-limite-infinito d-definitivamente"><span class="nome">Permanenza del segno</span>
+<div class="enunciato">Se \(a_n\to\ell\) con \(\ell>0\) (anche \(\ell=+\infty\)), allora \(a_n>0\) definitivamente.</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>Sia \(\ell\in\R\), \(\ell>0\). Scegliamo \(\eps:=\tfrac\ell2>0\).
+<span class="why">È la metà della distanza tra \(\ell\) e \(0\): la fascia attorno a \(\ell\) resta tutta nei positivi.</span></li>
+<li>Esiste \(N\) con \(|a_n-\ell|&lt;\tfrac\ell2\) per \(n\ge N\), cioè \(\ell-\tfrac\ell2&lt;a_n&lt;\ell+\tfrac\ell2\).
+<span class="why">\(|x|&lt;c\) equivale a \(-c&lt;x&lt;c\).</span></li>
+<li>In particolare \(a_n>\ell-\tfrac\ell2=\tfrac\ell2>0\) per ogni \(n\ge N\).
+<span class="why">Si usa solo la metà sinistra della disuguaglianza, e \(\tfrac\ell2\) è positivo.</span></li>
+<li>Se \(\ell=+\infty\), applichiamo la definizione con \(M=0\): esiste \(N\) con \(a_n>0\) per \(n\ge N\).
+<span class="why">È esattamente la definizione di limite \(+\infty\) con \(M=0\).</span></li>
+</ol>
+<ul class="falsi"><li data-perche="Il segno conservato è quello dei termini a_n, ma dal fatto che tutti i termini sono positivi segue solo ℓ ≥ 0: a_n = 1/n è positiva e tende a 0, non a un numero positivo.">Se \(a_n>0\) per ogni \(n\) e \(a_n\to\ell\), allora \(\ell>0\).</li></ul></div>
+<div class="qq" data-id="q04-permanenza-inv"><div class="d">Se \(a_n\ge0\) definitivamente e \(a_n\to\ell\), che cosa si può dire di \(\ell\)? Si può dire \(\ell>0\)?</div>
+<div class="r">\(\ell\ge0\): se fosse \(\ell&lt;0\), applicando la permanenza del segno a \(-a_n\to-\ell>0\) si avrebbe \(a_n&lt;0\) definitivamente, assurdo. Non si può dire \(\ell>0\): \(a_n=\tfrac1n>0\) ha limite \(0\). Le disuguaglianze strette diventano larghe passando al limite.</div></div>
+
+<p><b>4. Il confronto.</b> Se una successione è schiacciata tra due che vanno nello stesso posto, deve andare lì anche lei. È il teorema dei due carabinieri, lo strumento con cui si calcolano i limiti di cose come \(\tfrac{\sin n}{n}\), dove la definizione sarebbe scomoda.</p>
+<div class="thm" id="t-carabinieri" data-tipo="teo" data-star data-req="d-limite-finito d-limite-infinito d-definitivamente"><span class="nome">Confronto e teorema dei due carabinieri</span>
+<div class="enunciato">Siano \(\{a_n\},\{b_n\},\{c_n\}\) successioni con \(a_n\le c_n\le b_n\) definitivamente.
+(a) Se \(a_n\to\ell\) e \(b_n\to\ell\) con \(\ell\in\R\), allora \(c_n\to\ell\).
+(b) Se \(a_n\to+\infty\), allora \(c_n\to+\infty\); se \(b_n\to-\infty\), allora \(c_n\to-\infty\).</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>(a) Fissato \(\eps>0\): esistono \(N_1\) con \(a_n>\ell-\eps\) per \(n\ge N_1\), \(N_2\) con \(b_n&lt;\ell+\eps\) per \(n\ge N_2\), e \(N_3\) con \(a_n\le c_n\le b_n\) per \(n\ge N_3\).
+<span class="why">Definizione di limite per \(a_n\) e per \(b_n\) (si usa solo una metà di ciascuna), più l'ipotesi "definitivamente".</span></li>
+<li>Per \(n\ge\max\{N_1,N_2,N_3\}\): \(\ell-\eps&lt;a_n\le c_n\le b_n&lt;\ell+\eps\).
+<span class="why">Tutte e tre le condizioni valgono insieme da questo indice in poi.</span></li>
+<li>Quindi \(|c_n-\ell|&lt;\eps\) per ogni \(n\ge\max\{N_1,N_2,N_3\}\): \(c_n\to\ell\).
+<span class="why">\(\ell-\eps&lt;c_n&lt;\ell+\eps\) è la stessa cosa di \(|c_n-\ell|&lt;\eps\).</span></li>
+<li>(b) Se \(a_n\to+\infty\): fissato \(M\), esiste \(N\) con \(a_n>M\) per \(n\ge N\); da \(c_n\ge a_n\) segue \(c_n>M\). Il caso \(-\infty\) è simmetrico, usando \(c_n\le b_n\).
+<span class="why">Basta una sola delle due successioni maggiorante o minorante: nel caso \(+\infty\) non serve \(b_n\).</span></li>
+</ol>
+<ul class="falsi"><li data-perche="Serve che i due carabinieri abbiano lo stesso limite: con limiti diversi la successione in mezzo può non avere limite, come (-1)^n tra -1 e 1.">Basta che \(a_n\) e \(b_n\) abbiano limite (anche diverso) perché \(c_n\) ne abbia uno.</li></ul></div>
+<p>Nella figura \(c_n\) è una successione che oscilla e non ha una formula comoda da studiare. <b>Cosa osservare:</b> qualunque delle tre scelte, i punti blu restano nella striscia tra i punti verdi \(\pm\tfrac1n\), che si chiude verso \(0\): non serve sapere altro di \(c_n\).</p>
+<div class="viz" data-viz="carabinieri"><p class="cap">\(-\tfrac1n\le c_n\le\tfrac1n\), quindi \(c_n\to0\).</p></div>
+
+<p><b>5. Infinitesima per limitata.</b> Un numero piccolissimo moltiplicato per un numero che resta sotto controllo è ancora piccolissimo. Attenzione: il fattore limitato non deve avere limite, e infatti \(\sin n\) non ce l'ha.</p>
+<div class="thm" id="t-inf-limitata" data-tipo="prop" data-req="t-carabinieri d-limitata"><span class="nome">Infinitesima per limitata</span>
+<div class="enunciato">Se \(a_n\to0\) e \(\{b_n\}\) è limitata, allora \(a_nb_n\to0\).</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>Sia \(K\ge0\) con \(|b_n|\le K\) per ogni \(n\). Allora \(-K|a_n|\le a_nb_n\le K|a_n|\) per ogni \(n\).
+<span class="why">\(|a_nb_n|=|a_n||b_n|\le K|a_n|\), e \(|x|\le c\) equivale a \(-c\le x\le c\).</span></li>
+<li>Poiché \(a_n\to0\), anche \(|a_n|\to0\) e quindi \(\pm K|a_n|\to0\).
+<span class="why">\(|a_n|-0\) ha lo stesso modulo di \(a_n-0\), e un multiplo di una successione infinitesima è infinitesimo (si usa \(\eps/K\) nella definizione, se \(K>0\)).</span></li>
+<li>Per il teorema dei due carabinieri, \(a_nb_n\to0\).
+<span class="why">È schiacciata tra due successioni che tendono a \(0\).</span></li>
+</ol>
+<ul class="falsi"><li data-perche="Se a_n tende a 0 ma b_n non è limitata il prodotto può avere qualsiasi comportamento: a_n = 1/n e b_n = n danno prodotto 1, a_n = 1/n e b_n = n² danno +∞.">Se \(a_n\to0\) allora \(a_nb_n\to0\) per qualunque \(\{b_n\}\).</li></ul></div>
+<p>Per esempio \(\dfrac{\sin n}{n}=\tfrac1n\cdot\sin n\to0\) perché \(\tfrac1n\to0\) e \(|\sin n|\le1\), e \(\dfrac{\cos n}{n^2+1}\to0\) con lo stesso ragionamento.</p>
+
+<h2>Successioni monotone</h2>
+<p>Finora, per dire che una successione ha limite, abbiamo dovuto indovinare il limite. Per le successioni monotone non serve: se la lista sale sempre, o supera ogni soglia (e va a \(+\infty\)) o resta sotto una soglia, e allora si ferma contro il più piccolo dei numeri che non riesce a superare, che è il suo estremo superiore.
+Una successione monotona ha sempre limite: l'unico dubbio è se è finito.</p>
+<div class="thm" id="t-monotone" data-tipo="teo" data-star data-req="d-monotona d-limite-finito d-limite-infinito"><span class="nome">Regolarità delle successioni monotone</span>
+<div class="enunciato">Sia \(\{a_n\}\) crescente. Allora esiste \(\lim a_n\) e vale \(\sup_na_n\) (cioè \(+\infty\) se \(\{a_n\}\) è illimitata superiormente). Se \(\{a_n\}\) è decrescente, esiste \(\lim a_n=\inf_na_n\).
+In particolare una successione monotona e limitata converge.</div>
+<p class="dim-titolo">Dimostrazione (caso crescente)</p>
+<ol class="dim">
+<li>Sia \(S:=\sup\{a_n:n\in\N\}\in\R\cup\{+\infty\}\).
+<span class="why">L'estremo superiore esiste sempre: per la completezza di \(\R\) (tappa 1) se l'insieme è limitato superiormente, e per convenzione vale \(+\infty\) altrimenti.</span></li>
+<li>Caso \(S=+\infty\). Fissato \(M\), \(M\) non è un maggiorante, quindi esiste \(n_0\) con \(a_{n_0}>M\). Per \(n\ge n_0\): \(a_n\ge a_{n_0}>M\).
+<span class="why">La successione è crescente: i termini successivi non scendono sotto \(a_{n_0}\).</span></li>
+<li>Quindi \(a_n\to+\infty=S\).
+<span class="why">È la definizione di limite \(+\infty\).</span></li>
+<li>Caso \(S\in\R\). Fissato \(\eps>0\), \(S-\eps\) non è un maggiorante, quindi esiste \(n_0\) con \(a_{n_0}>S-\eps\).
+<span class="why">\(S\) è il più piccolo dei maggioranti: ogni numero più piccolo di \(S\) smette di esserlo.</span></li>
+<li>Per \(n\ge n_0\): \(S-\eps&lt;a_{n_0}\le a_n\le S&lt;S+\eps\), cioè \(|a_n-S|&lt;\eps\). Quindi \(a_n\to S\).
+<span class="why">Si usano la crescenza (\(a_{n_0}\le a_n\)) e il fatto che \(S\) è un maggiorante (\(a_n\le S\)).</span></li>
+<li>Il caso decrescente si ottiene applicando quello crescente a \(\{-a_n\}\), perché \(\inf a_n=-\sup(-a_n)\).
+<span class="why">Moltiplicare per \(-1\) scambia crescente con decrescente e sup con inf.</span></li>
+</ol>
+<ul class="falsi"><li data-perche="Il teorema richiede che sia monotona definitivamente: una successione limitata che non è monotona, come (-1)^n, può non avere limite.">Ogni successione limitata ha limite.</li></ul></div>
+<p>È il teorema che permette di dimostrare che esistono limiti che non si saprebbero scrivere: il numero di Nepero \(e\) è il limite della successione \(\bigl(1+\tfrac1n\bigr)^n\), che si dimostra crescente e limitata (lo useremo come limite notevole nella tappa 5).
+Un uso tipico riguarda le successioni definite per ricorrenza: prima si dimostra (per induzione) che la successione è monotona e limitata, quindi converge; poi, se \(a_n\to L\), si passa al limite nella formula di ricorrenza per trovare \(L\).</p>
+<p>Nella figura \(a_{n+1}=\sqrt{2+a_n}\). <b>Cosa osservare:</b> con \(a_1&lt;2\) i punti salgono senza mai superare \(2\); con \(a_1>2\) scendono senza mai andare sotto \(2\); con \(a_1=2\) restano fermi. Qualunque sia il punto di partenza il limite è \(2\): \(L=\sqrt{2+L}\) ha come soluzione positiva \(L=2\).</p>
+<div class="viz" data-viz="monotona"><p class="cap">Muovi \(a_1\) e guarda dove va la successione.</p></div>
+
+<h2>Fare i conti: l'algebra dei limiti</h2>
+<p>Nessuno calcola un limite con \(\eps\) e \(N\). Si scompone la successione in pezzi di cui si conosce il limite e si ricompongono i risultati.</p>
+<div class="thm" id="t-algebra" data-tipo="teo" data-req="d-limite-finito d-limite-infinito"><span class="nome">Algebra dei limiti</span>
+<div class="enunciato">Siano \(a_n\to a\) e \(b_n\to b\) con \(a,b\in\R\). Allora \(a_n\pm b_n\to a\pm b\), \(a_nb_n\to ab\) e, se \(b\neq0\), \(\dfrac{a_n}{b_n}\to\dfrac ab\) (con \(b_n\neq0\) definitivamente).
+I risultati valgono anche con limiti infiniti, purché l'operazione non sia una forma indeterminata: \(+\infty+\ell=+\infty\), \(+\infty+(+\infty)=+\infty\), \((+\infty)\cdot\ell=\pm\infty\) con il segno di \(\ell\neq0\), \(\ell/(\pm\infty)=0\), e \(\ell/0\) vale \(\pm\infty\) se il denominatore tende a \(0\) con segno definitivamente costante (e \(\ell\neq0\)).</div>
+<p class="senza">Dimostrazione non richiesta per la prova scritta (solo orale). L'idea è la stessa dell'unicità: \(\eps/2\) per ciascuna delle due successioni nella somma, la limitatezza di \(b_n\) nel prodotto.</p></div>
+<p>Quando l'operazione non si può eseguire "a numeri" si ha una <i>forma indeterminata</i>: il risultato dipende dalle successioni, non solo dai loro limiti.</p>
+<div class="def" id="d-forme-ind" data-req="t-algebra"><span class="nome">Forme indeterminate</span>
+Le sette forme indeterminate sono \(+\infty-\infty\), \(0\cdot\infty\), \(\dfrac\infty\infty\), \(\dfrac00\), \(1^{\infty}\), \(0^0\), \(\infty^0\).</div>
+<p>"Indeterminata" non vuol dire che il limite non esiste, ma che bisogna lavorarci. Prendi \(0\cdot\infty\): \(\tfrac1n\cdot n=1\), \(\tfrac1n\cdot n^2=n\to+\infty\), \(\tfrac1{n^2}\cdot n\to0\): tre successioni con lo stesso tipo di forma e tre limiti diversi.
+Le tecniche sono tre, e le vedi negli esempi seguenti: <b>raccogliere il termine dominante</b> (quello che cresce più in fretta), <b>razionalizzare</b> quando ci sono radici che si sottraggono, <b>confrontare</b> con una successione nota.</p>
+<p>Esempio 1 (\(\infty/\infty\)): \(\dfrac{3n^2-n+1}{n^2+5}=\dfrac{n^2\left(3-\frac1n+\frac1{n^2}\right)}{n^2\left(1+\frac5{n^2}\right)}=\dfrac{3-\frac1n+\frac1{n^2}}{1+\frac5{n^2}}\to{{successioni.lim1}}\), perché \(\tfrac1n\to0\) e \(\tfrac1{n^2}\to0\).
+Si raccoglie la potenza più grande di \(n\) al numeratore e al denominatore, e si lasciano i termini che tendono a \(0\).</p>
+<p>Esempio 2 (\(+\infty-\infty\)): \(\sqrt{n^2+n}-n\). Si moltiplica e si divide per \(\sqrt{n^2+n}+n\), così che la differenza diventi una differenza di quadrati:
+\[\sqrt{n^2+n}-n=\frac{(n^2+n)-n^2}{\sqrt{n^2+n}+n}=\frac{n}{n\left(\sqrt{1+\frac1n}+1\right)}=\frac1{\sqrt{1+\frac1n}+1}\to{{successioni.lim2}}.\]</p>
+<p>Un caso che si incontra di continuo è quello della <i>successione geometrica</i> \(q^n\), che si studia con il confronto e con la disuguaglianza di Bernoulli (\((1+h)^n\ge1+nh\) per \(h\ge-1\), vista nella tappa 1).</p>
+<div class="thm" id="t-geometrica" data-tipo="prop" data-req="t-carabinieri t-inf-limitata"><span class="nome">Successione geometrica</span>
+<div class="enunciato">\(\lim_{n\to+\infty}q^n=+\infty\) se \(q>1\), \(=1\) se \(q=1\), \(=0\) se \(|q|&lt;1\); non esiste se \(q\le-1\).</div>
+<p class="dim-titolo">Dimostrazione (\(q>1\) e \(|q|&lt;1\))</p>
+<ol class="dim">
+<li>Sia \(q>1\) e poniamo \(h:=q-1>0\). Per la disuguaglianza di Bernoulli \(q^n=(1+h)^n\ge1+nh\).
+<span class="why">Bernoulli con \(h>0\).</span></li>
+<li>\(1+nh\to+\infty\) perché \(h>0\), quindi \(q^n\to+\infty\).
+<span class="why">Punto (b) del teorema di confronto: \(q^n\) è maggiore di una successione che va a \(+\infty\).</span></li>
+<li>Sia \(0&lt;|q|&lt;1\). Allora \(\tfrac1{|q|}>1\) e quindi \(\bigl(\tfrac1{|q|}\bigr)^n\to+\infty\) per il passo precedente.
+<span class="why">\(\tfrac1{|q|}\) è maggiore di \(1\).</span></li>
+<li>Perciò \(|q|^n=\dfrac1{(1/|q|)^n}\to0\) e anche \(q^n\to0\). Per \(q=0\) la successione è costantemente \(0\).
+<span class="why">Il reciproco di una successione che va a \(+\infty\) tende a \(0\) (algebra dei limiti); \(|q^n|=|q|^n\) tende a \(0\) se e solo se \(q^n\) tende a \(0\).</span></li>
+</ol>
+<ul class="falsi"><li data-perche="Se q = -2 i termini sono -2, 4, -8, 16, ...: il modulo va a +∞ ma il segno alterna, quindi la successione non ha limite.">Per \(q&lt;-1\), \(q^n\to-\infty\) perché \(|q|^n\to+\infty\).</li></ul></div>
+
+<h2>Quando il limite non esiste: sottosuccessioni</h2>
+<p>Dimostrare che un limite <i>non</i> esiste con la definizione è scomodo: bisogna negare "\(\exists\ell\)". Esiste una scorciatoia. Una <i>sottosuccessione</i> si ottiene scegliendo infiniti termini della lista, mantenendone l'ordine: per esempio i termini di indice pari.</p>
+<div class="def" id="d-sottosuccessione" data-req="d-successione"><span class="nome">Sottosuccessione</span>
+Una <i>sottosuccessione</i> (o successione estratta) di \(\{a_n\}\) è \(\{a_{n_k}\}_{k\in\N}\), dove \(n_1&lt;n_2&lt;n_3&lt;\dots\) è una successione strettamente crescente di indici.</div>
+<div class="thm" id="t-sottosuccessioni" data-tipo="prop" data-req="d-sottosuccessione d-limite-finito d-limite-infinito"><span class="nome">Limite di una sottosuccessione</span>
+<div class="enunciato">Se \(a_n\to\ell\) (con \(\ell\in\R\) oppure \(\ell=\pm\infty\)), allora ogni sottosuccessione \(\{a_{n_k}\}\) tende a \(\ell\). Di conseguenza, se due sottosuccessioni hanno limiti diversi, \(\{a_n\}\) non ha limite.</div>
+<p class="senza">Senza dimostrazione negli appunti (cenni). Perché è ragionevole: da \(N\) in poi tutti i termini stanno vicino a \(\ell\), e ogni sottosuccessione, dopo un certo \(k\), ha solo indici maggiori di \(N\).</p></div>
+<div class="qq" data-id="q04-sottosucc"><div class="d">Perché \((-1)^n\) non ha limite? E \(\dfrac{(-1)^nn}{n+1}\)?</div>
+<div class="r">Per \((-1)^n\): i termini di indice pari valgono \(1\), quelli di indice dispari \(-1\): due sottosuccessioni costanti con limiti diversi. Per \(\tfrac{(-1)^nn}{n+1}\): gli indici pari danno \(\tfrac n{n+1}\to1\), quelli dispari \(-\tfrac n{n+1}\to-1\). In entrambi i casi due sottosuccessioni vanno in posti diversi, quindi nessun limite.</div></div>
+
+<h2>Il procedimento d'esame, in ordine</h2>
+<p>Per <b>calcolare il limite</b> di una successione:</p>
+<ol>
+<li>Sostituisci \(+\infty\) a \(n\): se l'operazione non è una forma indeterminata, hai finito (algebra dei limiti).</li>
+<li>Se è una forma indeterminata, riconosci la struttura: rapporto di polinomi (raccogli la potenza dominante), differenza di radici (razionalizza), esponenziali (raccogli la base più grande, usa la successione geometrica).</li>
+<li>Se c'è un fattore limitato che oscilla (\(\sin n\), \((-1)^n\)), usa "infinitesima per limitata" oppure i due carabinieri; non provare a calcolare il limite del fattore oscillante.</li>
+<li>Se la successione è definita per ricorrenza, mostra con l'induzione che è monotona e limitata, poi passa al limite nella formula.</li>
+<li>Se pensi che il limite non esista, cerca due sottosuccessioni che vanno in posti diversi.</li>
+</ol>
+<p>Per <b>dimostrare un limite con la definizione</b>: scrivi \(|a_n-\ell|&lt;\eps\) (oppure \(a_n>M\)), risolvila rispetto a \(n\) (a volte con una maggiorazione), e concludi dicendo "basta prendere \(N\) maggiore di ...".</p>
+
+<h2>In sintesi</h2>
+<ul class="sintesi">
+<li>\(a_n\to\ell\) vuol dire: per ogni tolleranza \(\eps\), da un certo \(N\) in poi i termini stanno nella fascia \((\ell-\eps,\ell+\eps)\); \(N\) dipende da \(\eps\).</li>
+<li>\(a_n\to+\infty\) vuol dire: per ogni soglia \(M\), da un certo \(N\) in poi \(a_n>M\). Una successione ha limite finito, ha limite infinito, o non ha limite (irregolare).</li>
+<li>Il limite è <b>unico</b>; convergente \(\Rightarrow\) <b>limitata</b>; <b>permanenza del segno</b>: \(\ell>0\Rightarrow a_n>0\) definitivamente.</li>
+<li><b>Due carabinieri</b>: \(a_n\le c_n\le b_n\) con \(a_n,b_n\to\ell\) \(\Rightarrow c_n\to\ell\). <b>Infinitesima per limitata</b> è infinitesima.</li>
+<li>Una successione <b>monotona</b> ha sempre limite: \(\sup\) se cresce, \(\inf\) se decresce.</li>
+<li>Algebra dei limiti, sette forme indeterminate; \(q^n\to+\infty,1,0\) per \(q>1\), \(q=1\), \(|q|&lt;1\). Due sottosuccessioni con limiti diversi \(\Rightarrow\) nessun limite.</li>
+</ul>
+</section>
+
+<section data-tappa="vedere">
+<h2>Verificare un limite con la definizione</h2>
+<p>Dimostriamo che \(\displaystyle\lim_{n\to+\infty}\frac{2n+1}{n+3}=2\).</p>
+<p><b>Passo 1.</b> Scriviamo la distanza dal candidato limite: \(\left|\dfrac{2n+1}{n+3}-2\right|=\left|\dfrac{2n+1-2n-6}{n+3}\right|=\dfrac5{n+3}\).</p>
+<p><b>Passo 2.</b> Imponiamo che sia minore di \(\eps\): \(\dfrac5{n+3}&lt;\eps\iff n+3>\dfrac5\eps\iff n>\dfrac5\eps-3\).</p>
+<p><b>Passo 3.</b> Scegliamo \(N\) intero maggiore di \(\tfrac5\eps\) (certamente maggiore di \(\tfrac5\eps-3\)). Per ogni \(n\ge N\) vale la disuguaglianza al passo 2, quindi \(|a_n-2|&lt;\eps\). Per ogni \(\eps>0\) abbiamo trovato \(N\): \(a_n\to2\).</p>
+<p><b>Un controllo numerico.</b> Con \(\eps=\tfrac1{10}\) la condizione è \(n+3>50\), cioè \(n\ge{{successioni.v1_N}}\): infatti \(a_{47}\) dista \(\tfrac5{50}=\tfrac1{10}\) da \(2\) (non meno), mentre \(a_{48}\) dista \(\tfrac5{51}&lt;\tfrac1{10}\).</p>
+<p class="sympy">Verificato con SymPy.</p>
+
+<h2>Ora tocca a te: una successione per ricorrenza</h2>
+<p>Sia \(a_1=1\) e \(a_{n+1}=\sqrt{2+a_n}\). I primi termini sono \(a_2=\sqrt3\approx{{successioni.ric_a2}}\), \(a_3\approx{{successioni.ric_a3}}\), \(a_4\approx{{successioni.ric_a4}}\): sembra salire verso \(2\). Dimostriamolo, un passo alla volta.</p>
+<div class="qq tuo"><div class="d">Passo 1: dimostra per induzione che \(a_n&lt;2\) per ogni \(n\ge1\).</div>
+<div class="r">\(a_1=1&lt;2\). Se \(a_n&lt;2\), allora \(a_{n+1}=\sqrt{2+a_n}&lt;\sqrt{2+2}=2\), perché la radice è crescente. Per il principio di induzione \(a_n&lt;2\) per ogni \(n\).</div></div>
+<div class="qq tuo"><div class="d">Passo 2: dimostra che \(a_{n+1}\ge a_n\), cioè che la successione è crescente. (Suggerimento: \(a_{n+1}\ge a_n\iff2+a_n\ge a_n^2\).)</div>
+<div class="r">Essendo \(a_n>0\), \(\sqrt{2+a_n}\ge a_n\iff2+a_n\ge a_n^2\iff(2-a_n)(1+a_n)\ge0\), vero perché \(a_n&lt;2\) (passo 1) e \(1+a_n>0\).</div></div>
+<div class="qq tuo"><div class="d">Passo 3: concludi che \(a_n\) converge e calcola il limite \(L\).</div>
+<div class="r">È crescente e limitata superiormente da \(2\), quindi converge a un \(L\le2\) (teorema sulle monotone). Passando al limite in \(a_{n+1}=\sqrt{2+a_n}\) si ottiene \(L=\sqrt{2+L}\), cioè \(L^2-L-2=0\), con soluzioni \(L={{successioni.ric_L}}\) o \(L=-1\). Poiché \(a_n\ge1\), \(L\ge1\): \(L=2\).</div></div>
+<p class="sympy">Verificato con SymPy: \(a_n&lt;2\) e \(a_{n+1}\ge a_n\) per i primi \(20\) termini, \(L=2\) è l'unica soluzione positiva.</p>
+<div class="pq"><b>PERCHÉ</b> bisogna prima dimostrare che il limite esiste? Perché passare al limite nella formula \(L=\sqrt{2+L}\) presuppone che \(L\) esista. Una successione come \(a_{n+1}=2a_n+1\) con \(a_1=1\) soddisfa \(L=2L+1\), cioè \(L=-1\), ma non converge: va a \(+\infty\).</div>
+
+<h2>Un limite che non esiste</h2>
+<p>Studiamo \(b_n=\dfrac{(-1)^nn}{n+1}\). Il fattore \(\tfrac n{n+1}\) tende a \(1\), il fattore \((-1)^n\) oscilla, e non c'è una regola dell'algebra dei limiti per un prodotto in cui un fattore non ha limite.
+Isoliamo due sottosuccessioni: gli indici pari \(n=2k\), per cui \(b_{2k}=\tfrac{2k}{2k+1}\to{{successioni.sp_pari}}\), e gli indici dispari \(n=2k+1\), per cui \(b_{2k+1}=-\tfrac{2k+1}{2k+2}\to{{successioni.sp_dispari}}\). Due sottosuccessioni con limiti diversi: \(\{b_n\}\) è irregolare.</p>
+<p class="sympy">Verificato con SymPy.</p>
+</section>
+
+<section data-tappa="allenarsi">
+<h2>Esercizi</h2>
+
+<div class="ex" data-id="04.0.1" data-g="0"><div class="titolo"><span class="g">0</span>Quanto aspettare</div>
+<div class="testo">Per \(a_n=\tfrac1n\) e \(\eps=\tfrac1{1000}\), qual è il più piccolo \(N\) tale che \(|a_n|&lt;\eps\) per ogni \(n\ge N\)?</div>
+<div class="auto" data-chiede="N:" data-val="{{successioni.e01_N}}"></div>
+<div class="hint">\(\tfrac1n&lt;\tfrac1{1000}\iff n>1000\): attenzione alla disuguaglianza stretta.</div>
+<div class="sol">\(\tfrac1n&lt;\tfrac1{1000}\iff n>1000\), quindi il più piccolo indice valido è \(N={{successioni.e01_N}}\) (per \(n=1000\) si ha \(\tfrac1{1000}\), non minore di \(\eps\)).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="04.1.1" data-g="1"><div class="titolo"><span class="g">1</span>Rapporto di polinomi</div>
+<div class="testo">Calcola \(\displaystyle\lim_{n\to+\infty}\frac{5n^3-2n+1}{2n^3+n^2}\).</div>
+<div class="auto" data-chiede="limite:" data-val="5/2|2.5"></div>
+<div class="hint">\(\infty/\infty\): raccogli \(n^3\) in alto e in basso.</div>
+<div class="sol">\(\dfrac{n^3\left(5-\frac2{n^2}+\frac1{n^3}\right)}{n^3\left(2+\frac1n\right)}=\dfrac{5-\frac2{n^2}+\frac1{n^3}}{2+\frac1n}\to{{successioni.e11}}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="04.1.2" data-g="1"><div class="titolo"><span class="g">1</span>Differenza di radici</div>
+<div class="testo">Calcola \(\displaystyle\lim_{n\to+\infty}\left(\sqrt{n^2+3n}-n\right)\).</div>
+<div class="auto" data-chiede="limite:" data-val="3/2|1.5"></div>
+<div class="hint">Forma \(+\infty-\infty\): moltiplica e dividi per \(\sqrt{n^2+3n}+n\).</div>
+<div class="sol">\(\sqrt{n^2+3n}-n=\dfrac{3n}{\sqrt{n^2+3n}+n}=\dfrac3{\sqrt{1+\frac3n}+1}\to{{successioni.e12}}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="04.1.3" data-g="1"><div class="titolo"><span class="g">1</span>Un fattore che oscilla</div>
+<div class="testo">Calcola \(\displaystyle\lim_{n\to+\infty}\frac{\cos n}{n^2+1}\) e spiega perché non puoi usare l'algebra dei limiti.</div>
+<div class="auto" data-chiede="limite:" data-val="0"></div>
+<div class="hint">\(\cos n\) non ha limite, ma è limitata.</div>
+<div class="sol">Non si può scrivere il limite di un prodotto come prodotto dei limiti perché \(\lim\cos n\) non esiste. Però \(-\dfrac1{n^2+1}\le\dfrac{\cos n}{n^2+1}\le\dfrac1{n^2+1}\) e i due estremi tendono a \(0\): per i due carabinieri il limite è \(0\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="04.2.1" data-g="2"><div class="titolo"><span class="g">2</span>Esponenziali</div>
+<div class="testo">Calcola \(\displaystyle\lim_{n\to+\infty}\frac{3^n-2^n}{3^n+1}\).</div>
+<div class="auto" data-chiede="limite:" data-val="1"></div>
+<div class="hint">Raccogli \(3^n\) in alto e in basso e usa \(q^n\to0\) per \(|q|&lt;1\).</div>
+<div class="sol">\(\dfrac{3^n\left(1-\left(\frac23\right)^n\right)}{3^n\left(1+3^{-n}\right)}=\dfrac{1-\left(\frac23\right)^n}{1+\left(\frac13\right)^n}\to{{successioni.e21}}\), perché \(\left(\tfrac23\right)^n\to0\) e \(\left(\tfrac13\right)^n\to0\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="04.2.2" data-g="2"><div class="titolo"><span class="g">2</span>Esiste il limite?</div>
+<div class="testo">Stabilisci se esiste il limite di \(c_n=(-1)^n\dfrac{n+1}{n}\) e, in caso contrario, giustificalo.</div>
+<div class="auto" data-chiede="il limite esiste? (sì / no):" data-val="no|non esiste"></div>
+<div class="hint">Guarda gli indici pari e dispari separatamente.</div>
+<div class="sol">\(c_{2k}=\dfrac{2k+1}{2k}\to{{successioni.e22_p}}\) e \(c_{2k+1}=-\dfrac{2k+2}{2k+1}\to{{successioni.e22_d}}\): due sottosuccessioni con limiti diversi, quindi \(c_n\) non ha limite.</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="04.2.3" data-g="2"><div class="titolo"><span class="g">2</span>Due radici che si sottraggono</div>
+<div class="testo">Calcola \(\displaystyle\lim_{n\to+\infty}\left(\sqrt{n^2+1}-\sqrt{n^2-1}\right)\).</div>
+<div class="auto" data-chiede="limite:" data-val="0"></div>
+<div class="hint">Razionalizza con \(\sqrt{n^2+1}+\sqrt{n^2-1}\).</div>
+<div class="sol">\(\sqrt{n^2+1}-\sqrt{n^2-1}=\dfrac{(n^2+1)-(n^2-1)}{\sqrt{n^2+1}+\sqrt{n^2-1}}=\dfrac2{\sqrt{n^2+1}+\sqrt{n^2-1}}\). Il denominatore tende a \(+\infty\), quindi il limite è \({{successioni.e23}}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="04.3.1" data-g="3"><div class="titolo"><span class="g">3</span>Limite infinito con la definizione</div>
+<div class="testo">Dimostra con la definizione che \(\dfrac{n^2+1}{n+1}\to+\infty\).</div>
+<div class="hint">Dividi: \(n^2+1=(n+1)(n-1)+2\). Quindi \(a_n=n-1+\tfrac2{n+1}\).</div>
+<div class="sol">\(\dfrac{n^2+1}{n+1}=n-1+\dfrac2{n+1}>n-1\) per ogni \(n\). Fissato \(M\in\R\), \(n-1>M\) se \(n>M+1\). Si prende \(N\) intero maggiore di \(M+1\): per \(n\ge N\) si ha \(a_n>n-1>M\). Quindi \(a_n\to+\infty\).</div>
+<p class="sympy">Verificato con SymPy: \(n^2+1-(n+1)(n-1)=2\).</p></div>
+
+<div class="ex" data-id="04.3.2" data-g="3"><div class="titolo"><span class="g">3</span>Un metodo antico per \(\sqrt2\)</div>
+<div class="testo">Sia \(a_1=2\) e \(a_{n+1}=\dfrac12\left(a_n+\dfrac2{a_n}\right)\). Dimostra che \(a_n\ge\sqrt2\) e che \(a_n\) è decrescente; deduci che converge e calcola il limite.</div>
+<div class="auto" data-chiede="limite:" data-val="√2|sqrt(2)|sqrt2|radice di 2|rad(2)"></div>
+<div class="hint">\(a_{n+1}^2-2=\dfrac{(a_n^2-2)^2}{4a_n^2}\). Per la monotonia studia \(a_{n+1}-a_n\).</div>
+<div class="sol">\(a_n>0\) per induzione. \(a_{n+1}^2-2=\dfrac{(a_n^2-2)^2}{4a_n^2}\ge0\), quindi \(a_{n}\ge\sqrt2\) per \(n\ge2\) (e anche \(a_1=2\ge\sqrt2\)).
+\(a_{n+1}-a_n=\dfrac{2-a_n^2}{2a_n}\le0\) se \(a_n\ge\sqrt2\): decrescente. Decrescente e limitata inferiormente: converge a \(L\ge\sqrt2\). Passando al limite \(L=\tfrac12\left(L+\tfrac2L\right)\), cioè \(L^2=2\): \(L={{successioni.e32}}\).</div>
+<p class="sympy">Verificato con SymPy: l'identità, la monotonia sui primi termini e il limite.</p></div>
+
+<div class="ex" data-id="04.F.1" data-g="F" data-esame data-pt="8"><div class="titolo"><span class="g">F</span>Problema d'esame: ricorrenza</div>
+<div class="testo">Sia \(a_1=1\) e \(a_{n+1}=\sqrt{6+a_n}\) per \(n\ge1\).
+(a) Dimostra per induzione che \(1\le a_n&lt;3\) per ogni \(n\).
+(b) Dimostra che \(\{a_n\}\) è crescente.
+(c) Dimostra che \(\{a_n\}\) converge e calcola il limite.</div>
+<div class="auto" data-chiede="(c) limite:" data-val="3"></div>
+<div class="hint">Per (b): \(\sqrt{6+a_n}\ge a_n\iff6+a_n\ge a_n^2\iff(3-a_n)(2+a_n)\ge0\).</div>
+<div class="sol">(a) \(a_1=1\in[1,3)\). Se \(1\le a_n&lt;3\): \(a_{n+1}=\sqrt{6+a_n}\ge\sqrt7>1\) e \(a_{n+1}&lt;\sqrt{6+3}=3\).
+(b) \(a_{n+1}\ge a_n\iff6+a_n\ge a_n^2\iff(3-a_n)(2+a_n)\ge0\), vero perché \(a_n&lt;3\) e \(a_n>-2\).
+(c) Crescente e limitata superiormente da \(3\): converge a \(L\) (teorema sulle monotone), con \(L\ge1\). Passando al limite \(L=\sqrt{6+L}\), cioè \(L^2-L-6=0\), con radici \(L={{successioni.eF_L}}\) e \(L=-2\) (scartata perché \(L\ge1\)). Quindi \(L=3\).</div>
+<p class="fonte">Esercizio nello stile dei temi d'esame, costruito per il sito.</p>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="04.F.2" data-g="F" data-esame data-pt="8"><div class="titolo"><span class="g">F</span>Problema d'esame: parametro</div>
+<div class="testo">Al variare di \(\alpha\ge0\), calcola \(\displaystyle\lim_{n\to+\infty}\frac{\alpha^n+2^n}{\alpha^n+1}\).</div>
+<div class="auto" data-chiede="limite per α = 2:" data-val="2"></div>
+<div class="hint">Distingui \(\alpha&lt;1\), \(\alpha=1\), \(1&lt;\alpha&lt;2\), \(\alpha=2\), \(\alpha>2\) e raccogli il termine dominante.</div>
+<div class="sol">Se \(0\le\alpha&lt;1\): \(\alpha^n\to0\), quindi il rapporto è \(\dfrac{\alpha^n+2^n}{\alpha^n+1}\to\dfrac{0+\infty}{1}=+\infty\). Se \(\alpha=1\): \(\dfrac{1+2^n}{2}\to+\infty\).
+Se \(1&lt;\alpha&lt;2\): raccogliamo \(2^n\) in alto e \(\alpha^n\) in basso: \(\dfrac{2^n\left(1+(\alpha/2)^n\right)}{\alpha^n\left(1+\alpha^{-n}\right)}=\left(\dfrac2\alpha\right)^n\dfrac{1+(\alpha/2)^n}{1+\alpha^{-n}}\to+\infty\), perché \(\tfrac2\alpha>1\).
+Se \(\alpha=2\): \(\dfrac{2\cdot2^n}{2^n+1}=\dfrac2{1+2^{-n}}\to2\). Se \(\alpha>2\): \(\dfrac{\alpha^n\left(1+(2/\alpha)^n\right)}{\alpha^n\left(1+\alpha^{-n}\right)}\to1\).
+Per \(\alpha=2\) il limite vale quindi \({{successioni.eF2_2}}\).</div>
+<p class="fonte">Esercizio nello stile dei temi d'esame, costruito per il sito.</p>
+<p class="sympy">Verificato con SymPy: i quattro casi numericamente e a valori di \(\alpha\) scelti.</p></div>
+
+<div class="ex" data-id="04.R.1" data-g="R"><div class="titolo"><span class="g">R</span>Ripasso: estremi di un insieme</div>
+<div class="testo">Sia \(E=\{x\in\R:\ \log(x^2-5)&lt;1\}\). Determina, se esistono, \(\inf E\), \(\sup E\), \(\min E\), \(\max E\).</div>
+<div class="sol">L'argomento del logaritmo deve essere positivo: \(x^2>5\), cioè \(|x|>\sqrt5\). La disuguaglianza \(\log(x^2-5)&lt;1\) equivale a \(x^2-5&lt;e\), cioè \(|x|&lt;\sqrt{5+e}\).
+Quindi \(E=\bigl(-\sqrt{5+e},-\sqrt5\bigr)\cup\bigl(\sqrt5,\sqrt{5+e}\bigr)\). \(\inf E=-\sqrt{5+e}\), \(\sup E=\sqrt{5+e}\); nessuno dei due appartiene a \(E\), quindi \(\min E\) e \(\max E\) non esistono.</div>
+<p class="sympy">Verificato con SymPy: soluzione della disuguaglianza.</p></div>
+
+<h2>Crocette</h2>
+<div class="mc" data-id="04.c.1" data-ans="B" data-sim><div class="q">Quale delle seguenti affermazioni è equivalente a \(a_n\to\ell\in\R\)?</div>
+<ol><li>\(\exists N\ \forall\eps>0\ \forall n\ge N:\ |a_n-\ell|&lt;\eps\)</li><li>\(\forall\eps>0\ \exists N\ \forall n\ge N:\ |a_n-\ell|&lt;\eps\)</li><li>\(\forall\eps>0\ \forall N\ \exists n\ge N:\ |a_n-\ell|&lt;\eps\)</li><li>\(\forall N\ \exists\eps>0\ \forall n\ge N:\ |a_n-\ell|&lt;\eps\)</li></ol>
+<div class="spieg">(B) è la definizione. (A) esprime \(a_n=\ell\) definitivamente. (C) dice che per ogni \(\eps\) infiniti termini stanno nella fascia (non tutti da un certo punto in poi): è vera per \((-1)^n\) con \(\ell=1\). (D) è sempre vera con \(\eps\) grande.</div></div>
+<div class="mc" data-id="04.c.2" data-ans="C" data-sim><div class="q">\(\displaystyle\lim_{n\to+\infty}\frac{3n^2-n+1}{n^2+5}=\)</div>
+<ol><li>\(0\)</li><li>\(+\infty\)</li><li>\(3\)</li><li>\(\tfrac15\)</li></ol>
+<div class="spieg">\(\infty/\infty\): si raccoglie \(n^2\) e restano i coefficienti dei termini di grado massimo, \(3/1\). (D) è il rapporto dei termini noti, che non conta nel limite.</div></div>
+<div class="mc" data-id="04.c.3" data-ans="D" data-sim><div class="q">Siano \(a_n\to0\) e \(b_n=(-1)^n\). Allora \(a_nb_n\)</div>
+<ol><li>non ha limite perché \(b_n\) non ha limite</li><li>tende a \(1\) o a \(-1\) a seconda di \(n\)</li><li>tende a \(+\infty\)</li><li>tende a \(0\)</li></ol>
+<div class="spieg">\(b_n\) è limitata (\(|b_n|=1\)): infinitesima per limitata è infinitesima, anche se \(b_n\) non ha limite. (A) confonde "il fattore non ha limite" con "il prodotto non ha limite".</div></div>
+<div class="mc" data-id="04.c.4" data-ans="A" data-sim><div class="q">Sia \(a_n\le b_n\) per ogni \(n\), \(a_n\to1\) e \(b_n\to\ell\in\R\). Allora necessariamente</div>
+<ol><li>\(\ell\ge1\)</li><li>\(\ell>1\)</li><li>\(\ell=1\)</li><li>\(\ell\le1\)</li></ol>
+<div class="spieg">Le disuguaglianze larghe si conservano passando al limite (conseguenza della permanenza del segno applicata a \(b_n-a_n\ge0\)), non quelle strette: \(a_n=1-\tfrac1n\), \(b_n=1\) hanno \(a_n&lt;b_n\) ma \(\ell=1\) (esclude B). (C) e (D) sono falsi: basta \(b_n=2\).</div></div>
+<div class="mc" data-id="04.c.5" data-ans="C"><div class="q">Quale delle seguenti successioni non ha limite?</div>
+<ol><li>\(\dfrac{\sin n}{n}\)</li><li>\(n(2+(-1)^n)\)</li><li>\((-1)^n\dfrac{n}{n+1}\)</li><li>\(\sqrt{n^2+n}-n\)</li></ol>
+<div class="spieg">(A) \(\to0\) (infinitesima per limitata). (B) \(\to+\infty\) perché \(n(2+(-1)^n)\ge n\). (D) \(\to\tfrac12\). (C) ha due sottosuccessioni con limiti \(1\) e \(-1\).</div></div>
+<div class="mc" data-id="04.c.6" data-ans="D"><div class="q">Quale ipotesi garantisce che \(\{a_n\}\) converga?</div>
+<ol><li>\(\{a_n\}\) è limitata</li><li>\(\{a_n\}\) è crescente</li><li>\(a_n\ge0\) per ogni \(n\)</li><li>\(\{a_n\}\) è crescente e limitata superiormente</li></ol>
+<div class="spieg">(A): \((-1)^n\) è limitata ma non converge. (B): \(n\) è crescente e diverge. (C): \(n\) è non negativa e diverge. (D) è il teorema sulle successioni monotone.</div></div>
+
+<h2>Esempi (Parte C)</h2>
+<div class="esc" data-id="04.e.1"><div class="testo">Si dia un esempio di successione limitata che non converge. Si giustifichi.</div>
+<div class="hint">Cerca una successione i cui termini assumono due valori diversi infinite volte.</div>
+<div class="sol">\(a_n=(-1)^n\): \(|a_n|=1\) per ogni \(n\), quindi è limitata. Non converge: la sottosuccessione degli indici pari vale \(1\) e quella degli indici dispari vale \(-1\), con limiti diversi. Se convergesse a \(\ell\), ogni sottosuccessione dovrebbe tendere a \(\ell\), e \(\ell=1=-1\) è assurdo.</div></div>
+<div class="esc" data-id="04.e.2"><div class="testo">Si diano \(a_n\to0\) e \(b_n\to+\infty\) tali che \(a_nb_n\to1\). Poi si diano altri due esempi in cui \(a_nb_n\) tende a \(+\infty\) e a \(0\). Che cosa mostra?</div>
+<div class="sol">\(a_n=\tfrac1n\), \(b_n=n\): \(a_nb_n=1\). \(a_n=\tfrac1n\), \(b_n=n^2\): \(a_nb_n=n\to+\infty\). \(a_n=\tfrac1{n^2}\), \(b_n=n\): \(a_nb_n=\tfrac1n\to0\). Mostra che \(0\cdot\infty\) è una forma indeterminata: il limite del prodotto non è determinato dai soli limiti dei fattori.</div></div>
+<div class="esc" data-id="04.e.3"><div class="testo">Si dia un esempio di successione \(a_n>0\) per ogni \(n\) con \(a_n\to\ell\) e \(\ell\) non positivo. Perché non contraddice la permanenza del segno?</div>
+<div class="sol">\(a_n=\tfrac1n>0\) per ogni \(n\), con \(\ell=0\). Non contraddice il teorema, che dice \(\ell>0\Rightarrow a_n>0\) definitivamente: il viceversa è falso. Al limite, da \(a_n>0\) si ricava solo \(\ell\ge0\).</div></div>
+</section>

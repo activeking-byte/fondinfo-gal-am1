@@ -1,7 +1,7 @@
 {
-  "name": "gal-piramide",
+  "name": "analisi1-piramide",
   "private": true,
-  "description": "Sito di studio per Geometria e Algebra Lineare: build delle formule",
+  "description": "Sito di studio per Analisi Matematica 1: build delle formule",
   "license": "MIT",
   "devDependencies": {
     "katex": "0.16.47"
