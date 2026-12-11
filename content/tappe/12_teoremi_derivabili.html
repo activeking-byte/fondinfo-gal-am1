@@ -1,0 +1,348 @@
+<!--meta {"id": "teoremi_derivabili", "n": 12, "t": "Fermat, Rolle, Lagrange e monotonia", "fonte": "Lezioni (Sezione 5) · Esercitazioni 9-10 · Biagi-Punzo, calcolo differenziale", "req": ["derivata", "teoremi_continue", "limiti_funzioni"]}-->
+<section data-tappa="capire">
+<p class="apertura">Se in un viaggio da \(A\) a \(B\) la tua velocità media è stata di \(90\) km/h, c'è stato almeno un istante in cui il tachimetro segnava esattamente \(90\). Se sali una collina e poi scendi, in cima il sentiero è piano. Sono due frasi di buon senso, e sono i teoremi di Lagrange e di Fermat. Con la derivata del capitolo precedente diventano strumenti per rispondere a tre domande:</p>
+<ul>
+<li>dove possono trovarsi i massimi e i minimi di una funzione derivabile?</li>
+<li>come si capisce, dal segno di \(f'\), dove \(f\) cresce e dove decresce?</li>
+<li>quando una funzione derivabile a tratti è derivabile anche nei punti di raccordo, senza rifare il rapporto incrementale?</li>
+</ul>
+
+<h2>Massimi e minimi relativi, punti critici</h2>
+<p>Pensa al profilo di una montagna: la cima più alta è un punto di massimo, ma anche la cima di una collina più bassa è "la più alta nei dintorni". La seconda idea si chiama massimo <i>relativo</i>, e conta solo il confronto con i punti vicini.</p>
+<div class="def" id="d-max-rel" data-req="d-derivata"><span class="nome">Massimo e minimo relativo, punto critico</span>
+Sia \(f:A\to\R\) e \(x_0\in A\). \(x_0\) è un punto di <i>massimo relativo</i> se esiste \(\delta>0\) tale che \(f(x)\le f(x_0)\) per ogni \(x\in A\) con \(|x-x_0|&lt;\delta\); di <i>minimo relativo</i> se \(f(x)\ge f(x_0)\) nelle stesse ipotesi. È di <i>massimo (minimo) assoluto</i> se la disuguaglianza vale per ogni \(x\in A\). Massimi e minimi si chiamano <i>estremi</i>.
+Se \(f\) è derivabile in \(x_0\) e \(f'(x_0)=0\), \(x_0\) si dice <i>punto stazionario</i> (o <i>critico</i>).</div>
+<p>Un punto stazionario non è per forza un estremo, e un estremo non è per forza stazionario. Tre esempi:</p>
+<ul>
+<li>\(f(x)=x^2\) in \(0\): minimo assoluto e punto stazionario (\(f'(0)=0\)).</li>
+<li>\(f(x)=x^3\) in \(0\): \(f'(0)=0\), ma \(f(x)&lt;0\) a sinistra e \(f(x)&gt;0\) a destra: stazionario <i>non</i> estremo.</li>
+<li>\(f(x)=|x|\) in \(0\): minimo assoluto, ma \(f\) non è derivabile in \(0\): estremo non stazionario.</li>
+</ul>
+<p>Anche gli estremi del dominio vanno controllati: \(f(x)=x\) su \([0,1]\) ha massimo in \(x=1\), dove \(f'=1\neq0\). Per \(f(x)=x^3-3x\) i punti stazionari sono \(x=\pm1\) (da \(f'=3x^2-3\)), con \(f(-1)={{teoremi_derivabili.cr_max}}\) e \(f(1)={{teoremi_derivabili.cr_min}}\): sono massimo e minimo <i>relativi</i> ma non assoluti, perché \(f\) è illimitata sia sopra sia sotto.</p>
+<div class="qq" data-id="q12-relativo"><div class="d">Un massimo relativo può essere minore di un minimo relativo della stessa funzione? Fai un esempio.</div>
+<div class="r">Sì, perché il confronto è solo locale. Per \(f(x)=x+2\sin x\) è \(f'(x)=1+2\cos x\): in \(x=\tfrac{2\pi}3\) c'è un massimo relativo con \(f=\tfrac{2\pi}3+\sqrt3\approx3{,}8\), mentre in \(x=\tfrac{10\pi}3\) c'è un minimo relativo con \(f=\tfrac{10\pi}3-\sqrt3\approx8{,}7\). Il massimo relativo è minore del minimo relativo: la funzione continua a salire, a gradini.</div></div></div>
+
+<h2>Il teorema di Fermat</h2>
+<p>Se sei in cima a una collina e la pendenza non fosse nulla, potresti salire ancora da una delle due parti: quindi non saresti in cima. Questa è l'idea: in un estremo interno la tangente deve essere orizzontale.</p>
+<div class="thm" id="t-fermat" data-tipo="teo" data-star data-req="d-max-rel t-permanenza-funz"><span class="nome">Teorema di Fermat</span>
+<div class="enunciato">Sia \(f:(a,b)\to\R\), \(x_0\in(a,b)\) punto di massimo o di minimo relativo, e \(f\) derivabile in \(x_0\). Allora \(f'(x_0)=0\).</div>
+<p class="dim-titolo">Dimostrazione (caso massimo)</p>
+<ol class="dim">
+<li>Esiste \(\delta>0\) con \((x_0-\delta,x_0+\delta)\subseteq(a,b)\) e \(f(x)\le f(x_0)\) per \(|x-x_0|&lt;\delta\).
+<span class="why">È la definizione di massimo relativo; \(x_0\) è interno ad \((a,b)\), quindi si può guardare da entrambi i lati.</span></li>
+<li>Per \(0&lt;h&lt;\delta\): \(\dfrac{f(x_0+h)-f(x_0)}{h}\le0\), perché il numeratore è \(\le0\) e il denominatore è positivo. Passando al limite per \(h\to0^+\): \(f'(x_0)\le0\).
+<span class="why">Permanenza del segno nei limiti: se una funzione è \(\le0\) vicino al punto, il suo limite è \(\le0\).</span></li>
+<li>Per \(-\delta&lt;h&lt;0\): il numeratore è ancora \(\le0\), ma il denominatore è negativo, quindi il rapporto è \(\ge0\). Per \(h\to0^-\): \(f'(x_0)\ge0\).
+<span class="why">Stessa permanenza del segno, con il segno cambiato dal denominatore negativo.</span></li>
+<li>Insieme: \(f'(x_0)\le0\) e \(f'(x_0)\ge0\), cioè \(f'(x_0)=0\). Il caso del minimo si ottiene applicando quello del massimo a \(-f\).
+<span class="why">\(f\) è derivabile, quindi i due limiti unilateri coincidono con \(f'(x_0)\); \(-f\) ha massimo dove \(f\) ha minimo.</span></li>
+</ol>
+<ul class="falsi"><li data-perche="Il teorema non si inverte: f(x) = x^3 ha f'(0) = 0 ma 0 non è né massimo né minimo.">Se \(f'(x_0)=0\), allora \(x_0\) è un punto di massimo o di minimo.</li>
+<li data-perche="Il punto deve essere interno: f(x) = x su [0, 1] ha massimo in x = 1, dove f' = 1. Agli estremi dell'intervallo non c'è un 'dall'altra parte' da cui confrontare.">Vale anche se \(x_0\) è un estremo dell'intervallo.</li>
+<li data-perche="Serve la derivabilità in x0: f(x) = |x| ha il minimo in 0 ma non è derivabile lì, e nessun rapporto incrementale ha limite 0.">Vale anche se \(f\) non è derivabile in \(x_0\).</li></ul></div>
+<p>Come si usa: i candidati ad essere estremi di una funzione definita su un intervallo sono tre tipi di punti. I <b>punti stazionari interni</b> (\(f'=0\)), i <b>punti di non derivabilità</b> (angolosi, cuspidi, ...) e gli <b>estremi dell'intervallo</b>. Fuori da questi tre insiemi, non può esserci un estremo. Tutto il lavoro di tappa 13 parte da qui.</p>
+<div class="qq" data-id="q12-fermat-inv"><div class="d">Per \(f(x)=x^3\) è \(f'(0)=0\). Perché non puoi concludere che \(0\) sia un estremo?</div>
+<div class="r">Fermat dice "estremo e derivabile \(\Rightarrow f'=0\)", non il contrario. Qui \(f(x)&lt;0=f(0)\) per \(x&lt;0\) e \(f(x)&gt;0=f(0)\) per \(x&gt;0\): in ogni intorno di \(0\) ci sono punti sopra e sotto \(f(0)\), quindi non è né massimo né minimo.</div></div>
+
+<h2>Il teorema di Rolle</h2>
+<p>Se esci di casa e ci torni, in qualche punto del percorso hai invertito la marcia: la tua velocità, in quell'istante, era zero. In termini di funzioni: se una funzione "parte" e "arriva" alla stessa quota, da qualche parte ha tangente orizzontale.</p>
+<div class="thm" id="t-rolle" data-tipo="teo" data-star data-req="t-fermat t-weierstrass"><span class="nome">Teorema di Rolle</span>
+<div class="enunciato">Sia \(f:[a,b]\to\R\) continua su \([a,b]\), derivabile su \((a,b)\), con \(f(a)=f(b)\). Allora esiste \(c\in(a,b)\) con \(f'(c)=0\).</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>\(f\) è continua su un intervallo chiuso e limitato, quindi ha massimo \(M\) e minimo \(m\) assoluti, assunti in punti \(x_M\) e \(x_m\) di \([a,b]\).
+<span class="why">Teorema di Weierstrass.</span></li>
+<li>Se \(M=m\), \(f\) è costante e \(f'(c)=0\) per ogni \(c\in(a,b)\).
+<span class="why">La derivata di una costante è \(0\); \((a,b)\) non è vuoto.</span></li>
+<li>Se \(M&gt;m\), almeno uno tra \(M\) e \(m\) è diverso da \(f(a)=f(b)\): infatti se fossero entrambi uguali a \(f(a)\) sarebbe \(M=m\).
+<span class="why">Qui si usa l'ipotesi \(f(a)=f(b)\): i valori agli estremi sono uno solo.</span></li>
+<li>Il punto in cui si assume quel valore non è né \(a\) né \(b\) (lì \(f\) vale \(f(a)=f(b)\)), quindi sta in \((a,b)\): è un estremo assoluto, quindi relativo, <b>interno</b>, in cui \(f\) è derivabile.
+<span class="why">Un estremo assoluto è anche relativo: la disuguaglianza vale ovunque, in particolare vicino al punto.</span></li>
+<li>Per il teorema di Fermat la derivata in quel punto è \(0\): lo chiamiamo \(c\).
+<span class="why">Fermat: estremo interno e \(f\) derivabile \(\Rightarrow f'=0\).</span></li>
+</ol>
+<ul class="falsi"><li data-perche="Serve la continuità anche agli estremi: f(x) = x per x in [0, 1) e f(1) = 0 è derivabile in (0, 1), vale 0 agli estremi, ma f' = 1 ovunque.">Basta che \(f\) sia derivabile in \((a,b)\), senza continuità in \(a\) e in \(b\).</li>
+<li data-perche="Serve la derivabilità in tutto (a, b): f(x) = |x| su [-1, 1] ha f(-1) = f(1) = 1 ma f' = ±1 dove esiste, mai 0.">Se \(f(a)=f(b)\) e \(f\) è continua su \([a,b]\), esiste \(c\) con \(f'(c)=0\).</li></ul></div>
+<p>Nella figura trascina il punto \(a\) (\(b\) si muove in modo da avere \(f(a)=f(b)\)). <b>Cosa osservare:</b> con \(4x-x^2\) e con \(\sin x\) tra i due punti c'è sempre un punto \(c\) con tangente orizzontale (retta verde); con \(2-|x-2|\) la funzione è continua e \(f(a)=f(b)\), ma ha un picco in cui non è derivabile, e non c'è nessun punto con tangente orizzontale: la derivabilità è un'ipotesi che non si può togliere.</p>
+<div class="viz" data-viz="rolle_12"><p class="cap">Rolle: \(f(a)=f(b)\Rightarrow\) esiste \(c\) con \(f'(c)=0\).</p></div>
+<p>Una conseguenza utile: <b>tra due zeri di \(f\) c'è uno zero di \(f'\)</b>. Quindi se \(f'\) non si annulla mai su un intervallo, \(f\) ha al massimo uno zero lì. Esempio: \(x^3+3x-1=0\) ha una sola soluzione reale. Infatti \(f(x)=x^3+3x-1\) ha \(f'(x)=3x^2+3&gt;0\): se avesse due zeri, \(f'\) si annullerebbe tra i due. Ma \(f(0)={{teoremi_derivabili.zr_f0}}&lt;0\) e \(f(1)={{teoremi_derivabili.zr_f1}}&gt;0\), quindi per il teorema degli zeri ne ha almeno una in \((0,1)\): ne ha esattamente una.</p>
+<div class="qq" data-id="q12-rolle-ipotesi"><div class="d">Quali delle tre ipotesi di Rolle (continuità su \([a,b]\), derivabilità in \((a,b)\), \(f(a)=f(b)\)) viola \(f(x)=|x|\) su \([-1,1]\)? E \(f(x)=x\) su \([0,1]\)?</div>
+<div class="r">\(|x|\) su \([-1,1]\): è continua e \(f(-1)=f(1)=1\), ma non è derivabile in \(0\): viola la derivabilità. \(f(x)=x\) su \([0,1]\): continua e derivabile, ma \(f(0)=0\neq1=f(1)\): viola l'uguaglianza agli estremi, e infatti \(f'=1\) ovunque.</div></div>
+
+<h2>Il teorema di Lagrange</h2>
+<p>Torniamo al viaggio con velocità media \(90\) km/h. Ruotando il disegno di Rolle, la stessa idea dice: se la media è \(m\), c'è un istante in cui la velocità istantanea è \(m\). Geometricamente: tra \(a\) e \(b\) c'è un punto in cui la tangente è <i>parallela alla secante</i> che unisce i due estremi del grafico.</p>
+<div class="thm" id="t-lagrange" data-tipo="teo" data-star data-req="t-rolle"><span class="nome">Teorema di Lagrange</span>
+<div class="enunciato">Sia \(f:[a,b]\to\R\) continua su \([a,b]\) e derivabile su \((a,b)\). Allora esiste \(c\in(a,b)\) tale che
+\[f'(c)=\frac{f(b)-f(a)}{b-a},\qquad\text{cioè}\qquad f(b)-f(a)=f'(c)(b-a).\]</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>Sia \(m:=\dfrac{f(b)-f(a)}{b-a}\) la pendenza della secante, e definiamo \(g(x):=f(x)-f(a)-m(x-a)\) per \(x\in[a,b]\).
+<span class="why">\(g\) è la distanza verticale tra il grafico di \(f\) e la retta secante.</span></li>
+<li>\(g\) è continua su \([a,b]\) e derivabile su \((a,b)\), con \(g'(x)=f'(x)-m\).
+<span class="why">Differenza di \(f\) e di una funzione affine, entrambe continue e derivabili nelle stesse ipotesi.</span></li>
+<li>\(g(a)=0\) e \(g(b)=f(b)-f(a)-m(b-a)=0\).
+<span class="why">Per definizione di \(m\) vale \(m(b-a)=f(b)-f(a)\).</span></li>
+<li>Per il teorema di Rolle esiste \(c\in(a,b)\) con \(g'(c)=0\), cioè \(f'(c)=m\).
+<span class="why">\(g\) soddisfa le ipotesi di Rolle: continua, derivabile, \(g(a)=g(b)\).</span></li>
+</ol>
+<ul class="falsi"><li data-perche="La conclusione è l'esistenza di almeno un c, non che c sia il punto medio: per x^3 su [0, 1] la pendenza è 1 e 3c^2 = 1 dà c = 1/sqrt(3), circa 0,58, non 0,5.">Il punto \(c\) di Lagrange è sempre il punto medio \(\tfrac{a+b}2\).</li>
+<li data-perche="Serve la derivabilità in tutto (a, b): per f(x) = |x| su [-1, 2] la pendenza della secante è 1/3, ma f' vale solo -1 o 1.">Il teorema vale per ogni funzione continua su \([a,b]\).</li></ul></div>
+<p>Nella figura trascina i due punti gialli \(A\) e \(B\): la retta gialla è la secante, e i punti verdi \(c\) sono quelli dove la tangente (verde tratteggiata) è parallela. <b>Cosa osservare:</b> per \(x^3-3x\) ci possono essere più punti \(c\); per \(x^2\) c'è sempre il punto medio. Quando la secante diventa orizzontale (\(f(a)=f(b)\)) ritrovi il teorema di Rolle. Con \(|x|\), se l'intervallo contiene \(0\) la figura segnala che il teorema non si applica.</p>
+<div class="viz" data-viz="lagrange_12"><p class="cap">Lagrange: una tangente parallela alla secante.</p></div>
+<p>Esempio: \(f(x)=x^2\) su \([1,3]\): la pendenza della secante è \(\dfrac{9-1}{2}=4\) e \(f'(c)=2c=4\) dà \(c={{teoremi_derivabili.lg_c}}\).
+Applicazione tipica: stime. Per ogni \(a,b\), \(|\sin b-\sin a|=|\cos c|\,|b-a|\le|b-a|\): il seno non cambia più velocemente del suo argomento.</p>
+<div class="qq" data-id="q12-lagrange-vel"><div class="d">Un'auto percorre \(150\) km in \(1{,}5\) ore. Che cosa afferma Lagrange sulla sua velocità?</div>
+<div class="r">La velocità media è \(100\) km/h, e se la posizione è una funzione derivabile del tempo, esiste un istante in cui la velocità istantanea vale esattamente \(100\) km/h. In particolare, se il limite di velocità è \(90\), la multa è assicurata anche senza autovelox in ogni punto.</div></div>
+
+<h2>Crescenza e segno della derivata</h2>
+<p>Il teorema più usato in pratica è questo: il segno della derivata dice se la funzione sale o scende. Per un auto, velocità positiva significa che avanza. Lo dimostriamo con Lagrange.</p>
+<div class="thm" id="t-monotonia" data-tipo="teo" data-star data-req="t-lagrange t-permanenza-funz d-monotona-funzione"><span class="nome">Test di monotonia</span>
+<div class="enunciato">Sia \(f\) continua su un intervallo \(I\) e derivabile nei punti interni. Allora \(f\) è crescente su \(I\) se e solo se \(f'(x)\ge0\) in ogni punto interno; è decrescente se e solo se \(f'\le0\). Inoltre, se \(f'(x)&gt;0\) in ogni punto interno, \(f\) è strettamente crescente; se \(f'&lt;0\), strettamente decrescente.</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>(\(\Leftarrow\)) Siano \(x_1&lt;x_2\) in \(I\). Per Lagrange su \([x_1,x_2]\): \(f(x_2)-f(x_1)=f'(c)(x_2-x_1)\) con \(c\in(x_1,x_2)\).
+<span class="why">\(f\) è continua su \([x_1,x_2]\) e derivabile nei punti interni di \(I\), quindi in \((x_1,x_2)\).</span></li>
+<li>Se \(f'(c)\ge0\), allora \(f(x_2)-f(x_1)\ge0\) perché \(x_2-x_1&gt;0\): \(f\) è crescente. Se \(f'(c)&gt;0\), la differenza è \(&gt;0\): strettamente crescente.
+<span class="why">Prodotto di un numero \(\ge0\) (risp. \(&gt;0\)) per un numero positivo.</span></li>
+<li>(\(\Rightarrow\)) Sia \(f\) crescente e \(x_0\) interno. Per ogni \(h\neq0\) piccolo, \(f(x_0+h)-f(x_0)\) e \(h\) hanno lo stesso segno (o il numeratore è \(0\)), quindi il rapporto incrementale è \(\ge0\).
+<span class="why">Se \(h&gt;0\) è \(f(x_0+h)\ge f(x_0)\); se \(h&lt;0\) è \(f(x_0+h)\le f(x_0)\), e dividere due numeri negativi dà un numero positivo.</span></li>
+<li>Passando al limite per \(h\to0\), \(f'(x_0)\ge0\).
+<span class="why">Permanenza del segno (in forma larga): un limite di funzioni \(\ge0\) è \(\ge0\). Il caso decrescente è analogo (o si applica a \(-f\)).</span></li>
+</ol>
+<ul class="falsi"><li data-perche="Il viceversa del caso stretto è falso: f(x) = x^3 è strettamente crescente ma f'(0) = 0. Strettamente crescente implica solo f' >= 0.">Se \(f\) è strettamente crescente, allora \(f'(x)&gt;0\) in ogni punto.</li>
+<li data-perche="Serve un intervallo: f(x) = 1/x ha f' = -1/x^2 &lt; 0 per ogni x diverso da 0, ma non è decrescente su R \ {0}: f(-1) = -1 &lt; 1 = f(1).">Se \(f'&lt;0\) su tutto il dominio, \(f\) è decrescente sul dominio.</li></ul></div>
+<p>Come si usa: si studia il segno di \(f'\) e si traccia una tabella, esattamente come per le disequazioni. Dove \(f'&gt;0\) la funzione sale, dove \(f'&lt;0\) scende, e nei punti in cui il segno cambia ci sono gli estremi. L'intervallo è essenziale: su un dominio fatto di due pezzi (come \(\R\setminus\{0\}\)) si ragiona su ciascun intervallo, senza collegarli.</p>
+<p>Nella figura la curva blu è \(f\) e la curva gialla tratteggiata è \(f'\); lo sfondo è verde dove \(f'&gt;0\) e rosso dove \(f'&lt;0\). <b>Cosa osservare:</b> trascina il punto: quando la curva gialla passa sopra l'asse la funzione sale, quando passa sotto scende. Per \(x^3-3x\) i punti in cui \(f'\) cambia segno sono un massimo e un minimo relativi. Per \(x^3\) la derivata si annulla in \(0\) ma non cambia segno (\(\ge0\) da entrambi i lati): niente estremo. Per \(|x|\) il segno passa da \(-\) a \(+\) senza che \(f'(0)\) esista: c'è un minimo.</p>
+<div class="viz" data-viz="monotonia_12"><p class="cap">Il segno di \(f'\) governa crescenza e decrescenza.</p></div>
+<div class="thm" id="t-natura-stazionari" data-tipo="prop" data-req="t-monotonia"><span class="nome">Natura dei punti stazionari (test del segno)</span>
+<div class="enunciato">Sia \(f\) continua in \(x_0\) e derivabile in un intorno di \(x_0\) escluso al più \(x_0\). Se \(f'\ge0\) a sinistra di \(x_0\) e \(f'\le0\) a destra, \(x_0\) è un punto di massimo relativo. Se \(f'\le0\) a sinistra e \(f'\ge0\) a destra, è di minimo relativo. Se \(f'\) ha lo stesso segno ai due lati, non è un estremo.</div>
+<p class="dim-titolo">Dimostrazione (massimo)</p>
+<ol class="dim">
+<li>Per il test di monotonia, \(f\) è crescente su \((x_0-\delta,x_0]\) e decrescente su \([x_0,x_0+\delta)\).
+<span class="why">Si applica il test sugli intervalli, includendo \(x_0\) grazie alla continuità di \(f\) in \(x_0\).</span></li>
+<li>Quindi \(f(x)\le f(x_0)\) per \(x\) a sinistra (crescente verso \(x_0\)) e a destra (decrescente a partire da \(x_0\)).
+<span class="why">Su \((x_0-\delta,x_0]\) il valore più alto è l'ultimo, \(f(x_0)\); su \([x_0,x_0+\delta)\) è il primo.</span></li>
+<li>Dunque \(f(x)\le f(x_0)\) in \((x_0-\delta,x_0+\delta)\): massimo relativo.
+<span class="why">È la definizione.</span></li>
+</ol></div>
+
+<h2>Funzioni costanti</h2>
+<p>Un caso particolare e molto utile: se la velocità è sempre zero, l'auto è ferma.</p>
+<div class="thm" id="t-costante" data-tipo="cor" data-star data-req="t-lagrange"><span class="nome">Caratterizzazione delle funzioni costanti</span>
+<div class="enunciato">Sia \(f\) derivabile su un intervallo \(I\). Allora \(f\) è costante su \(I\) se e solo se \(f'(x)=0\) per ogni \(x\in I\).</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>Se \(f\) è costante, il rapporto incrementale è \(0\) e quindi \(f'=0\).
+<span class="why">È l'implicazione facile: la derivata di una costante.</span></li>
+<li>Viceversa sia \(f'=0\) su \(I\) e siano \(x_1&lt;x_2\) in \(I\). Per Lagrange esiste \(c\in(x_1,x_2)\) con \(f(x_2)-f(x_1)=f'(c)(x_2-x_1)\).
+<span class="why">\(f\) è derivabile (quindi continua) su \([x_1,x_2]\subseteq I\).</span></li>
+<li>Ma \(f'(c)=0\), quindi \(f(x_2)=f(x_1)\). Siccome \(x_1,x_2\) sono arbitrari, \(f\) è costante.
+<span class="why">Due punti qualunque dell'intervallo hanno lo stesso valore.</span></li>
+</ol>
+<ul class="falsi"><li data-perche="Serve un intervallo. f(x) = arctan x + arctan(1/x) ha f' = 0 su R \ {0}, ma vale pi/2 per x &gt; 0 e -pi/2 per x &lt; 0: costante su ciascun intervallo, non su tutto il dominio.">Se \(f'=0\) su un insieme qualunque, \(f\) è costante su quell'insieme.</li></ul></div>
+<p>È il teorema con cui si dimostrano le identità: per mostrare che \(g(x)=h(x)\) su un intervallo, si dimostra che \((g-h)'=0\) e si calcola \(g-h\) in un punto. Quando il dominio è formato da più intervalli, la costante può essere diversa su ciascuno. Se due funzioni hanno la stessa derivata su un intervallo, differiscono per una costante.</p>
+<div class="qq" data-id="q12-costante"><div class="d">Perché \(f(x)=\arctan x+\arctan\tfrac1x\) ha \(f'=0\) su \(\R\setminus\{0\}\), ma non è costante su \(\R\setminus\{0\}\)?</div>
+<div class="r">Perché \(\R\setminus\{0\}\) non è un intervallo: il teorema dà una costante su \((0,+\infty)\) (che vale \(f(1)=\tfrac\pi2\)) e una su \((-\infty,0)\) (che vale \(f(-1)=-\tfrac\pi2\)), che sono costanti diverse.</div></div>
+
+<h2>Il limite della derivata e la derivabilità</h2>
+<p>Nelle funzioni definite a tratti è scomodo calcolare il rapporto incrementale nei punti di raccordo. Il prossimo teorema permette di usare le derivate già calcolate sugli intervalli: se la derivata "arriva" a un valore da entrambi i lati, la funzione ha quella derivata nel punto, purché continua.</p>
+<div class="thm" id="t-limite-derivata" data-tipo="teo" data-req="t-lagrange d-derivata-unilatera"><span class="nome">Limite della derivata e derivabilità</span>
+<div class="enunciato">Sia \(f\) continua in \(x_0\) e derivabile in un intorno di \(x_0\) escluso al più \(x_0\). Se \(\lim_{x\to x_0^+}f'(x)=\ell_+\) e \(\lim_{x\to x_0^-}f'(x)=\ell_-\) (in \(\R\cup\{\pm\infty\}\)), allora \(f'_+(x_0)=\ell_+\) e \(f'_-(x_0)=\ell_-\). In particolare, se \(\ell_+=\ell_-=\ell\in\R\), \(f\) è derivabile in \(x_0\) con \(f'(x_0)=\ell\).</div>
+<p class="dim-titolo">Dimostrazione (lato destro)</p>
+<ol class="dim">
+<li>Per \(x&gt;x_0\) vicino a \(x_0\), \(f\) è continua su \([x_0,x]\) e derivabile su \((x_0,x)\): per Lagrange esiste \(c_x\in(x_0,x)\) con \(\dfrac{f(x)-f(x_0)}{x-x_0}=f'(c_x)\).
+<span class="why">La continuità in \(x_0\) è ipotesi; è essenziale per applicare Lagrange fino a \(x_0\).</span></li>
+<li>Poiché \(x_0&lt;c_x&lt;x\), per il teorema dei due carabinieri \(c_x\to x_0^+\) quando \(x\to x_0^+\).
+<span class="why">\(c_x\) è schiacciato tra \(x_0\) e \(x\), che tendono entrambi a \(x_0\).</span></li>
+<li>Quindi \(f'(c_x)\to\ell_+\): il limite di \(f'\) per \(c\to x_0^+\) è \(\ell_+\), e \(c_x\) tende a \(x_0^+\) restando \(\neq x_0\).
+<span class="why">Limite di una funzione composta: \(f'\) ha limite \(\ell_+\) in \(x_0^+\) e l'argomento \(c_x\to x_0^+\) senza mai valere \(x_0\).</span></li>
+<li>Perciò il rapporto incrementale destro tende a \(\ell_+\): \(f'_+(x_0)=\ell_+\). Il lato sinistro si fa con \([x,x_0]\).
+<span class="why">È la definizione di derivata destra. Se \(\ell_+=\ell_-\) finito, le derivate unilatere coincidono e sono finite: \(f\) è derivabile.</span></li>
+</ol>
+<ul class="falsi"><li data-perche="La continuità di f in x0 è indispensabile: f(x) = 0 per x &lt;= 0 e f(x) = 1 per x &gt; 0 ha f' = 0 per x diverso da 0, quindi lim f' = 0, ma f non è nemmeno continua in 0.">Se \(\lim_{x\to x_0}f'(x)=\ell\) finito, allora \(f\) è derivabile in \(x_0\) con derivata \(\ell\), senza altre ipotesi.</li>
+<li data-perche="Il viceversa è falso: f(x) = x^2 sin(1/x) con f(0) = 0 è derivabile in 0 (f'(0) = 0) ma f'(x) = 2x sin(1/x) - cos(1/x) non ha limite per x che tende a 0.">Se \(f\) è derivabile in \(x_0\), allora esiste \(\lim_{x\to x_0}f'(x)\).</li></ul></div>
+<p>Con questo teorema i punti di non derivabilità si classificano guardando i limiti di \(f'\): se \(f\) è continua in \(x_0\) e \(f'\to\ell_\pm\) finiti diversi, punto angoloso; se \(f'\to+\infty\) da un lato e \(-\infty\) dall'altro, cuspide; se \(f'\to+\infty\) (o \(-\infty\)) da entrambi, flesso a tangente verticale. Esempio: \(f(x)=\sqrt{|x|}\) è continua in \(0\), \(f'(x)=\dfrac1{2\sqrt x}\to+\infty\) per \(x\to0^+\) e \(f'(x)=-\dfrac1{2\sqrt{-x}}\to-\infty\) per \(x\to0^-\): cuspide.</p>
+<div class="qq" data-id="q12-limite-der"><div class="d">\(f\) è continua in \(0\), \(f'(x)=3\) per \(x&gt;0\) e \(f'(x)=-3\) per \(x&lt;0\). Che tipo di punto è \(0\)? (Pensa a \(3|x|\).)</div>
+<div class="r">I limiti di \(f'\) sono \(3\) e \(-3\): per il teorema \(f'_+(0)=3\) e \(f'_-(0)=-3\), finite e diverse. È un punto angoloso, come per \(f(x)=3|x|\).</div></div>
+
+<h2>Il procedimento d'esame, in ordine</h2>
+<p>Per <b>studiare crescenza ed estremi</b> di \(f\):</p>
+<ol>
+<li>Dominio e limiti agli estremi del dominio.</li>
+<li>Derivata \(f'\) dove esiste, e punti in cui \(f\) non è derivabile (ma è definita).</li>
+<li>Segno di \(f'\): tabella dei segni, separatamente su ogni intervallo del dominio.</li>
+<li>Dalla tabella: intervalli di crescenza e decrescenza, estremi relativi (cambio di segno di \(f'\) in un punto dove \(f\) è continua).</li>
+<li>Confronta i valori e i limiti per decidere sugli estremi assoluti e sull'immagine.</li>
+</ol>
+<p>Per <b>contare le soluzioni</b> di \(f(x)=k\): studia la monotonia di \(f\), calcola i limiti agli estremi di ogni intervallo di monotonia e usa il teorema dei valori intermedi (esistenza) e la monotonia stretta (unicità) su ciascun intervallo. Per <b>dimostrare una disuguaglianza</b> con Lagrange: scrivi la differenza come \(f'(c)(b-a)\) e stima \(f'(c)\) con \(c\) in \((a,b)\). Per dimostrare un'<b>identità</b>: mostra che la differenza ha derivata \(0\) su un intervallo e calcolala in un punto.</p>
+
+<h2>In sintesi</h2>
+<ul class="sintesi">
+<li>Massimo/minimo relativo: confronto solo con i punti vicini. Estremo \(\Rightarrow\) stazionario, solo se interno e \(f\) derivabile (<b>Fermat</b>); non si inverte (\(x^3\)).</li>
+<li>Candidati estremi: stazionari interni, punti di non derivabilità, estremi dell'intervallo.</li>
+<li><b>Rolle</b>: continua su \([a,b]\), derivabile in \((a,b)\), \(f(a)=f(b)\Rightarrow\exists c:\ f'(c)=0\). <b>Lagrange</b>: \(\exists c:\ f'(c)=\tfrac{f(b)-f(a)}{b-a}\).</li>
+<li><b>Monotonia</b>: su un intervallo \(f'\ge0\iff f\) crescente; \(f'&gt;0\Rightarrow\) strettamente crescente (non il viceversa). Serve l'intervallo.</li>
+<li>\(f'=0\) su un intervallo \(\iff f\) costante; su domini a più intervalli la costante può cambiare.</li>
+<li>\(f\) continua in \(x_0\) e \(\lim f'=\ell\) \(\Rightarrow f'_\pm(x_0)=\ell\); permette di classificare angolosi, cuspidi, flessi verticali.</li>
+</ul>
+</section>
+
+<section data-tappa="vedere">
+<h2>Studiare crescenza ed estremi</h2>
+<p>Studiamo \(f(x)=\dfrac{x}{x^2+1}\).</p>
+<p><b>Passo 1.</b> Dominio \(\R\), \(f\) dispari, \(\lim_{x\to\pm\infty}f(x)=0\).</p>
+<p><b>Passo 2.</b> \(f'(x)=\dfrac{(x^2+1)-x\cdot2x}{(x^2+1)^2}={{teoremi_derivabili.v1_der}}\).</p>
+<p><b>Passo 3.</b> Il denominatore è positivo: il segno di \(f'\) è quello di \(1-x^2\). \(f'&lt;0\) per \(x&lt;-1\), \(f'&gt;0\) per \(-1&lt;x&lt;1\), \(f'&lt;0\) per \(x&gt;1\).</p>
+<p><b>Passo 4.</b> \(f\) decresce su \((-\infty,-1]\), cresce su \([-1,1]\), decresce su \([1,+\infty)\). Il punto \(x=-1\) è di minimo relativo, con \(f(-1)={{teoremi_derivabili.v1_min}}\); \(x=1\) è di massimo relativo, con \(f(1)={{teoremi_derivabili.v1_max}}\).</p>
+<p><b>Passo 5.</b> Poiché \(f\to0\) all'infinito e \(f(1)=\tfrac12\) è il valore più alto, \(x=1\) è di massimo assoluto e \(x=-1\) di minimo assoluto: l'immagine è \([-\tfrac12,\tfrac12]\).</p>
+<p class="sympy">Verificato con SymPy.</p>
+<div class="qq tuo"><div class="d">Passo 6: studia la monotonia di \(g(x)=x-\log x\) su \((0,+\infty)\) e trova il minimo.</div>
+<div class="r">\(g'(x)=1-\tfrac1x=\tfrac{x-1}{x}\): negativa su \((0,1)\), positiva su \((1,+\infty)\). Quindi \(g\) decresce fino a \(1\) e poi cresce: minimo assoluto in \(x=1\), con \(g(1)={{teoremi_derivabili.v1_g}}\). Ne segue \(\log x\le x-1\) per ogni \(x&gt;0\).</div></div>
+
+<h2>Una disuguaglianza con Lagrange</h2>
+<p>Dimostriamo che per \(x&gt;0\) vale \(\dfrac x{1+x}&lt;\log(1+x)&lt;x\).</p>
+<p><b>Passo 1.</b> Applichiamo Lagrange a \(f(t)=\log(1+t)\) su \([0,x]\): \(f\) è continua e derivabile, \(f'(t)=\tfrac1{1+t}\). Esiste \(c\in(0,x)\) con \(\log(1+x)-\log1=\dfrac{x}{1+c}\).</p>
+<p><b>Passo 2.</b> Da \(0&lt;c&lt;x\) segue \(1&lt;1+c&lt;1+x\), quindi \(\dfrac1{1+x}&lt;\dfrac1{1+c}&lt;1\). Moltiplicando per \(x&gt;0\): \(\dfrac x{1+x}&lt;\log(1+x)&lt;x\).</p>
+<p><b>Un controllo numerico.</b> Con \(x=0{,}1\): \(\tfrac{0{,}1}{1{,}1}\approx{{teoremi_derivabili.v2_inf}}\), \(\log1{,}1\approx{{teoremi_derivabili.v2_log}}\), \(x=0{,}1\): \(0{,}0909&lt;0{,}0953&lt;0{,}1\).</p>
+<p class="sympy">Verificato con SymPy.</p>
+<div class="qq tuo"><div class="d">Passo 3: con lo stesso metodo, mostra che \(e^x\ge1+x\) per ogni \(x\in\R\).</div>
+<div class="r">Sia \(h(x)=e^x-1-x\): \(h'(x)=e^x-1\) è negativa per \(x&lt;0\) e positiva per \(x&gt;0\), quindi \(h\) ha il minimo assoluto in \(0\), dove vale \(h(0)={{teoremi_derivabili.v2_h0}}\). Dunque \(h\ge0\).</div></div>
+
+<h2>Contare le soluzioni di un'equazione</h2>
+<p>Quante soluzioni reali ha \(e^x=x+2\)? Poniamo \(g(x)=e^x-x-2\).</p>
+<p><b>Passo 1.</b> \(g'(x)=e^x-1\): negativa per \(x&lt;0\), positiva per \(x&gt;0\). Quindi \(g\) è strettamente decrescente su \((-\infty,0]\) e strettamente crescente su \([0,+\infty)\), con minimo assoluto \(g(0)={{teoremi_derivabili.v3_g0}}\).</p>
+<p><b>Passo 2.</b> \(\lim_{x\to\pm\infty}g(x)=+\infty\). Su \((-\infty,0]\) \(g\) è continua, strettamente decrescente da \(+\infty\) a \(-1&lt;0\): per i valori intermedi si annulla, e per la stretta monotonia una sola volta. Lo stesso su \([0,+\infty)\).</p>
+<p><b>Conclusione.</b> L'equazione ha esattamente <b>due</b> soluzioni reali, una negativa e una positiva.</p>
+<p class="sympy">Verificato con SymPy: \(g'\), \(g(0)\) e i limiti.</p>
+<div class="qq tuo"><div class="d">Passo 4: quante soluzioni ha \(x^3+x=3\)?</div>
+<div class="r">\(f(x)=x^3+x-3\) ha \(f'=3x^2+1&gt;0\): strettamente crescente. \(f(1)={{teoremi_derivabili.v3_f1}}&lt;0\) e \(f(2)={{teoremi_derivabili.v3_f2}}&gt;0\): per i valori intermedi esiste una soluzione in \((1,2)\), unica per la stretta monotonia.</div></div>
+
+<h2>Un'identità e un raccordo</h2>
+<p>Dimostriamo che \(\arctan x+\arctan\tfrac1x=\tfrac\pi2\) per \(x&gt;0\) e \(=-\tfrac\pi2\) per \(x&lt;0\). Sia \(f\) la somma, definita su \(\R\setminus\{0\}\). \(f'(x)=\dfrac1{1+x^2}+\dfrac1{1+1/x^2}\cdot\left(-\dfrac1{x^2}\right)=\dfrac1{1+x^2}-\dfrac1{x^2+1}=0\).
+Quindi \(f\) è costante su \((0,+\infty)\) e su \((-\infty,0)\), e basta calcolarla in un punto per ciascun intervallo: \(f(1)=2\arctan1=\tfrac\pi2\) e, per disparità, \(f(-1)=-\tfrac\pi2\).</p>
+<p class="sympy">Verificato con SymPy: \(f'=0\), \(f(1)\).</p>
+<p>Un raccordo: \(f(x)=\begin{cases}\sin2x&amp;x&lt;0\\ x^2+2x&amp;x\ge0\end{cases}\) è continua in \(0\) (\(f(0)=0\), limite sinistro \(0\)). Per \(x&lt;0\), \(f'(x)=2\cos2x\to{{teoremi_derivabili.v4_sx}}\); per \(x&gt;0\), \(f'(x)=2x+2\to{{teoremi_derivabili.v4_dx}}\). I due limiti coincidono: per il teorema del limite della derivata, \(f\) è derivabile in \(0\) con \(f'(0)=2\), senza rifare il rapporto incrementale.</p>
+<div class="qq tuo"><div class="d">Passo 5: per \(g(x)=\sqrt[3]{x}\) è \(g'(x)=\tfrac13x^{-2/3}\) per \(x\neq0\). Che cosa dice il teorema sul punto \(0\)?</div>
+<div class="r">\(g\) è continua in \(0\) e \(g'(x)\to+\infty\) da entrambi i lati: \(g'_+(0)=g'_-(0)=+\infty\). È un flesso a tangente verticale.</div></div>
+<div class="qq tuo"><div class="d">Passo 6: \(h(x)=x^2\) per \(x\le0\) e \(h(x)=1+x^2\) per \(x&gt;0\). Calcola \(\lim_{x\to0}h'(x)\) e dì perché non puoi concludere che \(h\) è derivabile in \(0\).</div>
+<div class="r">\(h'(x)=2x\to0\) da entrambi i lati, ma \(h\) non è continua in \(0\) (salto di ampiezza \(1\)): l'ipotesi di continuità del teorema manca, e \(h\) non è derivabile in \(0\).</div></div>
+</section>
+
+<section data-tappa="allenarsi">
+<h2>Esercizi</h2>
+
+<div class="ex" data-id="12.0.1" data-g="0"><div class="titolo"><span class="g">0</span>Punto stazionario</div>
+<div class="testo">Trova il punto stazionario di \(f(x)=x^2-4x+5\).</div>
+<div class="auto" data-chiede="x =" data-val="2"></div>
+<div class="hint">Risolvi \(f'(x)=0\).</div>
+<div class="sol">\(f'(x)=2x-4=0\iff x={{teoremi_derivabili.e01}}\): minimo assoluto, con \(f(2)=1\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="12.0.2" data-g="0"><div class="titolo"><span class="g">0</span>Valore del massimo</div>
+<div class="testo">La funzione \(f(x)=-x^2+6x\) ha un massimo assoluto. Quanto vale?</div>
+<div class="auto" data-chiede="massimo:" data-val="9"></div>
+<div class="hint">Il punto stazionario è il vertice della parabola.</div>
+<div class="sol">\(f'(x)=-2x+6=0\iff x=3\), e \(f(3)={{teoremi_derivabili.e02}}\). Per \(x\to\pm\infty\), \(f\to-\infty\): il massimo è assoluto.</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="12.1.1" data-g="1"><div class="titolo"><span class="g">1</span>Intervalli di monotonia</div>
+<div class="testo">Studia la monotonia di \(f(x)=x^3-3x^2\) e indica il punto di minimo relativo.</div>
+<div class="auto" data-chiede="minimo relativo in x =" data-val="2"></div>
+<div class="hint">\(f'(x)=3x(x-2)\).</div>
+<div class="sol">\(f'\ge0\) per \(x\le0\) e \(x\ge2\), \(f'\le0\) per \(0\le x\le2\). Quindi \(f\) cresce su \((-\infty,0]\), decresce su \([0,2]\), cresce su \([2,+\infty)\). Massimo relativo in \(0\) (\(f(0)=0\)), minimo relativo in \(x=2\) con \(f(2)={{teoremi_derivabili.e11}}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="12.1.2" data-g="1"><div class="titolo"><span class="g">1</span>Minimo di \(x\log x\)</div>
+<div class="testo">Determina il valore minimo di \(f(x)=x\log x\) su \((0,+\infty)\).</div>
+<div class="auto" data-chiede="minimo:" data-val="-1/e|-e^-1|-e^(-1)"></div>
+<div class="hint">\(f'(x)=\log x+1\).</div>
+<div class="sol">\(f'(x)&lt;0\) per \(x&lt;\tfrac1e\), \(f'(x)&gt;0\) per \(x&gt;\tfrac1e\): minimo assoluto in \(x=\tfrac1e\), con valore \(f(1/e)=-\tfrac1e={{teoremi_derivabili.e12}}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="12.1.3" data-g="1"><div class="titolo"><span class="g">1</span>Rolle</div>
+<div class="testo">Verifica le ipotesi di Rolle per \(f(x)=x^3-3x\) su \([0,\sqrt3]\) e trova \(c\).</div>
+<div class="auto" data-chiede="c =" data-val="1"></div>
+<div class="hint">Calcola \(f(0)\) e \(f(\sqrt3)\), poi risolvi \(f'(c)=0\) in \((0,\sqrt3)\).</div>
+<div class="sol">\(f\) è un polinomio: continua e derivabile. \(f(0)=0\) e \(f(\sqrt3)=3\sqrt3-3\sqrt3=0\). \(f'(c)=3c^2-3=0\) dà \(c=\pm1\); solo \(c={{teoremi_derivabili.e13}}\) sta in \((0,\sqrt3)\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="12.2.1" data-g="2"><div class="titolo"><span class="g">2</span>Lagrange per una radice</div>
+<div class="testo">Trova il punto \(c\) del teorema di Lagrange per \(f(x)=\sqrt x\) su \([1,4]\).</div>
+<div class="auto" data-chiede="c =" data-val="9/4|2.25"></div>
+<div class="hint">La pendenza della secante è \(\tfrac{2-1}{3}\); risolvi \(\tfrac1{2\sqrt c}=\tfrac13\).</div>
+<div class="sol">\(\dfrac{f(4)-f(1)}{3}=\dfrac13\) e \(f'(c)=\dfrac1{2\sqrt c}=\dfrac13\) dà \(\sqrt c=\tfrac32\), cioè \(c={{teoremi_derivabili.e21}}\in(1,4)\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="12.2.2" data-g="2"><div class="titolo"><span class="g">2</span>Un'unica soluzione</div>
+<div class="testo">Quante soluzioni reali ha \(x^3+x=3\)? Giustifica.</div>
+<div class="auto" data-chiede="numero di soluzioni:" data-val="1|una"></div>
+<div class="hint">Studia \(f(x)=x^3+x-3\): \(f'\) e due valori di segno opposto.</div>
+<div class="sol">\(f'(x)=3x^2+1&gt;0\): strettamente crescente, quindi al massimo uno zero. \(f(1)=-1&lt;0\), \(f(2)=7&gt;0\): per i valori intermedi esiste uno zero in \((1,2)\). Ne ha esattamente {{teoremi_derivabili.e22}}.</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="12.3.1" data-g="3"><div class="titolo"><span class="g">3</span>Una disuguaglianza fondamentale</div>
+<div class="testo">Dimostra che \(e^x\ge1+x\) per ogni \(x\in\R\), con uguaglianza solo per \(x=0\).</div>
+<div class="hint">Studia \(h(x)=e^x-1-x\): segno di \(h'\) e valore minimo.</div>
+<div class="sol">\(h'(x)=e^x-1\): \(&lt;0\) per \(x&lt;0\), \(&gt;0\) per \(x&gt;0\). Quindi \(h\) è strettamente decrescente su \((-\infty,0]\) e strettamente crescente su \([0,+\infty)\): ha minimo assoluto in \(0\) con \(h(0)={{teoremi_derivabili.e31}}\), e \(h(x)&gt;0\) per \(x\neq0\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="12.3.2" data-g="3"><div class="titolo"><span class="g">3</span>Lipschitz dell'arcotangente</div>
+<div class="testo">Dimostra che \(|\arctan b-\arctan a|\le|b-a|\) per ogni \(a,b\in\R\).</div>
+<div class="hint">Lagrange su \([a,b]\) con \(a&lt;b\); \((\arctan)'=\tfrac1{1+x^2}\).</div>
+<div class="sol">Se \(a=b\) è ovvia. Sia \(a&lt;b\): per Lagrange esiste \(c\in(a,b)\) con \(\arctan b-\arctan a=\dfrac{b-a}{1+c^2}\). Poiché \(0&lt;\dfrac1{1+c^2}\le{{teoremi_derivabili.e32}}\), si ha \(|\arctan b-\arctan a|\le b-a=|b-a|\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="12.F.1" data-g="F" data-esame data-pt="8"><div class="titolo"><span class="g">F</span>Problema d'esame: monotonia e numero di soluzioni</div>
+<div class="testo">Sia \(f(x)=\dfrac{x^2}{x-1}\).
+(a) Dominio e limiti agli estremi del dominio.
+(b) Studia monotonia ed estremi relativi.
+(c) Al variare di \(k\in\R\) determina il numero di soluzioni di \(f(x)=k\).</div>
+<div class="auto" data-chiede="(c) soluzioni per k = 1:" data-val="0|nessuna"></div>
+<div class="hint">\(f'(x)=\dfrac{x(x-2)}{(x-1)^2}\). Studia ciascun intervallo \((-\infty,1)\), \((1,+\infty)\) a sé.</div>
+<div class="sol">(a) Dominio \(\R\setminus\{1\}\). \(\lim_{x\to\pm\infty}f=\pm\infty\), \(\lim_{x\to1^\pm}f=\pm\infty\) (a destra \(+\infty\), a sinistra \(-\infty\)).
+(b) \(f'(x)={{teoremi_derivabili.eF_der}}\): \(f'&gt;0\) per \(x&lt;0\) e \(x&gt;2\), \(f'&lt;0\) per \(0&lt;x&lt;1\) e \(1&lt;x&lt;2\). \(f\) cresce su \((-\infty,0]\), decresce su \([0,1)\) e \((1,2]\), cresce su \([2,+\infty)\). Massimo relativo in \(0\) con \(f(0)=0\), minimo relativo in \(2\) con \(f(2)={{teoremi_derivabili.eF_min}}\). Non sono assoluti. Attenzione: \(f\) non è decrescente su \((0,1)\cup(1,2)\).
+(c) Su \((-\infty,0]\): da \(-\infty\) a \(0\), strettamente crescente. Su \([0,1)\): da \(0\) a \(-\infty\). Su \((1,2]\): da \(+\infty\) a \(4\). Su \([2,+\infty)\): da \(4\) a \(+\infty\). Quindi: \(k&lt;0\): due soluzioni; \(k=0\): una; \(0&lt;k&lt;4\): nessuna; \(k=4\): una; \(k&gt;4\): due. Per \(k=1\): {{teoremi_derivabili.eF_k1}} soluzioni.</div>
+<p class="fonte">Esercizio nello stile dei temi d'esame, costruito per il sito.</p>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="12.F.2" data-g="F" data-esame data-pt="8"><div class="titolo"><span class="g">F</span>Problema d'esame: parametri e punti stazionari</div>
+<div class="testo">Siano \(a,b,c\in\R\) e \(f(x)=x^3+ax^2+bx+c\). Determina \(a,b,c\) in modo che \(x=-1\) sia un punto di massimo relativo con \(f(-1)=2\) e \(x=1\) un punto di minimo relativo con \(f(1)=-2\). Verifica poi, con il segno di \(f'\), che si tratta davvero di massimo e minimo.</div>
+<div class="auto" data-chiede="b =" data-val="-3"></div>
+<div class="hint">Per Fermat \(f'(-1)=f'(1)=0\); poi imponi i valori di \(f\).</div>
+<div class="sol">\(f'(x)=3x^2+2ax+b\). Fermat: \(f'(-1)=3-2a+b=0\) e \(f'(1)=3+2a+b=0\), da cui \(a=0\), \(b={{teoremi_derivabili.eF2_b}}\). Poi \(f(-1)=-1+3+c=2\) dà \(c=0\), e \(f(1)=1-3+c=-2\) è soddisfatta. Con questi valori \(f(x)={{teoremi_derivabili.eF2_f}}\) e \(f'(x)=3(x-1)(x+1)\): positiva per \(x&lt;-1\), negativa in \((-1,1)\), positiva per \(x&gt;1\). Il segno cambia da \(+\) a \(-\) in \(-1\) (massimo relativo) e da \(-\) a \(+\) in \(1\) (minimo relativo).</div>
+<p class="fonte">Esercizio nello stile dei temi d'esame, costruito per il sito.</p>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="12.R.1" data-g="R"><div class="titolo"><span class="g">R</span>Ripasso: esistenza e unicità di uno zero</div>
+<div class="testo">Dimostra che \(\cos x=x\) ha esattamente una soluzione reale e che sta in \([0,1]\) (teorema degli zeri, tappa 10).</div>
+<div class="sol">Sia \(g(x)=\cos x-x\), continua. \(g(0)=1&gt;0\) e \(g(1)=\cos1-1&lt;0\): per il teorema degli zeri esiste uno zero in \((0,1)\). Inoltre \(g'(x)=-\sin x-1\le0\), e \(g'=0\) solo nei punti isolati \(-\tfrac\pi2+2k\pi\): \(g\) è strettamente decrescente su \(\R\) e ha al più uno zero. Quindi ne ha esattamente uno, in \((0,1)\).</div>
+<p class="sympy">Verificato con SymPy: \(g(0)\), segno di \(g(1)\), \(g'\le0\).</p></div>
+
+<h2>Crocette</h2>
+<div class="mc" data-id="12.c.1" data-ans="B" data-sim><div class="q">Quale funzione ha \(f'(0)=0\) ma \(0\) non è né massimo né minimo relativo?</div>
+<ol><li>\(x^2\)</li><li>\(x^3\)</li><li>\(-x^4\)</li><li>\(\cos x\)</li></ol>
+<div class="spieg">(B): \(x^3\) cambia segno attorno a \(0\). \(x^2\) ha un minimo in \(0\), \(-x^4\) un massimo, \(\cos x\) un massimo: sono tutti estremi con \(f'(0)=0\).</div></div>
+<div class="mc" data-id="12.c.2" data-ans="B" data-sim><div class="q">Per \(f(x)=|x|\) su \([-1,1]\) si ha \(f(-1)=f(1)\), ma non esiste \(c\) con \(f'(c)=0\). Quale ipotesi di Rolle non è soddisfatta?</div>
+<ol><li>\(f\) è continua su \([-1,1]\)</li><li>\(f\) è derivabile in \((-1,1)\)</li><li>\(f(-1)=f(1)\)</li><li>\(f\) è continua e derivabile ovunque</li></ol>
+<div class="spieg">(B) è l'ipotesi che manca: \(f\) non è derivabile in \(0\). La continuità e \(f(-1)=f(1)=1\) sono soddisfatte, quindi (A) e (C) sono vere, e (D) è falsa.</div></div>
+<div class="mc" data-id="12.c.3" data-ans="C" data-sim><div class="q">Il punto \(c\) di Lagrange per \(f(x)=x^2\) su \([1,3]\) è</div>
+<ol><li>\(1{,}5\)</li><li>\(2{,}5\)</li><li>\(2\)</li><li>\(\sqrt3\)</li></ol>
+<div class="spieg">Pendenza della secante \(\tfrac{9-1}{2}=4=2c\), da cui \(c=2\) (qui il punto medio). (D) è \(\sqrt{ab}\), non c'entra; (A) e (B) sono valori non giustificati.</div></div>
+<div class="mc" data-id="12.c.4" data-ans="B"><div class="q">Sia \(f(x)=\tfrac1x\), che ha \(f'(x)&lt;0\) per ogni \(x\neq0\). Allora</div>
+<ol><li>\(f\) è decrescente su \(\R\setminus\{0\}\)</li><li>\(f\) è decrescente su \((-\infty,0)\) e su \((0,+\infty)\)</li><li>\(f\) è crescente su \((0,+\infty)\)</li><li>\(f\) è costante su \(\R\setminus\{0\}\)</li></ol>
+<div class="spieg">(B): il test di monotonia vale sugli intervalli. (A) è falsa: \(f(-1)=-1&lt;1=f(1)\). (C) e (D) contraddicono \(f'&lt;0\).</div></div>
+<div class="mc" data-id="12.c.5" data-ans="C"><div class="q">Se \(f'(x)=0\) per ogni \(x\in(-\infty,0)\cup(0,+\infty)\), allora</div>
+<ol><li>\(f\) è costante su \(\R\setminus\{0\}\)</li><li>\(f\equiv0\)</li><li>\(f\) è costante su \((-\infty,0)\) e costante su \((0,+\infty)\), con costanti possibilmente diverse</li><li>\(f\) è continua in \(0\)</li></ol>
+<div class="spieg">(C): il teorema vale su ogni intervallo. (A) dimentica che le due costanti possono differire (\(\arctan x+\arctan\tfrac1x\)); (B) e (D) non seguono.</div></div>
+<div class="mc" data-id="12.c.6" data-ans="A"><div class="q">\(f\) è continua in \(0\), derivabile per \(x\neq0\), e \(\lim_{x\to0}f'(x)=3\). Allora</div>
+<ol><li>\(f'(0)=3\)</li><li>\(f\) non è derivabile in \(0\)</li><li>\(f'(0)\) non si può determinare</li><li>\(f'(0)=0\)</li></ol>
+<div class="spieg">È il teorema del limite della derivata (serve la continuità, che c'è). (B), (C), (D) negano il teorema o ne ignorano la conclusione. Il viceversa non vale in generale.</div></div>
+
+<h2>Esempi (Parte C)</h2>
+<div class="esc" data-id="12.e.1"><div class="testo">Si dia un esempio di funzione derivabile con \(f'(0)=0\) che non ha né massimo né minimo relativo in \(0\).</div>
+<div class="sol">\(f(x)=x^3\): \(f'(0)=0\), ma \(f&lt;0\) a sinistra e \(f&gt;0\) a destra di \(0\). Mostra che il teorema di Fermat non si inverte.</div></div>
+<div class="esc" data-id="12.e.2"><div class="testo">Si dia un esempio di funzione continua su \([a,b]\), con \(f(a)=f(b)\), per cui non esiste \(c\) con \(f'(c)=0\). Quale ipotesi manca?</div>
+<div class="sol">\(f(x)=|x|\) su \([-1,1]\): continua, \(f(\pm1)=1\), ma \(f'=\pm1\) dove esiste. Manca la derivabilità in \(0\).</div></div>
+<div class="esc" data-id="12.e.3"><div class="testo">Si dia una funzione strettamente crescente su \(\R\) con \(f'(0)=0\). Perché non contraddice il test di monotonia?</div>
+<div class="sol">\(f(x)=x^3\). Il test dice \(f'&gt;0\Rightarrow\) strettamente crescente, non il viceversa: strettamente crescente implica solo \(f'\ge0\), e qui \(f'\) si annulla in un punto isolato.</div></div>
+</section>

@@ -1,0 +1,251 @@
+<!--meta {"id": "misti", "n": 17, "t": "Problemi da esame", "fonte": "Struttura dell'appello (modalità d'esame) · problemi misti nello stile dei temi, costruiti per il sito", "req": ["insiemi", "complessi", "funzioni", "successioni", "asintotici", "serie1", "serie2", "limiti_funzioni", "continuita", "teoremi_continue", "derivata", "teoremi_derivabili", "max_min_parametri", "convessita", "taylor", "hopital"]}-->
+<section data-tappa="capire">
+<p class="apertura">Questa tappa non introduce teoria nuova. Ti serve a mettere insieme quello che hai imparato nelle tappe da 1 a 16 nella forma in cui lo incontrerai all'esame: problemi in cui compaiono più argomenti insieme, quasi sempre con un parametro. Il compito (32 punti, 2 ore) ha tre parti: un quiz di 14 punti con crocette e risposte brevi senza svolgimento (soglia 7), la teoria per 10 punti (soglia 5), gli esercizi con svolgimento per 8. Le prove in itinere hanno la stessa struttura, più corta.</p>
+<p>Un tema ripete sempre le stesse famiglie di problemi. Per ognuna qui trovi che cosa guardare per prima cosa, dove sbagliano di solito gli studenti e un riferimento alla teoria che serve. Poi, in <i>Vedere</i>, sei problemi svolti passo per passo; in <i>Allenarsi</i> trovi gli esercizi, con crocette nello stile della prima parte e domande di teoria nello stile della seconda.</p>
+
+<h2>Limiti e serie con parametro</h2>
+<p data-req="d-asintotico t-sviluppi-notevoli t-notevoli-funz">Il parametro \(\alpha\) di solito sta in un esponente, e la domanda è "per quali \(\alpha\) il limite è finito e non nullo", oppure "per quali \(\alpha\) la serie converge". La strategia è sempre la stessa: sostituisci ogni pezzo con il suo <b>primo termine significativo</b> (asintotici o sviluppo di Taylor), e il problema diventa un confronto tra potenze, in cui il parametro si legge direttamente.</p>
+<p>Per un limite \(\lim_{x\to0^+}\tfrac{g(x)}{x^\alpha}\) con \(g(x)\sim cx^k\), \(c\ne0\): il rapporto è \(\sim cx^{k-\alpha}\), che tende a \(0\) se \(\alpha&lt;k\), a \(\pm\infty\) se \(\alpha>k\), a \(c\) se \(\alpha=k\). Il caso interessante è il valore speciale \(\alpha=k\), da trattare a parte. Se invece \(g\) è una differenza, i primi termini dello sviluppo spesso si cancellano: per questo bisogna arrivare all'ordine in cui compare un termine non nullo (e non fermarsi prima).</p>
+<p data-req="t-serie-necessaria t-serie-confr-asintotico t-serie-armonica-gen t-serie-rapporto t-leibnitz">Per una serie \(\sum a_n\): controlla il segno (per \(n\) grande); se i termini sono positivi, trova l'equivalente asintotico di \(a_n\) con una potenza \(\tfrac1{n^p}\) e applica il confronto asintotico (converge se \(p>1\)); se compaiono fattoriali o potenze \(c^n\), il criterio del rapporto; se il segno alterna, il criterio di Leibnitz per la convergenza semplice e lo studio di \(|a_n|\) per quella assoluta. Se il parametro è la base di una potenza \(\alpha^n\), distingui sempre i casi \(\alpha&lt;1\), \(=1\), \(>1\) (o il valore che annulla il rapporto).</p>
+<div class="qq" data-id="q17-parametro" data-req="d-o-piccolo t-sviluppi-notevoli"><div class="d">Nel calcolo di \(\lim_{x\to0}\tfrac{e^{x^2}-1-\sin^2x}{x^\alpha}\) perché non basta \(e^{x^2}-1\sim x^2\) e \(\sin^2x\sim x^2\)?</div>
+<div class="r">Perché gli asintotici non si possono usare nelle <i>differenze</i>: i due termini principali \(x^2\) si cancellano, e quello che resta dipende dai termini successivi, che gli asintotici hanno già scartato. Va usato lo sviluppo di Taylor fino all'ordine in cui compare un termine non nullo (qui \(x^4\)).</div></div>
+<div class="qq" data-id="q17-caso-speciale"><div class="d">Perché nei problemi con parametro il caso \(\alpha=\)valore di soglia va sempre trattato a parte?</div>
+<div class="r">Perché il confronto fra potenze dà un'indicazione solo quando gli esponenti sono diversi. Quando sono uguali, per i limiti il risultato è un numero finito non nullo; per le serie e gli integrali la soglia (\(p=1\)) è il caso in cui l'armonica diverge, e può servire un'altra argomentazione.</div></div>
+
+<h2>Studio di funzione completo</h2>
+<p data-req="d-asintoti t-monotonia t-fermat d-convessa t-convessa-seconda d-flesso t-valori-intermedi">Lo studio segue un ordine fisso, e conviene seguirlo anche quando il testo chiede solo qualche punto, perché i punti dipendono l'uno dall'altro. (1) Dominio, simmetrie (pari, dispari), segno e intersezioni con gli assi. (2) Limiti agli estremi del dominio e ai punti dove non è definita: da questi gli asintoti verticali, orizzontali, obliqui (per l'obliquo: \(m=\lim\tfrac{f(x)}x\), \(q=\lim(f(x)-mx)\)). (3) Derivata prima: dominio di derivabilità, segno, monotonia, punti stazionari ed estremi relativi (con i valori), punti di non derivabilità. (4) Derivata seconda: segno, convessità, flessi. (5) Grafico. Un'ultima domanda tipica è "quante soluzioni ha l'equazione \(f(x)=k\)", che si risolve con la monotonia a tratti, i limiti agli estremi e il teorema dei valori intermedi: si conta una soluzione per ogni intervallo di monotonia il cui insieme immagine contiene \(k\).</p>
+<div class="qq" data-id="q17-obliquo"><div class="d">Come si controlla che \(y=mx+q\) sia asintoto obliquo di \(f\) per \(x\to+\infty\)? Quanti calcoli servono?</div>
+<div class="r">Si calcola prima \(m=\lim_{x\to+\infty}\tfrac{f(x)}x\), che deve essere finito e diverso da \(0\); poi \(q=\lim_{x\to+\infty}(f(x)-mx)\), finito. Se \(m=0\) è un asintoto orizzontale. Va fatto separatamente per \(x\to-\infty\) (le due rette possono essere diverse, come per \(\sqrt{x^2+x}\)).</div></div>
+
+<h2>Continuità e derivabilità con parametri</h2>
+<p data-req="d-continua d-derivata-unilatera t-limite-derivata t-derivabile-continua">Con una funzione a tratti, che cambia formula in un punto \(x_0\), il problema è sempre in tre mosse. <b>Continuità:</b> imponi che il limite sinistro, il limite destro e il valore in \(x_0\) coincidano (un'equazione per ogni parametro). <b>Derivabilità:</b> imponi che la derivata sinistra e quella destra in \(x_0\) coincidano. Per calcolarle hai due strade: se la funzione è continua in \(x_0\), il limite della derivata (teorema del limite della derivata) ti dà le derivate unilatere; oppure sviluppi con Taylor ciascun pezzo in \(x_0\) e leggi il coefficiente di \((x-x_0)\). Le due condizioni insieme possono dare un sistema, di solito più semplice di quello che sembra. Ricorda che derivabile implica continua e non viceversa.</p>
+<p>Nella figura a destra c'è un caso istruttivo, \(f(x)=|x|^\alpha\sin\tfrac1x\) con \(f(0)=0\): al variare di \(\alpha\) la funzione passa da non continua, a continua ma non derivabile, a derivabile con derivata non continua, a \(C^1\). <b>Cosa osservare:</b> muovi \(\alpha\). Le due curve verdi sono \(\pm|x|^\alpha\) che schiacciano \(f\) (teorema dei due carabinieri): se \(\alpha>0\) tendono a \(0\) e \(f\to0\). Per \(\alpha>1\) le oscillazioni sono più piatte della retta, e la pendenza della secante in \(0\) tende a \(0\); per \(\alpha>2\) anche la pendenza di \(f\) vicino a \(0\) tende a \(0\).</p>
+<div class="viz" data-viz="ssin_17"><p class="cap">\(f(x)=|x|^\alpha\sin\tfrac1x\), \(f(0)=0\): continuità e derivabilità in \(0\) al variare di \(\alpha\).</p></div>
+<div class="qq" data-id="q17-derivabilita" data-req="t-derivabile-continua"><div class="d">Se \(f\) è continua in \(x_0\) e \(\lim_{x\to x_0}f'(x)=\ell\in\R\), che cosa si deduce? E se \(f'\) ha limiti sinistro e destro diversi?</div>
+<div class="r">Si deduce che \(f\) è derivabile in \(x_0\) con \(f'(x_0)=\ell\) (teorema del limite della derivata; serve la continuità di \(f\) in \(x_0\)). Se i limiti unilateri di \(f'\) esistono ma sono diversi (e finiti), le derivate unilatere sono diverse: punto angoloso, \(f\) non è derivabile.</div></div>
+
+<h2>Taylor e natura dei punti stazionari</h2>
+<p data-req="t-taylor-peano t-unicita-taylor t-sviluppi-notevoli">Lo sviluppo con il resto di Peano serve a tre cose: calcolare limiti (sostituisci e semplifica), conoscere le derivate successive in un punto (il coefficiente di \((x-x_0)^k\) è \(\tfrac{f^{(k)}(x_0)}{k!}\), grazie all'unicità), e decidere la natura di un punto stazionario. Per quest'ultimo: se \(f'(x_0)=0\) e il primo termine non nullo dello sviluppo è \(c(x-x_0)^k\) con \(c\ne0\): per \(k\) pari è minimo locale se \(c>0\) e massimo se \(c&lt;0\); per \(k\) dispari non è un estremo (la funzione attraversa il valore \(f(x_0)\)). Con un parametro, i casi da distinguere sono quelli in cui il primo coefficiente si annulla.</p>
+<div class="qq" data-id="q17-taylor-natura" data-req="t-taylor-peano"><div class="d">Se \(f(x)=3-2x^3+o(x^3)\) per \(x\to0\), \(0\) è un punto di estremo? Che cosa si può dire di \(f'(0)\) e \(f''(0)\)?</div>
+<div class="r">\(f(0)=3\) e \(f'(0)=0\), \(f''(0)=0\) (coefficienti di \(x\) e \(x^2\) nulli). Il primo termine non nullo è \(-2x^3\), di grado dispari: \(f(x)-f(0)\sim-2x^3\) cambia segno attorno a \(0\), quindi \(0\) non è un estremo (flesso a tangente orizzontale).</div></div>
+
+<h2>La teoria: definizioni, enunciati, controesempi</h2>
+<p>La seconda parte (10 punti) ripete tre tipi di domande, spesso insieme nella stessa domanda. <b>Definizioni:</b> scrivere, con quantificatori in ordine, i limiti (\(\ell\) finito o infinito, per successioni e funzioni), la continuità, la derivata, la convergenza di una serie, gli asintotici. <b>Enunciati:</b> con <i>tutte</i> le ipotesi (Weierstrass, zeri, Lagrange, Fermat, test di monotonia, Leibnitz, rapporto, limite della derivata, Taylor-Peano). <b>Controesempi:</b> "fornire, se esiste, un esempio di...": quasi sempre la risposta è una funzione semplice che viola l'ipotesi omessa. Almeno una delle dimostrazioni segnate con ⊛ nel programma è richiesta in ogni compito: studia quelle di tutte le tappe.</p>
+<p>Un metodo per rispondere: scrivi la frase, controlla le ipotesi una per una e, dove puoi, aggiungi un esempio. Gli esempi più usati sono pochi: \(\tfrac1n\), \((-1)^n\), \(n\) per le successioni; \(|x|\), \(\sqrt[3]x\), \(\tfrac1x\), \(x\sin\tfrac1x\) per le funzioni; \(\sum\tfrac1n\) e \(\sum\tfrac{(-1)^n}n\) per le serie; \(x\) su \((0,1)\) per le funzioni continue limitate senza massimo.</p>
+<div class="qq" data-id="q17-weierstrass" data-req="t-weierstrass"><div class="d">Enuncia Weierstrass. Dai un esempio di funzione continua e limitata che non ha massimo.</div>
+<div class="r">Se \(f\) è continua in \([a,b]\) (chiuso e limitato) ammette massimo e minimo assoluti. Esempio: \(f(x)=x\) in \((0,1)\): limitata, continua, ma \(\sup f=1\) e \(\inf f=0\) non sono assunti perché l'intervallo non è chiuso. Anche \(\arctan x\) su \(\R\) (intervallo illimitato).</div></div>
+<div class="qq" data-id="q17-serie-necessaria" data-req="t-serie-necessaria t-serie-armonica"><div class="d">Se \(a_n\to0\), la serie \(\sum a_n\) converge? Che cosa dice la condizione necessaria?</div>
+<div class="r">Condizione necessaria: se \(\sum a_n\) converge, allora \(a_n\to0\). Non è sufficiente: \(\sum\tfrac1n\) ha termine generale infinitesimo e diverge (le somme parziali \(S_{2n}-S_n\ge\tfrac12\)).</div></div>
+
+<h2>Il procedimento d'esame, in ordine</h2>
+<ol>
+<li>Leggi tutto il compito e comincia dalle crocette che sai fare: le prime sono spesso veloci (sviluppi, limiti notevoli, serie semplici). Le domande aperte della prima parte non richiedono lo svolgimento: scrivi solo il risultato.</li>
+<li>Per ogni problema con parametro, scrivi <b>prima</b> i casi da distinguere, poi risolvi ciascuno e concludi con una frase: "converge se e solo se...".</li>
+<li>Nei limiti: se vedi una differenza di termini che si equivalgono, usa Taylor (non gli asintotici). Se vedi un rapporto, fai prima gli asintotici di numeratore e denominatore.</li>
+<li>Nelle serie: segno, condizione necessaria, equivalente \(\sim\tfrac1{n^p}\) o rapporto o Leibnitz.</li>
+<li>Nello studio di funzione: segui gli (1)-(5) di sopra e controlla che i risultati siano coerenti (un massimo non può stare sotto un minimo adiacente).</li>
+<li>Nella teoria: ogni risposta ha ipotesi, tesi ed eventualmente un esempio; le dimostrazioni sono passi numerati con il motivo di ciascuno.</li>
+</ol>
+
+<h2>In sintesi</h2>
+<ul class="sintesi">
+<li>Un tema = quiz (14 punti), teoria (10), esercizi (8). Soglie 7 e 5 nelle prime due parti, totale \(\ge18\).</li>
+<li>Limiti e serie con parametro: primo termine significativo (Taylor nelle differenze, asintotici nei prodotti e rapporti), confronto con potenze, e il valore di soglia del parametro trattato a parte.</li>
+<li>Studio di funzione: dominio e segno, limiti e asintoti, \(f'\) (monotonia, estremi), \(f''\) (convessità, flessi), numero di soluzioni con i valori intermedi.</li>
+<li>Funzioni a tratti con parametri: continuità (limiti uguali), derivabilità (derivate unilatere uguali, anche col teorema del limite della derivata o con Taylor).</li>
+<li>Taylor: coefficienti \(=\tfrac{f^{(k)}(x_0)}{k!}\); natura del punto stazionario dal primo coefficiente non nullo.</li>
+<li>Teoria: definizione con quantificatori, enunciato con tutte le ipotesi, controesempio che viola l'ipotesi omessa, dimostrazione a passi.</li>
+</ul>
+</section>
+
+<section data-tappa="vedere">
+<h2>1. Un limite con parametro</h2>
+<p>Determina per quali \(\alpha\in\R\) il limite \(\displaystyle\lim_{x\to0^+}\frac{e^{x^2}-1-\sin^2x}{x^\alpha}\) esiste finito e diverso da zero, e calcolalo.</p>
+<p><b>Procedimento d'esame.</b> <b>Passo 1:</b> il numeratore è una differenza di due infinitesimi equivalenti a \(x^2\): gli asintotici non bastano. <b>Passo 2:</b> sviluppiamo con Taylor: \(e^{x^2}-1=x^2+\tfrac{x^4}2+o(x^4)\), \(\sin^2x=\left(x-\tfrac{x^3}6\right)^2+o(x^4)=x^2-\tfrac{x^4}3+o(x^4)\). <b>Passo 3:</b> la differenza è \(\left(\tfrac12+\tfrac13\right)x^4+o(x^4)=\tfrac56x^4+o(x^4)\): i termini di grado \(2\) e \(3\) si cancellano. <b>Passo 4:</b> il rapporto è \(\tfrac56x^{4-\alpha}+o(x^{4-\alpha})\): tende a \(0\) se \(\alpha&lt;4\), a \(+\infty\) se \(\alpha>4\), a \(\tfrac56\) se \(\alpha=4\). <b>Risposta:</b> \(\alpha=4\) e il limite vale \({{misti.v1_L}}\).</p>
+<p class="sympy">Verificato con SymPy: lo sviluppo del numeratore e il limite per \(\alpha=3,4,5\).</p>
+<div class="qq tuo"><div class="d">Se la domanda fosse "per quali \(\alpha\) il limite è finito" (anche nullo), che cosa cambia?</div>
+<div class="r">Il limite è finito per \(\alpha\le4\): vale \(0\) se \(\alpha&lt;4\) e \(\tfrac56\) se \(\alpha=4\). Per \(\alpha>4\) è \(+\infty\).</div></div>
+
+<h2>2. Una serie con parametro</h2>
+<p>Studia al variare di \(\alpha\in\R\) la convergenza di \(\displaystyle\sum_{n=1}^{+\infty}n^\alpha\left(e^{1/n}-1-\frac1n\right)\).</p>
+<p><b>Passo 1: il segno.</b> \(e^u-1-u>0\) per ogni \(u\ne0\) (convessità dell'esponenziale: sta sopra la tangente); quindi i termini sono positivi. <b>Passo 2: l'asintotico.</b> Con \(u=\tfrac1n\to0\): \(e^u-1-u=\tfrac{u^2}2+o(u^2)\sim\tfrac{u^2}2\), quindi \(a_n\sim\tfrac12n^{\alpha-2}\) (il limite \(n^2(e^{1/n}-1-\tfrac1n)\to{{misti.v2_c}}\)). <b>Passo 3: confronto asintotico</b> con la serie armonica generalizzata: converge se e solo se \(2-\alpha>1\), cioè \(\alpha&lt;1\). Per \(\alpha\ge1\) diverge (a \(+\infty\), perché i termini sono positivi).</p>
+<p class="sympy">Verificato con SymPy: il limite e la positività dei primi termini.</p>
+<div class="qq tuo"><div class="d">Se il termine generale fosse \(\alpha^n\left(e^{1/n}-1-\tfrac1n\right)\) con \(\alpha>0\), quali casi distingueresti?</div>
+<div class="r">La parte \(e^{1/n}-1-\tfrac1n\sim\tfrac1{2n^2}\) non conta contro un esponenziale: per \(\alpha&lt;1\) converge (confronto con \(\alpha^n\), o rapporto \(\to\alpha&lt;1\)), per \(\alpha>1\) i termini tendono a \(+\infty\) e la serie diverge, per \(\alpha=1\) si ricade in \(\sim\tfrac1{2n^2}\): converge.</div></div>
+
+<h2>3. Studio di funzione: \(f(x)=xe^{1/x}\)</h2>
+<p><b>Dominio e segno.</b> \(x\ne0\); \(f(x)\) ha il segno di \(x\). <b>Limiti.</b> \(x\to0^+\): \(xe^{1/x}\to+\infty\) (l'esponenziale batte \(x\)): \(x=0\) è asintoto verticale destro. \(x\to0^-\): \(e^{1/x}\to0\) molto velocemente, \(f\to0\): non c'è asintoto, \(f\) ha prolungamento continuo da sinistra con valore \(0\). \(x\to\pm\infty\): \(f\to\pm\infty\); \(\tfrac{f(x)}x=e^{1/x}\to1\) e \(f(x)-x=x(e^{1/x}-1)\to1\): <b>asintoto obliquo</b> \(y=x+1\) per \(x\to+\infty\) e \(x\to-\infty\).</p>
+<p><b>Derivata prima.</b> \(f'(x)=e^{1/x}+xe^{1/x}\cdot\left(-\tfrac1{x^2}\right)=e^{1/x}\,\tfrac{x-1}x\). Segno: positiva per \(x&lt;0\) e per \(x>1\), negativa in \((0,1)\). \(f\) cresce in \((-\infty,0)\), decresce in \((0,1]\), cresce in \([1,+\infty)\): \(x=1\) è punto di <b>minimo relativo</b>, con \(f(1)={{misti.v3_min}}\). Per \(x\to0^-\), \(f'(x)\to0\): il grafico arriva nell'origine con tangente orizzontale.</p>
+<p><b>Derivata seconda.</b> \(f''(x)=\tfrac{e^{1/x}}{x^3}\) (si ottiene derivando \(e^{1/x}(1-\tfrac1x)\)). È negativa per \(x&lt;0\) (concava) e positiva per \(x>0\) (convessa): non ci sono flessi, perché in \(x=0\) la funzione non è definita.</p>
+<p><b>Quante soluzioni ha \(f(x)=k\)?</b> Per \(k&lt;0\): \(f\) sale da \(-\infty\) a \(0^-\) in \((-\infty,0)\), una soluzione. Per \(k=0\): nessuna (\(f(x)\ne0\) per \(x\ne0\)). Per \(0&lt;k&lt;e\): nessuna (il minimo su \(x>0\) è \(e\)). Per \(k=e\): una (\(x=1\)). Per \(k>e\): due (una in \((0,1)\), una in \((1,+\infty)\)).</p>
+<p class="sympy">Verificato con SymPy: limiti, asintoto, \(f'\), \(f''\), il minimo e i segni.</p>
+<div class="qq tuo"><div class="d">Perché \(y=x+1\) è asintoto anche a \(-\infty\)? Controllalo con lo sviluppo \(e^{1/x}=1+\tfrac1x+\tfrac1{2x^2}+\dots\).</div>
+<div class="r">\(xe^{1/x}=x+1+\tfrac1{2x}+o\!\left(\tfrac1x\right)\), quindi \(f(x)-(x+1)\to0\) sia per \(x\to+\infty\) sia per \(x\to-\infty\): lo sviluppo non dipende dal segno di \(x\).</div></div>
+
+<h2>4. Continuità e derivabilità con parametri</h2>
+<p>Sia \(f(x)=\dfrac{e^{ax}-1}{x}\) per \(x&lt;0\) e \(f(x)=b+\sin x\) per \(x\ge0\). Determina \(a,b\in\R\) tali che \(f\) sia derivabile in \(0\).</p>
+<p><b>Passo 1: continuità.</b> \(\lim_{x\to0^-}f(x)=a\) (limite notevole \(\tfrac{e^{ax}-1}x\to a\)); \(f(0)=b+\sin0=b\). Continuità: \(a=b\). <b>Passo 2: derivata sinistra.</b> \(\tfrac{e^{ax}-1}x=a+\tfrac{a^2}2x+o(x)\), quindi \(\tfrac{f(x)-f(0)}x=\tfrac{\frac{a^2}2x+o(x)}x\to\tfrac{a^2}2\). <b>Passo 3: derivata destra.</b> \(f(x)=b+\sin x\), derivata \(\cos0=1\). <b>Passo 4:</b> derivabile se \(\tfrac{a^2}2=1\), cioè \(a=\pm{{misti.v4_a}}\), con \(b=a\). Ci sono dunque due coppie: \((\sqrt2,\sqrt2)\) e \((-\sqrt2,-\sqrt2)\).</p>
+<p class="sympy">Verificato con SymPy: lo sviluppo di \(\tfrac{e^{ax}-1}x\), il limite e le soluzioni.</p>
+<div class="qq tuo"><div class="d">Se si chiedesse solo la continuità, quante coppie \((a,b)\) ci sarebbero?</div>
+<div class="r">Infinite: tutte quelle con \(b=a\) (una retta nel piano dei parametri). La derivabilità aggiunge una seconda equazione e riduce a due soluzioni.</div></div>
+
+<h2>5. Taylor e natura di un punto stazionario</h2>
+<p>Sia \(f_a(x)=e^{x^2}-1-ax\sin x\). Al variare di \(a\in\R\), stabilisci se \(x=0\) è punto di massimo o di minimo locale.</p>
+<p><b>Passo 1:</b> \(f_a(0)=0\) e \(f_a\) è pari, quindi \(f_a'(0)=0\). <b>Passo 2: sviluppo.</b> \(e^{x^2}-1=x^2+\tfrac{x^4}2+o(x^4)\); \(x\sin x=x^2-\tfrac{x^4}6+o(x^4)\). Allora \(f_a(x)=(1-a)x^2+\left(\tfrac12+\tfrac a6\right)x^4+o(x^4)\). <b>Passo 3: casi.</b> Se \(a&lt;1\): il primo termine è \((1-a)x^2\) con \(1-a>0\): minimo locale. Se \(a>1\): \(1-a&lt;0\), massimo locale. Se \(a=1\): il termine in \(x^2\) sparisce e resta \(\left(\tfrac12+\tfrac16\right)x^4={{misti.v5_c4}}x^4>0\): minimo locale. <b>Risposta:</b> minimo locale per \(a\le1\), massimo locale per \(a>1\).</p>
+<p class="sympy">Verificato con SymPy: i coefficienti di \(x\), \(x^2\), \(x^3\), \(x^4\) dello sviluppo.</p>
+<div class="qq tuo"><div class="d">Qual è \(f_a''(0)\)?</div>
+<div class="r">Il coefficiente di \(x^2\) vale \(\tfrac{f_a''(0)}2=1-a\), quindi \(f_a''(0)=2(1-a)\): per \(a=1\) si annulla, ed è il caso che richiede l'ordine \(4\).</div></div>
+
+<h2>6. Una risposta di teoria</h2>
+<p>Domanda: "Enunciare il teorema di Weierstrass. Fornire, se esiste, un esempio di funzione limitata e continua che non soddisfa la tesi."</p>
+<p><b>Risposta.</b> <i>Enunciato.</i> Se \(f:[a,b]\to\R\) è continua, allora esistono \(x_1,x_2\in[a,b]\) tali che \(f(x_1)\le f(x)\le f(x_2)\) per ogni \(x\in[a,b]\): \(f\) ha minimo e massimo assoluti. <i>Esempio.</i> \(f(x)=x\) in \((0,1)\): è continua e limitata (\(0&lt;f&lt;1\)), ma l'immagine è \((0,1)\), che non ha massimo né minimo. Non contraddice il teorema perché \((0,1)\) non è chiuso. L'ipotesi mancante è la <i>chiusura</i> dell'intervallo. Un secondo esempio, che viola la <i>limitatezza</i>: \(f(x)=x\) su \([0,+\infty)\) non ha massimo (ma non è limitata).</p>
+<p class="sympy">Verificato con SymPy: \(\lim_{x\to1}x=1\) non è assunto in \((0,1)\).</p>
+</section>
+
+<section data-tappa="allenarsi">
+<h2>Esercizi</h2>
+
+<div class="ex" data-id="17.0.1" data-g="0"><div class="titolo"><span class="g">0</span>Un coefficiente di Maclaurin</div>
+<div class="testo">Qual è il coefficiente di \(x^4\) nello sviluppo di Maclaurin di \(\cos(x^2)\)?</div>
+<div class="auto" data-chiede="coefficiente:" data-val="-1/2|-0.5"></div>
+<div class="hint">\(\cos u=1-\tfrac{u^2}2+o(u^2)\) con \(u=x^2\).</div>
+<div class="sol">\(\cos(x^2)=1-\tfrac{x^4}2+o(x^4)\): il coefficiente è \({{misti.e01}}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="17.1.1" data-g="1"><div class="titolo"><span class="g">1</span>Limite con Taylor</div>
+<div class="testo">Calcola \(\displaystyle\lim_{x\to0}\frac{\sin x-x\cos x}{x^3}\).</div>
+<div class="auto" data-chiede="limite:" data-val="1/3"></div>
+<div class="hint">Sviluppa \(\sin x\) e \(\cos x\) fino al terzo ordine: i termini lineari si cancellano.</div>
+<div class="sol">\(\sin x=x-\tfrac{x^3}6+o(x^3)\), \(x\cos x=x-\tfrac{x^3}2+o(x^3)\). La differenza è \(\left(\tfrac12-\tfrac16\right)x^3+o(x^3)=\tfrac13x^3+o(x^3)\). Il limite è \({{misti.e11}}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="17.1.2" data-g="1"><div class="titolo"><span class="g">1</span>Carattere di una serie</div>
+<div class="testo">Studia la serie \(\displaystyle\sum_{n=1}^{+\infty}\frac{n+1}{n^3+2}\).</div>
+<div class="auto" data-chiede="converge o diverge?" data-val="converge|converge."></div>
+<div class="hint">Cerca l'equivalente asintotico \(\tfrac1{n^p}\).</div>
+<div class="sol">I termini sono positivi e \(\tfrac{n+1}{n^3+2}\sim\tfrac n{n^3}=\tfrac1{n^2}\). Per il confronto asintotico con \(\sum\tfrac1{n^2}\) (\(p=2>1\)) la serie converge.</div>
+<p class="sympy">Verificato con SymPy: il limite del rapporto con \(\tfrac1{n^2}\) è \(1\).</p></div>
+
+<div class="ex" data-id="17.1.3" data-g="1"><div class="titolo"><span class="g">1</span>Continuità con parametro</div>
+<div class="testo">Sia \(f(x)=ax+3\) per \(x\le2\) e \(f(x)=x^2-3\) per \(x>2\). Per quale \(a\) la funzione è continua in \(\R\)? Per quel valore, è derivabile in \(2\)?</div>
+<div class="auto" data-chiede="a =" data-val="-1"></div>
+<div class="hint">Imponi \(f(2^-)=f(2^+)\), poi confronta \(f'_-(2)\) e \(f'_+(2)\).</div>
+<div class="sol">\(f(2^-)=2a+3\) e \(f(2^+)=2^2-3=1\): \(2a+3=1\), cioè \(a={{misti.e13}}\). Derivata sinistra: \(a=-1\); derivata destra: \(2x|_{x=2}=4\). Sono diverse: punto angoloso, non derivabile per nessun \(a\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="17.2.1" data-g="2"><div class="titolo"><span class="g">2</span>Serie alternata con parametro</div>
+<div class="testo">Al variare di \(\alpha\in\R\), studia la convergenza semplice e assoluta di \(\displaystyle\sum_{n=1}^{+\infty}(-1)^n\sin^\alpha\!\left(\frac1n\right)\).</div>
+<div class="hint">\(\sin\tfrac1n\sim\tfrac1n\). Assoluta: confronto con \(\tfrac1{n^\alpha}\). Semplice: Leibnitz richiede \(a_n\to0\) e decrescente.</div>
+<div class="sol">\(|a_n|=\sin^\alpha\tfrac1n\sim\tfrac1{n^\alpha}\) (positiva). <b>Assoluta:</b> converge se e solo se \(\alpha>1\). <b>Semplice:</b> se \(\alpha\le0\), \(\sin^\alpha\tfrac1n\) non tende a \(0\) (\(\to1\) per \(\alpha=0\), \(\to+\infty\) per \(\alpha&lt;0\)): la condizione necessaria fallisce e la serie non converge. Se \(\alpha>0\), \(a_n=\sin^\alpha\tfrac1n\) tende a \(0\) ed è decrescente (\(\tfrac1n\) decresce in \((0,1]\), \(\sin\) è crescente e positivo lì, \(t^\alpha\) è crescente): per il criterio di Leibnitz la serie converge. In sintesi: converge semplicemente se e solo se \(\alpha>0\), assolutamente se e solo se \(\alpha>1\); per \(0&lt;\alpha\le1\) converge solo semplicemente.</div>
+<p class="sympy">Verificato con SymPy: \(n^2\sin^2\tfrac1n\to1\) e la decrescenza per \(\alpha=\tfrac12,1,2\).</p></div>
+
+<div class="ex" data-id="17.2.2" data-g="2"><div class="titolo"><span class="g">2</span>Limite all'infinito con parametro</div>
+<div class="testo">Determina \(\alpha\) tale che \(\displaystyle\lim_{x\to+\infty}x^\alpha\left(\sqrt{x^2+1}-x\right)\) sia finito e non nullo, e calcolalo.</div>
+<div class="auto" data-chiede="α =" data-val="1"></div>
+<div class="hint">Razionalizza: \(\sqrt{x^2+1}-x=\tfrac1{\sqrt{x^2+1}+x}\).</div>
+<div class="sol">\(\sqrt{x^2+1}-x=\tfrac1{\sqrt{x^2+1}+x}\sim\tfrac1{2x}\). Quindi \(x^\alpha(\ldots)\sim\tfrac12x^{\alpha-1}\): tende a \(0\) se \(\alpha&lt;1\), a \(+\infty\) se \(\alpha>1\), a \({{misti.e22}}\) se \(\alpha=1\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="17.2.3" data-g="2"><div class="titolo"><span class="g">2</span>Dominio e asintoti</div>
+<div class="testo">Sia \(f(x)=\sqrt{x^2+x}\). Determina il dominio e gli asintoti obliqui per \(x\to\pm\infty\).</div>
+<div class="hint">Per \(x\to-\infty\) ricorda che \(\sqrt{x^2}=|x|=-x\).</div>
+<div class="sol">Dominio: \(x^2+x\ge0\), cioè \((-\infty,-1]\cup[0,+\infty)\). Per \(x\to+\infty\): \(m=\lim\tfrac{\sqrt{x^2+x}}x=1\), \(q=\lim(\sqrt{x^2+x}-x)=\lim\tfrac x{\sqrt{x^2+x}+x}=\tfrac12\): \(y=x+\tfrac12\). Per \(x\to-\infty\): \(m=\lim\tfrac{\sqrt{x^2+x}}x=-1\) (il numeratore è positivo, \(x\) negativo), \(q=\lim(\sqrt{x^2+x}+x)=\lim\tfrac x{\sqrt{x^2+x}-x}=-\tfrac12\): \(y=-x-\tfrac12\).</div>
+<p class="sympy">Verificato con SymPy: dominio e i quattro limiti.</p></div>
+
+<div class="ex" data-id="17.3.1" data-g="3"><div class="titolo"><span class="g">3</span>Limite con parametro e Taylor</div>
+<div class="testo">Al variare di \(\alpha\in\R\) studia \(\displaystyle\lim_{x\to0}\frac{e^x-1-x-\alpha x^2}{x-\sin x}\). Per quale \(\alpha\) il limite esiste finito? Quanto vale?</div>
+<div class="auto" data-chiede="α =" data-val="1/2|0.5"></div>
+<div class="hint">\(x-\sin x\sim\tfrac{x^3}6\). Sviluppa il numeratore fino all'ordine \(3\).</div>
+<div class="sol">Denominatore: \(\tfrac{x^3}6+o(x^3)\). Numeratore: \(e^x-1-x-\alpha x^2=\left(\tfrac12-\alpha\right)x^2+\tfrac{x^3}6+o(x^3)\). Se \(\alpha\ne\tfrac12\) il rapporto \(\sim\tfrac{6(1/2-\alpha)}x\), che a destra e a sinistra di \(0\) ha segni opposti (\(+\infty\) e \(-\infty\) o viceversa): il limite non esiste. Se \(\alpha={{misti.e31}}\) il rapporto tende a \(\tfrac{x^3/6}{x^3/6}=1\).</div>
+<p class="sympy">Verificato con SymPy: i limiti destro e sinistro per \(\alpha=0,1\), e il valore \(1\) per \(\alpha=\tfrac12\).</p></div>
+
+<div class="ex" data-id="17.3.2" data-g="3"><div class="titolo"><span class="g">3</span>Massimo e flesso</div>
+<div class="testo">Sia \(f(x)=\dfrac{\log x}{x^2}\), \(x>0\). Trova i limiti agli estremi, il punto di massimo con il suo valore e il punto di flesso.</div>
+<div class="auto" data-chiede="ascissa del massimo:" data-val="sqrt(e)|√e|e^(1/2)|e^0.5"></div>
+<div class="hint">\(f'=\tfrac{1-2\log x}{x^3}\), \(f''=\tfrac{6\log x-5}{x^4}\).</div>
+<div class="sol">Limiti: \(x\to0^+\): \(\log x\to-\infty\), \(x^{-2}\to+\infty\): \(f\to-\infty\) (asintoto verticale). \(x\to+\infty\): \(\tfrac{\log x}{x^2}\to0\) (confronto tra infiniti): asintoto orizzontale \(y=0\). \(f'>0\) se \(\log x&lt;\tfrac12\), cioè \(x&lt;{{misti.e32_x}}\): \(f\) cresce fino a \(x=\sqrt e\) e poi decresce: massimo assoluto \(f(\sqrt e)={{misti.e32_M}}\). \(f''=0\) per \(\log x=\tfrac56\), \(x={{misti.e32_f}}\): \(f\) concava per \(x&lt;e^{5/6}\) e convessa dopo: flesso.</div>
+<p class="sympy">Verificato con SymPy: \(f'\), \(f''\), i punti e i limiti.</p></div>
+
+<div class="ex" data-id="17.F.1" data-g="F" data-esame data-pt="10"><div class="titolo"><span class="g">F</span>Problema d'esame: studio di funzione</div>
+<div class="testo">Sia \(f(x)=x-2\arctan x\).
+(a) Studia la simmetria, i limiti per \(x\to\pm\infty\) e gli asintoti.
+(b) Studia la monotonia e determina estremi relativi e assoluti.
+(c) Studia la convessità e determina i flessi.
+(d) Quanti zeri ha \(f\)? Giustifica.</div>
+<div class="auto" data-chiede="(d) numero di zeri:" data-val="3"></div>
+<div class="hint">(a) \(\arctan x\to\pm\tfrac\pi2\). (d) Usa monotonia a tratti e il teorema degli zeri su ciascun intervallo, più la simmetria.</div>
+<div class="sol">(a) \(f\) è dispari (\(x\) e \(\arctan x\) lo sono). \(f(x)\to\pm\infty\) per \(x\to\pm\infty\). Obliqui: \(m=\lim\tfrac{f(x)}x=1\), \(q=\lim(f(x)-x)=\lim(-2\arctan x)\): per \(x\to+\infty\) \(q=-\pi\), per \(x\to-\infty\) \(q=\pi\). Asintoti \(y=x-\pi\) (a \(+\infty\)) e \(y=x+\pi\) (a \(-\infty\)).
+(b) \(f'(x)=1-\tfrac2{1+x^2}=\tfrac{x^2-1}{x^2+1}\). \(f'>0\) per \(|x|>1\), \(f'&lt;0\) per \(|x|&lt;1\). \(f\) cresce in \((-\infty,-1]\), decresce in \([-1,1]\), cresce in \([1,+\infty)\). Massimo relativo in \(x=-1\), \(f(-1)={{misti.F1_M}}>0\); minimo relativo in \(x=1\), \(f(1)={{misti.F1_m}}&lt;0\). Non ci sono estremi assoluti (\(f\) è illimitata).
+(c) \(f''(x)=\tfrac{4x}{(1+x^2)^2}\): concava per \(x&lt;0\), convessa per \(x>0\), flesso in \(x=0\) con \(f(0)=0\) e \(f'(0)=-1\) (tangente \(y=-x\)).
+(d) In \((-\infty,-1]\): \(f\) cresce da \(-\infty\) fino a \(f(-1)>0\): per il teorema degli zeri e la stretta monotonia esattamente uno zero. In \([-1,1]\) \(f\) decresce da \(f(-1)>0\) a \(f(1)&lt;0\): esattamente uno zero, \(x=0\). In \([1,+\infty)\) \(f\) cresce da \(f(1)&lt;0\) a \(+\infty\): esattamente uno zero (per simmetria è l'opposto di quello in \((-\infty,-1)\)). Totale: \(3\) zeri.</div>
+<p class="fonte">Esercizio nello stile dei temi d'esame, costruito per il sito.</p>
+<p class="sympy">Verificato con SymPy: simmetria, limiti, \(f'\), \(f''\), i valori in \(\pm1\) e i segni agli estremi degli intervalli.</p></div>
+
+<div class="ex" data-id="17.F.2" data-g="F" data-esame data-pt="8"><div class="titolo"><span class="g">F</span>Problema d'esame: continuità, derivabilità, natura di un punto</div>
+<div class="testo">Siano \(a,b,c\in\R\) e \(f(x)=\dfrac{1-\cos(ax)}{x^2}\) per \(x&lt;0\), \(f(x)=be^x+cx\) per \(x\ge0\).
+(a) Per quali \(a,b,c\) \(f\) è continua in \(0\)?
+(b) Per quali \(a,b,c\) è derivabile in \(0\)?
+(c) Per \(a=2\) e i valori di (b), stabilisci se \(0\) è punto di estremo per \(f\).</div>
+<div class="auto" data-chiede="(c) 0 è un estremo? (sì / no):" data-val="no"></div>
+<div class="hint">Usa \(1-\cos u=\tfrac{u^2}2-\tfrac{u^4}{24}+o(u^4)\) per la parte sinistra. Per (c) sviluppa entrambi i pezzi fino all'ordine \(2\).</div>
+<div class="sol">(a) \(\lim_{x\to0^-}\tfrac{1-\cos ax}{x^2}=\tfrac{a^2}2\), \(f(0)=b\) e \(\lim_{x\to0^+}f=b\): continua se e solo se \(b=\tfrac{a^2}2\), per ogni \(c\).
+(b) A sinistra, \(\tfrac{1-\cos ax}{x^2}=\tfrac{a^2}2-\tfrac{a^4}{24}x^2+o(x^2)\): \(\tfrac{f(x)-f(0)}x=-\tfrac{a^4}{24}x+o(x)\to0\), quindi \(f'_-(0)=0\). A destra \(f'_+(0)=b+c\). Derivabile se e solo se \(b=\tfrac{a^2}2\) e \(c=-b=-\tfrac{a^2}2\).
+(c) Con \(a=2\): \(b={{misti.F2_b}}\), \(c={{misti.F2_c}}\), \(f'(0)=0\). Per \(x&lt;0\): \(f(x)=2-\tfrac23x^2+o(x^2)\), quindi \(f(x)&lt;f(0)=2\) vicino a \(0\) a sinistra. Per \(x>0\): \(f(x)=2e^x-2x=2+x^2+\tfrac{x^3}3+\dots\), quindi \(f(x)>2\) a destra. \(f\) è sotto \(f(0)\) a sinistra e sopra a destra: \(0\) è stazionario ma non è né massimo né minimo.</div>
+<p class="fonte">Esercizio nello stile dei temi d'esame, costruito per il sito.</p>
+<p class="sympy">Verificato con SymPy: i limiti, lo sviluppo del ramo sinistro e destro, il sistema per \(b\) e \(c\).</p></div>
+
+<div class="ex" data-id="17.F.3" data-g="F" data-esame data-pt="8"><div class="titolo"><span class="g">F</span>Problema d'esame: serie con parametro</div>
+<div class="testo">Al variare di \(\alpha\ge0\) studia la convergenza di \(\displaystyle\sum_{n=1}^{+\infty}\frac{n!\,\alpha^n}{n^n}\).</div>
+<div class="auto" data-chiede="converge per 0 ≤ α &lt; …:" data-val="e"></div>
+<div class="hint">Criterio del rapporto; ricorda che \(\left(1+\tfrac1n\right)^n\to e\). Per \(\alpha=e\) guarda se i termini tendono a \(0\).</div>
+<div class="sol">Per \(\alpha=0\) tutti i termini sono nulli: converge. Per \(\alpha>0\) i termini sono positivi e \(\tfrac{a_{n+1}}{a_n}=\tfrac{(n+1)\alpha}{(n+1)}\left(\tfrac n{n+1}\right)^n=\alpha\left(1+\tfrac1n\right)^{-n}\to\tfrac\alpha e\). Se \(\alpha&lt;e\) il limite è \(&lt;1\): converge. Se \(\alpha>e\) è \(>1\): i termini sono definitivamente crescenti e la serie diverge. Se \(\alpha=e\): \(\tfrac{a_{n+1}}{a_n}=\tfrac e{(1+1/n)^n}>1\) per ogni \(n\), perché \(\left(1+\tfrac1n\right)^n&lt;e\); quindi \(a_n\) è crescente e \(a_n\ge a_1={{misti.F3_e}}>0\): non tende a \(0\), la serie diverge. (In alternativa, Stirling dà \(a_n\sim\sqrt{2\pi n}\to+\infty\).) Conclusione: converge se e solo se \(0\le\alpha&lt;e\).</div>
+<p class="fonte">Esercizio nello stile dei temi d'esame, costruito per il sito.</p>
+<p class="sympy">Verificato con SymPy: il limite del rapporto, la disuguaglianza \(\left(1+\tfrac1n\right)^n&lt;e\) sui primi valori, il confronto con Stirling.</p></div>
+
+<div class="ex" data-id="17.R.1" data-g="R"><div class="titolo"><span class="g">R</span>Ripasso: radici complesse</div>
+<div class="testo">Risolvi in \(\mathbb C\) l'equazione \(z^3=-8\).</div>
+<div class="sol">\(-8=8e^{i\pi}\). Le radici cubiche sono \(w_k=2e^{i(\pi+2k\pi)/3}\), \(k=0,1,2\): \(w_0=2e^{i\pi/3}=1+i\sqrt3\), \(w_1=2e^{i\pi}=-2\), \(w_2=2e^{i5\pi/3}=1-i\sqrt3\).</div>
+<p class="sympy">Verificato con SymPy: le tre soluzioni.</p></div>
+
+<div class="ex" data-id="17.R.2" data-g="R"><div class="titolo"><span class="g">R</span>Ripasso: estremi di un insieme</div>
+<div class="testo">Sia \(E=\left\{x\in\R:\ \dfrac{x^2-1}{x+2}\ge0\right\}\). Determina, se esistono, \(\inf E\), \(\sup E\), \(\min E\), \(\max E\).</div>
+<div class="sol">Studio del segno: numeratore \(\ge0\) per \(|x|\ge1\), denominatore \(>0\) per \(x>-2\). \(E=(-2,-1]\cup[1,+\infty)\). \(\inf E=-2\), non appartiene a \(E\): non c'è minimo. \(E\) è illimitato superiormente: \(\sup E=+\infty\), non c'è massimo.</div>
+<p class="sympy">Verificato con SymPy: soluzione della disequazione.</p></div>
+
+<h2>Crocette</h2>
+<div class="mc" data-id="17.c.1" data-ans="B" data-sim><div class="q">Il coefficiente di \(x^5\) nel polinomio di Taylor di ordine \(5\), centrato in \(0\), di \(f(x)=\sin(x)\log(1+x^2)\) è</div>
+<ol><li>\(-\dfrac16\)</li><li>\(-\dfrac23\)</li><li>\(-\dfrac12\)</li><li>\(\dfrac13\)</li></ol>
+<div class="spieg">\(\sin x=x-\tfrac{x^3}6\), \(\log(1+x^2)=x^2-\tfrac{x^4}2\): il termine in \(x^5\) è \(x\cdot\left(-\tfrac{x^4}2\right)+\left(-\tfrac{x^3}6\right)x^2=-\tfrac12-\tfrac16=-\tfrac23\). (A) dimentica il termine \(-\tfrac{x^4}2\) del logaritmo; (C) dimentica quello cubico del seno; (D) \(\tfrac12-\tfrac16\) sbaglia il segno del logaritmo.</div></div>
+<div class="mc" data-id="17.c.2" data-ans="B" data-sim><div class="q">\(\displaystyle\lim_{x\to+\infty}x^2\left(e^{1/x}-1-\frac1x\right)=\)</div>
+<ol><li>\(0\)</li><li>\(\dfrac12\)</li><li>\(1\)</li><li>\(+\infty\)</li></ol>
+<div class="spieg">Con \(u=\tfrac1x\): \(e^u-1-u\sim\tfrac{u^2}2\), quindi il limite è \(\tfrac12\). (A) usa \(e^u-1\sim u\) in una differenza (i termini si cancellano e resta zero). (C) dimentica il fattore \(\tfrac12\). (D) non tiene conto della cancellazione.</div></div>
+<div class="mc" data-id="17.c.3" data-ans="B" data-sim><div class="q">Siano \(a_n\sim b_n\) per \(n\to+\infty\) e \(a_n\to+\infty\). Allora necessariamente</div>
+<ol><li>\(a_n-b_n\to0\)</li><li>\(b_n\to+\infty\)</li><li>\(e^{a_n}\sim e^{b_n}\)</li><li>\(a_n-b_n\) è limitata</li></ol>
+<div class="spieg">\(b_n=a_n\cdot\tfrac{b_n}{a_n}\) con \(\tfrac{b_n}{a_n}\to1\) e \(a_n\to+\infty\): \(b_n\to+\infty\). Per escludere le altre basta \(a_n=n^2+n\), \(b_n=n^2\): \(a_n-b_n=n\) è illimitata e non tende a \(0\) (A, D), e \(\tfrac{e^{a_n}}{e^{b_n}}=e^n\to+\infty\) (C): gli asintotici non passano agli esponenti né alle differenze.</div></div>
+<div class="mc" data-id="17.c.4" data-ans="B" data-sim><div class="q">La serie \(\displaystyle\sum_{n=1}^{+\infty}\frac{(-1)^n}{\sqrt n}\)</div>
+<ol><li>converge assolutamente</li><li>converge semplicemente ma non assolutamente</li><li>diverge</li><li>è irregolare</li></ol>
+<div class="spieg">\(\tfrac1{\sqrt n}\) è positiva, decrescente e infinitesima: per Leibnitz converge. La serie dei moduli \(\sum n^{-1/2}\) diverge (\(p=\tfrac12\le1\)): non converge assolutamente (A falsa). (C) e (D) sono false perché Leibnitz dà la convergenza.</div></div>
+<div class="mc" data-id="17.c.5" data-ans="C" data-sim><div class="q">La funzione \(f(x)=x^{2/3}\) nel punto \(x=0\)</div>
+<ol><li>è derivabile con \(f'(0)=0\)</li><li>ha un punto angoloso</li><li>ha una cuspide</li><li>ha un flesso a tangente verticale</li></ol>
+<div class="spieg">\(f'(x)=\tfrac23x^{-1/3}\): tende a \(+\infty\) per \(x\to0^+\) e a \(-\infty\) per \(x\to0^-\). Derivate unilatere infinite di segno opposto: cuspide. (A) è falso (il rapporto incrementale \(x^{-1/3}\) è illimitato). (B) richiede derivate unilatere finite e diverse. (D) vale per \(\sqrt[3]x\), le cui derivate unilatere sono entrambe \(+\infty\).</div></div>
+<div class="mc" data-id="17.c.6" data-ans="C" data-sim><div class="q">Sia \(f\) continua in \([0,1]\) con \(f(0)f(1)&lt;0\). Allora necessariamente</div>
+<ol><li>\(f\) è monotona</li><li>\(f\) ha un solo zero in \((0,1)\)</li><li>\(f\) ha almeno uno zero in \((0,1)\)</li><li>\(f\left(\tfrac12\right)=0\)</li></ol>
+<div class="spieg">È il teorema degli zeri. (A) e (B) non seguono: \(f(x)=(x-\tfrac14)(x-\tfrac12)(x-\tfrac34)\) ha segni opposti agli estremi, tre zeri e non è monotona. (D) è falsa: lo zero può stare ovunque.</div></div>
+<div class="mc" data-id="17.c.7" data-ans="B"><div class="q">Sia \(f:\R\to\R\) derivabile e convessa. Allora</div>
+<ol><li>\(f\) ha un minimo</li><li>\(f'\) è crescente</li><li>\(f''(x)>0\) per ogni \(x\)</li><li>\(f\) è limitata inferiormente</li></ol>
+<div class="spieg">(B) è il legame tra convessità e derivata prima. (A) e (D) sono falsi per \(f(x)=x\) (convessa e concava), che non ha minimo e non è limitata inferiormente. (C) è falso: \(f(x)=x^4\) è convessa con \(f''(0)=0\); e \(f\) potrebbe non essere due volte derivabile.</div></div>
+<div class="mc" data-id="17.c.8" data-ans="A"><div class="q">Quale tra questi può essere lo sviluppo di Taylor in \(x_0=0\) di una funzione che ha un minimo locale in \(0\)?</div>
+<ol><li>\(f(x)=2+x^4+o(x^4)\)</li><li>\(f(x)=1+x^3+o(x^3)\)</li><li>\(f(x)=-x^2+o(x^2)\)</li><li>\(f(x)=x+x^2+o(x^2)\)</li></ol>
+<div class="spieg">(A): \(f'(0)=0\) e il primo termine non nullo è di grado pari con coefficiente positivo: minimo. (B) ha termine dispari (non è un estremo). (C) ha coefficiente negativo (massimo locale). (D) ha \(f'(0)=1\neq0\): non è stazionario.</div></div>
+
+<h2>Esempi e domande di teoria (Parte C)</h2>
+<div class="esc" data-id="17.e.1"><div class="testo">Enuncia il teorema di Weierstrass. Fornisci, se esiste, un esempio di funzione limitata e continua che non soddisfa la tesi.</div>
+<div class="hint">Togli l'ipotesi "chiuso" dall'intervallo.</div>
+<div class="sol">Se \(f\) è continua in \([a,b]\) allora ha massimo e minimo assoluti. Esempio: \(f(x)=x\) in \((0,1)\), limitata e continua, ma \(\sup f=1\) e \(\inf f=0\) non sono assunti. Non contraddice il teorema perché \((0,1)\) non è chiuso.</div></div>
+<div class="esc" data-id="17.e.2"><div class="testo">Dai la definizione di convergenza di una serie \(\sum a_n\). Enuncia la condizione necessaria e dì se è sufficiente, giustificando la risposta.</div>
+<div class="sol">La serie converge se la successione delle somme parziali \(S_N=\sum_{n=1}^Na_n\) ha limite finito. Se converge, allora \(a_n\to0\). Non è sufficiente: per \(a_n=\tfrac1n\) vale \(a_n\to0\) ma \(S_{2N}-S_N=\sum_{k=N+1}^{2N}\tfrac1k\ge N\cdot\tfrac1{2N}=\tfrac12\); se \(S_N\) convergesse, la differenza tenderebbe a \(0\): assurdo, la serie diverge.</div></div>
+<div class="esc" data-id="17.e.3"><div class="testo">Enuncia il teorema di Lagrange. Mostra con un esempio che l'ipotesi di derivabilità non si può togliere, e usalo per dimostrare che \(|\sin a-\sin b|\le|a-b|\).</div>
+<div class="sol">Se \(f\) è continua in \([a,b]\) e derivabile in \((a,b)\), esiste \(c\in(a,b)\) con \(f(b)-f(a)=f'(c)(b-a)\). Ipotesi necessaria: \(f(x)=|x|\) in \([-1,1]\) è continua, \(\tfrac{f(1)-f(-1)}2=0\), ma \(f'(x)=\pm1\) ovunque esista, mai \(0\); manca la derivabilità in \(0\). Applicato a \(\sin\): \(|\sin a-\sin b|=|\cos c|\,|a-b|\le|a-b|\).</div></div>
+<div class="esc" data-id="17.e.4"><div class="testo">Dai la definizione di funzione derivabile in \(x_0\). Dimostra che derivabile implica continua e dai un esempio che mostra che il viceversa è falso.</div>
+<div class="sol">\(f\) è derivabile in \(x_0\) se esiste finito \(\lim_{h\to0}\tfrac{f(x_0+h)-f(x_0)}h=f'(x_0)\). Allora \(f(x_0+h)-f(x_0)=h\cdot\tfrac{f(x_0+h)-f(x_0)}h\to0\cdot f'(x_0)=0\), cioè \(f\) è continua in \(x_0\). Viceversa è falso: \(f(x)=|x|\) è continua in \(0\) ma ha derivate unilatere \(-1\) e \(1\).</div></div>
+</section>

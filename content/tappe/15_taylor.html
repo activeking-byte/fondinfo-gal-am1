@@ -1,0 +1,342 @@
+<!--meta {"id": "taylor", "n": 15, "t": "Formula di Taylor", "fonte": "Lezioni (Sezione 5) · Esercitazione 11 · Biagi-Punzo, formula di Taylor · formulario degli sviluppi notevoli", "req": ["asintotici", "serie1", "derivata", "teoremi_derivabili", "convessita"]}-->
+<section data-tappa="capire">
+<p class="apertura">Quanto vale \(e^{0{,}1}\), senza calcolatrice? Il valore esatto non si scrive con un numero finito di cifre, ma si può dare un valore molto vicino usando soltanto somme e prodotti: \(1+0{,}1+\tfrac{0{,}1^2}2+\dots\). Quasi tutte le funzioni del corso (\(e^x\), \(\sin x\), \(\log(1+x)\)) vicino a un punto si comportano come un <i>polinomio</i>, e i polinomi si sanno calcolare, derivare, confrontare. Questa tappa risponde a quattro domande:</p>
+<ul>
+<li>quale polinomio approssima \(f\) vicino a un punto, e perché proprio quello?</li>
+<li>quanto è buona l'approssimazione, e che cosa vuol dire "resto" (di Peano e di Lagrange)?</li>
+<li>come si ottengono in pratica gli sviluppi di funzioni complicate (composte, prodotti, quozienti) partendo da quelli notevoli?</li>
+<li>come si usano per calcolare limiti, derivate in \(0\), l'ordine di un infinitesimo e il carattere di una serie?</li>
+</ul>
+
+<h2>Dalla tangente a un polinomio</h2>
+<p>Hai già un'approssimazione di \(f\) vicino a \(x_0\): la retta tangente \(f(x_0)+f'(x_0)(x-x_0)\), un polinomio di grado \(1\). Per \(e^x\) in \(x_0=0\) è \(1+x\): con \(x=0{,}1\) dà \({{taylor.ex_p1}}\), mentre il valore vero è \(e^{0{,}1}\approx{{taylor.ex_v}}\). Non male, ma l'errore si vede alla terza cifra. Aggiungiamo un termine: \(1+x+\tfrac{x^2}2\) dà \({{taylor.ex_p2}}\); con \(\tfrac{x^3}6\) in più si ottiene \({{taylor.ex_p3}}\), che coincide con il valore vero fino alla sesta cifra. Ogni termine in più avvicina il polinomio alla funzione, e vicino a \(x=0\) l'effetto cresce rapidissimamente, perché i termini successivi contengono potenze sempre più piccole di \(x\).</p>
+<p>Nella figura sono disegnati \(f\) (blu) e il polinomio \(P_n\) di grado \(n\) (giallo). <b>Cosa osservare:</b> aumenta \(n\) con il cursore: attorno a \(0\) le due curve diventano indistinguibili in una finestra sempre più larga. Trascina la maniglia lungo l'asse: il testo sotto la figura dà l'errore \(|f(x)-P_n(x)|\). Con \(e^x\), \(\sin x\) e \(\cos x\) la finestra di buona approssimazione si allarga a ogni \(n\); con \(\log(1+x)\) e \(\arctan x\) invece, per \(|x|>1\), aumentare il grado peggiora l'approssimazione: il polinomio approssima bene solo <i>vicino</i> a \(x_0\).</p>
+<div class="viz" data-viz="taylor_15"><p class="cap">\(f\) e il suo polinomio di Mac-Laurin \(P_n\): trascina \(x\) e cambia \(n\).</p></div>
+
+<h2>Come si scelgono i coefficienti</h2>
+<p>Vogliamo un polinomio \(P\) di grado \(\le n\) che "copi" \(f\) in \(x_0\) il più possibile: stesso valore, stessa derivata prima, stessa derivata seconda, e così via fino alla \(n\)-esima. Scriviamo \(P(x)=a_0+a_1(x-x_0)+a_2(x-x_0)^2+a_3(x-x_0)^3+\dots\) e calcoliamo le derivate in \(x_0\): \(P(x_0)=a_0\), \(P'(x_0)=a_1\), \(P''(x_0)=2a_2\), \(P'''(x_0)=6a_3\), e in generale \(P^{(k)}(x_0)=k!\,a_k\). Imporre \(P^{(k)}(x_0)=f^{(k)}(x_0)\) dà \(a_k=\dfrac{f^{(k)}(x_0)}{k!}\).</p>
+<div class="def" id="d-poli-taylor" data-req="d-derivata"><span class="nome">Polinomio di Taylor e di Mac-Laurin</span>
+Sia \(f\) derivabile \(n\) volte in \(x_0\) (cioè \(f^{(n-1)}\) esiste in un intorno di \(x_0\) ed è derivabile in \(x_0\)). Il <i>polinomio di Taylor di ordine \(n\)</i> di \(f\) centrato in \(x_0\) è
+\[P_n(x)=\sum_{k=0}^{n}\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k=f(x_0)+f'(x_0)(x-x_0)+\frac{f''(x_0)}2(x-x_0)^2+\dots+\frac{f^{(n)}(x_0)}{n!}(x-x_0)^n.\]
+Se \(x_0=0\) si chiama <i>polinomio di Mac-Laurin</i>. Il termine \(R_n(x)=f(x)-P_n(x)\) si chiama <i>resto</i>.</div>
+<p>Il polinomio di ordine \(1\) è la retta tangente. Un esempio con centro diverso da \(0\): \(f(x)=\sqrt x\) in \(x_0=1\), ordine \(3\). Le derivate in \(1\) sono \(f(1)=1\), \(f'(1)=\tfrac12\), \(f''(1)=-\tfrac14\), \(f'''(1)=\tfrac38\), da cui \(P_3(x)={{taylor.sq_p}}\). Con \(x=1{,}1\) dà \({{taylor.sq_p3}}\), mentre \(\sqrt{1{,}1}\approx{{taylor.sq_v}}\).</p>
+<div class="qq" data-id="q15-fattoriale"><div class="d">Perché nel polinomio di Taylor compare \(k!\) al denominatore?</div>
+<div class="r">Perché derivando \((x-x_0)^k\) per \(k\) volte si ottiene \(k!\): \(P^{(k)}(x_0)=k!\,a_k\). Per far coincidere \(P^{(k)}(x_0)\) con \(f^{(k)}(x_0)\) bisogna dividere per \(k!\).</div></div>
+
+<h2>Quanto è buona l'approssimazione: il resto di Peano</h2>
+<p>La figura suggerisce che l'errore \(R_n(x)=f(x)-P_n(x)\) è molto piccolo vicino a \(x_0\). Ma "piccolo" quanto? Per \(n=1\) lo sai già: \(f(x)-f(x_0)-f'(x_0)(x-x_0)\) è \(o(x-x_0)\), è la definizione di derivata (differenziabilità). Il teorema dice che per l'ordine \(n\) l'errore è più piccolo di \((x-x_0)^n\), cioè <b>più piccolo dell'ultimo termine tenuto</b>.</p>
+<div class="thm" id="t-taylor-peano" data-tipo="teo" data-star data-req="d-poli-taylor t-lagrange d-o-piccolo"><span class="nome">Formula di Taylor con resto di Peano</span>
+<div class="enunciato">Sia \(f\) derivabile \(n\) volte in \(x_0\), con \(n\ge1\). Allora per \(x\to x_0\)
+\[f(x)=\sum_{k=0}^{n}\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k+o\bigl((x-x_0)^n\bigr),\qquad\text{cioè}\qquad\lim_{x\to x_0}\frac{f(x)-P_n(x)}{(x-x_0)^n}=0.\]</div>
+<p class="dim-titolo">Dimostrazione (per induzione su \(n\))</p>
+<ol class="dim">
+<li>Poniamo \(R(x)=f(x)-P_n(x)\). Dobbiamo mostrare che \(R(x)/(x-x_0)^n\to0\) per \(x\to x_0\). Per \(n=1\): \(\dfrac{R(x)}{x-x_0}=\dfrac{f(x)-f(x_0)}{x-x_0}-f'(x_0)\to0\).
+<span class="why">È la definizione di derivata in \(x_0\): il rapporto incrementale tende a \(f'(x_0)\).</span></li>
+<li>Sia \(n\ge2\) e supponiamo il teorema vero per \(n-1\) (per ogni funzione derivabile \(n-1\) volte in un punto). Se \(f\) è derivabile \(n\) volte in \(x_0\), la funzione \(f'\) è definita in un intorno di \(x_0\) ed è derivabile \(n-1\) volte in \(x_0\).
+<span class="why">È la definizione di "derivabile \(n\) volte": \(f^{(n-1)}\) esiste vicino a \(x_0\), quindi anche \(f'\) esiste vicino a \(x_0\) e le sue derivate successive arrivano fino all'ordine \(n-1\).</span></li>
+<li>Derivando \(P_n\) si ottiene \(P_n'(x)=\sum_{k=1}^n\dfrac{f^{(k)}(x_0)}{(k-1)!}(x-x_0)^{k-1}=\sum_{j=0}^{n-1}\dfrac{(f')^{(j)}(x_0)}{j!}(x-x_0)^j\), che è il polinomio di Taylor di ordine \(n-1\) di \(f'\).
+<span class="why">Si pone \(j=k-1\) e si usa \((f')^{(j)}=f^{(j+1)}\).</span></li>
+<li>Quindi \(R'=f'-P_n'\) è il resto di ordine \(n-1\) di \(f'\), e per l'ipotesi di induzione \(\dfrac{R'(t)}{(t-x_0)^{n-1}}\to0\) per \(t\to x_0\).
+<span class="why">Si applica l'ipotesi di induzione alla funzione \(f'\), che è derivabile \(n-1\) volte in \(x_0\).</span></li>
+<li>Per \(x\) vicino a \(x_0\), \(x\neq x_0\): \(R\) è continua in \([x_0,x]\) (o \([x,x_0]\)) e derivabile all'interno, e \(R(x_0)=f(x_0)-P_n(x_0)=0\). Per il teorema di Lagrange esiste \(\xi\) strettamente compreso tra \(x_0\) e \(x\) con \(R(x)=R(x)-R(x_0)=R'(\xi)(x-x_0)\).
+<span class="why">\(f\) è derivabile in un intorno di \(x_0\) (se \(n\ge2\)), quindi continua; \(P_n\) è un polinomio. Ipotesi di Lagrange soddisfatte.</span></li>
+<li>Segue \(\dfrac{|R(x)|}{|x-x_0|^n}=\dfrac{|R'(\xi)|}{|x-x_0|^{n-1}}\le\dfrac{|R'(\xi)|}{|\xi-x_0|^{n-1}}\).
+<span class="why">\(0<|\xi-x_0|<|x-x_0|\), quindi \(|\xi-x_0|^{n-1}<|x-x_0|^{n-1}\) e il reciproco è più grande: si sostituisce al denominatore un numero più piccolo.</span></li>
+<li>Fissiamo \(\eps>0\). Per il passo 4 esiste \(\delta>0\) tale che \(\dfrac{|R'(t)|}{|t-x_0|^{n-1}}<\eps\) per \(0<|t-x_0|<\delta\). Se \(0<|x-x_0|<\delta\), anche \(\xi\) soddisfa \(0<|\xi-x_0|<\delta\), quindi \(\dfrac{|R(x)|}{|x-x_0|^n}<\eps\).
+<span class="why">\(\xi\) sta tra \(x_0\) ed \(x\), quindi è più vicino a \(x_0\) di \(x\) ma diverso da \(x_0\): la stima del passo 4 vale per lui.</span></li>
+<li>Per l'arbitrarietà di \(\eps\), \(R(x)/(x-x_0)^n\to0\): \(R(x)=o((x-x_0)^n)\).
+<span class="why">È la definizione di limite.</span></li>
+</ol>
+<ul class="falsi"><li data-perche="L'o-piccolo vale per x che tende a x0: dice solo che il rapporto tra l'errore e (x - x0)^n tende a 0, non dà nessuna stima a x fissato. Per quello serve il resto di Lagrange.">Con \(n=3\) e \(x=2\) l'errore \(|f(2)-P_3(2)|\) è minore di \((2-x_0)^3\).</li>
+<li data-perche="Il viceversa è falso: f(x) = x^3 sin(1/x) (con f(0) = 0) vale f(x) = o(x^2), ma f non ha derivata seconda in 0. Un'espansione con un o-piccolo non basta a dedurre che le derivate esistono.">Se \(f(x)=a_0+a_1x+a_2x^2+o(x^2)\) allora \(f\) è derivabile due volte in \(0\) e \(f''(0)=2a_2\).</li></ul></div>
+<p>Il resto "o piccolo di \((x-x_0)^n\)" si legge così: l'errore è trascurabile rispetto all'ultimo termine, e tanto più quanto \(x\) è vicino a \(x_0\). La figura seguente mostra il rapporto \(R_n(x)/x^n\) (blu) e \(R_n(x)/x^{n+1}\) (giallo) per \(x\) vicino a \(0\). <b>Cosa osservare:</b> la curva blu va a \(0\) per \(x\to0\) (è il teorema), la gialla no: tende al coefficiente \(f^{(n+1)}(0)/(n+1)!\) del termine successivo, che è la retta tratteggiata verde. Il resto è dunque "proprio" dell'ordine del termine successivo, non di più.</p>
+<div class="viz" data-viz="resto_15"><p class="cap">\(R_n(x)/x^n\to0\), mentre \(R_n(x)/x^{n+1}\) tende al coefficiente successivo.</p></div>
+<div class="qq" data-id="q15-ordine"><div class="d">Se \(f(x)=1+x+o(x)\) per \(x\to0\), che polinomio di Taylor di ordine \(1\) ha \(f\)? E se \(f(x)=1+x+o(x^2)\)?</div>
+<div class="r">In entrambi i casi \(f\) ha \(1+x\) come polinomio (dopo aver dimostrato l'unicità, vedi sotto): nel primo caso l'errore è \(o(x)\), nel secondo è \(o(x^2)\), cioè migliore, e allora anche il coefficiente di \(x^2\) è \(0\). Attenzione: da \(o(x^2)\) non si deduce che \(f''(0)\) esista.</div></div>
+<div class="qq" data-id="q15-controes"><div class="d">Dimostra che \(f(x)=x^3\sin\tfrac1x\) (con \(f(0)=0\)) soddisfa \(f(x)=o(x^2)\) ma non ha derivata seconda in \(0\).</div>
+<div class="r">\(\dfrac{f(x)}{x^2}=x\sin\tfrac1x\to0\) (infinitesima per limitata). Per \(x\ne0\), \(f'(x)=3x^2\sin\tfrac1x-x\cos\tfrac1x\) e \(f'(0)=\lim\dfrac{f(x)}x=\lim x^2\sin\tfrac1x=0\). Allora \(\dfrac{f'(x)-f'(0)}x=3x\sin\tfrac1x-\cos\tfrac1x\), che non ha limite per \(x\to0\) (\(\cos\tfrac1x\) oscilla tra \(-1\) e \(1\)): \(f''(0)\) non esiste.</div></div>
+
+<h2>Il resto di Lagrange: una stima a \(x\) fissato</h2>
+<p>Il resto di Peano è un limite: non ti dice quanto sbagli con un \(x\) preciso. Per approssimare \(e^{0{,}1}\) e <i>garantire</i> quante cifre sono giuste serve una disuguaglianza. La versione di Lagrange dà il resto con una formula che ricorda il teorema di Lagrange (che è il caso \(n=0\)).</p>
+<div class="thm" id="t-taylor-lagrange" data-tipo="teo" data-req="d-poli-taylor t-lagrange"><span class="nome">Formula di Taylor con resto di Lagrange</span>
+<div class="enunciato">Sia \(f\) derivabile \(n+1\) volte in un intervallo \(I\) contenente \(x_0\) e \(x\). Allora esiste \(\xi\) compreso tra \(x_0\) e \(x\) tale che
+\[f(x)=P_n(x)+\frac{f^{(n+1)}(\xi)}{(n+1)!}(x-x_0)^{n+1}.\]</div>
+<p class="senza">Dimostrazione non richiesta (negli appunti compare solo l'enunciato). L'idea è la stessa di Lagrange e di Rolle, applicate più volte a una funzione ausiliaria che misura la differenza tra \(f\) e \(P_n\).</p></div>
+<p>Si usa così. Per \(f(x)=e^x\), \(x_0=0\), \(n=3\), \(x=0{,}1\): il resto è \(\dfrac{e^\xi}{4!}(0{,}1)^4\) con \(0<\xi<0{,}1\). Poiché \(e^\xi&lt;e^{0{,}1}&lt;e&lt;3\), l'errore è minore di \(\dfrac{3}{24}\cdot10^{-4}={{taylor.lg_bound}}\). L'errore vero è \({{taylor.lg_real}}\), dentro la stima. Il numero \(\xi\) non si conosce, ma ci basta maggiorare \(f^{(n+1)}\) sull'intervallo.
+La stessa formula spiega perché \(e^x=\sum_{k=0}^{+\infty}\tfrac{x^k}{k!}\) per ogni \(x\): per \(x\) fissato \(|R_n(x)|\le e^{|x|}\dfrac{|x|^{n+1}}{(n+1)!}\), e \(\dfrac{|x|^{n+1}}{(n+1)!}\to0\) per \(n\to+\infty\) (il fattoriale batte la potenza, tappa 5). Per \(\log(1+x)\) invece i resti non tendono a \(0\) se \(|x|>1\): ecco perché nella figura il polinomio peggiora.</p>
+
+<h2>Un solo sviluppo possibile: l'unicità</h2>
+<p>Nei limiti non si calcolano mai \(f^{(k)}(x_0)\) a mano per funzioni complicate. Si parte da sviluppi noti e si compongono con le regole dell'o-piccolo (tappa 5). Perché è lecito? Perché se due polinomi di grado \(\le n\) differiscono per \(o((x-x_0)^n)\), sono lo stesso polinomio.</p>
+<div class="thm" id="t-unicita-taylor" data-tipo="prop" data-req="t-taylor-peano d-o-piccolo"><span class="nome">Unicità dello sviluppo</span>
+<div class="enunciato">Se \(f(x)=Q(x)+o((x-x_0)^n)\) per \(x\to x_0\), dove \(Q\) è un polinomio di grado \(\le n\), e \(f\) è derivabile \(n\) volte in \(x_0\), allora \(Q=P_n\), il polinomio di Taylor di \(f\). In altre parole: <b>qualunque sviluppo \(f=Q+o((x-x_0)^n)\) ottenuto con qualsiasi metodo coincide con lo sviluppo di Taylor</b>.</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>Per Peano \(f=P_n+o((x-x_0)^n)\); sottraendo, \(D(x)=P_n(x)-Q(x)=o((x-x_0)^n)\). \(D\) è un polinomio di grado \(\le n\) in \(t=x-x_0\).
+<span class="why">Differenza di due o-piccoli dello stesso ordine è un o-piccolo di quell'ordine.</span></li>
+<li>Supponiamo per assurdo \(D\ne0\) e sia \(b_m(x-x_0)^m\) il suo termine non nullo di grado minimo, con \(m\le n\). Allora \(\dfrac{D(x)}{(x-x_0)^m}=b_m+(\text{termini che contengono } x-x_0)\to b_m\ne0\).
+<span class="why">Dividendo per la potenza più bassa restano il coefficiente \(b_m\) e potenze positive di \(x-x_0\), che tendono a \(0\).</span></li>
+<li>D'altra parte \(\dfrac{D(x)}{(x-x_0)^m}=(x-x_0)^{n-m}\cdot\dfrac{D(x)}{(x-x_0)^n}\to0\), perché \(n-m\ge0\) rende il primo fattore limitato vicino a \(x_0\) e il secondo tende a \(0\).
+<span class="why">\(D=o((x-x_0)^n)\): il secondo fattore tende a \(0\); il primo, \((x-x_0)^{n-m}\), tende a \(0\) o a \(1\), quindi è limitato.</span></li>
+<li>Contraddizione tra \(b_m\ne0\) e il limite \(0\): quindi \(D=0\), cioè \(Q=P_n\).
+<span class="why">Un limite non può essere insieme \(b_m\neq0\) e \(0\) (unicità del limite).</span></li>
+</ol>
+<ul class="falsi"><li data-perche="L'unicità vale a ordine fissato: 1+x+o(x) e 1+x+x^2+o(x^2) non sono in contrasto, il primo è il secondo troncato all'ordine 1. Sviluppi di ordine diverso hanno polinomi di grado diverso.">Se \(f=1+x+o(x)\) e \(f=1+x+x^2+o(x^2)\) sono due sviluppi diversi, allora lo sviluppo non è unico.</li></ul></div>
+<p>L'unicità giustifica il metodo che userai ovunque: ogni espressione del tipo "polinomio + \(o\)(la potenza giusta)" costruita con somme, prodotti e sostituzioni <i>è</i> lo sviluppo di Taylor.</p>
+
+<h2>Gli sviluppi notevoli</h2>
+<p>Servono a memoria (sono nel formulario che ti danno all'esame), ma conviene sapere da dove vengono, perché si ricostruiscono in pochi secondi. Per ogni funzione si calcolano le derivate in \(0\).</p>
+<div class="thm" id="t-sviluppi-notevoli" data-tipo="prop" data-req="t-taylor-peano t-unicita-taylor"><span class="nome">Sviluppi di Mac-Laurin notevoli</span>
+<div class="enunciato">Per \(x\to0\):
+<ul>
+<li>\(e^x=1+x+\dfrac{x^2}{2!}+\dots+\dfrac{x^n}{n!}+o(x^n)\)</li>
+<li>\(\log(1+x)=x-\dfrac{x^2}2+\dfrac{x^3}3-\dots+(-1)^{n+1}\dfrac{x^n}n+o(x^n)\)</li>
+<li>\(\sin x=x-\dfrac{x^3}{3!}+\dfrac{x^5}{5!}-\dots+(-1)^n\dfrac{x^{2n+1}}{(2n+1)!}+o(x^{2n+2})\)</li>
+<li>\(\cos x=1-\dfrac{x^2}{2!}+\dfrac{x^4}{4!}-\dots+(-1)^n\dfrac{x^{2n}}{(2n)!}+o(x^{2n+1})\)</li>
+<li>\(\arctan x=x-\dfrac{x^3}3+\dfrac{x^5}5-\dots+(-1)^n\dfrac{x^{2n+1}}{2n+1}+o(x^{2n+2})\)</li>
+<li>\(\arcsin x=x+\dfrac12\cdot\dfrac{x^3}3+\dfrac{1\cdot3}{2\cdot4}\cdot\dfrac{x^5}5+\dots+\dfrac{(2n-1)!!}{(2n)!!}\cdot\dfrac{x^{2n+1}}{2n+1}+o(x^{2n+2})\)</li>
+<li>\(\sinh x=x+\dfrac{x^3}{3!}+\dots+\dfrac{x^{2n+1}}{(2n+1)!}+o(x^{2n+2})\), \(\ \cosh x=1+\dfrac{x^2}{2!}+\dots+\dfrac{x^{2n}}{(2n)!}+o(x^{2n+1})\)</li>
+<li>\(\tan x=x+\dfrac{x^3}3+\dfrac{2x^5}{15}+o(x^6)\)</li>
+<li>\((1+x)^\alpha=1+\alpha x+\dfrac{\alpha(\alpha-1)}2x^2+\dfrac{\alpha(\alpha-1)(\alpha-2)}6x^3+o(x^3)\), e in generale \(\sum_{k=0}^n\binom\alpha kx^k+o(x^n)\) con \(\binom\alpha k=\dfrac{\alpha(\alpha-1)\cdots(\alpha-k+1)}{k!}\)</li>
+<li>\(\dfrac1{1-x}=1+x+x^2+\dots+x^n+o(x^n)\)</li>
+</ul></div>
+<p class="dim-titolo">Derivazione</p>
+<ol class="dim">
+<li>Tutti gli sviluppi, tranne \(\arctan\), \(\arcsin\), \(\tan\) e \(\tfrac1{1-x}\), si ottengono dal teorema di Peano in \(x_0=0\): basta calcolare \(f^{(k)}(0)\) e dividere per \(k!\).
+<span class="why">\(\sum\dfrac{f^{(k)}(0)}{k!}x^k+o(x^n)\) è la formula di Peano.</span></li>
+<li>\(e^x\): \(f^{(k)}(x)=e^x\) per ogni \(k\), quindi \(f^{(k)}(0)=1\) e il coefficiente è \(\tfrac1{k!}\).
+<span class="why">La derivata dell'esponenziale è sé stesso.</span></li>
+<li>\(\sin x\): le derivate in \(0\) sono \(0,1,0,-1,0,1,\dots\) (ciclo \(\sin,\cos,-\sin,-\cos\)). I coefficienti pari sono nulli e quelli dispari valgono \(\tfrac{(-1)^n}{(2n+1)!}\). Il termine successivo sarebbe quello di grado \(2n+2\), che è nullo, per questo il resto è \(o(x^{2n+2})\) e non \(o(x^{2n+1})\). Per \(\cos x\) è analogo, con le derivate \(1,0,-1,0,\dots\).
+<span class="why">\(\sin^{(k)}(0)=\sin(k\pi/2)\) e \(\cos^{(k)}(0)=\cos(k\pi/2)\); il coefficiente di grado \(2n+2\) è zero, quindi l'errore è più piccolo anche di \(x^{2n+2}\) (Peano di ordine \(2n+2\)).</span></li>
+<li>\(\log(1+x)\): \(f'(x)=\tfrac1{1+x}\), \(f''(x)=-\tfrac1{(1+x)^2}\), e in generale \(f^{(k)}(x)=(-1)^{k+1}\dfrac{(k-1)!}{(1+x)^k}\). In \(0\) dà \((-1)^{k+1}(k-1)!\), da cui il coefficiente \(\dfrac{(-1)^{k+1}(k-1)!}{k!}=\dfrac{(-1)^{k+1}}k\).
+<span class="why">Si deriva \((1+x)^{-k}\) ogni volta ottenendo un fattore \(-k\).</span></li>
+<li>\((1+x)^\alpha\): \(f^{(k)}(x)=\alpha(\alpha-1)\cdots(\alpha-k+1)(1+x)^{\alpha-k}\), quindi \(\dfrac{f^{(k)}(0)}{k!}=\binom\alpha k\).
+<span class="why">Si deriva la potenza ogni volta abbassando l'esponente di \(1\).</span></li>
+<li>\(\dfrac1{1-x}\): vale \(1+x+\dots+x^n=\dfrac{1-x^{n+1}}{1-x}\), quindi \(\dfrac1{1-x}-(1+x+\dots+x^n)=\dfrac{x^{n+1}}{1-x}=o(x^n)\).
+<span class="why">Somma della progressione geometrica (tappa 1); \(\tfrac{x^{n+1}}{(1-x)x^n}=\tfrac x{1-x}\to0\).</span></li>
+<li>\(\arctan x\) e \(\arcsin x\): per \(\arctan\), \(f'(x)=\dfrac1{1+x^2}\) e sostituendo \(-x^2\) in \(\dfrac1{1-y}\) si ottiene \(1-x^2+x^4-\dots+(-1)^nx^{2n}+o(x^{2n})\). Per \(\arcsin\), \(f'(x)=(1-x^2)^{-1/2}\) e si sostituisce \(-x^2\) nello sviluppo binomiale con \(\alpha=-\tfrac12\). Poi si integra termine a termine.
+<span class="why">Il polinomio di Taylor di ordine \(m\) di \(f\) ha come derivata quello di ordine \(m-1\) di \(f'\) (passo 3 della dimostrazione di Peano). Per l'unicità, dallo sviluppo di \(f'\) si ricava quello di \(f\) integrando i termini, con \(f(0)=0\) come costante.</span></li>
+<li>\(\sinh\) e \(\cosh\): sono \(\tfrac{e^x\mp e^{-x}}2\), e si sviluppano dalla serie dell'esponenziale (i termini di grado pari si sommano o si cancellano). \(\tan x=\tfrac{\sin x}{\cos x}\) si ottiene con il quoziente (sotto).
+<span class="why">Algebra degli sviluppi, giustificata dall'unicità.</span></li>
+</ol>
+<ul class="falsi"><li data-perche="Il termine di grado 2n+2 del seno è zero, quindi l'errore è più piccolo anche di x^(2n+2): si può scrivere o(x^(2n+2)), ed è la forma utile nei limiti perché guadagna un ordine.">Per il seno il resto si può scrivere solo \(o(x^{2n+1})\), non \(o(x^{2n+2})\).</li></ul></div>
+<p>Per iniziare ricorda i quattro più importanti: \(e^x=1+x+\tfrac{x^2}2+\tfrac{x^3}6+o(x^3)\), \(\sin x=x-\tfrac{x^3}6+o(x^4)\), \(\cos x=1-\tfrac{x^2}2+\tfrac{x^4}{24}+o(x^5)\), e \(\log(1+x)=x-\tfrac{x^2}2+\tfrac{x^3}3+o(x^3)\). Gli altri si ricostruiscono, o si leggono dal formulario.</p>
+
+<h2>Composte, prodotti, quozienti</h2>
+<p>Il metodo è sempre lo stesso: scrivi gli sviluppi dei pezzi fino all'ordine richiesto, sostituisci o moltiplica, tieni i termini fino a quell'ordine e butta nell'\(o\) tutto il resto. Le regole dell'\(o\)-piccolo (tappa 5) che servono: \(o(x^a)+o(x^b)=o(x^{\min(a,b)})\), \(x^c\,o(x^a)=o(x^{a+c})\), \(o(x^a)\cdot o(x^b)=o(x^{a+b})\), e \(c\,o(x^a)=o(x^a)\).</p>
+<p><b>Composta.</b> \(e^{\sin x}\) fino a \(x^3\). Posto \(y=\sin x=x-\tfrac{x^3}6+o(x^3)\), che tende a \(0\), usiamo \(e^y=1+y+\tfrac{y^2}2+\tfrac{y^3}6+o(y^3)\): \(y^2=x^2+o(x^3)\), \(y^3=x^3+o(x^3)\). Quindi \(e^{\sin x}=1+x-\tfrac{x^3}6+\tfrac{x^2}2+\tfrac{x^3}6+o(x^3)={{taylor.comp_esin}}+o(x^3)\): il termine in \(x^3\) si cancella. Altro esempio: \(\log(\cos x)\) fino a \(x^4\): \(\cos x=1+u\) con \(u=-\tfrac{x^2}2+\tfrac{x^4}{24}+o(x^4)\), e \(\log(1+u)=u-\tfrac{u^2}2+o(u^2)\), da cui \(\log(\cos x)={{taylor.comp_logcos}}+o(x^4)\).
+Nota: la sostituzione si fa solo se la variabile interna tende a \(0\) (qui \(\sin x\to0\), \(\cos x-1\to0\)), perché gli sviluppi notevoli sono centrati in \(0\). L'ordine \(n\) a cui fermarsi si sceglie in modo che, dopo la sostituzione, i termini rilevanti ci siano tutti: se dentro c'è \(y^2\) con \(y\sim x\), un errore \(o(y^2)\) è \(o(x^2)\) e basta per un ordine \(2\).</p>
+<p><b>Prodotto.</b> \(e^x\cos x\) fino a \(x^3\): \(\bigl(1+x+\tfrac{x^2}2+\tfrac{x^3}6\bigr)\bigl(1-\tfrac{x^2}2\bigr)+o(x^3)={{taylor.prod}}+o(x^3)\). Si moltiplica termine per termine e si scartano quelli di grado \(>3\).</p>
+<p><b>Quoziente.</b> Si riscrive \(\dfrac1{1+u}=1-u+u^2-\dots\) con \(u\to0\) (è lo sviluppo geometrico). Per \(\tan x=\dfrac{\sin x}{\cos x}\): \(\dfrac1{\cos x}=\dfrac1{1-v}\) con \(v=\tfrac{x^2}2-\tfrac{x^4}{24}\), cioè \(1+v+v^2=1+\tfrac{x^2}2+\tfrac{5x^4}{24}+o(x^4)\). Moltiplicando per \(\sin x=x-\tfrac{x^3}6+\tfrac{x^5}{120}\): \(\tan x={{taylor.tan}}+o(x^6)\), che è lo sviluppo del formulario.</p>
+<p><b>Centro diverso da \(0\).</b> Se si sviluppa attorno a \(x_0\ne0\) si pone \(t=x-x_0\to0\) e si usano gli sviluppi notevoli in \(t\). Per \(f(x)=e^{x}\) in \(x_0=2\): \(e^x=e^2e^{t}=e^2\bigl(1+t+\tfrac{t^2}2+o(t^2)\bigr)\), con \(t=x-2\). Se è difficile riscrivere \(f\) in funzione di \(t\), si può sempre calcolare le derivate in \(x_0\) con la definizione.</p>
+
+<h2>Calcolare limiti con Taylor</h2>
+<p>Le forme \(0/0\) in cui i singoli pezzi hanno ordini diversi sono il campo di Taylor. L'idea: sostituire ogni funzione con lo sviluppo, fino all'ordine <b>del primo termine che non si cancella</b>; poi si raccoglie la potenza minima. Per esempio \(\displaystyle\lim_{x\to0}\frac{\sin x-x\cos x}{x^3}\): \(\sin x=x-\tfrac{x^3}6+o(x^3)\) e \(x\cos x=x-\tfrac{x^3}2+o(x^3)\), quindi il numeratore è \(\bigl(-\tfrac16+\tfrac12\bigr)x^3+o(x^3)=\tfrac{x^3}3+o(x^3)\) e il limite è \({{taylor.lim1}}\). Con un solo termine (\(\sin x\sim x\) e \(x\cos x\sim x\)) il numeratore sarebbe \(x-x=0\): non si può sostituire con gli asintotici una <i>differenza</i> (tappa 5), perché i termini principali si cancellano. Quando c'è cancellazione si sviluppa, non si usa \(\sim\).</p>
+<p>Un secondo esempio con un'esponenziale e un coseno: \(\displaystyle\lim_{x\to0}\frac{\cos x-e^{-x^2/2}}{x^4}\). \(\cos x=1-\tfrac{x^2}2+\tfrac{x^4}{24}+o(x^4)\), \(e^{-x^2/2}=1-\tfrac{x^2}2+\tfrac{x^4}8+o(x^4)\); la differenza è \(\bigl(\tfrac1{24}-\tfrac18\bigr)x^4+o(x^4)\), da cui il limite \({{taylor.lim2}}\). I termini di grado \(0\) e \(2\) si cancellano, e per questo bisogna arrivare a \(x^4\).
+Un limite può anche <b>non esistere</b> perché il numeratore ha un ordine più basso del denominatore: \(\dfrac{e^x-1-x}{x^3}=\dfrac{\tfrac{x^2}2+\tfrac{x^3}6+o(x^3)}{x^3}=\tfrac1{2x}+\tfrac16+o(1)\), che tende a \(+\infty\) per \(x\to0^+\) e a \(-\infty\) per \(x\to0^-\): nessun limite. Per \(x\to\pm\infty\) si pone \(y=\tfrac1x\to0\): \(\displaystyle\lim_{x\to+\infty}x^2\Bigl(e^{1/x}-1-\tfrac1x\Bigr)=\lim_{y\to0^+}\tfrac{e^y-1-y}{y^2}={{taylor.lim3}}\). Per le forme \(1^\infty\) si passa al logaritmo: \(\displaystyle\lim_{x\to0}(\cos x)^{1/x^2}=e^{L}\) con \(L=\lim\tfrac{\log\cos x}{x^2}=\lim\tfrac{-x^2/2+o(x^2)}{x^2}=-\tfrac12\), quindi il limite è \({{taylor.lim4}}\).</p>
+<div class="qq" data-id="q15-asintotici"><div class="d">Perché \(\sin x-x\cos x\) non si studia con \(\sin x\sim x\) e \(\cos x\sim1\)?</div>
+<div class="r">Le equivalenze asintotiche si possono usare nei prodotti e nei quozienti, non nelle somme: \(\sin x-x\cos x\sim x-x=0\) non ha senso, perché i termini principali si cancellano e il comportamento è deciso dai termini successivi (\(\tfrac{x^3}3\)). Con Taylor si tengono abbastanza termini.</div></div>
+
+<h2>Ordine di un infinitesimo e parte principale</h2>
+<p>Se \(f(x)=c\,(x-x_0)^p+o((x-x_0)^p)\) con \(c\ne0\), allora \(f(x)\sim c\,(x-x_0)^p\) per \(x\to x_0\): \(p\) si chiama l'<i>ordine</i> dell'infinitesimo e \(c(x-x_0)^p\) la <i>parte principale</i>. Con Taylor si leggono entrambi: sono il primo termine non nullo dello sviluppo. Per esempio \(\tan x-\sin x=\tfrac{x^3}3+\tfrac{x^3}6+o(x^3)=\tfrac{x^3}2+o(x^3)\) ha ordine \(3\) e parte principale \(\tfrac{x^3}2\). La funzione \(e^x-\cos x-x\) è \(x^2+o(x^2)\): ordine \(2\). Nella figura sono disegnate la funzione e la sua parte principale: <b>cosa osservare:</b> riduci l'intervallo con il cursore, e le due curve diventano indistinguibili vicino a \(0\), anche se le due funzioni sono diverse.</p>
+<div class="viz" data-viz="parteprincipale_15"><p class="cap">Una funzione infinitesima e la sua parte principale: vicino a \(0\) si confondono.</p></div>
+
+<h2>Altre applicazioni</h2>
+<p><b>Derivate in 0.</b> Dallo sviluppo si leggono le derivate: se \(f(x)=a_0+a_1x+\dots+a_nx^n+o(x^n)\), per l'unicità \(a_k=\tfrac{f^{(k)}(0)}{k!}\), cioè \(f^{(k)}(0)=k!\,a_k\), senza derivare. Esempio: \(f(x)=e^{x^2}\cos x\). \(e^{x^2}=1+x^2+\tfrac{x^4}2+o(x^4)\), \(\cos x=1-\tfrac{x^2}2+\tfrac{x^4}{24}+o(x^4)\): il prodotto ha coefficiente di \(x^2\) uguale a \(1-\tfrac12=\tfrac12\) e di \(x^4\) uguale a \(\tfrac12-\tfrac12+\tfrac1{24}=\tfrac1{24}\). Quindi \(f''(0)=2!\cdot\tfrac12={{taylor.der2}}\) e \(f^{(4)}(0)=4!\cdot\tfrac1{24}={{taylor.der4}}\). Calcolare queste derivate a mano sarebbe lunghissimo. Attenzione al verso: dallo sviluppo si passa alle derivate (quando si sa che esistono), non il contrario.</p>
+<p><b>Punti stazionari.</b> Se \(f'(x_0)=\dots=f^{(n-1)}(x_0)=0\) e \(f^{(n)}(x_0)\ne0\), allora \(f(x)-f(x_0)=\tfrac{f^{(n)}(x_0)}{n!}(x-x_0)^n+o((x-x_0)^n)\), e vicino a \(x_0\) ha il segno del primo termine. Se \(n\) è pari, il segno non cambia: minimo se \(f^{(n)}(x_0)>0\), massimo se \(&lt;0\). Se \(n\) è dispari, il segno cambia da una parte all'altra: non è né massimo né minimo. È il motivo per cui \(x^2\) e \(x^4\) hanno un minimo in \(0\) mentre \(x^3\) no, e collega la tappa precedente: \(f''(x_0)=0\) non basta, bisogna guardare la prima derivata non nulla.</p>
+<p><b>Serie.</b> Per studiare il carattere di \(\sum a_n\) con \(a_n\) infinitesima si sviluppa \(a_n\) e si usa il confronto asintotico con una serie armonica generalizzata (tappa 6). Esempio: \(\sum_{n=1}^{+\infty}\bigl(e^{1/n}-1-\tfrac1n\bigr)\). Con \(y=\tfrac1n\to0\): \(e^y-1-y=\tfrac{y^2}2+o(y^2)\), quindi \(a_n\sim\tfrac1{2n^2}>0\) e la serie converge per confronto asintotico con \(\sum\tfrac1{n^2}\). Se c'è un parametro: \(\sum n^\alpha\bigl(1-\cos\tfrac1n\bigr)\), \(1-\cos\tfrac1n\sim\tfrac1{2n^2}\), quindi \(a_n\sim\tfrac1{2n^{2-\alpha}}\) e la serie converge se e solo se \(2-\alpha>1\), cioè \(\alpha&lt;1\).</p>
+<div class="qq" data-id="q15-serie"><div class="d">Per quali \(\alpha\) converge \(\sum_{n\ge1}n^\alpha\bigl(\tfrac1n-\sin\tfrac1n\bigr)\)?</div>
+<div class="r">\(\tfrac1n-\sin\tfrac1n=\tfrac1{6n^3}+o(\tfrac1{n^3})\), quindi \(a_n\sim\tfrac1{6n^{3-\alpha}}\): converge se e solo se \(3-\alpha>1\), cioè \(\alpha&lt;2\).</div></div>
+
+<h2>Il procedimento d'esame, in ordine</h2>
+<ol>
+<li>Vedi una forma indeterminata o devi approssimare vicino a un punto: porta il punto a \(0\) (sostituzione \(t=x-x_0\), oppure \(y=\tfrac1x\) per \(x\to\pm\infty\)).</li>
+<li>Scegli l'ordine: parti da quello che pensi serva, e alza se tutto si cancella. Il numeratore e il denominatore vanno sviluppati allo stesso ordine "utile".</li>
+<li>Scrivi gli sviluppi notevoli dei pezzi, sostituisci quando l'argomento tende a \(0\), moltiplica e tronca. Usa l'unicità: ogni "polinomio + \(o\)" costruito così è giusto.</li>
+<li>Raccogli il termine di grado minimo. Il limite si legge dal rapporto tra i primi termini non nulli (stesso grado: numero; grado maggiore al denominatore: \(\pm\infty\) o non esiste).</li>
+<li>Per la derivata \(k\)-esima in \(0\) usa \(f^{(k)}(0)=k!\,a_k\).</li>
+<li>Per una serie, ottieni \(a_n\sim c\,n^{-p}\) e confronta con \(\sum\tfrac1{n^p}\).</li>
+</ol>
+
+<h2>In sintesi</h2>
+<ul class="sintesi">
+<li>\(P_n(x)=\sum_{k=0}^n\tfrac{f^{(k)}(x_0)}{k!}(x-x_0)^k\) è l'unico polinomio di grado \(\le n\) con le stesse derivate di \(f\) in \(x_0\) fino all'ordine \(n\).</li>
+<li><b>Peano</b>: \(f(x)=P_n(x)+o((x-x_0)^n)\) per \(x\to x_0\) (dimostrato per induzione con Lagrange). <b>Lagrange</b>: \(R_n(x)=\tfrac{f^{(n+1)}(\xi)}{(n+1)!}(x-x_0)^{n+1}\), utile per stimare l'errore a \(x\) fissato.</li>
+<li><b>Unicità</b>: ogni scrittura "polinomio di grado \(\le n\) \(+\,o((x-x_0)^n)\)" è lo sviluppo di Taylor: per questo si possono comporre, moltiplicare, dividere gli sviluppi notevoli.</li>
+<li>Sviluppi notevoli: \(e^x,\log(1+x),\sin x,\cos x,\arctan x,\arcsin x,\sinh x,\cosh x,\tan x,(1+x)^\alpha,\tfrac1{1-x}\); si ricostruiscono dalle derivate in \(0\).</li>
+<li>Limiti: si sviluppa fino al primo termine che non si cancella; non si sommano gli asintotici. Ordine e parte principale = primo termine non nullo.</li>
+<li>\(f^{(k)}(0)=k!\,a_k\); primo \(f^{(n)}(x_0)\ne0\): \(n\) pari estremo, \(n\) dispari no; serie con parametro: \(a_n\sim c/n^p\).</li>
+</ul>
+</section>
+
+<section data-tappa="vedere">
+<h2>Sviluppo di Taylor centrato in \(x_0\ne0\)</h2>
+<p>Calcoliamo lo sviluppo di \(f(x)=\log(x^2+x-1)\) al terzo ordine centrato in \(x_0=1\), con resto di Peano.</p>
+<p><b>Passo 1: valore.</b> \(f(1)=\log1=0\). <b>Passo 2: derivata prima.</b> \(f'(x)=\dfrac{2x+1}{x^2+x-1}\), \(f'(1)=3\). <b>Passo 3: derivata seconda.</b> \(f''(x)=\dfrac{2(x^2+x-1)-(2x+1)^2}{(x^2+x-1)^2}\), \(f''(1)=\dfrac{2-9}{1}=-7\). <b>Passo 4: derivata terza.</b> Si deriva ancora (quoziente): \(f'''(1)={{taylor.v1_d3}}\).</p>
+<p><b>Passo 5: formula.</b> \(P_3(x)=f(1)+f'(1)(x-1)+\tfrac{f''(1)}2(x-1)^2+\tfrac{f'''(1)}6(x-1)^3\), quindi \(f(x)={{taylor.v1_p}}+o((x-1)^3)\).</p>
+<p class="sympy">Verificato con SymPy.</p>
+<div class="qq tuo"><div class="d">Controlla il termine di secondo grado: usa \(f'(1)=3\) e \(f''(1)=-7\) per scrivere il coefficiente di \((x-1)^2\).</div>
+<div class="r">\(\dfrac{f''(1)}{2!}=-\dfrac72\).</div></div>
+
+<h2>Un limite con cancellazione</h2>
+<p>Calcoliamo \(\displaystyle\lim_{x\to0}\frac{\sin x-x\cos x}{x\,(e^{x^2}-1)}\).</p>
+<p><b>Passo 1: ordini.</b> Il denominatore: \(e^{x^2}-1=x^2+o(x^2)\), quindi \(x(e^{x^2}-1)=x^3+o(x^3)\). Il denominatore è di ordine \(3\), quindi sviluppiamo il numeratore fino all'ordine \(3\).</p>
+<p><b>Passo 2: numeratore.</b> \(\sin x=x-\tfrac{x^3}6+o(x^3)\), \(x\cos x=x-\tfrac{x^3}2+o(x^3)\), da cui \(\sin x-x\cos x=\tfrac{x^3}3+o(x^3)\).</p>
+<p><b>Passo 3: rapporto.</b> \(\dfrac{\tfrac{x^3}3+o(x^3)}{x^3+o(x^3)}=\dfrac{\tfrac13+o(1)}{1+o(1)}\to{{taylor.v2}}\).</p>
+<p class="sympy">Verificato con SymPy.</p>
+<div class="qq tuo"><div class="d">Cosa sarebbe successo fermandosi all'ordine \(1\) nel numeratore (\(\sin x\approx x\), \(x\cos x\approx x\))?</div>
+<div class="r">Il numeratore sarebbe \(x-x=0\) e non si potrebbe concludere nulla: l'informazione sta nei termini di grado \(3\). Con una cancellazione bisogna spingersi fino all'ordine in cui compare il primo termine non nullo.</div></div>
+
+<h2>Una derivata sesta senza derivare sei volte</h2>
+<p>Sia \(f(x)=\sin(x^2)\). Vogliamo \(f^{(6)}(0)\). \(\sin y=y-\tfrac{y^3}6+o(y^3)\) con \(y=x^2\to0\): \(f(x)=x^2-\tfrac{x^6}6+o(x^6)\). Il coefficiente di \(x^6\) è \(-\tfrac16\), e vale \(\tfrac{f^{(6)}(0)}{6!}\), quindi \(f^{(6)}(0)=-\tfrac{720}6={{taylor.v3}}\).</p>
+<p class="sympy">Verificato con SymPy.</p>
+<div class="qq tuo"><div class="d">Quanto valgono \(f^{(2)}(0)\) e \(f^{(4)}(0)\) per la stessa funzione?</div>
+<div class="r">Lo sviluppo contiene solo \(x^2\) e \(x^6\): \(f''(0)=2!\cdot1=2\) e \(f^{(4)}(0)=4!\cdot0=0\).</div></div>
+
+<h2>Una serie con Taylor</h2>
+<p>Studiamo \(\displaystyle\sum_{n=1}^{+\infty}\Bigl(\frac1n-\log\Bigl(1+\frac1n\Bigr)\Bigr)\). Poniamo \(y=\tfrac1n\to0\): \(\log(1+y)=y-\tfrac{y^2}2+o(y^2)\), quindi \(y-\log(1+y)=\tfrac{y^2}2+o(y^2)\), cioè \(a_n\sim\tfrac1{2n^2}\). I termini sono definitivamente positivi e la serie \(\sum\tfrac1{2n^2}\) converge: per il confronto asintotico la serie converge.</p>
+<p class="sympy">Verificato con SymPy.</p>
+<div class="qq tuo"><div class="d">E per \(\sum_{n\ge1}n\bigl(\tfrac1n-\log(1+\tfrac1n)\bigr)\)?</div>
+<div class="r">\(a_n\sim n\cdot\tfrac1{2n^2}=\tfrac1{2n}\): è come la serie armonica, diverge.</div></div>
+</section>
+
+<section data-tappa="allenarsi">
+<h2>Esercizi</h2>
+
+<div class="ex" data-id="15.0.1" data-g="0"><div class="titolo"><span class="g">0</span>Un coefficiente</div>
+<div class="testo">Qual è il coefficiente di \(x^3\) nello sviluppo di Mac-Laurin di \(e^{2x}\)?</div>
+<div class="auto" data-chiede="coefficiente:" data-val="4/3|1.333|1,333"></div>
+<div class="hint">Sostituisci \(y=2x\) in \(e^y=\sum\tfrac{y^k}{k!}\).</div>
+<div class="sol">\(e^{2x}=\sum\tfrac{(2x)^k}{k!}\): il coefficiente di \(x^3\) è \(\tfrac{2^3}{3!}={{taylor.e01}}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="15.1.1" data-g="1"><div class="titolo"><span class="g">1</span>Polinomio di Taylor del logaritmo</div>
+<div class="testo">Scrivi il polinomio di Taylor di ordine \(3\) di \(f(x)=\log x\) centrato in \(x_0=1\).</div>
+<div class="hint">\(f'=\tfrac1x\), \(f''=-\tfrac1{x^2}\), \(f'''=\tfrac2{x^3}\), valutate in \(1\).</div>
+<div class="sol">\(f(1)=0\), \(f'(1)=1\), \(f''(1)=-1\), \(f'''(1)=2\): \(P_3(x)={{taylor.e11}}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="15.1.2" data-g="1"><div class="titolo"><span class="g">1</span>Coseno con argomento \(2x\)</div>
+<div class="testo">Scrivi lo sviluppo di \(\cos(2x)\) fino all'ordine \(4\).</div>
+<div class="auto" data-chiede="coefficiente di x⁴:" data-val="2/3|0.667|0,667|0.6667"></div>
+<div class="hint">Sostituisci \(y=2x\) in \(\cos y=1-\tfrac{y^2}2+\tfrac{y^4}{24}\).</div>
+<div class="sol">\(\cos(2x)={{taylor.e12}}+o(x^4)\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="15.1.3" data-g="1"><div class="titolo"><span class="g">1</span>Il limite più semplice</div>
+<div class="testo">Calcola \(\displaystyle\lim_{x\to0}\frac{e^x-1-x}{x^2}\).</div>
+<div class="auto" data-chiede="limite:" data-val="1/2|0.5|0,5"></div>
+<div class="hint">\(e^x=1+x+\tfrac{x^2}2+o(x^2)\).</div>
+<div class="sol">\(e^x-1-x=\tfrac{x^2}2+o(x^2)\), quindi il limite è \({{taylor.e13}}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="15.2.1" data-g="2"><div class="titolo"><span class="g">2</span>Radice con binomio</div>
+<div class="testo">Sviluppa \(\sqrt{1+2x}\) in \(x_0=0\) al terzo ordine.</div>
+<div class="hint">\((1+y)^{1/2}=1+\tfrac y2-\tfrac{y^2}8+\tfrac{y^3}{16}\), con \(y=2x\).</div>
+<div class="sol">\(\sqrt{1+2x}=1+x-\tfrac{(2x)^2}8+\tfrac{(2x)^3}{16}+o(x^3)={{taylor.e21}}+o(x^3)\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="15.2.2" data-g="2"><div class="titolo"><span class="g">2</span>Arcotangente</div>
+<div class="testo">Calcola \(\displaystyle\lim_{x\to0}\frac{x-\arctan x}{x^3}\).</div>
+<div class="auto" data-chiede="limite:" data-val="1/3|0.333|0,333"></div>
+<div class="hint">\(\arctan x=x-\tfrac{x^3}3+o(x^3)\).</div>
+<div class="sol">\(x-\arctan x=\tfrac{x^3}3+o(x^3)\): il limite è \({{taylor.e22}}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="15.2.3" data-g="2"><div class="titolo"><span class="g">2</span>Limite all'infinito</div>
+<div class="testo">Calcola \(\displaystyle\lim_{x\to+\infty}x^2\Bigl(\frac1x-\log\Bigl(1+\frac1x\Bigr)\Bigr)\).</div>
+<div class="auto" data-chiede="limite:" data-val="1/2|0.5|0,5"></div>
+<div class="hint">Poni \(y=\tfrac1x\to0^+\): \(x^2=\tfrac1{y^2}\).</div>
+<div class="sol">\(y-\log(1+y)=\tfrac{y^2}2+o(y^2)\), quindi \(\tfrac1{y^2}\bigl(\tfrac{y^2}2+o(y^2)\bigr)\to{{taylor.e23}}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="15.2.4" data-g="2"><div class="titolo"><span class="g">2</span>Una derivata quarta</div>
+<div class="testo">Sia \(f(x)=e^{x^2}\cos x\). Calcola \(f^{(4)}(0)\).</div>
+<div class="auto" data-chiede="f⁗(0) =" data-val="1"></div>
+<div class="hint">Lo sviluppo di ordine \(4\) ha coefficiente \(a_4\); poi \(f^{(4)}(0)=4!\,a_4\).</div>
+<div class="sol">\(f(x)=1+\tfrac{x^2}2+\tfrac{x^4}{24}+o(x^4)\), quindi \(f^{(4)}(0)=4!\cdot\tfrac1{24}={{taylor.e24}}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="15.3.1" data-g="3"><div class="titolo"><span class="g">3</span>Ordine e parte principale</div>
+<div class="testo">Determina ordine e parte principale per \(x\to0\) di \(g(x)=e^x-\cos x-\sin x\).</div>
+<div class="hint">Sviluppa fino all'ordine in cui compare un termine non nullo.</div>
+<div class="sol">\(e^x=1+x+\tfrac{x^2}2+\tfrac{x^3}6\), \(\cos x=1-\tfrac{x^2}2\), \(\sin x=x-\tfrac{x^3}6\): \(g(x)=x^2+\tfrac{x^3}3+o(x^3)\). Ordine \(2\), parte principale \({{taylor.e31}}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="15.3.2" data-g="3"><div class="titolo"><span class="g">3</span>Minimo o no?</div>
+<div class="testo">Studia \(x_0=0\) per \(f(x)=\cos x-1+\tfrac{x^2}2\) e per \(g(x)=\sin x-x\) usando Taylor: massimo, minimo o nessuno?</div>
+<div class="hint">Cerca il primo termine non nullo dello sviluppo e guarda grado e segno.</div>
+<div class="sol">\(f(x)=\tfrac{x^4}{24}+o(x^4)\): primo termine di grado \(4\) (pari), coefficiente positivo: \(0\) è un punto di minimo (\(f(x)>0=f(0)\) vicino a \(0\)). \(g(x)=-\tfrac{x^3}6+o(x^3)\): grado \(3\) (dispari), il segno cambia: non è né massimo né minimo.</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="15.3.3" data-g="3"><div class="titolo"><span class="g">3</span>Serie con parametro</div>
+<div class="testo">Al variare di \(\alpha\in\R\) stabilisci il carattere di \(\displaystyle\sum_{n=1}^{+\infty}n^\alpha\bigl(e^{1/n}-1-\tfrac1n\bigr)\).</div>
+<div class="auto" data-chiede="converge se e solo se α&lt;" data-val="1"></div>
+<div class="hint">\(e^y-1-y=\tfrac{y^2}2+o(y^2)\) con \(y=\tfrac1n\).</div>
+<div class="sol">\(a_n\sim\tfrac{n^\alpha}{2n^2}=\tfrac1{2n^{2-\alpha}}\), positivi. Converge se e solo se \(2-\alpha>1\), cioè \(\alpha&lt;{{taylor.e33}}\); per \(\alpha\ge1\) diverge.</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="15.F.1" data-g="F" data-esame data-pt="8"><div class="titolo"><span class="g">F</span>Problema d'esame: ordine, limite e serie</div>
+<div class="testo">Sia \(f_\alpha(x)=e^{x^2}-\cos x-\alpha x^2\), con \(\alpha\in\R\).
+(a) Determina \(\alpha\) in modo che \(f_\alpha\) sia un infinitesimo di ordine \(\ge4\) per \(x\to0\).
+(b) Per tale \(\alpha\) calcola \(\displaystyle\lim_{x\to0}\frac{f_\alpha(x)}{x^4}\).
+(c) Per \(\alpha=0\) determina ordine e parte principale di \(f_0\).
+(d) Studia il carattere di \(\displaystyle\sum_{n=1}^{+\infty}n^2f_\alpha\bigl(\tfrac1n\bigr)\) per \(\alpha=\tfrac32\) e per \(\alpha=0\).</div>
+<div class="auto" data-chiede="(b) limite:" data-val="11/24|0.4583|0,4583"></div>
+<div class="hint">Sviluppa \(e^{x^2}\) e \(\cos x\) fino a \(x^4\).</div>
+<div class="sol">(a) \(e^{x^2}=1+x^2+\tfrac{x^4}2+o(x^4)\), \(\cos x=1-\tfrac{x^2}2+\tfrac{x^4}{24}+o(x^4)\): \(f_\alpha(x)=\bigl(\tfrac32-\alpha\bigr)x^2+\tfrac{11}{24}x^4+o(x^4)\). L'ordine è \(\ge4\) se e solo se \(\alpha=\tfrac32\).
+(b) Per \(\alpha=\tfrac32\): \(f(x)=\tfrac{11}{24}x^4+o(x^4)\), il limite è \({{taylor.eF_b}}\).
+(c) Per \(\alpha=0\): \(f_0(x)=\tfrac32x^2+o(x^2)\): ordine \(2\), parte principale \(\tfrac32x^2\).
+(d) Per \(\alpha=\tfrac32\): \(n^2f(\tfrac1n)\sim n^2\cdot\tfrac{11}{24n^4}=\tfrac{11}{24n^2}\): converge. Per \(\alpha=0\): \(n^2f_0(\tfrac1n)\to\tfrac32\ne0\): il termine generale non tende a \(0\) (condizione necessaria), la serie diverge a \(+\infty\) (termini positivi).</div>
+<p class="fonte">Esercizio nello stile dei temi d'esame, costruito per il sito.</p>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="15.F.2" data-g="F" data-esame data-pt="8"><div class="titolo"><span class="g">F</span>Problema d'esame: limite con parametro</div>
+<div class="testo">(a) Scrivi lo sviluppo di Mac-Laurin al terzo ordine di \(f(x)=\log(1+\sin x)\).
+(b) Al variare di \(\alpha\in\R\), calcola \(\displaystyle\lim_{x\to0^+}\frac{\log(1+\sin x)-x+\alpha x^2}{x^3}\).
+(c) Per quali \(\alpha\) esiste il limite per \(x\to0\) (bilatero)?</div>
+<div class="auto" data-chiede="(b) valore di α per cui il limite è finito:" data-val="1/2|0.5|0,5"></div>
+<div class="hint">\(\sin x=x-\tfrac{x^3}6+o(x^3)\) e \(\log(1+u)=u-\tfrac{u^2}2+\tfrac{u^3}3+o(u^3)\).</div>
+<div class="sol">(a) \(u=\sin x=x-\tfrac{x^3}6+o(x^3)\), \(u^2=x^2+o(x^3)\), \(u^3=x^3+o(x^3)\): \(f(x)={{taylor.eF2_a}}+o(x^3)\).
+(b) Il numeratore vale \(\bigl(\alpha-\tfrac12\bigr)x^2+\tfrac{x^3}6+o(x^3)\). Quindi il rapporto è \(\dfrac{\alpha-\frac12}{x}+\dfrac16+o(1)\). Se \(\alpha>\tfrac12\) il limite per \(x\to0^+\) è \(+\infty\); se \(\alpha&lt;\tfrac12\) è \(-\infty\); se \(\alpha=\tfrac12\) vale \({{taylor.eF2_b}}\).
+(c) Per \(x\to0^-\) il termine \(\tfrac{\alpha-1/2}x\) ha segno opposto a quello per \(x\to0^+\): per \(\alpha\ne\tfrac12\) i limiti sinistro e destro sono infiniti di segno diverso, non esiste il limite bilatero. Esiste (e vale \(\tfrac16\)) solo per \(\alpha=\tfrac12\).</div>
+<p class="fonte">Esercizio nello stile dei temi d'esame, costruito per il sito.</p>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="15.R.1" data-g="R"><div class="titolo"><span class="g">R</span>Ripasso: disuguaglianze con Lagrange</div>
+<div class="testo">Dimostra con il teorema di Lagrange che per \(x>0\): \(\dfrac x{1+x}&lt;\log(1+x)&lt;x\). Poi confronta con lo sviluppo di \(\log(1+x)\).</div>
+<div class="hint">Applica Lagrange a \(\log(1+t)\) in \([0,x]\): la derivata è \(\tfrac1{1+t}\).</div>
+<div class="sol">Esiste \(\xi\in(0,x)\) con \(\log(1+x)-\log1=\dfrac x{1+\xi}\). Poiché \(0&lt;\xi&lt;x\), \(\tfrac1{1+x}&lt;\tfrac1{1+\xi}&lt;1\), quindi \(\tfrac x{1+x}&lt;\log(1+x)&lt;x\). Concorda con lo sviluppo \(\log(1+x)=x-\tfrac{x^2}2+o(x^2)\): \(\log(1+x)\) è minore di \(x\) di circa \(\tfrac{x^2}2\), e maggiore di \(\tfrac x{1+x}=x-x^2+o(x^2)\).</div>
+<p class="sympy">Verificato con SymPy: sviluppo di \(\tfrac x{1+x}\).</p></div>
+
+<h2>Crocette</h2>
+<div class="mc" data-id="15.c.1" data-ans="B" data-sim><div class="q">Il polinomio di Mac-Laurin di ordine \(2\) di \(\cos(3x)\) è</div>
+<ol><li>\(1-\tfrac32x^2\)</li><li>\(1-\tfrac92x^2\)</li><li>\(1-9x^2\)</li><li>\(1+\tfrac92x^2\)</li></ol>
+<div class="spieg">\(\cos y=1-\tfrac{y^2}2\) con \(y=3x\): \(1-\tfrac{9x^2}2\). (A) elevarebbe \(3\) a \(1\) e non al quadrato; (C) dimentica il \(2!\); (D) sbaglia il segno.</div></div>
+<div class="mc" data-id="15.c.2" data-ans="C" data-sim><div class="q">\(\displaystyle\lim_{x\to0}\frac{\cos x-1}{x^2}=\)</div>
+<ol><li>\(0\)</li><li>\(\tfrac12\)</li><li>\(-\tfrac12\)</li><li>\(-1\)</li></ol>
+<div class="spieg">\(\cos x-1=-\tfrac{x^2}2+o(x^2)\): il limite è \(-\tfrac12\). (B) sbaglia il segno; (D) dimentica il \(2!\); (A) è \(\lim\tfrac{\cos x-1}x\).</div></div>
+<div class="mc" data-id="15.c.3" data-ans="A" data-sim><div class="q">Per \(x\to0\), \(e^{x^2}-1-x^2\) è equivalente a</div>
+<ol><li>\(\tfrac{x^4}2\)</li><li>\(x^2\)</li><li>\(\tfrac{x^2}2\)</li><li>\(x^4\)</li></ol>
+<div class="spieg">\(e^{y}-1-y=\tfrac{y^2}2+o(y^2)\) con \(y=x^2\): \(\tfrac{x^4}2\). (B) è il primo termine, che si è già sottratto; (C) non sostituisce \(y=x^2\); (D) dimentica il \(2!\).</div></div>
+<div class="mc" data-id="15.c.4" data-ans="D" data-sim><div class="q">Sia \(f(x)=x^2\cos x\). Allora \(f^{(4)}(0)\) vale</div>
+<ol><li>\(-\tfrac12\)</li><li>\(12\)</li><li>\(0\)</li><li>\(-12\)</li></ol>
+<div class="spieg">\(f(x)=x^2-\tfrac{x^4}2+o(x^4)\), quindi \(f^{(4)}(0)=4!\cdot\bigl(-\tfrac12\bigr)=-12\). (A) è il coefficiente, non la derivata; (B) sbaglia il segno; (C) è \(f'''(0)\) o \(f'(0)\).</div></div>
+<div class="mc" data-id="15.c.5" data-ans="B"><div class="q">Il resto di Peano \(o((x-x_0)^n)\) permette di dire che</div>
+<ol><li>l'errore è minore di \((x-x_0)^n\) per ogni \(x\) nel dominio</li><li>l'errore diviso \((x-x_0)^n\) tende a \(0\) per \(x\to x_0\)</li><li>\(f\) è derivabile \(n+1\) volte</li><li>l'errore è minore di \(\tfrac{f^{(n+1)}(\xi)}{(n+1)!}\) per un opportuno \(\xi\)</li></ol>
+<div class="spieg">(B) è la definizione di o-piccolo. (A) richiederebbe una stima a \(x\) fissato (Lagrange). (C) non segue. (D) è la formula di Lagrange, che è un'uguaglianza, e con altre ipotesi.</div></div>
+<div class="mc" data-id="15.c.6" data-ans="C"><div class="q">La serie \(\displaystyle\sum_{n=1}^{+\infty}\bigl(1-\cos\tfrac1n\bigr)\)</div>
+<ol><li>diverge perché \(1-\cos\tfrac1n\sim\tfrac1n\)</li><li>diverge perché il termine generale non è infinitesimo</li><li>converge perché \(1-\cos\tfrac1n\sim\tfrac1{2n^2}\)</li><li>converge perché \(\cos\tfrac1n\to1\)</li></ol>
+<div class="spieg">\(1-\cos y\sim\tfrac{y^2}2\): termine \(\sim\tfrac1{2n^2}\), serie armonica generalizzata con esponente \(2>1\): converge. (A) usa l'ordine sbagliato; (B) il termine tende a \(0\); (D) il termine generale infinitesimo non basta (condizione necessaria, non sufficiente).</div></div>
+<div class="mc" data-id="15.c.7" data-ans="A"><div class="q">Per \(x\to0\), \(x\cdot o(x^2)\) è</div>
+<ol><li>\(o(x^3)\)</li><li>\(o(x^2)\)</li><li>\(o(x)\)</li><li>\(x^3\)</li></ol>
+<div class="spieg">\(x\cdot o(x^2)=o(x^3)\) (\(x^c\,o(x^a)=o(x^{a+c})\)). (B) e (C) sono più deboli e vere ma non precise; (D) non è un o-piccolo.</div></div>
+
+<h2>Esempi (Parte C)</h2>
+<div class="esc" data-id="15.e.1"><div class="testo">Si dia un esempio di funzione con \(f(x)=o(x^2)\) per \(x\to0\) che non ha derivata seconda in \(0\). Che cosa mostra?</div>
+<div class="hint">Moltiplica \(x^3\) per qualcosa di limitato che oscilla.</div>
+<div class="sol">\(f(x)=x^3\sin\tfrac1x\), \(f(0)=0\). \(\tfrac{f(x)}{x^2}=x\sin\tfrac1x\to0\). \(f'(0)=0\) e \(\tfrac{f'(x)}x=3x\sin\tfrac1x-\cos\tfrac1x\) non ha limite. Mostra che l'espansione "polinomio \(+o\)" non implica l'esistenza delle derivate: la formula di Peano va dalle derivate allo sviluppo, non viceversa.</div></div>
+<div class="esc" data-id="15.e.2"><div class="testo">Si dia un esempio in cui \(f''(x_0)=0\) e \(x_0\) è di minimo, e uno in cui \(f''(x_0)=0\) e \(x_0\) non è né di massimo né di minimo.</div>
+<div class="sol">\(f(x)=x^4\) in \(0\): \(f'=f''=f'''=0\), \(f^{(4)}(0)=24>0\): minimo. \(f(x)=x^3\) in \(0\): \(f'=f''=0\), \(f'''(0)=6\ne0\), ordine dispari: né massimo né minimo. La derivata seconda nulla non decide: serve il primo ordine con derivata non nulla.</div></div>
+<div class="esc" data-id="15.e.3"><div class="testo">Per \(\displaystyle\lim_{x\to0}\frac{e^x-1-x}{x^2}\) si fermi lo sviluppo di \(e^x\) all'ordine \(1\). Che cosa succede? Qual è l'ordine giusto?</div>
+<div class="sol">Con \(e^x=1+x+o(x)\) il numeratore è \(o(x)\), e il rapporto \(\tfrac{o(x)}{x^2}\) non si decide (potrebbe essere qualunque cosa). L'ordine giusto è \(2\), uguale all'ordine del denominatore: \(e^x-1-x=\tfrac{x^2}2+o(x^2)\), limite \(\tfrac12\). Regola: si sviluppa fino all'ordine del denominatore, e oltre se i termini si cancellano.</div></div>
+</section>

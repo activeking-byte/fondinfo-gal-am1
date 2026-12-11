@@ -1,0 +1,251 @@
+<!--meta {"id": "max_min_parametri", "n": 13, "t": "Massimi, minimi e parametri", "fonte": "Esercitazioni 8-9 · Biagi-Punzo, calcolo differenziale e problemi con parametro", "req": ["derivata", "teoremi_derivabili", "teoremi_continue"]}-->
+<section data-tappa="capire">
+<p class="apertura">Nei temi d'esame tornano sempre tre domande sulla stessa funzione: "ha massimo o minimo assoluto, e quanto valgono?", "per quali valori del parametro è continua? è derivabile?", "dove cresce e dove decresce?". Non c'è teoria nuova: si usano i teoremi di Weierstrass, di Fermat e il test di monotonia, nell'ordine giusto. Questa tappa li mette in fila e li allena. Risponde a tre domande:</p>
+<ul>
+<li>come si trovano massimo e minimo assoluti su un intervallo, chiuso o no, e come si capisce che non esistono?</li>
+<li>come si studia una funzione definita a tratti, nei suoi punti di raccordo?</li>
+<li>come si determinano i parametri perché una funzione sia continua o derivabile?</li>
+</ul>
+
+<h2>Massimo e minimo assoluti su un intervallo chiuso</h2>
+<p>Se \(f\) è continua su \([a,b]\), Weierstrass (tappa 10) garantisce che massimo e minimo assoluti esistono. Resta da trovarli, e la tappa 12 dice dove cercarli: un estremo assoluto è anche relativo (se interno), quindi può stare solo in tre tipi di punti.</p>
+<ul>
+<li>gli <b>estremi dell'intervallo</b>, \(a\) e \(b\);</li>
+<li>i <b>punti stazionari interni</b>, dove \(f'=0\) (Fermat);</li>
+<li>i <b>punti interni di non derivabilità</b> (angolosi, cuspidi, ...): Fermat non li esclude.</li>
+</ul>
+<p>Il procedimento è meccanico: si fa la lista di questi punti (finita!), si calcola \(f\) in ciascuno e si confrontano i valori. Il più grande è il massimo, il più piccolo è il minimo.
+Esempio: \(f(x)=x^3-3x\) su \([-2,3]\). \(f'=3x^2-3\) si annulla in \(\pm1\), entrambi interni. Valori: \(f(-2)={{max_min_parametri.c1_a}}\), \(f(-1)={{max_min_parametri.c1_b}}\), \(f(1)={{max_min_parametri.c1_c}}\), \(f(3)={{max_min_parametri.c1_d}}\). Massimo \({{max_min_parametri.c1_d}}\) in \(x=3\) (un estremo dell'intervallo), minimo \(-2\), assunto in due punti, \(x=-2\) e \(x=1\): il minimo è unico come valore, non come punto.</p>
+<p>Nella figura trascina i due punti gialli: sono gli estremi dell'intervallo \([a,b]\), evidenziato in azzurro. Il massimo (punto verde) e il minimo (punto rosso) sono ricalcolati ogni volta. <b>Cosa osservare:</b> con \(x^3-3x\), quando l'intervallo comprende \(-1\) e \(1\) l'estremo può stare dentro o ai bordi, a seconda di dove metti \(a\) e \(b\); con \(|x^2-1|\) il minimo è nei punti angolosi \(\pm1\), dove la derivata non esiste. Con l'ultima funzione (\(x\) che salta) il grafico ha un salto in \(1{,}5\): se l'intervallo lo contiene il massimo scompare, perché \(f\) non è continua.</p>
+<div class="viz" data-viz="massimi_13"><p class="cap">Massimo e minimo assoluti su \([a,b]\).</p></div>
+<div class="qq" data-id="q13-candidati"><div class="d">Quali punti vanno confrontati per trovare massimo e minimo di \(|x^2-1|\) su \([-2,2]\)?</div>
+<div class="r">Gli estremi \(\pm2\), i punti stazionari interni (\(f'=\pm2x\) si annulla in \(x=0\)) e i punti di non derivabilità \(\pm1\). Valori: \(f(\pm2)=3\), \(f(0)=1\), \(f(\pm1)=0\). Massimo \(3\) (in \(\pm2\)), minimo \(0\) (in \(\pm1\), punti angolosi dove \(f'\) non esiste).</div></div>
+
+<h2>Quando l'intervallo non è chiuso, o la funzione non è continua</h2>
+<p>Se l'intervallo non è chiuso (come \((0,+\infty)\) o \((0,1]\)) o se \(f\) ha dei salti, Weierstrass non si applica e massimo o minimo possono non esistere. Si procede così:</p>
+<ol>
+<li>Si studiano monotonia ed estremi relativi con la derivata prima (tappa 12).</li>
+<li>Si calcolano i <b>limiti agli estremi aperti</b> dell'intervallo: sono i valori "a cui \(f\) si avvicina" senza raggiungerli.</li>
+<li>Si confrontano i valori nei punti candidati con questi limiti. Se l'estremo superiore è un valore assunto, è un massimo; se è solo un limite non raggiunto, il massimo non esiste (e il sup si chiama ancora \(\sup f\)).</li>
+</ol>
+<p>Esempio: \(f(x)=xe^{-x}\) su \((0,+\infty)\). \(f'(x)=(1-x)e^{-x}\), positiva su \((0,1)\) e negativa su \((1,+\infty)\): massimo in \(x=1\), con \(f(1)={{max_min_parametri.c2_max}}\). Agli estremi: \(f(x)\to0\) per \(x\to0^+\) e per \(x\to+\infty\), ma \(f&gt;0\) ovunque, quindi il valore \(0\) non è mai assunto: \(\inf f=0\) e <b>il minimo non esiste</b>.
+Su \([0,+\infty)\), invece, \(0=f(0)\) è assunto, e il minimo vale \(0\): la stessa funzione, un intervallo diverso. Altro esempio: \(f(x)=x\log x\) su \((0,2]\): \(f'=\log x+1\) si annulla in \(x=\tfrac1e\), dove c'è un minimo (la derivata passa da \(-\) a \(+\)), con \(f(1/e)={{max_min_parametri.c2_min}}\); per \(x\to0^+\), \(f\to0\) (ma il massimo è in \(x=2\), con \(f(2)=2\log2\), perché \(f\) è crescente su \([1/e,2]\) e \(f(2)&gt;0\)).</p>
+<div class="qq" data-id="q13-nonchiuso"><div class="d">\(f(x)=x\) su \((0,1)\): ha massimo? e su \([0,1]\)?</div>
+<div class="r">Su \((0,1)\): né massimo né minimo, perché \(\sup f=1\) e \(\inf f=0\) non sono assunti (gli estremi non appartengono all'intervallo). Su \([0,1]\) (continua, chiuso, limitato) il massimo \(1\) e il minimo \(0\) esistono, per Weierstrass.</div></div>
+<div class="qq" data-id="q13-limiti"><div class="d">\(f\) è continua su \((0,+\infty)\) con \(\lim_{x\to0^+}f=+\infty\) e \(\lim_{x\to+\infty}f=+\infty\). Perché ha minimo assoluto?</div>
+<div class="r">Prendi un punto \(x_1\) qualunque e il valore \(f(x_1)\). Per i limiti, esistono \(\delta\) e \(M\) con \(f&gt;f(x_1)\) fuori da \([\delta,M]\) (e \(x_1\in[\delta,M]\)). Su \([\delta,M]\), chiuso, \(f\) ha minimo per Weierstrass, e quel minimo è anche il minimo su tutto \((0,+\infty)\), perché fuori dall'intervallo i valori sono più grandi di \(f(x_1)\ge\min\). Non ha massimo: è illimitata superiormente.</div></div>
+
+<h2>Funzioni definite a tratti</h2>
+<p>Una funzione definita da formule diverse in intervalli diversi si studia un pezzo alla volta. Su ogni intervallo aperto si usano le tecniche note. Nei punti di raccordo \(x_0\) (dove cambia la formula) servono precauzioni, perché ci sono tre cose da controllare, nell'ordine:</p>
+<ol>
+<li><b>Il valore</b> \(f(x_0)\) e i limiti unilateri: \(f\) è continua in \(x_0\) se \(\lim_{x\to x_0^-}f=f(x_0)=\lim_{x\to x_0^+}f\). Se i limiti sono finiti e diversi, salto (I specie), e \(f\) non è derivabile.</li>
+<li>Se è continua, le <b>derivate unilatere</b> \(f'_\pm(x_0)\), con il rapporto incrementale o (tappa 12) con \(\lim f'(x)\) per \(x\to x_0^\pm\).</li>
+<li>Se sono finite e uguali: derivabile. Altrimenti angoloso, cuspide o flesso a tangente verticale.</li>
+</ol>
+<p>Per massimi e minimi si studia ogni pezzo: estremi dell'intervallo di ciascun pezzo (con i limiti se l'estremo non appartiene al pezzo), punti stazionari interni al pezzo e punti di raccordo. Si confrontano tutti i valori e i limiti.</p>
+
+<h2>Continuità e derivabilità al variare di parametri</h2>
+<p>In un problema con parametri, la funzione contiene numeri incogniti, per esempio \(f(x)=\alpha x+\beta\) per \(0\le x\le1\), e si chiede per quali valori è continua o derivabile. Non si calcola "la derivata" a caso: ogni richiesta di continuità o derivabilità in un raccordo \(x_0\) diventa un'<b>equazione</b> nei parametri.</p>
+<ul>
+<li>Continuità in \(x_0\): \(\lim_{x\to x_0^-}f=f(x_0)=\lim_{x\to x_0^+}f\). Due uguaglianze, quindi (se non banali) fino a due equazioni.</li>
+<li>Derivabilità in \(x_0\): in più \(f'_-(x_0)=f'_+(x_0)\). Un'equazione in più.</li>
+</ul>
+<p>Si risolve il sistema; se le equazioni sono incompatibili con i parametri disponibili, la risposta è "mai". Un errore tipico è imporre l'uguaglianza delle derivate senza prima aver imposto la continuità: la derivabilità implica la continuità (tappa 11), e si controlla per prima perché è più facile.</p>
+<p>Nella figura qui sotto c'è la funzione
+\[f(x)=\begin{cases}\dfrac{e^{3x}-1}{x}&amp;x&lt;0\\ \alpha x+\beta&amp;0\le x\le1\\ \dfrac{2\log x}{x-1}&amp;x&gt;1.\end{cases}\]
+I cursori \(\alpha\) e \(\beta\) muovono il tratto centrale (giallo). I cerchietti vuoti sono i limiti dei tratti blu ai raccordi: in \(0\) il limite sinistro vale \(3\), in \(1\) il limite destro vale \(2\). <b>Cosa osservare:</b> con i valori iniziali il tratto giallo parte e arriva lontano dai cerchietti: due salti. Porta \(\beta\) a \(3\): il salto in \(0\) sparisce, ma ne resta uno in \(1\). Porta ora \(\alpha\) a \(-1\): tutti e due i raccordi si chiudono, \(f\) è continua. La scritta sotto la figura dice che cosa succede alle derivate: in \(1\) le due derivate unilaterali coincidono (\(-1\)), in \(0\) no. La stessa funzione è studiata per intero nella sezione <i>Vedere</i>.</p>
+<div class="viz" data-viz="parametri_13"><p class="cap">Funzione a tratti con parametri \(\alpha\), \(\beta\): salti e derivate nei raccordi.</p></div>
+<div class="qq" data-id="q13-ordine-parametri"><div class="d">Perché si impone prima la continuità e poi l'uguaglianza delle derivate unilatere?</div>
+<div class="r">Perché le derivate unilatere si confrontano solo per una funzione continua nel punto: se \(f\) ha un salto in \(x_0\), non è derivabile qualunque sia il valore delle derivate dei due tratti. La continuità, inoltre, dà di solito una condizione più semplice (un'uguaglianza di valori) e permette di ridurre il numero di parametri prima di derivare.</div></div>
+<div class="qq" data-id="q13-sistema"><div class="d">Per \(f(x)=\begin{cases}x^2&amp;x\le1\\ ax+b&amp;x&gt;1\end{cases}\) scrivi il sistema per la derivabilità in \(1\).</div>
+<div class="r">Continuità: \(1=a+b\). Derivate unilatere: \(f'_-(1)=2\) e \(f'_+(1)=a\), quindi \(a=2\). Si ricava \(b=-1\). Due incognite, due equazioni: un'unica soluzione.</div></div>
+
+<h2>Crescenza ed estremi con la derivata prima</h2>
+<p>Quasi tutte le domande su massimi, minimi, immagine e numero di soluzioni si risolvono con lo stesso schema, quello della tappa 12:</p>
+<ol>
+<li>Dominio e limiti agli estremi del dominio (e dei tratti).</li>
+<li>\(f'\) e segno di \(f'\): intervalli di crescenza e decrescenza.</li>
+<li>Estremi relativi: punti in cui \(f'\) cambia segno (anche non derivabili, se \(f\) è continua).</li>
+<li>Estremi assoluti: si confrontano i valori dei punti candidati con i limiti agli estremi aperti.</li>
+<li>Immagine: l'insieme dei valori compresi tra i limiti e gli estremi, tratto per tratto (valori intermedi).</li>
+<li>Numero di soluzioni di \(f(x)=c\): su ogni intervallo di monotonia, una soluzione se \(c\) è nell'immagine di quel tratto, nessuna altrimenti.</li>
+</ol>
+<p>Esempio: quante soluzioni ha \(e^x=cx\) al variare di \(c\)? Per \(x=0\) non è mai vero; per \(x\neq0\) l'equazione è \(g(x)=c\) con \(g(x)=\dfrac{e^x}{x}\). \(g'(x)=\dfrac{e^x(x-1)}{x^2}\): negativa per \(x&lt;0\) e \(0&lt;x&lt;1\), positiva per \(x&gt;1\). Su \((-\infty,0)\): \(g\) decresce da \(0^-\) a \(-\infty\), valori in \((-\infty,0)\). Su \((0,1]\): decresce da \(+\infty\) a \(g(1)={{max_min_parametri.c3_g1}}\). Su \([1,+\infty)\): cresce da \({{max_min_parametri.c3_g1}}\) a \(+\infty\). Quindi: \(c&lt;0\): una soluzione; \(c=0\) e \(0&lt;c&lt;e\): nessuna; \(c=e\): una; \(c&gt;e\): due.</p>
+
+<h2>Il procedimento d'esame, in ordine</h2>
+<p>Per <b>massimo e minimo assoluti</b>:</p>
+<ol>
+<li>Dominio, continuità; intervallo chiuso e limitato e \(f\) continua? Allora esistono (Weierstrass). Altrimenti non è garantito: servono i limiti.</li>
+<li>Lista dei candidati: estremi, punti stazionari, punti di non derivabilità, raccordi.</li>
+<li>Valori (e limiti) nei candidati; confronto.</li>
+<li>Se un sup o un inf è solo un limite non raggiunto, dillo esplicitamente: "il massimo non esiste, il sup vale ...".</li>
+</ol>
+<p>Per <b>parametri</b>: individua i raccordi; per ognuno scrivi le condizioni di continuità e poi di derivabilità; risolvi il sistema; verifica che le soluzioni siano accettabili (domini, segno) e studia con i valori trovati la domanda successiva (massimi, natura dei punti).</p>
+
+<h2>In sintesi</h2>
+<ul class="sintesi">
+<li>\(f\) continua su \([a,b]\): massimo e minimo esistono; si cercano tra estremi, stazionari interni e punti di non derivabilità, confrontando i valori.</li>
+<li>Su intervalli non chiusi o con salti: studiare la monotonia e i <b>limiti agli estremi aperti</b>; un sup non raggiunto non è un massimo.</li>
+<li>Funzioni a tratti: ogni pezzo con le regole; nei raccordi prima la continuità, poi le derivate unilatere.</li>
+<li>Con i parametri, continuità e derivabilità diventano un sistema di equazioni nei parametri.</li>
+<li>Numero di soluzioni di \(f(x)=c\): monotonia a tratti, limiti agli estremi, valori intermedi.</li>
+</ul>
+</section>
+
+<section data-tappa="vedere">
+<h2>Un problema completo con parametri</h2>
+<p>Sia \(f(x)=\begin{cases}\dfrac{e^{3x}-1}{x}&amp;x&lt;0\\ \alpha x+\beta&amp;0\le x\le1\\ \dfrac{2\log x}{x-1}&amp;x&gt;1.\end{cases}\) Determina i valori di \(\alpha,\beta\) per cui \(f\) è continua, studia la derivabilità e dì se ha massimo e minimo assoluti.</p>
+<p><b>Passo 1: continuità in \(0\).</b> \(f(0)=\beta\); \(\lim_{x\to0^-}\dfrac{e^{3x}-1}{x}={{max_min_parametri.v1_l0}}\) (limite notevole \(e^t-1\sim t\)); \(\lim_{x\to0^+}f=\beta\). Quindi \(\beta=3\).</p>
+<p><b>Passo 2: continuità in \(1\).</b> A sinistra \(f(1)=\alpha+\beta\). A destra: \(\log x\sim x-1\) per \(x\to1\), quindi \(\dfrac{2\log x}{x-1}\to{{max_min_parametri.v1_l1}}\). Condizione: \(\alpha+\beta=2\), cioè \(\alpha={{max_min_parametri.v1_al}}\).
+Per \(x\) fuori da \(0\) e \(1\) la funzione è continua (composizioni di funzioni continue). Dunque \(f\) è continua su \(\R\) se e solo se \({{max_min_parametri.v1_ab}}\).</p>
+<p><b>Passo 3: derivabilità.</b> Può essere derivabile solo con questi valori (è necessaria la continuità). Con \(\alpha=-1\), \(\beta=3\):</p>
+<ul>
+<li>In \(0\): a destra \(f'_+(0)=\alpha={{max_min_parametri.v1_dr0}}\). A sinistra, con \(e^{3x}-1=3x+\tfrac92x^2+o(x^2)\): \(\dfrac{f(x)-3}{x}=\dfrac{\frac{e^{3x}-1}{x}-3}{x}=\dfrac{e^{3x}-1-3x}{x^2}\to{{max_min_parametri.v1_dl0}}\). Derivate diverse: <b>punto angoloso</b>, \(f\) non è derivabile in \(0\).</li>
+<li>In \(1\): a sinistra \(f'_-(1)=\alpha=-1\). A destra, con \(t=x-1\): \(\dfrac{\frac{2\log(1+t)}{t}-2}{t}\), e \(\log(1+t)=t-\tfrac{t^2}2+o(t^2)\), quindi \(\dfrac{2\log(1+t)}{t}-2=-t+o(t)\) e il rapporto tende a \({{max_min_parametri.v1_dr1}}\). Le due derivate sono uguali: \(f\) è derivabile in \(1\) con \(f'(1)=-1\).</li>
+</ul>
+<p><b>Passo 4: massimo e minimo.</b> Studiamo i tre tratti. Per \(x&lt;0\): \(f(x)=\dfrac{e^{3x}-1}{x}&gt;0\), con \(\lim_{x\to-\infty}f=0^+\) e \(\lim_{x\to0^-}f=3\); è strettamente crescente (è la pendenza della secante di \(e^{3x}\) tra \(0\) e \(x\), e \(e^{3x}\) è convessa). Per \(0\le x\le1\): \(f(x)=3-x\) decresce da \(3\) a \(2\). Per \(x&gt;1\): \(f=\dfrac{2\log x}{x-1}\), con derivata \(\dfrac{2\left(\frac{x-1}{x}-\log x\right)}{(x-1)^2}\); poiché \(\varphi(x)=1-\tfrac1x-\log x\) ha \(\varphi(1)=0\) e \(\varphi'(x)=\tfrac{1-x}{x^2}&lt;0\) per \(x&gt;1\), è \(\varphi&lt;0\) e \(f\) decresce, da \(2\) a \(0^+\).
+Quindi \(f\le3\) e \(f(0)=3\): <b>massimo \(3\)</b> in \(x=0\). Inoltre \(f&gt;0\) ovunque, ma assume valori vicini a \(0\) (per \(x\to\pm\infty\)): \(\inf f=0\) <b>non è un minimo</b>, perché non è assunto. Il minimo assoluto non esiste.</p>
+<p class="sympy">Verificato con SymPy: i limiti, le espansioni, \(\varphi'\).</p>
+<div class="qq tuo"><div class="d">Passo 5: con \(\alpha=-1\), \(\beta=3\), quanto vale \(f(1)\)? In quali punti è definita la derivata?</div>
+<div class="r">\(f(1)=\alpha+\beta={{max_min_parametri.v1_f1}}\). \(f\) è derivabile in tutto \(\R\) tranne che in \(x=0\) (punto angoloso).</div></div>
+<div class="qq tuo"><div class="d">Passo 6: se invece \(\beta=3\) e \(\alpha=\tfrac92\), in \(0\) la funzione è derivabile. Ma è continua in \(1\)?</div>
+<div class="r">Con \(\alpha=\tfrac92\) si ha \(\alpha+\beta=\tfrac{15}2\neq2\): salto in \(x=1\), non continua e quindi non derivabile. Le due condizioni (derivabilità in \(0\) e continuità in \(1\)) non sono compatibili: non esiste una scelta dei parametri che renda \(f\) derivabile su \(\R\).</div></div>
+
+<h2>Massimo e minimo con un punto di non derivabilità all'estremo</h2>
+<p>Determina massimo e minimo assoluti di \(f(x)=\sqrt x\,e^{-x}\) su \([0,+\infty)\).</p>
+<p><b>Passo 1.</b> \(f\) è continua su \([0,+\infty)\). Per \(x&gt;0\): \(f'(x)=e^{-x}\left(\dfrac1{2\sqrt x}-\sqrt x\right)=\dfrac{e^{-x}(1-2x)}{2\sqrt x}\). In \(x=0\) il rapporto incrementale è \(\dfrac{\sqrt h\,e^{-h}}{h}\to+\infty\): \(f'_+(0)=+\infty\), la tangente è verticale.</p>
+<p><b>Passo 2.</b> \(f'&gt;0\) per \(0&lt;x&lt;\tfrac12\), \(f'&lt;0\) per \(x&gt;\tfrac12\): massimo relativo in \(x=\tfrac12\), con \(f(\tfrac12)={{max_min_parametri.v2_max}}\).</p>
+<p><b>Passo 3.</b> \(f(0)=0\) e \(\lim_{x\to+\infty}f=0\) (gerarchia degli infiniti), ma \(f&gt;0\) per \(x&gt;0\). Quindi il minimo assoluto è \(0\), assunto nell'estremo \(x=0\); il massimo assoluto è \(f(\tfrac12)\).</p>
+<p class="sympy">Verificato con SymPy: \(f'\), il limite in \(0\), il valore del massimo.</p>
+<div class="qq tuo"><div class="d">Passo 4: lo stesso su \((0,+\infty)\): esiste il minimo?</div>
+<div class="r">No: \(\inf f=0\) non è assunto, perché \(x=0\) non appartiene all'intervallo e \(f&gt;0\) altrove. Il massimo esiste ancora, in \(x=\tfrac12\).</div></div>
+<div class="qq tuo"><div class="d">Passo 5: perché per questa funzione il punto di minimo non è un punto stazionario?</div>
+<div class="r">Perché è un estremo del dominio, dove \(f'_+(0)=+\infty\neq0\): il teorema di Fermat riguarda solo punti interni e non dice niente sugli estremi.</div></div>
+</section>
+
+<section data-tappa="allenarsi">
+<h2>Esercizi</h2>
+
+<div class="ex" data-id="13.0.1" data-g="0"><div class="titolo"><span class="g">0</span>Massimo su un intervallo chiuso</div>
+<div class="testo">Trova il massimo assoluto di \(f(x)=-x^2+4x\) su \([0,3]\).</div>
+<div class="auto" data-chiede="massimo:" data-val="4"></div>
+<div class="hint">\(f'(x)=-2x+4\); confronta \(f(0)\), \(f(3)\) e il punto stazionario.</div>
+<div class="sol">Punto stazionario \(x=2\): \(f(2)={{max_min_parametri.e01}}\). Agli estremi \(f(0)=0\), \(f(3)=3\). Massimo \(4\) in \(x=2\), minimo \(0\) in \(x=0\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="13.0.2" data-g="0"><div class="titolo"><span class="g">0</span>Un parametro per la continuità</div>
+<div class="testo">Per quale \(a\) la funzione \(f(x)=\begin{cases}x+a&amp;x&lt;0\\ 2&amp;x\ge0\end{cases}\) è continua in \(0\)?</div>
+<div class="auto" data-chiede="a =" data-val="2"></div>
+<div class="hint">\(\lim_{x\to0^-}f(x)=a\) deve valere \(f(0)\).</div>
+<div class="sol">\(\lim_{x\to0^-}(x+a)=a\) e \(f(0)=2\): \(a={{max_min_parametri.e02}}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="13.1.1" data-g="1"><div class="titolo"><span class="g">1</span>Minimo di un polinomio</div>
+<div class="testo">Trova il minimo assoluto di \(f(x)=x^3-3x\) su \([0,2]\).</div>
+<div class="auto" data-chiede="minimo:" data-val="-2"></div>
+<div class="hint">Punti stazionari interni: \(3x^2-3=0\).</div>
+<div class="sol">Interno: \(x=1\), \(f(1)={{max_min_parametri.e11}}\). Estremi: \(f(0)=0\), \(f(2)=2\). Minimo \(-2\) in \(x=1\), massimo \(2\) in \(x=2\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="13.1.2" data-g="1"><div class="titolo"><span class="g">1</span>Un punto angoloso</div>
+<div class="testo">Trova il massimo assoluto di \(f(x)=x|x-2|\) su \([0,3]\).</div>
+<div class="auto" data-chiede="massimo:" data-val="3"></div>
+<div class="hint">Scrivi \(f\) a tratti con il punto \(x=2\) di raccordo.</div>
+<div class="sol">Per \(0\le x\le2\): \(f=2x-x^2\), massimo in \(x=1\) con \(f(1)=1\). Per \(2\le x\le3\): \(f=x^2-2x\), crescente. Candidati: \(f(0)=0\), \(f(1)=1\), \(f(2)=0\) (punto angoloso), \(f(3)={{max_min_parametri.e12}}\). Massimo \(3\) in \(x=3\), minimo \(0\) in \(x=0\) e \(x=2\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="13.1.3" data-g="1"><div class="titolo"><span class="g">1</span>Continuità con un limite notevole</div>
+<div class="testo">Per quale \(a\) la funzione \(f(x)=\begin{cases}\dfrac{\sin(ax)}{x}&amp;x&lt;0\\ e^x+1&amp;x\ge0\end{cases}\) è continua in \(0\)?</div>
+<div class="auto" data-chiede="a =" data-val="2"></div>
+<div class="hint">\(\lim_{x\to0}\tfrac{\sin(ax)}{x}=a\).</div>
+<div class="sol">\(f(0)=e^0+1=2\) e \(\lim_{x\to0^-}\dfrac{\sin(ax)}{x}=a\). Quindi \(a={{max_min_parametri.e13}}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="13.2.1" data-g="2"><div class="titolo"><span class="g">2</span>Estremo non raggiunto</div>
+<div class="testo">Per \(f(x)=xe^{-x}\) su \((0,+\infty)\), quanto vale \(\sup f\)? Esiste il minimo?</div>
+<div class="auto" data-chiede="sup f =" data-val="1/e|e^-1|e^(-1)|exp(-1)"></div>
+<div class="hint">\(f'=(1-x)e^{-x}\); limiti agli estremi.</div>
+<div class="sol">Massimo in \(x=1\) con \(f(1)={{max_min_parametri.e21}}\), quindi \(\sup f=\max f=\tfrac1e\). Il minimo non esiste: \(\inf f=0\) (limite per \(x\to0^+\) e per \(x\to+\infty\)) ma \(f&gt;0\) ovunque.</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="13.2.2" data-g="2"><div class="titolo"><span class="g">2</span>Derivabilità con parametri</div>
+<div class="testo">Siano \(f(x)=\begin{cases}\alpha x^2+\beta x&amp;x\le1\\ x+\log x&amp;x&gt;1\end{cases}\). Determina \(\alpha,\beta\) in modo che \(f\) sia derivabile in \(x_0=1\).</div>
+<div class="auto" data-chiede="α =" data-val="1"></div>
+<div class="hint">Continuità: \(\alpha+\beta=f(1^+)\). Derivate: \(2\alpha+\beta\) a sinistra, \(1+\tfrac1x\) a destra.</div>
+<div class="sol">Continuità: \(\alpha+\beta=1+\log1=1\). Derivata sinistra \(2\alpha+\beta\); destra \(1+\tfrac11=2\). Sistema: \(\alpha+\beta=1\), \(2\alpha+\beta=2\): \(\alpha={{max_min_parametri.e22_a}}\), \(\beta={{max_min_parametri.e22_b}}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="13.3.1" data-g="3"><div class="titolo"><span class="g">3</span>Esistenza di massimo e minimo su \(\R\)</div>
+<div class="testo">Dimostra che \(f(x)=xe^{-x^2}\) ha massimo e minimo assoluti su \(\R\) e calcolali.</div>
+<div class="auto" data-chiede="massimo:" data-val="1/sqrt(2e)|1/sqrt(2*e)|(2e)^(-1/2)|1/√(2e)"></div>
+<div class="hint">\(f\) è dispari, \(f\to0\) all'infinito e \(f(1)&gt;0\). Prendi \([-R,R]\) abbastanza grande.</div>
+<div class="sol">\(f(1)=e^{-1}&gt;0\) e \(\lim_{x\to\pm\infty}f=0\): esiste \(R\) con \(|f|&lt;f(1)\) per \(|x|&gt;R\). Su \([-R,R]\), chiuso, \(f\) è continua: ha massimo e minimo; il massimo su \([-R,R]\) è \(\ge f(1)\), quindi supera i valori fuori e coincide con il massimo su \(\R\) (analogamente il minimo, \(f(-1)=-f(1)\)). \(f'(x)=(1-2x^2)e^{-x^2}\) si annulla in \(x=\pm\tfrac1{\sqrt2}\): massimo \(f(\tfrac1{\sqrt2})={{max_min_parametri.e31}}\), minimo \(-{{max_min_parametri.e31}}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="13.3.2" data-g="3"><div class="titolo"><span class="g">3</span>Quante soluzioni</div>
+<div class="testo">Al variare di \(c\in\R\), quante soluzioni ha \(e^x=cx\)? Per \(c=3\) quante?</div>
+<div class="auto" data-chiede="soluzioni per c = 3:" data-val="2|due"></div>
+<div class="hint">Studia \(g(x)=\tfrac{e^x}x\) su \((-\infty,0)\) e su \((0,+\infty)\).</div>
+<div class="sol">\(x=0\) non è soluzione. \(g'(x)=\tfrac{e^x(x-1)}{x^2}\). Su \((-\infty,0)\): \(g\) decresce da \(0^-\) a \(-\infty\): una soluzione se \(c&lt;0\). Su \((0,1]\): decresce da \(+\infty\) a \(g(1)=e\). Su \([1,+\infty)\): cresce da \(e\) a \(+\infty\). Quindi: \(c&lt;0\): una; \(c=0,\ 0&lt;c&lt;e\): nessuna; \(c=e\): una; \(c&gt;e\): due. Per \(c=3&gt;e\): {{max_min_parametri.e32}} soluzioni.</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="13.F.1" data-g="F" data-esame data-pt="8"><div class="titolo"><span class="g">F</span>Problema d'esame: parametri, derivabilità, estremi</div>
+<div class="testo">Siano \(\alpha,\beta\in\R\) e
+\[f(x)=\begin{cases}\dfrac{\sin2x}{x}&amp;-\tfrac\pi2&lt;x&lt;0\\ \alpha x+\beta&amp;0\le x\le1\\ \dfrac{\log x}{x^2}&amp;x&gt;1.\end{cases}\]
+(a) Determina \(\alpha,\beta\) in modo che \(f\) sia continua su \((-\tfrac\pi2,+\infty)\).
+(b) Con tali valori, studia la derivabilità in \(0\) e in \(1\).
+(c) Determina, se esistono, massimo e minimo assoluti.</div>
+<div class="auto" data-chiede="(a) α =" data-val="-2"></div>
+<div class="hint">In \(0\) usa \(\tfrac{\sin t}{t}\to1\); in \(1\), \(\log1=0\). Per (c): ogni tratto è monotono, tranne l'ultimo, che ha un massimo.</div>
+<div class="sol">(a) In \(0\): \(\lim_{x\to0^-}\tfrac{\sin2x}x=2\) e \(f(0)=\beta\): \(\beta={{max_min_parametri.eF_b}}\). In \(1\): \(\lim_{x\to1^+}\tfrac{\log x}{x^2}=0\) e \(f(1)=\alpha+\beta\): \(\alpha={{max_min_parametri.eF_a}}\).
+(b) In \(0\): \(f'_+(0)=\alpha=-2\); a sinistra \(\tfrac{\sin2x/x-2}{x}\sim-\tfrac43x\to0\), cioè \(f'_-(0)={{max_min_parametri.eF_dl0}}\). Diverse: punto angoloso. In \(1\): \(f'_-(1)=-2\), \(f'_+(1)=\lim\tfrac{\log x/x^2}{x-1}=1\): diverse, punto angoloso. \(f\) non è derivabile in \(0\) e in \(1\).
+(c) Tratto \((-\tfrac\pi2,0)\): \(f\) cresce da \(0^+\) a \(2\). Tratto \([0,1]\): \(f=2-2x\) decresce da \(2\) a \(0\). Tratto \(x&gt;1\): \(f'=\tfrac{1-2\log x}{x^3}\), massimo in \(x=\sqrt e\) con \(f=\tfrac1{2e}\), poi \(f\to0^+\). Quindi \(f\le2=f(0)\): <b>massimo \(2\)</b> in \(x=0\). \(f\ge0\) con \(f(1)=0\): <b>minimo \(0\)</b> in \(x=1\).</div>
+<p class="fonte">Esercizio nello stile dei temi d'esame, costruito per il sito.</p>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="13.F.2" data-g="F" data-esame data-pt="8"><div class="titolo"><span class="g">F</span>Problema d'esame: crescenza, immagine, soluzioni</div>
+<div class="testo">Sia \(f(x)=\dfrac{\log x}{\sqrt x}\).
+(a) Dominio, limiti agli estremi, monotonia ed estremi.
+(b) Determina l'immagine di \(f\) e dì se \(f\) ha massimo o minimo assoluti.
+(c) Al variare di \(c\in\R\) determina il numero di soluzioni di \(f(x)=c\).</div>
+<div class="auto" data-chiede="(c) soluzioni per c = 1/e:" data-val="2|due"></div>
+<div class="hint">\(f'(x)=\tfrac{2-\log x}{2x\sqrt x}\). Limite in \(+\infty\): gerarchia degli infiniti.</div>
+<div class="sol">(a) Dominio \((0,+\infty)\). \(\lim_{x\to0^+}f=-\infty\), \(\lim_{x\to+\infty}f=0^+\). \(f'=\dfrac{2-\log x}{2x^{3/2}}\): positiva per \(x&lt;e^2\), negativa per \(x&gt;e^2\). \(f\) cresce su \((0,e^2]\), decresce su \([e^2,+\infty)\), con massimo in \(x=e^2\) e \(f(e^2)={{max_min_parametri.eF2_max}}\).
+(b) Su \((0,e^2]\): immagine \((-\infty,\tfrac2e]\). Su \([e^2,+\infty)\): immagine \((0,\tfrac2e]\). Immagine totale \((-\infty,\tfrac2e]\): massimo \(\tfrac2e\), nessun minimo (\(f\) illimitata inferiormente).
+(c) \(c\le0\): una soluzione (nel primo tratto); \(0&lt;c&lt;\tfrac2e\): due; \(c=\tfrac2e\): una; \(c&gt;\tfrac2e\): nessuna. Per \(c=\tfrac1e\) (\(0&lt;\tfrac1e&lt;\tfrac2e\)): {{max_min_parametri.eF2_c}} soluzioni.</div>
+<p class="fonte">Esercizio nello stile dei temi d'esame, costruito per il sito.</p>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="13.R.1" data-g="R"><div class="titolo"><span class="g">R</span>Ripasso: limiti con equivalenze</div>
+<div class="testo">Calcola \(\displaystyle\lim_{x\to0}\frac{e^{2x}-1-2x}{x^2}\) (tappe 5 e 8).</div>
+<div class="sol">\(e^{2x}=1+2x+2x^2+o(x^2)\) (si ricava per esempio con il limite notevole e la derivata seconda; in alternativa con De l'Hôpital più avanti). Il limite vale \({{max_min_parametri.eR}}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<h2>Crocette</h2>
+<div class="mc" data-id="13.c.1" data-ans="C" data-sim><div class="q">La funzione \(f(x)=x\) su \((0,1)\)</div>
+<ol><li>ha massimo \(1\) e minimo \(0\)</li><li>ha massimo \(1\) ma non il minimo</li><li>non ha né massimo né minimo</li><li>ha minimo \(0\) ma non il massimo</li></ol>
+<div class="spieg">\(\sup f=1\) e \(\inf f=0\) non sono assunti, perché \(0\) e \(1\) non appartengono all'intervallo aperto (C). Le altre scambiano \(\sup\) con \(\max\).</div></div>
+<div class="mc" data-id="13.c.2" data-ans="C" data-sim><div class="q">Quale delle seguenti funzioni ha massimo assoluto su \([0,2]\)?</div>
+<ol><li>\(\tan x\)</li><li>\(\dfrac1{x-1}\) (con valore \(0\) in \(x=1\))</li><li>\(x^2e^{-x}\)</li><li>\(f(x)=x\) per \(x&lt;1\), \(f(x)=0\) per \(x\ge1\)</li></ol>
+<div class="spieg">(C) è continua su un intervallo chiuso e limitato (Weierstrass). (A) è discontinua e illimitata in \(\tfrac\pi2\in[0,2]\). (B) è illimitata vicino a \(1\). (D) ha \(\sup=1\) non raggiunto: salto in \(1\).</div></div>
+<div class="mc" data-id="13.c.3" data-ans="D" data-sim><div class="q">\(f(x)=\begin{cases}ax+1&amp;x\le1\\ x^2+a&amp;x&gt;1\end{cases}\) è continua in \(1\)</div>
+<ol><li>solo per \(a=0\)</li><li>solo per \(a=1\)</li><li>solo per \(a=2\)</li><li>per ogni \(a\in\R\)</li></ol>
+<div class="spieg">Limite sinistro e \(f(1)\): \(a+1\). Limite destro: \(1+a\). Sono uguali per ogni \(a\) (D). Il valore \(a=2\) serve per la <i>derivabilità</i> (\(a=2\)), non per la continuità.</div></div>
+<div class="mc" data-id="13.c.4" data-ans="C"><div class="q">Con \(f\) come nella crocetta precedente, \(f\) è derivabile in \(1\) se e solo se</div>
+<ol><li>\(a=0\)</li><li>\(a=1\)</li><li>\(a=2\)</li><li>\(a\) qualunque</li></ol>
+<div class="spieg">\(f'_-(1)=a\), \(f'_+(1)=2\): devono coincidere, \(a=2\) (C). (D) confonde continuità con derivabilità.</div></div>
+<div class="mc" data-id="13.c.5" data-ans="B" data-sim><div class="q">Il massimo assoluto di \(f(x)=x^2-2|x|\) su \([-1,3]\) vale</div>
+<ol><li>\(0\)</li><li>\(3\)</li><li>\(-1\)</li><li>non esiste</li></ol>
+<div class="spieg">\(f(-1)=-1\), \(f(0)=0\) (punto angoloso), \(f(1)=-1\), \(f(3)=3\): massimo \(3\) (B). (A) è il massimo relativo in \(0\), non assoluto. (C) è il minimo. (D) ignora Weierstrass.</div></div>
+<div class="mc" data-id="13.c.6" data-ans="B"><div class="q">\(f\) è continua su \((0,+\infty)\) con \(\lim_{x\to0^+}f=\lim_{x\to+\infty}f=+\infty\). Allora</div>
+<ol><li>ha massimo assoluto</li><li>ha minimo assoluto</li><li>è crescente</li><li>non ha estremi assoluti</li></ol>
+<div class="spieg">Fuori da un intervallo chiuso \([\delta,M]\) i valori sono grandi: il minimo su \([\delta,M]\) (Weierstrass) è il minimo globale (B). Non ha massimo (illimitata).</div></div>
+
+<h2>Esempi (Parte C)</h2>
+<div class="esc" data-id="13.e.1"><div class="testo">Si dia un esempio di funzione continua su un intervallo limitato che non ha massimo. Quale ipotesi di Weierstrass manca?</div>
+<div class="sol">\(f(x)=x\) su \((0,1)\): continua, ma \(\sup f=1\) non è assunto. Manca la chiusura dell'intervallo.</div></div>
+<div class="esc" data-id="13.e.2"><div class="testo">Si dia un esempio di funzione definita su \([0,2]\) senza massimo. Quale ipotesi manca?</div>
+<div class="sol">\(f(x)=x\) per \(x&lt;1\), \(f(x)=0\) per \(1\le x\le2\): \(\sup f=1\) non assunto. Manca la continuità (salto in \(x=1\)).</div></div>
+<div class="esc" data-id="13.e.3"><div class="testo">Si dia un esempio di funzione continua con massimo assoluto in un punto dove non è derivabile. Che cosa dice Fermat?</div>
+<div class="sol">\(f(x)=-|x|\): massimo \(0\) in \(x=0\), dove non è derivabile (angoloso). Fermat richiede la derivabilità: non dice \(f'(0)=0\), e infatti \(f'(0)\) non esiste. Per questo i punti di non derivabilità vanno inclusi tra i candidati.</div></div>
+</section>

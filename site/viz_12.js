@@ -88,9 +88,9 @@ VIZ.monotonia_12 = el => {
   const S = [
     { nome: 'x³−3x', f: x => x ** 3 - 3 * x, d: x => 3 * x * x - 3, x: [-2.4, 2.4], y: [-3.5, 3.5], x0: -2,
       crit: [[-1, 'max rel.'], [1, 'min rel.']] },
-    { nome: 'x³', f: x => x ** 3, d: x => 3 * x * x, x: [-1.6, 1.6], y: [-3.5, 3.5], x0: -1, crit: [[0, 'f′=0 ma non estremo']] },
+    { nome: 'x³', f: x => x ** 3, d: x => 3 * x * x, x: [-1.6, 1.6], y: [-3.5, 3.5], x0: -1, crit: [[0, 'flesso orizz.']] },
     { nome: 'x·e⁻ˣ', f: x => x * Math.exp(-x), d: x => (1 - x) * Math.exp(-x), x: [-1, 5], y: [-1.1, 1.1], x0: -.6, crit: [[1, 'max rel.']] },
-    { nome: '|x|', f: Math.abs, d: x => Math.sign(x), x: [-2, 2], y: [-.5, 2.5], x0: -1.3, crit: [[0, 'min: f non derivabile']] },
+    { nome: '|x|', f: Math.abs, d: x => Math.sign(x), x: [-2, 2], y: [-.5, 2.5], x0: -1.3, crit: [[0, 'min (non deriv.)']] },
   ];
   let k = 0, x0 = S[0].x0;
   const barra = barraScelta(el, S.map(s => s.nome), 'f = ', i => { k = i; x0 = S[i].x0; F.costruisci(); });

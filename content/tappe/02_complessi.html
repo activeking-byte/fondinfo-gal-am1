@@ -1,0 +1,286 @@
+<!--meta {"id": "complessi", "n": 2, "t": "Numeri complessi", "fonte": "Lezioni (Sezione 1) · Esercitazione 3 · Biagi-Punzo, numeri complessi", "req": ["insiemi"]}-->
+<section data-tappa="capire">
+<p class="apertura">L'equazione \(x^2=-1\) non ha soluzioni reali, perché un quadrato reale non è mai negativo. Ma se decidiamo di inventare un numero \(i\) con \(i^2=-1\) e di continuare a sommare e moltiplicare con le solite regole, ottieni un mondo in cui <b>ogni</b> equazione polinomiale ha soluzione, e in cui rotazioni e oscillazioni si scrivono con una moltiplicazione. Questa tappa risponde a tre domande:</p>
+<ul>
+<li>come si calcola con i numeri complessi, e come si disegnano sul piano;</li>
+<li>perché moltiplicare vuol dire "moltiplicare le lunghezze e sommare gli angoli";</li>
+<li>come si risolvono le equazioni del tipo \(z^n=w\), e quelle che contengono il coniugato \(\bar z\).</li>
+</ul>
+
+<h2>Forma algebrica: numeri a due componenti</h2>
+<div class="def" id="d-complessi"><span class="nome">Numeri complessi</span>
+Un <i>numero complesso</i> è un'espressione \(z=x+iy\) con \(x,y\in\R\), dove \(i\) è un simbolo con \(i^2=-1\). Il numero \(x=\Re z\) è la <i>parte reale</i>, \(y=\Im z\) la <i>parte immaginaria</i> (è un numero reale). L'insieme dei complessi è \(\C\). Due complessi sono uguali se hanno stessa parte reale e stessa parte immaginaria. Le operazioni sono quelle dell'algebra, con \(i^2=-1\).</div>
+<p>Un complesso si disegna come il punto \((x,y)\) di un piano, il <i>piano di Gauss</i>: asse orizzontale per la parte reale, verticale per la parte immaginaria. I reali sono i punti dell'asse orizzontale.
+La somma si fa componente per componente, come per i vettori: \((1+2i)+(3-i)=4+i\). Il prodotto si fa distribuendo e ricordando che \(i^2=-1\):
+\[(1+2i)(3-i)=3-i+6i-2i^2=3+5i+2={{complessi.p1}}.\]
+Le potenze di \(i\) si ripetono con periodo \(4\): \(i^0=1,\ i^1=i,\ i^2=-1,\ i^3=-i,\ i^4=1,\dots\) Per calcolare \(i^{2027}\) si divide \(2027\) per \(4\): resto \(3\), quindi \(i^{2027}=i^3=-i\).</p>
+<p>Per dividere serve un trucco, spiegato nella prossima sezione: si moltiplica sopra e sotto per il coniugato del denominatore.</p>
+
+<h2>Coniugato e modulo</h2>
+<div class="def" id="d-coniugato-modulo" data-req="d-complessi"><span class="nome">Coniugato e modulo</span>
+Il <i>coniugato</i> di \(z=x+iy\) è \(\bar z=x-iy\) (il simmetrico rispetto all'asse reale). Il <i>modulo</i> è \(|z|=\sqrt{x^2+y^2}\), la distanza di \(z\) dall'origine (teorema di Pitagora).</div>
+<p>Sono due oggetti che si usano continuamente. Il prodotto di \(z\) per il suo coniugato è un numero reale: \(z\bar z=(x+iy)(x-iy)=x^2+y^2=|z|^2\). Questo permette di dividere: \(\dfrac1z=\dfrac{\bar z}{|z|^2}\), e in generale
+\[\frac{3+4i}{1-2i}=\frac{(3+4i)(1+2i)}{(1-2i)(1+2i)}=\frac{-5+10i}{5}={{complessi.q1}}.\]
+Proprietà utili: \(\overline{z+w}=\bar z+\bar w\), \(\overline{zw}=\bar z\bar w\), \(|zw|=|z||w|\), \(|z+w|\le|z|+|w|\) (la disuguaglianza triangolare della tappa 1 vale per i complessi con la stessa dimostrazione geometrica), \(\Re z=\tfrac{z+\bar z}2\), \(\Im z=\tfrac{z-\bar z}{2i}\). Attenzione: \(|z|\) è un numero reale \(\ge0\); per esempio \(|3+4i|=5\), e \(|z|^2\ne z^2\) (che è un complesso).</p>
+<div class="qq" data-id="q02-modulo-quadrato"><div class="d">Per \(z=3+4i\) calcola \(z^2\) e \(|z|^2\). Perché non coincidono?</div>
+<div class="r">\(z^2=9+24i-16=-7+24i\), mentre \(|z|^2=25\). Il quadrato \(z^2\) è un numero complesso con direzione diversa; il modulo al quadrato è sempre reale non negativo e vale \(z\bar z\), non \(z\cdot z\).</div></div>
+
+<h2>Forma trigonometrica</h2>
+<p>La somma si capisce bene in coordinate cartesiane, il prodotto no. Per il prodotto conviene descrivere il punto con la sua distanza dall'origine e l'angolo che forma con l'asse reale positivo, cioè con coordinate polari.</p>
+<div class="def" id="d-forma-trig" data-req="d-coniugato-modulo"><span class="nome">Forma trigonometrica</span>
+Se \(z\ne0\), sia \(\rho=|z|\) e sia \(\vartheta\) un angolo (in radianti) tale che \(x=\rho\cos\vartheta\), \(y=\rho\sin\vartheta\). Allora \(z=\rho(\cos\vartheta+i\sin\vartheta)\), la <i>forma trigonometrica</i>. L'angolo \(\vartheta\) è un <i>argomento</i> di \(z\): è definito a meno di multipli di \(2\pi\); quello in \((-\pi,\pi]\) si dice <i>argomento principale</i>. Per \(z=0\) l'argomento non è definito.</div>
+<p>Per passare dalla forma algebrica alla trigonometrica si calcola \(\rho=\sqrt{x^2+y^2}\) e poi \(\vartheta\) cercando \(\cos\vartheta=\tfrac x\rho\) e \(\sin\vartheta=\tfrac y\rho\). Non basta \(\arctan\tfrac yx\): questa funzione restituisce sempre un angolo tra \(-\tfrac\pi2\) e \(\tfrac\pi2\), cioè nel primo o quarto quadrante. Per \(z=-1+i\): \(\rho=\sqrt2\), \(\cos\vartheta=-\tfrac1{\sqrt2}\), \(\sin\vartheta=\tfrac1{\sqrt2}\), quindi \(\vartheta=\tfrac{3\pi}4\) (secondo quadrante); \(\arctan\tfrac1{-1}=-\tfrac\pi4\) sarebbe sbagliato. Per \(z=1-\sqrt3i\): \(\rho=2\), \(\vartheta=-\tfrac\pi3\). Per \(z=-2\): \(\rho=2\), \(\vartheta=\pi\).</p>
+<p>Nella figura trascina il punto \(z\). <b>Cosa osservare:</b> sul piano compaiono la parte reale, la parte immaginaria, il modulo (il raggio) e l'argomento; cambiando la scelta in basso compaiono anche \(\bar z\) (il simmetrico rispetto all'asse reale), \(-z\) (il simmetrico rispetto all'origine) e \(\tfrac1z\) (stesso argomento di \(\bar z\), modulo inverso). Controlla che nel secondo quadrante l'argomento sia maggiore di \(\tfrac\pi2\).</p>
+<div class="viz" data-viz="gauss_02"><p class="cap">Il piano di Gauss: \(z\), modulo, argomento e trasformazioni.</p></div>
+
+<h2>Forma esponenziale</h2>
+<p>Prendi due numeri di modulo \(1\): \(\cos\alpha+i\sin\alpha\) e \(\cos\beta+i\sin\beta\). Con le formule di addizione del seno e del coseno il loro prodotto è \(\cos(\alpha+\beta)+i\sin(\alpha+\beta)\): gli angoli si sommano, proprio come gli esponenti nella regola \(e^\alpha e^\beta=e^{\alpha+\beta}\). Per questo si introduce la notazione:</p>
+<div class="def" id="d-eulero" data-req="d-forma-trig"><span class="nome">Formula di Eulero e forma esponenziale</span>
+Per \(\vartheta\in\R\) si pone \(e^{i\vartheta}=\cos\vartheta+i\sin\vartheta\) (<i>formula di Eulero</i>). Ogni \(z\ne0\) si scrive allora in <i>forma esponenziale</i> \(z=\rho e^{i\vartheta}\), con \(\rho=|z|\). Vale \(e^{i\alpha}e^{i\beta}=e^{i(\alpha+\beta)}\) e \(\overline{e^{i\vartheta}}=e^{-i\vartheta}\).</div>
+<p>In particolare \(e^{i\pi}=-1\), \(e^{i\pi/2}=i\), \(e^{i0}=1\). Due numeri \(\rho e^{i\vartheta}\) e \(\rho' e^{i\vartheta'}\) (con \(\rho,\rho'>0\)) sono uguali se e solo se \(\rho=\rho'\) e \(\vartheta-\vartheta'=2k\pi\) con \(k\in\Z\): stesso punto, stesso modulo, angoli che differiscono di un giro intero. Useremo questo fatto per risolvere le equazioni.</p>
+<div class="qq" data-id="q02-argomento-multiplo"><div class="d">Perché \(e^{i\vartheta}=e^{i(\vartheta+2\pi)}\)? Che cosa significa per l'argomento?</div>
+<div class="r">Perché \(\cos\) e \(\sin\) hanno periodo \(2\pi\): dopo un giro completo si ritorna sullo stesso punto. Quindi l'argomento di un numero complesso non è unico: è definito a meno di multipli di \(2\pi\), ed è per questo che nelle equazioni compare sempre un "\(+2k\pi\)".</div></div>
+
+<h2>Prodotti e potenze: la formula di de Moivre</h2>
+<p>Con la forma esponenziale moltiplicare diventa facile: si moltiplicano i moduli e si sommano gli argomenti. Per esempio \(2e^{i\pi/3}\cdot3e^{i\pi/6}=6e^{i\pi/2}=6i\). La figura mostra due punti \(z\) e \(w\) trascinabili e il loro prodotto: <b>cosa osservare:</b> il raggio di \(zw\) è il prodotto dei raggi, l'angolo di \(zw\) è la somma degli angoli. Moltiplicare per \(w\) è una rotazione di \(\arg w\) seguita da una dilatazione di \(|w|\).</p>
+<div class="viz" data-viz="prodotto_02"><p class="cap">Il prodotto \(zw\): moduli moltiplicati, argomenti sommati.</p></div>
+<div class="thm" id="t-demoivre" data-tipo="teo" data-star data-req="d-forma-trig d-eulero t-induzione"><span class="nome">Formule di de Moivre</span>
+<div class="enunciato">(a) Se \(z_1=\rho_1(\cos\alpha+i\sin\alpha)\) e \(z_2=\rho_2(\cos\beta+i\sin\beta)\) allora \(z_1z_2=\rho_1\rho_2\bigl(\cos(\alpha+\beta)+i\sin(\alpha+\beta)\bigr)\).
+(b) Se \(z=\rho(\cos\vartheta+i\sin\vartheta)\) e \(n\in\N\), allora \(z^n=\rho^n\bigl(\cos n\vartheta+i\sin n\vartheta\bigr)\).</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>Per (a) si moltiplica: \(z_1z_2=\rho_1\rho_2\bigl[(\cos\alpha\cos\beta-\sin\alpha\sin\beta)+i(\sin\alpha\cos\beta+\cos\alpha\sin\beta)\bigr]\).
+<span class="why">Si distribuisce il prodotto e si usa \(i^2=-1\) per il termine \(i\sin\alpha\cdot i\sin\beta=-\sin\alpha\sin\beta\).</span></li>
+<li>Le due parentesi sono \(\cos(\alpha+\beta)\) e \(\sin(\alpha+\beta)\).
+<span class="why">Sono le formule di addizione: \(\cos(\alpha+\beta)=\cos\alpha\cos\beta-\sin\alpha\sin\beta\) e \(\sin(\alpha+\beta)=\sin\alpha\cos\beta+\cos\alpha\sin\beta\).</span></li>
+<li>Per (b) si procede per induzione su \(n\). Base \(n=0\): \(z^0=1=\rho^0(\cos0+i\sin0)\).
+<span class="why">Per \(n=1\) è la forma trigonometrica stessa.</span></li>
+<li>Passo: se \(z^n=\rho^n(\cos n\vartheta+i\sin n\vartheta)\), allora \(z^{n+1}=z^n\cdot z\) ha modulo \(\rho^n\rho\) e argomento \(n\vartheta+\vartheta\).
+<span class="why">Si applica (a) ai due fattori \(z^n\) e \(z\); questo è l'unico punto in cui si usa l'ipotesi induttiva.</span></li>
+<li>Quindi \(z^{n+1}=\rho^{n+1}\bigl(\cos(n+1)\vartheta+i\sin(n+1)\vartheta\bigr)\) e per il principio di induzione la formula vale per ogni \(n\in\N\).
+<span class="why">È la formula per \(n+1\).</span></li>
+</ol>
+<ul class="falsi">
+<li data-perche="Gli argomenti si sommano, non si moltiplicano: per z = i (argomento pi/2) si ha i·i = -1 di argomento pi, non pi^2/4.">L'argomento di \(z_1z_2\) è il prodotto degli argomenti.</li>
+<li data-perche="Il coseno di n·theta non è la potenza n-esima del coseno: per theta = pi/3 e n = 2 si ha cos(2pi/3) = -1/2, mentre (cos(pi/3))^2 = 1/4. La potenza di un complesso si calcola moltiplicando l'argomento.">\((\cos\vartheta+i\sin\vartheta)^n=\cos^n\vartheta+i\sin^n\vartheta\).</li>
+</ul></div>
+<p>Per esempio \((1+i)^8\): modulo \(\sqrt2\), argomento \(\tfrac\pi4\), quindi \((\sqrt2)^8e^{i\,8\pi/4}=16e^{2\pi i}={{complessi.dm1}}\). E \((\sqrt3+i)^6=2^6e^{i\pi}={{complessi.dm2}}\). Con le potenze negative (\(z\ne0\)) la formula vale ancora, poiché \(z^{-n}=\tfrac1{z^n}\).</p>
+<p>La figura seguente mostra le potenze \(z,z^2,z^3,\dots\) di un numero \(z\) che si può trascinare.</p>
+<div class="viz" data-viz="potenze_02"><p class="cap">Le potenze \(z^k\): modulo \(\rho^k\), argomento \(k\vartheta\).</p></div>
+<p><b>Cosa osservare:</b> se \(|z|=1\) le potenze stanno tutte sulla circonferenza e girano di un angolo costante; se \(|z|&gt;1\) si allontanano a spirale, se \(|z|&lt;1\) si avvicinano all'origine.</p>
+
+<h2>Radici n-esime</h2>
+<p>Come si risolve \(z^n=w\)? Se \(z=re^{i\alpha}\) allora \(z^n=r^ne^{in\alpha}\). Per essere uguale a \(w=\rho e^{i\vartheta}\) serve che i moduli coincidano (\(r^n=\rho\)) e che gli angoli differiscano di giri interi (\(n\alpha=\vartheta+2k\pi\)). Dividendo per \(n\) si trovano gli angoli \(\alpha=\tfrac{\vartheta+2k\pi}n\), che al variare di \(k\) si ripetono dopo \(n\) valori. Il risultato: \(n\) radici, i vertici di un poligono regolare.</p>
+<div class="thm" id="t-radici-nesime" data-tipo="teo" data-star data-req="t-demoivre"><span class="nome">Radici n-esime di un numero complesso</span>
+<div class="enunciato">Sia \(n\ge1\) e \(w=\rho e^{i\vartheta}\ne0\). L'equazione \(z^n=w\) ha esattamente \(n\) soluzioni, date da
+\[w_k=\rho^{1/n}\,e^{i\frac{\vartheta+2k\pi}n},\qquad k=0,1,\dots,n-1.\]
+Esse sono i vertici di un poligono regolare di \(n\) lati inscritto nella circonferenza di raggio \(\rho^{1/n}\).</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>Poiché \(w\ne0\), \(z=0\) non è soluzione; cerchiamo \(z=re^{i\alpha}\) con \(r>0\). Per la formula di de Moivre \(z^n=r^ne^{in\alpha}\).
+<span class="why">È la formula (b) del teorema di de Moivre, con modulo \(r\) e argomento \(\alpha\).</span></li>
+<li>L'equazione \(r^ne^{in\alpha}=\rho e^{i\vartheta}\) equivale a \(r^n=\rho\) e \(n\alpha=\vartheta+2k\pi\) per un certo \(k\in\Z\).
+<span class="why">Due numeri non nulli in forma esponenziale sono uguali se e solo se hanno lo stesso modulo e argomenti che differiscono di un multiplo di \(2\pi\).</span></li>
+<li>Quindi \(r=\rho^{1/n}\) (l'unica radice reale positiva) e \(\alpha_k=\tfrac{\vartheta+2k\pi}n\), \(k\in\Z\). Ogni soluzione è del tipo \(w_k\).
+<span class="why">Si è risolto il sistema: \(r\) è determinato in modo unico perché \(r>0\); l'angolo ha una famiglia di valori indicizzata da \(k\).</span></li>
+<li>I numeri \(w_0,\dots,w_{n-1}\) sono distinti: per \(0\le j&lt;k\le n-1\) la differenza degli argomenti è \(\tfrac{2(k-j)\pi}n\), con \(0&lt;k-j&lt;n\), che non è multiplo di \(2\pi\).
+<span class="why">Argomenti che non differiscono di un multiplo di \(2\pi\) (e uguale modulo) danno punti diversi.</span></li>
+<li>Per \(k\) qualsiasi non si trovano altre soluzioni: \(\alpha_{k+n}=\alpha_k+2\pi\), quindi \(w_{k+n}=w_k\); ogni \(k\in\Z\) si riconduce a un resto in \(\{0,\dots,n-1\}\).
+<span class="why">Dividendo \(k\) per \(n\), \(k=qn+k'\) con \(0\le k'&lt;n\), e \(w_k=w_{k'}\) perché si aggiungono \(q\) giri interi.</span></li>
+<li>Le \(n\) soluzioni stanno sulla circonferenza di raggio \(\rho^{1/n}\), a distanza angolare costante \(\tfrac{2\pi}n\): sono i vertici di un poligono regolare.
+<span class="why">Argomenti consecutivi differiscono di \(\tfrac{2\pi}n\).</span></li>
+</ol>
+<ul class="falsi">
+<li data-perche="Per k e k+n si ottiene lo stesso punto: dopo n valori le radici si ripetono, quindi sono esattamente n e non infinite.">Al variare di \(k\in\Z\) si ottengono infinite radici distinte.</li>
+<li data-perche="Per w = 0 l'equazione z^n = 0 ha come unica soluzione z = 0. Il teorema vale per w diverso da 0, perché serve l'argomento.">Anche \(z^n=0\) ha \(n\) soluzioni distinte.</li>
+</ul></div>
+<p>Per \(w=1\) si ottengono le <i>radici n-esime dell'unità</i> \(e^{2k\pi i/n}\): per \(n=4\) sono \(1,i,-1,-i\). La loro somma è sempre \(0\) per \(n\ge2\) (il poligono regolare ha baricentro nell'origine).
+Nella figura scegli \(w\) trascinando il punto e il numero \(n\) con il cursore: <b>cosa osservare:</b> il raggio comune è \(\rho^{1/n}\), la prima radice \(w_0\) ha argomento \(\tfrac\vartheta n\), e le altre si ottengono ruotando di \(\tfrac{2\pi}n\) ogni volta.</p>
+<div class="viz" data-viz="radici_02"><p class="cap">Le radici n-esime di \(w\): vertici di un poligono regolare.</p></div>
+<div class="thm" id="t-fondamentale-algebra" data-tipo="teo" data-req="t-radici-nesime"><span class="nome">Teorema fondamentale dell'algebra</span>
+<div class="enunciato">Ogni polinomio di grado \(n\ge1\) a coefficienti complessi ha esattamente \(n\) radici in \(\C\), contate con la loro molteplicità.</div>
+<p class="senza">Si enuncia senza dimostrazione. Conseguenza utile: se i coefficienti sono reali e \(z_0\) è radice, lo è anche \(\bar z_0\) (le radici non reali vengono a coppie coniugate). Per esempio \(z^2+2z+5=0\) ha radici \(-1\pm2i\).</p></div>
+
+<h2>Equazioni nel piano di Gauss</h2>
+<p>Le equazioni con le potenze di \(z\) e con il coniugato \(\bar z\) si risolvono bene scrivendo \(z=\rho e^{i\vartheta}\), perché allora \(\bar z=\rho e^{-i\vartheta}\) e l'equazione diventa un sistema in \(\rho\) e \(\vartheta\). Si ricorda sempre il caso \(z=0\), che va trattato a parte.</p>
+<p><b>Esempio 1: \(z^3=\bar z\).</b> Con \(z=\rho e^{i\vartheta}\): \(\rho^3e^{3i\vartheta}=\rho e^{-i\vartheta}\). Uguali i moduli: \(\rho^3=\rho\), cioè \(\rho=0\) oppure \(\rho=1\). Se \(\rho=0\), \(z=0\) è soluzione. Se \(\rho=1\): \(3\vartheta=-\vartheta+2k\pi\), cioè \(\vartheta=\tfrac{k\pi}2\), e per \(k=0,1,2,3\) si trovano \(1,i,-1,-i\). Quindi le soluzioni sono \(0,1,i,-1,-i\): cinque numeri.</p>
+<p><b>Esempio 2: \((z+1)^3=8i\).</b> Poniamo \(w=z+1\). Allora \(w^3=8i=8e^{i\pi/2}\) e le radici hanno modulo \(2\) e argomenti \(\tfrac\pi6+\tfrac{2k\pi}3\): \(w_0=2e^{i\pi/6}={{complessi.w0}}\), \(w_1=2e^{i5\pi/6}={{complessi.w1}}\), \(w_2=2e^{i3\pi/2}={{complessi.w2}}\). Tornando a \(z=w-1\): \(z_0={{complessi.z0}}\), \(z_1={{complessi.z1}}\), \(z_2={{complessi.z2}}\). Sul piano sono un triangolo equilatero di centro \(-1\).</p>
+<p>Un metodo alternativo, quando non ci sono potenze alte, è scrivere \(z=x+iy\) e separare parte reale e immaginaria: ogni equazione complessa diventa un sistema di due equazioni reali. Con questo metodo si descrivono bene anche i <i>luoghi geometrici</i>. \(|z-c|=r\) è la circonferenza di centro \(c\) e raggio \(r\) (la distanza da \(c\) è fissata). \(|z-a|=|z-b|\) è l'asse del segmento \(ab\): per esempio \(|z-1|=|z+i|\) dà \((x-1)^2+y^2=x^2+(y+1)^2\), cioè \(y=-x\).</p>
+<div class="viz" data-viz="luoghi_02"><p class="cap">Luoghi nel piano di Gauss: circonferenza e asse di un segmento.</p></div>
+<p><b>Cosa osservare:</b> con \(|z-c|=r\) trascina il centro \(c\) e il raggio; con \(|z-a|=|z-b|\) la retta resta sempre perpendicolare al segmento \(ab\) e passa per il suo punto medio.</p>
+<div class="qq" data-id="q02-caso-zero"><div class="d">Perché nell'equazione \(z^3=\bar z\) non si può dividere per \(\rho\)?</div>
+<div class="r">Perché \(\rho=0\) è un caso possibile (\(z=0\) è soluzione): dividere per \(\rho\) lo farebbe perdere. Si scrive \(\rho^3-\rho=\rho(\rho^2-1)=0\), e si discute \(\rho=0\) o \(\rho=1\) (\(\rho\ge0\)).</div></div>
+
+<h2>Il procedimento d'esame, in ordine</h2>
+<ol>
+<li>Per portare un numero in forma trigonometrica o esponenziale: calcola \(\rho=\sqrt{x^2+y^2}\), poi cerca l'angolo con \(\cos\vartheta=\tfrac x\rho\) e \(\sin\vartheta=\tfrac y\rho\): controlla il quadrante.</li>
+<li>Per \(z^n=w\): scrivi \(w=\rho e^{i\vartheta}\), poi \(w_k=\rho^{1/n}e^{i(\vartheta+2k\pi)/n}\), \(k=0,\dots,n-1\). Se l'equazione ha la forma \((z-c)^n=w\), poni \(\zeta=z-c\) e torna indietro con \(z=\zeta+c\).</li>
+<li>Per equazioni con \(\bar z\) e potenze: \(z=\rho e^{i\vartheta}\), uguaglia moduli (con il caso \(\rho=0\)) e argomenti (\(+2k\pi\)); elenca solo i valori distinti di \(k\).</li>
+<li>Per equazioni con \(\Re z\), \(\Im z\) o somme: scrivi \(z=x+iy\), separa parte reale e immaginaria.</li>
+<li>Controlla: sostituisci una soluzione nell'equazione, e conta (\(n\) radici per \(z^n=w\)).</li>
+</ol>
+
+<h2>In sintesi</h2>
+<ul class="sintesi">
+<li>\(z=x+iy\), \(i^2=-1\); \(\bar z=x-iy\); \(|z|^2=z\bar z\); \(\tfrac1z=\tfrac{\bar z}{|z|^2}\).</li>
+<li>Forma trigonometrica \(\rho(\cos\vartheta+i\sin\vartheta)\), esponenziale \(\rho e^{i\vartheta}\); l'argomento è definito a meno di \(2\pi\). Attenzione al quadrante.</li>
+<li>Prodotto: moduli moltiplicati, argomenti sommati. Potenze: \(z^n=\rho^ne^{in\vartheta}\) (de Moivre).</li>
+<li>\(z^n=w\ne0\) ha \(n\) soluzioni \(\rho^{1/n}e^{i(\vartheta+2k\pi)/n}\), vertici di un poligono regolare.</li>
+<li>Equazioni con \(\bar z\): \(z=\rho e^{i\vartheta}\), \(\bar z=\rho e^{-i\vartheta}\); non dimenticare \(z=0\).</li>
+<li>Teorema fondamentale dell'algebra: \(n\) radici contate con molteplicità.</li>
+</ul>
+</section>
+
+<section data-tappa="vedere">
+<h2>Passare tra le forme e fare una potenza</h2>
+<p>Calcoliamo \((-1+i)^{6}\). <b>Passo 1:</b> modulo \(\rho=\sqrt{1+1}=\sqrt2\). <b>Passo 2:</b> argomento. Il punto \((-1,1)\) sta nel secondo quadrante, \(\cos\vartheta=-\tfrac1{\sqrt2}\), \(\sin\vartheta=\tfrac1{\sqrt2}\), quindi \(\vartheta=\tfrac{3\pi}4\). <b>Passo 3:</b> de Moivre: \((-1+i)^6=(\sqrt2)^6e^{i\,18\pi/4}=8e^{i\,9\pi/2}=8e^{i\pi/2}=8i\), perché \(\tfrac{9\pi}2=4\pi+\tfrac\pi2\).</p>
+<p class="sympy">Verificato con SymPy: \((-1+i)^6=8i\).</p>
+<div class="qq tuo"><div class="d">Passo 4, tocca a te. Calcola \((1-\sqrt3i)^3\) con la forma esponenziale.</div>
+<div class="r">\(1-\sqrt3i=2e^{-i\pi/3}\), quindi \((1-\sqrt3i)^3=8e^{-i\pi}=-8\).</div></div>
+
+<h2>Risolvere \(z^2=-3+4i\) a mano</h2>
+<p>Qui il modulo \(5\) è comodo ma l'argomento non è un angolo noto. Conviene \(z=x+iy\): \(x^2-y^2+2ixy=-3+4i\) dà il sistema \(x^2-y^2=-3\), \(xy=2\). Dalla seconda \(y=\tfrac2x\); sostituendo \(x^2-\tfrac4{x^2}=-3\), cioè \(x^4+3x^2-4=0\), \((x^2+4)(x^2-1)=0\), quindi \(x=\pm1\) e \(y=\pm2\) con lo stesso segno: \(z=\pm(1+2i)\).</p>
+<p class="sympy">Verificato con SymPy: \((1+2i)^2=-3+4i\) e l'insieme delle soluzioni.</p>
+<div class="qq tuo"><div class="d">Passo 5, tocca a te. Quante soluzioni ha \(z^2=-3+4i\) e come sono disposte?</div>
+<div class="r">Due: \(1+2i\) e \(-1-2i\), opposte (vertici di un "poligono" con \(n=2\) lati, cioè agli estremi di un diametro).</div></div>
+
+<h2>Un'equazione con coniugato, passo per passo</h2>
+<p>Risolviamo \(z^2=2\bar z\). Con \(z=\rho e^{i\vartheta}\): \(\rho^2e^{2i\vartheta}=2\rho e^{-i\vartheta}\). Moduli: \(\rho^2=2\rho\), quindi \(\rho=0\) oppure \(\rho=2\). Argomenti (per \(\rho=2\)): \(2\vartheta=-\vartheta+2k\pi\), \(\vartheta=\tfrac{2k\pi}3\), \(k=0,1,2\): \(2\), \(2e^{2\pi i/3}=-1+\sqrt3i\), \(2e^{4\pi i/3}=-1-\sqrt3i\). Con \(z=0\): quattro soluzioni.</p>
+<p class="sympy">Verificato con SymPy: le quattro soluzioni verificano l'equazione e non ce ne sono altre.</p>
+<div class="qq tuo"><div class="d">Passo 3, tocca a te. Verifica a mano che \(z=-1+\sqrt3i\) soddisfa \(z^2=2\bar z\).</div>
+<div class="r">\(z^2=1-2\sqrt3i-3=-2-2\sqrt3i\) e \(2\bar z=2(-1-\sqrt3i)=-2-2\sqrt3i\). Uguali.</div></div>
+</section>
+
+<section data-tappa="allenarsi">
+<h2>Esercizi</h2>
+
+<div class="ex" data-id="02.0.1" data-g="0"><div class="titolo"><span class="g">0</span>Un prodotto</div>
+<div class="testo">Calcola \((2-i)(1+3i)\) e scrivi la parte reale.</div>
+<div class="auto" data-chiede="Re:" data-val="5"></div>
+<div class="hint">Distribuisci e usa \(i^2=-1\).</div>
+<div class="sol">\(2+6i-i-3i^2=2+5i+3={{complessi.p1}}\). Parte reale \(5\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="02.0.2" data-g="0"><div class="titolo"><span class="g">0</span>Un modulo</div>
+<div class="testo">Quanto vale \(|3-4i|\)?</div>
+<div class="auto" data-chiede="modulo:" data-val="5"></div>
+<div class="sol">\(\sqrt{9+16}=5\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="02.1.1" data-g="1"><div class="titolo"><span class="g">1</span>Un quoziente</div>
+<div class="testo">Scrivi \(\dfrac{3+4i}{1-2i}\) in forma algebrica.</div>
+<div class="auto" data-chiede="z =" data-val="-1+2i|-1+2*i"></div>
+<div class="hint">Moltiplica sopra e sotto per il coniugato del denominatore.</div>
+<div class="sol">\(\dfrac{(3+4i)(1+2i)}{5}=\dfrac{-5+10i}5={{complessi.q1}}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="02.1.2" data-g="1"><div class="titolo"><span class="g">1</span>Modulo e argomento</div>
+<div class="testo">Scrivi \(-1+i\) in forma esponenziale (argomento principale).</div>
+<div class="auto" data-chiede="modulo:" data-val="sqrt(2)|√2|sqrt2|rad(2)"></div>
+<div class="hint">Il punto è nel secondo quadrante: l'arcotangente da sola non basta.</div>
+<div class="sol">\(\rho=\sqrt2\), \(\vartheta=\tfrac{3\pi}4\): \(-1+i=\sqrt2\,e^{i3\pi/4}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="02.1.3" data-g="1"><div class="titolo"><span class="g">1</span>Una potenza di \(i\)</div>
+<div class="testo">Calcola \(i^{2027}\).</div>
+<div class="auto" data-chiede="i^2027 =" data-val="-i"></div>
+<div class="hint">Le potenze di \(i\) hanno periodo \(4\).</div>
+<div class="sol">\(2027=4\cdot506+3\), quindi \(i^{2027}=i^3=-i\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="02.2.1" data-g="2"><div class="titolo"><span class="g">2</span>Una potenza alta</div>
+<div class="testo">Calcola \((1+i)^8\).</div>
+<div class="auto" data-chiede="valore:" data-val="16"></div>
+<div class="hint">\(1+i=\sqrt2e^{i\pi/4}\).</div>
+<div class="sol">\((\sqrt2)^8e^{i2\pi}=16\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="02.2.2" data-g="2"><div class="titolo"><span class="g">2</span>Radici quarte</div>
+<div class="testo">Quante soluzioni ha \(z^4=-16\)? Scrivile in forma algebrica.</div>
+<div class="auto" data-chiede="numero di soluzioni:" data-val="4"></div>
+<div class="hint">\(-16=16e^{i\pi}\): radici di modulo \(2\), argomenti \(\tfrac\pi4+\tfrac{k\pi}2\).</div>
+<div class="sol">Quattro soluzioni \(2e^{i(\pi/4+k\pi/2)}=\pm\sqrt2\pm\sqrt2i\): i vertici di un quadrato inscritto nella circonferenza di raggio \(2\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="02.2.3" data-g="2"><div class="titolo"><span class="g">2</span>Un luogo</div>
+<div class="testo">Descrivi l'insieme dei \(z\in\C\) con \(|z-1|=|z+i|\).</div>
+<div class="auto" data-chiede="equazione di y in funzione di x:" data-val="y=-x|-x"></div>
+<div class="hint">Scrivi \(z=x+iy\) ed eleva al quadrato i moduli.</div>
+<div class="sol">\((x-1)^2+y^2=x^2+(y+1)^2\iff-2x+1=2y+1\iff y=-x\): è l'asse del segmento che unisce \(1\) e \(-i\), la retta \(y=-x\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="02.3.1" data-g="3"><div class="titolo"><span class="g">3</span>Equazione con traslazione</div>
+<div class="testo">Risolvi \((z-i)^3=-8\) e descrivi come sono disposte le soluzioni.</div>
+<div class="auto" data-chiede="numero di soluzioni:" data-val="3"></div>
+<div class="hint">Poni \(w=z-i\): \(w^3=-8=8e^{i\pi}\).</div>
+<div class="sol">\(w_k=2e^{i(\pi+2k\pi)/3}\): \(w_0=1+\sqrt3i\), \(w_1=-2\), \(w_2=1-\sqrt3i\). Aggiungendo \(i\): \(z={{complessi.e31a}}\), \(z={{complessi.e31b}}\), \(z={{complessi.e31c}}\). Formano un triangolo equilatero con centro in \(i\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="02.3.2" data-g="3"><div class="titolo"><span class="g">3</span>Con il coniugato</div>
+<div class="testo">Risolvi \(z^2=2\bar z\).</div>
+<div class="auto" data-chiede="numero di soluzioni:" data-val="4"></div>
+<div class="hint">\(z=\rho e^{i\vartheta}\) e non dimenticare \(\rho=0\).</div>
+<div class="sol">\(\rho^2=2\rho\) dà \(\rho=0\) o \(\rho=2\); \(3\vartheta=2k\pi\). Soluzioni: \(0\), \(2\), \(-1+\sqrt3i\), \(-1-\sqrt3i\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="02.3.3" data-g="3"><div class="titolo"><span class="g">3</span>Coefficienti reali</div>
+<div class="testo">Risolvi in \(\C\) \(z^2+2z+5=0\). Perché le due soluzioni sono una il coniugato dell'altra?</div>
+<div class="auto" data-chiede="la soluzione con parte immaginaria positiva:" data-val="-1+2i"></div>
+<div class="sol">\(z=-1\pm\sqrt{1-5}=-1\pm2i\). Sono coniugate perché il polinomio ha coefficienti reali: se \(p(z_0)=0\) allora \(p(\bar z_0)=\overline{p(z_0)}=0\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="02.F.1" data-g="F" data-esame data-pt="8"><div class="titolo"><span class="g">F</span>Problema d'esame: radici terze</div>
+<div class="testo">Sia \(u=-\sqrt3+i\).
+(a) Scrivi \(u\) in forma esponenziale.
+(b) Risolvi in \(\C\) l'equazione \(z^3=u\).
+(c) Quale delle soluzioni ha parte immaginaria massima? Quanto vale il prodotto delle tre soluzioni?</div>
+<div class="auto" data-chiede="(a) modulo di u:" data-val="2"></div>
+<div class="hint">\(u\) è nel secondo quadrante: \(\cos\vartheta=-\tfrac{\sqrt3}2\), \(\sin\vartheta=\tfrac12\).</div>
+<div class="sol">(a) \(|u|=2\), \(\vartheta=\tfrac{5\pi}6\): \(u=2e^{i5\pi/6}\).
+(b) \(z_k=2^{1/3}e^{i(5\pi/6+2k\pi)/3}=2^{1/3}e^{i(5\pi/18+2k\pi/3)}\), \(k=0,1,2\): argomenti \(\tfrac{5\pi}{18},\tfrac{17\pi}{18},\tfrac{29\pi}{18}\).
+(c) Le parti immaginarie sono \(2^{1/3}\sin\) degli argomenti: la massima è per \(k=0\), argomento \({{complessi.f1_k0}}\) (\(50^\circ\), seno circa \(0{,}77\); \(170^\circ\) ha seno \(0{,}17\)). Il prodotto delle tre radici di \(z^3-u\) è \(u\) (termine noto con segno \((-1)^3\cdot(-u)\)): si verifica anche moltiplicando i moduli, \(2\), e sommando gli argomenti, \(\tfrac{5\pi}{18}+\tfrac{17\pi}{18}+\tfrac{29\pi}{18}=\tfrac{51\pi}{18}=\tfrac{17\pi}6\equiv\tfrac{5\pi}6\).</div>
+<p class="fonte">Esercizio nello stile dei temi d'esame, costruito per il sito.</p>
+<p class="sympy">Verificato con SymPy: modulo, argomento, le tre radici e il loro prodotto.</p></div>
+
+<div class="ex" data-id="02.F.2" data-g="F" data-esame data-pt="8"><div class="titolo"><span class="g">F</span>Problema d'esame: equazione con coniugato</div>
+<div class="testo">Risolvi in \(\C\) l'equazione \(\bar z^{\,2}=iz\) e rappresenta le soluzioni sul piano di Gauss.</div>
+<div class="auto" data-chiede="numero di soluzioni:" data-val="4"></div>
+<div class="hint">\(z=\rho e^{i\vartheta}\), \(i=e^{i\pi/2}\); distingui \(\rho=0\).</div>
+<div class="sol">\(\rho^2e^{-2i\vartheta}=\rho e^{i(\pi/2+\vartheta)}\). Moduli: \(\rho=0\) o \(\rho=1\). Per \(\rho=1\): \(-2\vartheta=\tfrac\pi2+\vartheta+2k\pi\), cioè \(\vartheta=-\tfrac\pi6-\tfrac{2k\pi}3\): \(k=0,1,2\) danno \(-\tfrac\pi6\), \(-\tfrac{5\pi}6\), \(-\tfrac{3\pi}2\equiv\tfrac\pi2\); in forma principale \(-\tfrac\pi6\), \(\tfrac\pi2\), \(-\tfrac{5\pi}6\) (=\(\tfrac{7\pi}6\)). Soluzioni: \(0\), \(\tfrac{\sqrt3}2-\tfrac i2\), \(i\), \(-\tfrac{\sqrt3}2-\tfrac i2\). Sul piano: l'origine e i vertici di un triangolo equilatero inscritto nella circonferenza unitaria.</div>
+<p class="fonte">Esercizio nello stile dei temi d'esame, costruito per il sito.</p>
+<p class="sympy">Verificato con SymPy: le quattro soluzioni verificano l'equazione e il sistema reale ne ha solo quattro.</p></div>
+
+<div class="ex" data-id="02.R.1" data-g="R"><div class="titolo"><span class="g">R</span>Ripasso: valore assoluto</div>
+<div class="testo">Risolvi in \(\R\) la disequazione \(|x+1|\ge2\) e confrontala con il luogo \(|z+1|=2\) in \(\C\).</div>
+<div class="auto" data-chiede="il punto x = 0 è soluzione? (sì / no):" data-val="no"></div>
+<div class="sol">\(|x+1|\ge2\iff x+1\le-2\) oppure \(x+1\ge2\), cioè \(x\le-3\) oppure \(x\ge1\). In \(\C\) il luogo \(|z+1|=2\) è la circonferenza di centro \(-1\) e raggio \(2\), che incontra l'asse reale proprio in \(-3\) e \(1\). In \(x=0\): \(1\ge2\) falso.</div>
+<p class="sympy">Verificato con SymPy: insieme delle soluzioni reali.</p></div>
+
+<h2>Crocette</h2>
+<div class="mc" data-id="02.c.1" data-ans="B" data-sim><div class="q">\((1+i)^2=\)</div>
+<ol><li>\(2\)</li><li>\(2i\)</li><li>\(1+i^2=0\)</li><li>\(1+2i\)</li></ol>
+<div class="spieg">\((1+i)^2=1+2i+i^2=2i\). (A) dimentica il doppio prodotto \(2i\). (C) dimentica il termine \(2i\) del quadrato di binomio. (D) dimentica \(i^2=-1\).</div></div>
+<div class="mc" data-id="02.c.2" data-ans="D" data-sim><div class="q">L'argomento principale di \(-1-i\) è</div>
+<ol><li>\(\tfrac\pi4\)</li><li>\(-\tfrac\pi4\)</li><li>\(\tfrac{3\pi}4\)</li><li>\(-\tfrac{3\pi}4\)</li></ol>
+<div class="spieg">Il punto è nel terzo quadrante, angolo \(\tfrac{5\pi}4\equiv-\tfrac{3\pi}4\) in \((-\pi,\pi]\). (A) e (B) sono quelli dell'\(\arctan(1)\) senza guardare il quadrante; (C) è il secondo quadrante.</div></div>
+<div class="mc" data-id="02.c.3" data-ans="C" data-sim><div class="q">Quante soluzioni complesse ha \(z^5=1\)?</div>
+<ol><li>\(1\)</li><li>\(4\)</li><li>\(5\)</li><li>infinite</li></ol>
+<div class="spieg">Sono le radici quinte dell'unità: \(e^{2k\pi i/5}\), \(k=0,\dots,4\). (A) vale solo in \(\R\). (B) conta male. (D) ignora che i \(k\) si ripetono dopo \(5\) valori.</div></div>
+<div class="mc" data-id="02.c.4" data-ans="B" data-sim><div class="q">Per ogni \(z\in\C\), \(z\bar z\) è uguale a</div>
+<ol><li>\(|z|\)</li><li>\(|z|^2\)</li><li>\(z^2\)</li><li>\(2\Re z\)</li></ol>
+<div class="spieg">\((x+iy)(x-iy)=x^2+y^2=|z|^2\). (A) manca il quadrato; (C) è il prodotto di \(z\) con se stesso; (D) è \(z+\bar z\).</div></div>
+<div class="mc" data-id="02.c.5" data-ans="D"><div class="q">Quante soluzioni ha \(z^3=\bar z\) in \(\C\)?</div>
+<ol><li>\(3\)</li><li>\(4\)</li><li>\(6\)</li><li>\(5\)</li></ol>
+<div class="spieg">\(\rho^3=\rho\) dà \(\rho=0\) (\(z=0\)) oppure \(\rho=1\); allora \(4\vartheta=2k\pi\): quattro valori \(1,i,-1,-i\). In tutto \(5\). (A) è il numero delle radici cubiche e ignora il coniugato; (B) dimentica \(z=0\); (C) conta soluzioni con più giri.</div></div>
+<div class="mc" data-id="02.c.6" data-ans="A"><div class="q">L'insieme \(|z-1|=|z-3|\) è</div>
+<ol><li>la retta \(\Re z=2\)</li><li>la circonferenza di centro \(2\) e raggio \(1\)</li><li>la retta \(\Im z=2\)</li><li>il punto \(z=2\)</li></ol>
+<div class="spieg">I punti equidistanti da \(1\) e \(3\) formano l'asse del segmento: \((x-1)^2-(x-3)^2=4x-8=0\), \(x=2\). (B) sarebbe \(|z-2|=1\). (C) scambia gli assi. (D) sono solo i punti sull'asse reale equidistanti.</div></div>
+
+<h2>Esempi (Parte C)</h2>
+<div class="esc" data-id="02.e.1"><div class="testo">Si dia un numero complesso \(z\) con \(z^2=-4\). Ce n'è uno solo?</div>
+<div class="sol">\(z=2i\): \((2i)^2=4i^2=-4\). Anche \(-2i\) ha lo stesso quadrato: sono le due radici quadrate di \(-4=4e^{i\pi}\), \(2e^{i\pi/2}\) e \(2e^{i3\pi/2}\).</div></div>
+<div class="esc" data-id="02.e.2"><div class="testo">Si mostri con un esempio che in generale \(|z+w|\ne|z|+|w|\), e si dica quando vale l'uguaglianza.</div>
+<div class="sol">\(z=1+i\), \(w=1-i\): \(|z+w|=2\), \(|z|+|w|=2\sqrt2\). L'uguaglianza vale se \(z\) e \(w\) hanno la stessa direzione (stesso argomento), come \(z=1\), \(w=2\).</div></div>
+<div class="esc" data-id="02.e.3"><div class="testo">Si mostri che la somma delle radici terze dell'unità è \(0\) e si dica che cosa vuol dire geometricamente.</div>
+<div class="sol">Le radici sono \(1\), \(-\tfrac12+\tfrac{\sqrt3}2i\), \(-\tfrac12-\tfrac{\sqrt3}2i\): la somma è \(0\). Geometricamente il baricentro del triangolo equilatero che formano è l'origine.</div></div>
+</section>

@@ -1,0 +1,395 @@
+<!--meta {"id": "integrali", "n": 18, "t": "Integrali (oltre gli appunti)", "fonte": "Programma, Sezione 6 (calcolo integrale) · Biagi-Punzo, calcolo integrale", "req": ["derivata", "teoremi_derivabili", "teoremi_continue", "limiti_funzioni", "serie1"]}-->
+<section data-tappa="capire">
+<p class="apertura"><b>Avviso: questa tappa è opzionale e sta fuori dal confine degli appunti a mano.</b> Nelle esercitazioni scritte il corso non ha ancora trattato gli integrali; li trovi però nel programma (Sezione 6) e nei temi d'esame, dove un esercizio su quattro o cinque li usa (primitive, funzione integrale, integrali impropri con parametro, criterio integrale per le serie). Se per ora ti fermi agli appunti, puoi saltare: nessuna delle tappe da 1 a 17 dipende da questa. Se la affronti, usa tutto quello che sai sulle derivate, perché un integrale è, in un senso preciso, la derivata al contrario.</p>
+<p>La tappa risponde a quattro domande:</p>
+<ul>
+<li>data una funzione \(f\), esiste una funzione \(F\) con \(F'=f\), e quante sono? Come si trovano?</li>
+<li>come si definisce, e che cosa misura, l'area sotto il grafico di \(f\)?</li>
+<li>perché area e derivata sono legate (teorema fondamentale), e come si usa il legame per calcolare?</li>
+<li>che cosa succede se l'intervallo è illimitato o la funzione scappa all'infinito (integrali impropri), e come si decide se l'area è finita?</li>
+</ul>
+
+<h2>Primitive: la derivata al contrario</h2>
+<p>Se sai che un'auto ha velocità \(v(t)=2t\) metri al secondo, quanto spazio ha percorso? Cerchi una funzione \(s(t)\) la cui derivata sia \(2t\): \(s(t)=t^2\) va bene. Va bene anche \(t^2+5\), perché la costante sparisce quando derivi (dipende da dove hai messo lo zero dello spazio). Questo è il problema delle primitive: dato \(f\), trovare le funzioni \(F\) con \(F'=f\).</p>
+<div class="def" id="d-primitiva" data-req="d-derivata"><span class="nome">Primitiva</span>
+Sia \(f:I\to\R\) con \(I\) un intervallo. Una <i>primitiva</i> di \(f\) in \(I\) è una funzione \(F:I\to\R\) derivabile tale che \(F'(x)=f(x)\) per ogni \(x\in I\). L'insieme di tutte le primitive di \(f\) si chiama <i>integrale indefinito</i> e si indica con \(\displaystyle\int f(x)\,dx\).</div>
+<p>Per esempio \(\tfrac{x^3}3\) è una primitiva di \(x^2\), perché \(\left(\tfrac{x^3}3\right)'=x^2\). Ogni formula di derivazione, letta al contrario, è una formula di integrazione. Ti conviene imparare a memoria questa lista, che è la tabella delle derivate letta da destra a sinistra:</p>
+<ul>
+<li>\(\displaystyle\int x^a\,dx=\frac{x^{a+1}}{a+1}+c\) per \(a\ne-1\); \(\displaystyle\int\frac1x\,dx=\log|x|+c\) (su ciascun intervallo che non contiene \(0\));</li>
+<li>\(\displaystyle\int e^x\,dx=e^x+c\); \(\displaystyle\int\sin x\,dx=-\cos x+c\); \(\displaystyle\int\cos x\,dx=\sin x+c\);</li>
+<li>\(\displaystyle\int\frac1{1+x^2}\,dx=\arctan x+c\); \(\displaystyle\int\frac1{\sqrt{1-x^2}}\,dx=\arcsin x+c\).</li>
+</ul>
+<p>Vale la linearità: \(\int(\lambda f+\mu g)=\lambda\int f+\mu\int g\), perché la derivata è lineare. Due avvertenze. Il caso \(\int\tfrac1x\) richiede il valore assoluto: per \(x&lt;0\) la derivata di \(\log(-x)\) è \(\tfrac{-1}{-x}=\tfrac1x\). E non esiste una formula per l'integrale di un prodotto o di una composizione come per la derivata: per questo servono le tecniche della sezione successiva.</p>
+<p>Resta una domanda: l'insieme delle primitive è fatto solo da \(F+c\), o ce ne sono altre, più strane? La risposta è nella sezione dei teoremi sulla derivata: una funzione con derivata nulla in un intervallo è costante.</p>
+<div class="thm" id="t-struttura-primitive" data-tipo="teo" data-star data-req="d-primitiva t-costante"><span class="nome">Struttura dell'integrale indefinito</span>
+<div class="enunciato">Sia \(f:I\to\R\), con \(I\) intervallo, e sia \(F\) una primitiva di \(f\) in \(I\). Allora (a) per ogni \(c\in\R\), \(F+c\) è una primitiva di \(f\); (b) ogni primitiva \(G\) di \(f\) in \(I\) è del tipo \(G=F+c\) per un \(c\in\R\). Dunque \(\displaystyle\int f(x)\,dx=\{F+c:\ c\in\R\}\).</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>Per ogni \(c\) vale \((F+c)'=F'+0=f\) in \(I\).
+<span class="why">La derivata di una costante è nulla: questo dimostra (a).</span></li>
+<li>Per (b) sia \(G\) una primitiva di \(f\) in \(I\) e poniamo \(H:=G-F\). Allora \(H\) è derivabile in \(I\) e \(H'=G'-F'=f-f=0\).
+<span class="why">Derivata di una differenza; \(G\) ed \(F\) hanno la stessa derivata \(f\) per ipotesi.</span></li>
+<li>Poiché \(I\) è un intervallo e \(H'=0\) in tutto \(I\), \(H\) è costante: \(H=c\).
+<span class="why">È la caratterizzazione delle funzioni costanti in un intervallo (conseguenza di Lagrange); qui serve che \(I\) sia un intervallo.</span></li>
+<li>Quindi \(G=F+c\).
+<span class="why">È la definizione di \(H\): \(G=F+H\).</span></li>
+</ol>
+<ul class="falsi"><li data-perche="Il teorema vale in un intervallo. Su R meno {0} la funzione 1/x ha primitive log|x| + c1 per x&lt;0 e log|x| + c2 per x&gt;0 con c1 e c2 diverse: la differenza di due primitive è costante su ciascun pezzo, non globalmente.">Su \(\R\setminus\{0\}\) due primitive di \(\tfrac1x\) differiscono sempre per una costante.</li>
+<li data-perche="Dire H'=0 in tutto l'insieme dà costante solo se l'insieme è connesso, cioè un intervallo: il teorema di Lagrange confronta il valore in due punti passando per tutti quelli intermedi.">Basta \(G'=F'\) in un insieme qualunque per concludere \(G-F\) costante.</li></ul></div>
+<div class="qq" data-id="q18-intervallo"><div class="d">Perché nel teorema precedente è essenziale che \(I\) sia un intervallo? Dai un esempio in cui la tesi fallisce.</div>
+<div class="r">Perché la costanza di \(H\) si ricava da Lagrange, che collega i valori in due punti attraverso tutti i punti intermedi. Su \(\R\setminus\{0\}\) le funzioni \(F(x)=\log|x|\) e \(G(x)=\log|x|+\mathbb 1_{x>0}\) (uguale a \(\log|x|\) per \(x&lt;0\) e a \(\log x+1\) per \(x>0\)) hanno entrambe derivata \(\tfrac1x\), ma \(G-F\) vale \(0\) a sinistra e \(1\) a destra: non è costante.</div></div>
+
+<h2>Tre tecniche per trovare le primitive</h2>
+<p><b>Per parti.</b> La derivata del prodotto è \((fg)'=f'g+fg'\). Se la scriviamo al contrario, l'integrale di un prodotto di cui conosciamo una primitiva di un fattore si sposta su un altro integrale, sperabilmente più facile.</p>
+<div class="thm" id="t-per-parti" data-tipo="teo" data-req="d-primitiva t-algebra-derivate"><span class="nome">Integrazione per parti</span>
+<div class="enunciato">Se \(f,g:I\to\R\) sono derivabili con derivate continue, allora \(\displaystyle\int f(x)g'(x)\,dx=f(x)g(x)-\int f'(x)g(x)\,dx\).</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>La funzione \(fg\) è derivabile e \((fg)'=f'g+fg'\).
+<span class="why">Regola di derivazione del prodotto.</span></li>
+<li>Quindi \(fg'=(fg)'-f'g\), e \(fg\) è una primitiva di \((fg)'\).
+<span class="why">Se \(h\) è derivabile, \(h\) è una primitiva di \(h'\) per definizione.</span></li>
+<li>Per linearità, una primitiva di \(fg'\) è \(fg\) meno una primitiva di \(f'g\): è la formula.
+<span class="why">Le primitive esistono perché \(f'g\) e \(fg'\) sono continue (si vedrà con il teorema fondamentale); il conto vale a meno di costanti.</span></li>
+</ol>
+<ul class="falsi"><li data-perche="L'integrale del prodotto non è il prodotto degli integrali: derivando F·G si ottiene f·G + F·g, non f·g.">\(\int fg\,dx=\int f\,dx\cdot\int g\,dx\).</li></ul></div>
+<p>Esempio: \(\int xe^x\,dx\). Scegliamo \(f=x\) (che derivando diventa \(1\)) e \(g'=e^x\), \(g=e^x\): \(\int xe^x\,dx=xe^x-\int e^x\,dx={{integrali.pp1}}+c\). Regola pratica: porta il fattore \(f\) tra \(x^k\), \(\log x\), \(\arctan x\) (che derivando si semplificano), e lascia come \(g'\) tra \(e^x\), \(\sin x\), \(\cos x\) (che integrandosi non peggiorano). Per \(\int\log x\,dx\) si scrive \(\log x=\log x\cdot1\), con \(f=\log x\), \(g'=1\): si ottiene \(x\log x-\int1\,dx=x\log x-x+c\).</p>
+<p><b>Per sostituzione.</b> La regola di derivazione della composta, letta al contrario, dice come cambiare variabile.</p>
+<div class="thm" id="t-sostituzione" data-tipo="teo" data-req="d-primitiva t-derivata-composta"><span class="nome">Integrazione per sostituzione</span>
+<div class="enunciato">Sia \(\varphi:J\to I\) derivabile con derivata continua e sia \(F\) una primitiva di \(f\) in \(I\). Allora \(F\circ\varphi\) è una primitiva di \((f\circ\varphi)\,\varphi'\) in \(J\), cioè \(\displaystyle\int f(\varphi(t))\,\varphi'(t)\,dt=F(\varphi(t))+c\).</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>Per la derivata della funzione composta, \((F\circ\varphi)'(t)=F'(\varphi(t))\,\varphi'(t)\).
+<span class="why">\(F\) è derivabile in \(\varphi(t)\) e \(\varphi\) in \(t\).</span></li>
+<li>Poiché \(F'=f\), si ha \(F'(\varphi(t))=f(\varphi(t))\), quindi \((F\circ\varphi)'=(f\circ\varphi)\varphi'\).
+<span class="why">\(F\) è una primitiva di \(f\) in tutto \(I\), che contiene i valori di \(\varphi\).</span></li>
+<li>Per la struttura dell'integrale indefinito, tutte le primitive hanno la forma \(F(\varphi(t))+c\).
+<span class="why">Il dominio \(J\) è un intervallo.</span></li>
+</ol></div>
+<p>In pratica si pone \(x=\varphi(t)\), \(dx=\varphi'(t)\,dt\), si risolve nella nuova variabile e alla fine si torna a \(x\) con la funzione inversa. Esempio: \(\int e^{\sqrt x}\,dx\). Con \(t=\sqrt x\), cioè \(x=t^2\) e \(dx=2t\,dt\), diventa \(\int2te^t\,dt=2(t-1)e^t+c\) (per parti, come sopra), e tornando a \(x\): \(2(\sqrt x-1)e^{\sqrt x}+c\). Un caso frequente è \(\int f'(x)\,e^{f(x)}\,dx=e^{f(x)}+c\), per esempio \(\int xe^{x^2}\,dx=\tfrac12e^{x^2}+c\).</p>
+<p><b>Funzioni razionali.</b> Il quoziente di due polinomi si integra sempre, con una procedura fissa:</p>
+<ol>
+<li>se il grado del numeratore è maggiore o uguale a quello del denominatore, dividi: \(\tfrac{x^2}{x+1}=x-1+\tfrac1{x+1}\);</li>
+<li>scomponi il denominatore. Per ogni radice reale semplice \(r\) scrivi un addendo \(\tfrac A{x-r}\) (se \(r\) è doppia anche \(\tfrac B{(x-r)^2}\)); i coefficienti si trovano uguagliando i numeratori. Esempio: \(\tfrac{3x+5}{(x+1)(x+3)}=\tfrac A{x+1}+\tfrac B{x+3}\) dà \(3x+5=A(x+3)+B(x+1)\); per \(x=-1\) si ha \(2=2A\), per \(x=-3\) si ha \(-4=-2B\), quindi \(A=1\), \(B=2\) e \(\int=\log|x+1|+2\log|x+3|+c\);</li>
+<li>se il denominatore è un trinomio senza radici reali, completa il quadrato e riconduci a \(\arctan\): \(x^2+2x+2=(x+1)^2+1\), quindi \(\int\tfrac{dx}{x^2+2x+2}=\arctan(x+1)+c\).</li>
+</ol>
+<div class="qq" data-id="q18-scelta"><div class="d">Davanti a \(\int x\log x\,dx\), \(\int\tfrac{x}{1+x^2}\,dx\) e \(\int\tfrac1{x^2-1}\,dx\), quale tecnica scegli?</div>
+<div class="r">\(x\log x\): per parti, con \(f=\log x\) e \(g'=x\). \(\tfrac x{1+x^2}\): il numeratore è (a meno del fattore \(2\)) la derivata del denominatore, è del tipo \(\tfrac{h'}h\), quindi \(\tfrac12\log(1+x^2)\). \(\tfrac1{x^2-1}\): razionale con due radici \(\pm1\), fratti semplici \(\tfrac12\left(\tfrac1{x-1}-\tfrac1{x+1}\right)\).</div></div>
+
+<h2>L'area sotto un grafico: l'integrale di Riemann</h2>
+<p>Come misuri l'area della regione sotto una curva? Si approssima con rettangoli, di cui sai calcolare l'area. Dividi l'intervallo \([a,b]\) in tanti pezzi; su ciascun pezzo prendi un rettangolo alto quanto il minimo di \(f\) (sta dentro la regione) e uno alto quanto il massimo (la contiene). La somma dei primi è una stima per difetto, la somma dei secondi per eccesso. Se, raffinando i pezzi, le due stime si avvicinano fino a coincidere, quel numero comune è, per definizione, l'area.</p>
+<p>Nella figura a destra il grafico di \(f\) è coperto da rettangoli blu (altezza il minimo) e gialli (altezza il massimo). <b>Cosa osservare:</b> aumenta \(n\) con il cursore: la fascia gialla visibile sopra il blu si assottiglia e le due somme si stringono attorno al valore esatto. Prova le quattro funzioni.</p>
+<div class="viz" data-viz="riemann_18"><p class="cap">Somme inferiori e superiori con \(n\) intervalli uguali.</p></div>
+<div class="def" id="d-riemann" data-req="d-limitata-funzione d-continua"><span class="nome">Integrale di Riemann</span>
+Sia \(f:[a,b]\to\R\) limitata. Una <i>partizione</i> è \(P=\{x_0=a&lt;x_1&lt;\dots&lt;x_n=b\}\). Posti \(m_i=\inf_{[x_{i-1},x_i]}f\) e \(M_i=\sup_{[x_{i-1},x_i]}f\), le <i>somme inferiore e superiore</i> sono
+\[s(f,P)=\sum_{i=1}^nm_i(x_i-x_{i-1}),\qquad S(f,P)=\sum_{i=1}^nM_i(x_i-x_{i-1}).\]
+\(f\) è <i>integrabile secondo Riemann</i> in \([a,b]\) se \(\sup_Ps(f,P)=\inf_PS(f,P)\); il valore comune è l'<i>integrale</i> \(\displaystyle\int_a^bf(x)\,dx\). Per convenzione \(\int_b^af=-\int_a^bf\) e \(\int_a^af=0\).</div>
+<p>Un esempio che si può fare a mano: \(f(x)=x^2\) su \([0,1]\) con \(n\) pezzi uguali. Essendo crescente, il minimo è nell'estremo sinistro e il massimo nel destro. Con \(n=4\): \(s={{integrali.s4i}}\) e \(S={{integrali.s4s}}\); con \(n=10\): \(s={{integrali.s10i}}\) e \(S={{integrali.s10s}}\). La differenza \(S-s\) vale \(\tfrac1n\): tende a \(0\) e le due somme si stringono attorno a \(\tfrac13\), che è quindi l'integrale (in generale, per una funzione crescente, \(S-s=\tfrac{(f(b)-f(a))(b-a)}n\)).</p>
+<p>Che cosa si può integrare? Le funzioni <b>continue</b> in \([a,b]\) e quelle <b>monotone</b> in \([a,b]\) sono integrabili (senza dimostrazione: per le continue serve la continuità uniforme, che non fa parte del corso). Valgono poi le proprietà che ti aspetti: linearità, monotonia (se \(f\le g\) allora \(\int f\le\int g\)), additività sull'intervallo (\(\int_a^bf=\int_a^cf+\int_c^bf\)) e \(\left|\int_a^bf\right|\le\int_a^b|f|\). Per una costante \(k\): \(\int_a^bk\,dx=k(b-a)\). Se \(f&lt;0\) l'integrale è negativo: è un'area <i>con segno</i>.</p>
+<div class="qq" data-id="q18-segno"><div class="d">Perché \(\int_0^{2\pi}\sin x\,dx=0\) anche se \(\sin x\) non è la funzione nulla? Come si calcola l'area geometrica compresa tra grafico e asse?</div>
+<div class="r">Le due semionde hanno area con segno opposta e si compensano. L'area geometrica è \(\int|f|\): qui \(2\int_0^\pi\sin x\,dx=4\). Va spezzato l'intervallo dove \(f\) cambia segno.</div></div>
+
+<h2>La media integrale</h2>
+<p>La media di \(n\) numeri è la somma divisa per \(n\). Per una funzione sull'intervallo \([a,b]\) la somma diventa l'integrale e \(n\) diventa la lunghezza: \(\mu=\tfrac1{b-a}\int_a^bf\). È l'altezza del rettangolo di base \([a,b]\) che ha la stessa area della regione. Se \(f\) è continua, questa altezza è davvero un valore assunto da \(f\).</p>
+<div class="thm" id="t-media-integrale" data-tipo="teo" data-star data-req="d-riemann t-weierstrass t-valori-intermedi"><span class="nome">Teorema della media integrale</span>
+<div class="enunciato">Se \(f:[a,b]\to\R\) è continua, \(a&lt;b\), esiste \(c\in[a,b]\) tale che \(\displaystyle f(c)=\frac1{b-a}\int_a^bf(x)\,dx\).</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>\(f\) è continua, quindi integrabile in \([a,b]\); per il teorema di Weierstrass ha minimo \(m=f(x_1)\) e massimo \(M=f(x_2)\), con \(x_1,x_2\in[a,b]\).
+<span class="why">Servono l'integrabilità (per parlare di integrale) e che il massimo e il minimo siano assunti (Weierstrass richiede \(f\) continua su un intervallo chiuso e limitato).</span></li>
+<li>Per ogni \(x\in[a,b]\) si ha \(m\le f(x)\le M\); per monotonia dell'integrale \(\int_a^bm\,dx\le\int_a^bf\le\int_a^bM\,dx\), cioè \(m(b-a)\le\int_a^bf\le M(b-a)\).
+<span class="why">L'integrale di una costante \(k\) su \([a,b]\) è \(k(b-a)\).</span></li>
+<li>Dividendo per \(b-a>0\): \(m\le\mu\le M\), con \(\mu:=\tfrac1{b-a}\int_a^bf\).
+<span class="why">La divisione per un numero positivo conserva le disuguaglianze.</span></li>
+<li>Se \(x_1=x_2\), \(f\) è costante, \(m=M=\mu\) e ogni \(c\) va bene. Altrimenti \(f\) è continua nell'intervallo di estremi \(x_1\) e \(x_2\), dove assume i valori \(m\) e \(M\); per il teorema dei valori intermedi assume ogni valore tra \(m\) e \(M\), in particolare \(\mu\): esiste \(c\) tra \(x_1\) e \(x_2\) con \(f(c)=\mu\).
+<span class="why">Teorema dei valori intermedi applicato a \(f\) sull'intervallo compreso tra \(x_1\) e \(x_2\), che è contenuto in \([a,b]\).</span></li>
+</ol>
+<ul class="falsi"><li data-perche="Serve la continuità: f = 0 su [0,1) e f = 1 su [1,2] ha media 1/2, ma assume solo i valori 0 e 1.">Il teorema vale per ogni funzione integrabile.</li>
+<li data-perche="Il teorema dice che f(c) è la media, non che c sia il punto medio: per f(x)=x^2 su [0,3] la media è 3 e si ottiene in c = radice di 3, non in 3/2.">Il punto \(c\) è il punto medio dell'intervallo.</li></ul></div>
+<p>Esempio: \(f(x)=x^2\) su \([0,3]\): \(\int_0^3x^2\,dx=9\), la media vale \(3\), e \(f(c)=3\) per \(c=\sqrt3\in[0,3]\). Su \([0,1]\) la media è \(\tfrac13\), assunta in \(c={{integrali.mi_c}}\).</p>
+<div class="qq" data-id="q18-media"><div class="d">Perché nel teorema della media serve la continuità di \(f\), e non solo l'integrabilità?</div>
+<div class="r">Il teorema dei valori intermedi (passo 4) vale per funzioni continue. Con un salto la media può cadere nel salto: \(f=0\) su \([0,1)\), \(f=1\) su \([1,2]\) ha media \(\tfrac12\), valore che \(f\) non assume mai.</div></div>
+
+<h2>La funzione integrale e il teorema fondamentale</h2>
+<p>Finora abbiamo due oggetti che sembrano lontani: la derivata (pendenza) e l'integrale (area). Fissiamo un punto \(a\) e facciamo variare l'estremo superiore: \(F(x)=\int_a^xf(t)\,dt\) è l'area con segno da \(a\) a \(x\). Se \(x\) cresce di poco, \(F\) cresce di (altezza \(f(x)\)) per (larghezza \(h\)): la pendenza di \(F\) è \(f(x)\).</p>
+<p>Nella figura in alto si vede l'area da \(0\) a \(x\) (blu sopra l'asse, viola sotto); in basso il grafico di \(F\) con la sua tangente. <b>Cosa osservare:</b> trascina la maniglia gialla (o usa il cursore): la pendenza della tangente a \(F\) è sempre l'altezza di \(f\) in quel punto, quindi \(F\) cresce dove \(f>0\) e decresce dove \(f&lt;0\). Con la terza funzione, che ha un salto in \(x=1\), il grafico di \(F\) ha un punto angoloso: la continuità di \(f\) serve davvero.</p>
+<div class="viz" data-viz="integrale_18"><p class="cap">Funzione integrale \(F(x)=\int_0^xf(t)\,dt\): area sopra, grafico di \(F\) sotto.</p></div>
+<div class="thm" id="t-tfc" data-tipo="teo" data-star data-req="t-media-integrale t-struttura-primitive d-limite-funzione d-continua"><span class="nome">Teorema fondamentale e formula fondamentale del calcolo integrale</span>
+<div class="enunciato">Sia \(f\) continua in un intervallo \(I\) e \(a\in I\).
+(a) <i>Teorema fondamentale.</i> La funzione integrale \(F(x)=\int_a^xf(t)\,dt\) è derivabile in \(I\) e \(F'(x)=f(x)\) per ogni \(x\in I\): \(F\) è una primitiva di \(f\).
+(b) <i>Formula fondamentale.</i> Se \(G\) è una primitiva qualunque di \(f\) in \(I\) e \(a,b\in I\), allora \(\displaystyle\int_a^bf(x)\,dx=G(b)-G(a)=:\Big[G(x)\Big]_a^b\).</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>(a) Fissiamo \(x_0\in I\) e \(h\ne0\) con \(x_0+h\in I\). Per additività dell'integrale, \(F(x_0+h)-F(x_0)=\int_{x_0}^{x_0+h}f(t)\,dt\).
+<span class="why">\(\int_a^{x_0+h}f-\int_a^{x_0}f=\int_{x_0}^{x_0+h}f\), con la convenzione sugli estremi orientati.</span></li>
+<li>\(f\) è continua nell'intervallo chiuso di estremi \(x_0\) e \(x_0+h\): per la media integrale esiste \(c_h\) in quell'intervallo con \(\int_{x_0}^{x_0+h}f=f(c_h)\,h\). Quindi \(\dfrac{F(x_0+h)-F(x_0)}h=f(c_h)\).
+<span class="why">Per \(h&lt;0\) vale lo stesso: \(\int_{x_0}^{x_0+h}f=-\int_{x_0+h}^{x_0}f=-f(c_h)(-h)=f(c_h)h\).</span></li>
+<li>Poiché \(c_h\) sta tra \(x_0\) e \(x_0+h\), \(|c_h-x_0|\le|h|\), quindi \(c_h\to x_0\) per \(h\to0\) (teorema dei due carabinieri).
+<span class="why">\(0\le|c_h-x_0|\le|h|\to0\).</span></li>
+<li>\(f\) è continua in \(x_0\), quindi \(f(c_h)\to f(x_0)\). Dunque il rapporto incrementale tende a \(f(x_0)\), cioè \(F'(x_0)=f(x_0)\).
+<span class="why">Continuità di \(f\) in \(x_0\): se \(c_h\to x_0\) allora \(f(c_h)\to f(x_0)\) (teorema ponte). Se \(x_0\) è un estremo di \(I\) si ottengono le derivate unilatere.</span></li>
+<li>(b) Sia \(F(x)=\int_a^xf\), primitiva di \(f\) per (a), e sia \(G\) un'altra primitiva. Per la struttura dell'integrale indefinito esiste \(c\) con \(G=F+c\) in \(I\).
+<span class="why">Due primitive di \(f\) in un intervallo differiscono per una costante.</span></li>
+<li>Quindi \(G(b)-G(a)=F(b)-F(a)=\int_a^bf-\int_a^af=\int_a^bf\).
+<span class="why">La costante \(c\) si cancella nella differenza, e \(\int_a^af=0\).</span></li>
+</ol>
+<ul class="falsi"><li data-perche="Con un salto la tesi cade: f=1 per t&lt;1 e f=-1 per t≥1 ha F(x)=x per x≤1 e F(x)=2-x dopo, non derivabile in 1. Il teorema richiede f continua.">\(F'=f\) anche quando \(f\) ha un salto.</li>
+<li data-perche="Tutte le primitive differiscono per una costante, e la costante si cancella nella differenza G(b)-G(a): il risultato è lo stesso per ogni primitiva.">Il valore di \(G(b)-G(a)\) dipende dalla primitiva scelta.</li></ul></div>
+<p>La formula fondamentale trasforma un problema di limiti (somme di Riemann) in uno di derivate al contrario. \(\int_0^\pi\sin x\,dx=[-\cos x]_0^\pi=1-(-1)=2\): l'area di una semionda del seno è \(2\). E \(\int_0^1xe^x\,dx=[(x-1)e^x]_0^1=0-(-1)={{integrali.d_xex}}\).
+Se \(F(x)=\int_a^{\varphi(x)}f(t)\,dt\) con \(\varphi\) derivabile, per la derivata della composta \(F'(x)=f(\varphi(x))\varphi'(x)\).</p>
+<p>Gli integrali definiti si calcolano anche con le tecniche di prima: <i>per parti</i> \(\int_a^bfg'=[fg]_a^b-\int_a^bf'g\); <i>per sostituzione</i> \(\int_\alpha^\beta f(\varphi(t))\varphi'(t)\,dt=\int_{\varphi(\alpha)}^{\varphi(\beta)}f(x)\,dx\) (cambiano anche gli estremi, e non serve tornare alla variabile iniziale). L'area tra i grafici di \(f\) e \(g\) con \(f\ge g\) su \([a,b]\) è \(\int_a^b(f-g)\,dx\).</p>
+<div class="qq" data-id="q18-tfc"><div class="d">Se \(f\) è continua, qual è la derivata di \(F(x)=\int_1^{x^2}\log(1+t)\,dt\)?</div>
+<div class="r">\(F=G\circ\varphi\) con \(G(u)=\int_1^u\log(1+t)\,dt\) e \(\varphi(x)=x^2\). Per il teorema fondamentale \(G'(u)=\log(1+u)\); per la derivata della composta \(F'(x)=\log(1+x^2)\cdot2x\). Non serve calcolare l'integrale.</div></div>
+
+<h2>Integrali impropri</h2>
+<p>E se l'intervallo è illimitato, come \([1,+\infty)\), oppure la funzione non è limitata, come \(\tfrac1{\sqrt x}\) vicino a \(0\)? L'area può comunque essere finita (una striscia infinitamente lunga ma sempre più sottile). Si definisce con un limite: si integra fino a \(R\) e si manda \(R\) all'infinito.</p>
+<div class="def" id="d-impropri" data-req="d-riemann d-limite-funzione"><span class="nome">Integrali impropri</span>
+Sia \(f\) continua in \([a,+\infty)\). Si pone \(\displaystyle\int_a^{+\infty}f(x)\,dx=\lim_{R\to+\infty}\int_a^Rf(x)\,dx\): l'integrale <i>converge</i> se il limite esiste finito, <i>diverge</i> se vale \(\pm\infty\), altrimenti non esiste.
+Sia \(f\) continua in \((a,b]\) e non limitata in \(a\): \(\displaystyle\int_a^bf(x)\,dx=\lim_{\varepsilon\to0^+}\int_{a+\varepsilon}^bf(x)\,dx\), con la stessa terminologia. Con una singolarità interna o in \(b\) si procede allo stesso modo; se ci sono più punti critici si spezza l'intervallo e <i>ciascun</i> pezzo deve convergere.</div>
+<p>L'esempio da sapere a memoria è la famiglia delle potenze. Per \(\int_1^{+\infty}x^{-\alpha}dx\): se \(\alpha\ne1\), \(\int_1^Rx^{-\alpha}=\tfrac{R^{1-\alpha}-1}{1-\alpha}\), che per \(R\to+\infty\) ha limite \(\tfrac1{\alpha-1}\) se \(\alpha>1\) e \(+\infty\) se \(\alpha&lt;1\); se \(\alpha=1\), \(\int_1^R\tfrac1x=\log R\to+\infty\). Quindi <b>converge se e solo se \(\alpha>1\)</b>. Per \(\int_0^1x^{-\alpha}dx\) il conto è speculare: <b>converge se e solo se \(\alpha&lt;1\)</b> (vale \(\tfrac1{1-\alpha}\)). Per esempio \(\int_0^1\tfrac1{\sqrt x}dx=2\) converge, \(\int_0^1\tfrac1{x^2}dx=+\infty\) diverge. Nota la simmetria: vicino all'infinito servono potenze <i>grandi</i> per convergere, vicino a zero potenze <i>piccole</i>. È la stessa soglia delle serie \(\sum\tfrac1{n^p}\).</p>
+<p>Quasi mai si riesce a calcolare l'integrale: si vuole solo sapere se converge. Il confronto con le potenze lo decide, come per le serie a termini positivi.</p>
+<div class="thm" id="t-confronto-impropri" data-tipo="teo" data-star data-req="d-impropri t-limiti-monotone d-asintotico"><span class="nome">Confronto e confronto asintotico per integrali impropri</span>
+<div class="enunciato">Siano \(f,g\) continue in \([a,b)\) (con \(b\in\R\) oppure \(b=+\infty\)), con \(0\le f\le g\).
+(a) Se \(\int_a^bg\) converge, converge anche \(\int_a^bf\). (b) Se \(\int_a^bf\) diverge, diverge anche \(\int_a^bg\).
+(c) <i>Confronto asintotico:</i> se \(f,g>0\) e \(\lim_{x\to b^-}\dfrac{f(x)}{g(x)}=\ell\in(0,+\infty)\) (cioè \(f\sim g\) a meno di una costante), i due integrali hanno lo stesso carattere. Se \(\ell=0\) e \(\int g\) converge, converge anche \(\int f\).</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>(a) Poniamo \(\Phi(x)=\int_a^xf\) per \(x\in[a,b)\). Poiché \(f\ge0\), \(\Phi\) è crescente.
+<span class="why">Se \(x&lt;y\), \(\Phi(y)-\Phi(x)=\int_x^yf\ge0\) per la monotonia dell'integrale.</span></li>
+<li>Inoltre \(\Phi(x)\le\int_a^xg\le\int_a^bg=:\Gamma&lt;+\infty\), perché \(g\ge0\) e l'integrale improprio convergente è il limite crescente degli integrali su \([a,x]\).
+<span class="why">\(f\le g\) e monotonia dell'integrale; poi \(\int_a^xg\) è crescente in \(x\), quindi è minore o uguale al suo limite \(\Gamma\).</span></li>
+<li>Una funzione crescente e limitata superiormente ha limite finito per \(x\to b^-\): quindi \(\int_a^bf=\lim\Phi(x)\) converge.
+<span class="why">Teorema sul limite delle funzioni monotone.</span></li>
+<li>(b) È il contrapositivo di (a): se \(\int g\) convergesse, per (a) convergerebbe \(\int f\), contro l'ipotesi.
+<span class="why">\(A\Rightarrow B\) equivale a \(\neg B\Rightarrow\neg A\).</span></li>
+<li>(c) Sia \(\ell\in(0,+\infty)\). Esiste \(c\in[a,b)\) tale che per \(x\in[c,b)\) vale \(\tfrac\ell2&lt;\tfrac{f(x)}{g(x)}&lt;\tfrac{3\ell}2\), cioè \(\tfrac\ell2g&lt;f&lt;\tfrac{3\ell}2g\).
+<span class="why">Definizione di limite con \(\varepsilon=\tfrac\ell2\) (\(g>0\) permette di moltiplicare).</span></li>
+<li>Se \(\int g\) converge, converge \(\int_c^b\tfrac{3\ell}2g\), quindi per (a) converge \(\int_c^bf\), e anche \(\int_a^bf=\int_a^cf+\int_c^bf\) perché su \([a,c]\) \(f\) è continua e l'integrale è un numero. Se \(\int g\) diverge, diverge \(\int_c^b\tfrac\ell2g\), quindi per (b) diverge \(\int_c^bf\) e \(\int_a^bf\). Per \(\ell=0\) la stessa maggiorazione \(f&lt;g\) su \([c,b)\) (con \(\varepsilon=1\)) dà la convergenza.
+<span class="why">Moltiplicare per una costante positiva non cambia il carattere; il pezzo su \([a,c]\) è un integrale ordinario e non influisce.</span></li>
+</ol>
+<ul class="falsi"><li data-perche="Senza f≥0 il confronto cade: f=-1 e g=1/x^2 su [1,+oo) hanno f≤g e ∫g converge, ma ∫f diverge a -oo.">Basta \(f\le g\) (senza \(f\ge0\)) perché da \(\int g\) convergente segua \(\int f\) convergente.</li>
+<li data-perche="Serve il rapporto che tende a un numero finito e non nullo (o la sola implicazione per l=0): f=1/x e g=1/x^2 hanno rapporto che va a +oo e comportamenti opposti.">Se \(f/g\to+\infty\) i due integrali hanno lo stesso carattere.</li></ul></div>
+<p>Se \(f\) cambia segno, si può studiare \(\int|f|\): se questo converge (<i>convergenza assoluta</i>) converge anche \(\int f\). Infatti \(0\le f+|f|\le2|f|\), quindi per confronto \(\int(f+|f|)\) converge, e \(f=(f+|f|)-|f|\) è differenza di due integrali convergenti. Il viceversa è falso: esistono integrali convergenti non assolutamente (per esempio \(\int_1^{+\infty}\tfrac{\sin x}x\,dx\)).</p>
+<div class="qq" data-id="q18-impropri"><div class="d">\(\displaystyle\int_1^{+\infty}\frac{dx}{x^2+\sqrt x}\) converge o diverge? Perché?</div>
+<div class="r">Per \(x\ge1\) il denominatore è maggiore di \(x^2\), quindi \(0&lt;\tfrac1{x^2+\sqrt x}\le\tfrac1{x^2}\). \(\int_1^{+\infty}x^{-2}dx\) converge (\(\alpha=2>1\)), dunque per il confronto converge anche il nostro integrale. In alternativa, confronto asintotico: \(\tfrac1{x^2+\sqrt x}\sim\tfrac1{x^2}\) per \(x\to+\infty\).</div></div>
+
+<h2>Serie e integrali</h2>
+<p>Una serie a termini positivi \(\sum a_n\) con \(a_n=f(n)\), \(f\) decrescente, è una somma di rettangoli di base \(1\) e altezza \(f(n)\) che stanno sopra (o sotto) il grafico di \(f\): l'area sotto il grafico e la somma dei rettangoli devono avere lo stesso comportamento.</p>
+<div class="thm" id="t-criterio-integrale-serie" data-tipo="teo" data-req="d-impropri t-serie-positivi"><span class="nome">Criterio integrale per le serie</span>
+<div class="enunciato">Sia \(f:[1,+\infty)\to\R\) continua, positiva e decrescente e sia \(a_n=f(n)\). Allora la serie \(\sum_{n=1}^{+\infty}a_n\) e l'integrale improprio \(\int_1^{+\infty}f(x)\,dx\) convergono o divergono insieme.</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>Per ogni \(k\ge1\), \(f\) decrescente dà \(f(k+1)\le f(x)\le f(k)\) per \(x\in[k,k+1]\), quindi \(a_{k+1}\le\int_k^{k+1}f\le a_k\).
+<span class="why">Monotonia dell'integrale su un intervallo di lunghezza \(1\).</span></li>
+<li>Sommando per \(k=1,\dots,N-1\): \(\displaystyle\sum_{k=2}^Na_k\le\int_1^Nf\le\sum_{k=1}^{N-1}a_k\).
+<span class="why">Additività dell'integrale su \([1,N]=\bigcup[k,k+1]\).</span></li>
+<li>Se l'integrale converge, \(\int_1^Nf\le\int_1^{+\infty}f\) per ogni \(N\) (\(f>0\)), quindi le somme parziali \(s_N=a_1+\sum_{k=2}^Na_k\le a_1+\int_1^{+\infty}f\) sono limitate; essendo \(a_n>0\) la serie converge.
+<span class="why">Una serie a termini positivi con somme parziali limitate converge.</span></li>
+<li>Se la serie converge, \(\int_1^Nf\le s_{N-1}\le\sum_{n=1}^{+\infty}a_n\) per ogni \(N\); la funzione \(N\mapsto\int_1^Nf\) è crescente e limitata, quindi ha limite finito.
+<span class="why">Limite delle funzioni monotone.</span></li>
+</ol></div>
+<p>Con questo si ritrova \(\sum\tfrac1{n^p}\) (converge se e solo se \(p>1\), come \(\int_1^{+\infty}x^{-p}dx\)) e si decidono casi che i criteri del rapporto e della radice non vedono. \(\sum_{n\ge2}\tfrac1{n\log n}\): \(f(x)=\tfrac1{x\log x}\) è positiva e decrescente per \(x\ge2\) e \(\int_2^R\tfrac{dx}{x\log x}=\log\log R-\log\log2\to+\infty\): la serie <b>diverge</b>, benché \(\tfrac1{n\log n}\) vada a zero più velocemente di \(\tfrac1n\) ma non abbastanza. Invece \(\sum_{n\ge2}\tfrac1{n\log^2n}\) <b>converge</b>, perché \(\int_2^{+\infty}\tfrac{dx}{x\log^2x}=\tfrac1{\log2}={{integrali.crit_1}}\). Il criterio vale su \([N,+\infty)\) per ogni \(N\), non solo su \([1,+\infty)\).</p>
+<div class="qq" data-id="q18-serie"><div class="d">Perché nel criterio integrale serve che \(f\) sia decrescente?</div>
+<div class="r">Perché le disuguaglianze \(a_{k+1}\le\int_k^{k+1}f\le a_k\) valgono solo se \(f\) scende tra \(k\) e \(k+1\). Senza monotonia l'area e la somma possono comportarsi in modo diverso: \(f(x)=\sin^2(\pi x)\) vale \(0\) in tutti i naturali (la serie dei suoi valori converge a \(0\)) ma l'integrale diverge.</div></div>
+
+<h2>Il procedimento d'esame, in ordine</h2>
+<p>Per <b>calcolare una primitiva o un integrale definito</b>:</p>
+<ol>
+<li>riconosci la forma: \(f'(x)\,g(f(x))\) è una sostituzione (a volte basta vederlo, senza scrivere \(t\)); un prodotto polinomio per \(e^x\), \(\sin\), \(\cos\), o \(\log\) e \(\arctan\) richiede le parti; un quoziente di polinomi richiede la procedura delle razionali;</li>
+<li>dopo il calcolo <b>deriva la tua primitiva</b>: se non ottieni la funzione di partenza, hai sbagliato un segno;</li>
+<li>per l'integrale definito applica la formula fondamentale, con attenzione agli estremi e al segno (\(\int_0^{\pi}\cos x\,dx=0\) non è un'area).</li>
+</ol>
+<p>Per una <b>funzione integrale</b> \(F(x)=\int_a^xf\): dominio (dove \(f\) è continua), derivata \(F'=f\) senza integrare, segno di \(f\) per la monotonia, \(F(a)=0\), eventuale parità, \(F''=f'\) per la convessità, limiti agli estremi (spesso integrali impropri).</p>
+<p>Per un <b>integrale improprio</b> (anche con parametro): individua <i>tutti</i> i punti critici (estremi illimitati, punti dove \(f\) non è limitata), spezza l'integrale in modo che ogni pezzo ne abbia uno solo, per ciascuno scrivi il comportamento asintotico di \(f\) con gli sviluppi, confronta con \(x^{-\alpha}\) e applica la soglia (\(\alpha>1\) all'infinito, \(\alpha&lt;1\) in zero). L'integrale converge solo se convergono tutti i pezzi.</p>
+
+<h2>In sintesi</h2>
+<ul class="sintesi">
+<li>Una <b>primitiva</b> di \(f\) è una \(F\) con \(F'=f\); in un intervallo le primitive sono tutte e sole \(F+c\) (struttura dell'integrale indefinito, dalla caratterizzazione delle funzioni costanti).</li>
+<li>Tecniche: <b>per parti</b> \(\int fg'=fg-\int f'g\); <b>sostituzione</b> (derivata della composta al contrario); <b>funzioni razionali</b> (divisione, fratti semplici, \(\arctan\)).</li>
+<li>L'<b>integrale di Riemann</b> è il valore comune di \(\sup s(f,P)\) e \(\inf S(f,P)\); continue e monotone in \([a,b]\) sono integrabili; è un'area con segno.</li>
+<li><b>Media integrale</b>: \(f\) continua assume la sua media \(\tfrac1{b-a}\int_a^bf\) (Weierstrass + valori intermedi).</li>
+<li><b>Teorema fondamentale</b>: \(F(x)=\int_a^xf\) ha \(F'=f\) se \(f\) è continua; <b>formula fondamentale</b>: \(\int_a^bf=G(b)-G(a)\).</li>
+<li><b>Impropri</b>: \(\int_1^{+\infty}x^{-\alpha}\) converge sse \(\alpha>1\), \(\int_0^1x^{-\alpha}\) sse \(\alpha&lt;1\); confronto e confronto asintotico per \(f\ge0\); assoluta \(\Rightarrow\) semplice.</li>
+<li><b>Criterio integrale</b>: per \(f\) positiva decrescente, \(\sum f(n)\) e \(\int^{+\infty}f\) hanno lo stesso carattere.</li>
+</ul>
+</section>
+
+<section data-tappa="vedere">
+<h2>Per parti, per sostituzione, razionali: tre calcoli completi</h2>
+<p><b>Per parti.</b> Calcoliamo \(\int_1^e\log x\,dx\). <b>Passo 1:</b> scrivi \(\log x=\log x\cdot1\); poni \(f=\log x\), \(g'=1\), quindi \(f'=\tfrac1x\), \(g=x\). <b>Passo 2:</b> \(\int\log x\,dx=x\log x-\int x\cdot\tfrac1x\,dx=x\log x-x+c\). <b>Passo 3:</b> controlla derivando: \((x\log x-x)'=\log x+1-1=\log x\). <b>Passo 4:</b> \(\Big[x\log x-x\Big]_1^e=(e-e)-(0-1)=1\).</p>
+<div class="qq tuo"><div class="d">Calcola \(\int_0^\pi x\sin x\,dx\). (Suggerimento: \(f=x\), \(g'=\sin x\).)</div>
+<div class="r">\(\int x\sin x\,dx=-x\cos x+\int\cos x\,dx=-x\cos x+\sin x+c\). Quindi \(\Big[-x\cos x+\sin x\Big]_0^\pi=(\pi+0)-(0+0)=\pi\).</div></div>
+<p><b>Per sostituzione.</b> Calcoliamo \(\int_0^4e^{\sqrt x}\,dx\). <b>Passo 1:</b> \(t=\sqrt x\), \(x=t^2\), \(dx=2t\,dt\); gli estremi diventano \(t=0\) e \(t=2\). <b>Passo 2:</b> \(\int_0^42\ldots=\int_0^22te^t\,dt\). <b>Passo 3:</b> per parti \(\int2te^t\,dt=2(t-1)e^t\). <b>Passo 4:</b> \(\Big[2(t-1)e^t\Big]_0^2=2e^2-(-2)=2e^2+2\). Il passaggio al nuovo estremo evita di tornare a \(x\).</p>
+<div class="qq tuo"><div class="d">Calcola una primitiva di \(\dfrac{x^2}{x+1}\).</div>
+<div class="r">Il grado del numeratore non è minore di quello del denominatore: \(\tfrac{x^2}{x+1}=x-1+\tfrac1{x+1}\). Una primitiva è \(\tfrac{x^2}2-x+\log|x+1|+c\).</div></div>
+<p><b>Razionali.</b> \(\int\tfrac{3x+5}{(x+1)(x+3)}\,dx\): vedi il testo, \(=\log|x+1|+2\log|x+3|+c\). Controllo: derivando si ottiene \(\tfrac1{x+1}+\tfrac2{x+3}=\tfrac{(x+3)+2(x+1)}{(x+1)(x+3)}=\tfrac{3x+5}{(x+1)(x+3)}\).</p>
+<p class="sympy">Verificato con SymPy: ogni primitiva è stata controllata derivandola, e i valori degli integrali definiti.</p>
+
+<h2>Studio di una funzione integrale</h2>
+<p>Sia \(F(x)=\displaystyle\int_0^x(t^2-4)\,e^{-t^2}\,dt\). Non esiste una primitiva elementare di \(e^{-t^2}\), ma non serve: il teorema fondamentale dà tutto ciò che occorre.</p>
+<p><b>Passo 1: dominio e derivata.</b> L'integrando \(f(t)=(t^2-4)e^{-t^2}\) è continua in \(\R\), quindi \(F\) è definita e derivabile in \(\R\), con \(F'(x)=(x^2-4)e^{-x^2}\).</p>
+<p><b>Passo 2: simmetria.</b> \(f\) è pari, quindi \(F\) è <b>dispari</b>: \(F(-x)=-F(x)\), e \(F(0)=0\).</p>
+<p><b>Passo 3: monotonia.</b> \(F'>0\) per \(|x|>2\), \(F'&lt;0\) per \(|x|&lt;2\). \(F\) cresce in \((-\infty,-2]\), decresce in \([-2,2]\), cresce in \([2,+\infty)\): \(x=-2\) è punto di massimo relativo, \(x=2\) di minimo relativo.</p>
+<p><b>Passo 4: convessità.</b> \(F''(x)=2x(5-x^2)e^{-x^2}\): positiva in \((-\infty,-\sqrt5)\) e in \((0,\sqrt5)\), negativa altrove. Flessi in \(x=-\sqrt5,\,0,\,\sqrt5\).</p>
+<p><b>Passo 5: limiti.</b> \(\lim_{x\to+\infty}F(x)=\int_0^{+\infty}(t^2-4)e^{-t^2}dt\), che converge perché \((t^2-4)e^{-t^2}\) è infinitesima più veloce di \(\tfrac1{t^2}\). Il valore si calcola con \(\int_0^{+\infty}e^{-t^2}dt=\tfrac{\sqrt\pi}2\) (dato, non si ricava con le primitive elementari) e, per parti, \(\int_0^{+\infty}t^2e^{-t^2}dt=\tfrac{\sqrt\pi}4\): il limite vale \(\tfrac{\sqrt\pi}4-4\tfrac{\sqrt\pi}2={{integrali.F_lim}}\). Per la disparità, \(\lim_{x\to-\infty}F=\tfrac{7\sqrt\pi}4\). <b>Passo 6: conclusione.</b> \(F\) ha asintoti orizzontali \(y=\mp\tfrac{7\sqrt\pi}4\); poiché \(F\) cresce in \([2,+\infty)\) verso un limite negativo, il minimo \(F(2)\) è minore di \(-\tfrac{7\sqrt\pi}4\), e \(F\) non si annulla mai per \(x>0\): l'unico zero è \(x=0\) (per \(x\in(0,2]\) decresce da \(0\); per \(x>2\) cresce ma resta sotto il limite negativo).</p>
+<p class="sympy">Verificato con SymPy: \(F'\), \(F''\), i punti critici, i due integrali su \((0,+\infty)\) e il limite.</p>
+<div class="qq tuo"><div class="d">Con questo procedimento, quale segno ha \(F(1)\) e perché?</div>
+<div class="r">Negativo: \(F(0)=0\) e \(F\) è decrescente in \([0,2]\), quindi \(F(1)&lt;F(0)=0\). Lo si vede senza calcolare nulla, dal passo 3.</div></div>
+
+<h2>Un integrale improprio con parametro</h2>
+<p>Al variare di \(\alpha\in\R\), per quali \(\alpha\) converge \(\displaystyle\int_0^{+\infty}\frac{\arctan x}{x^\alpha(1+x)}\,dx\)?</p>
+<p><b>Passo 1: i punti critici.</b> L'integrando è continuo e positivo in \((0,+\infty)\). I punti critici sono \(0\) (dove \(x^{-\alpha}\) può esplodere) e \(+\infty\). Spezziamo: \(\int_0^1+\int_1^{+\infty}\); l'integrale converge se e solo se convergono entrambi.</p>
+<p><b>Passo 2: vicino a \(0\).</b> \(\arctan x\sim x\) e \(1+x\to1\): \(f(x)\sim x^{1-\alpha}\). Per il confronto asintotico \(\int_0^1\) converge se e solo se \(\int_0^1x^{1-\alpha}dx\) converge, cioè \(1-\alpha>-1\), cioè \(\alpha&lt;2\).</p>
+<p><b>Passo 3: vicino a \(+\infty\).</b> \(\arctan x\to\tfrac\pi2\) e \(1+x\sim x\): \(f(x)\sim\tfrac\pi2x^{-\alpha-1}\). \(\int_1^{+\infty}\) converge se e solo se \(\alpha+1>1\), cioè \(\alpha>0\).</p>
+<p><b>Passo 4: conclusione.</b> L'integrale converge se e solo se \(0&lt;\alpha&lt;2\). Il rapporto \(f/(x^{-\alpha-1})\) tende a \(\tfrac\pi2={{integrali.imp_pi2}}\) per \(x\to+\infty\), finito e non nullo, come richiede il confronto asintotico.</p>
+<p class="sympy">Verificato con SymPy: i due limiti del rapporto.</p>
+<div class="qq tuo"><div class="d">Per \(\alpha=2\) l'integrale converge? Che cosa fallisce?</div>
+<div class="r">No: vicino a \(0\), \(f\sim x^{1-2}=\tfrac1x\), e \(\int_0^1\tfrac{dx}x\) diverge (soglia \(\alpha&lt;1\) in zero per la potenza \(x^{-\beta}\) con \(\beta=1\)). Fallisce il pezzo in zero, anche se quello all'infinito converge.</div></div>
+
+<h2>Serie decise da un integrale</h2>
+<p>Studiamo \(\sum_{n\ge2}\tfrac1{n\log n}\). <b>Passo 1:</b> i termini sono positivi. Il rapporto e la radice non decidono (\(\tfrac{a_{n+1}}{a_n}\to1\)); il confronto asintotico con \(\tfrac1{n^p}\) non funziona perché \(\log n\) è più lento di ogni potenza. <b>Passo 2:</b> \(f(x)=\tfrac1{x\log x}\) è continua, positiva e decrescente in \([2,+\infty)\) (il denominatore è crescente). <b>Passo 3:</b> \(\int_2^R\tfrac{dx}{x\log x}=\Big[\log\log x\Big]_2^R\to+\infty\). <b>Passo 4:</b> per il criterio integrale la serie diverge. Con un quadrato al denominatore, \(\int_2^{+\infty}\tfrac{dx}{x\log^2x}=\Big[-\tfrac1{\log x}\Big]_2^{+\infty}=\tfrac1{\log2}\): converge.</p>
+<div class="qq tuo"><div class="d">Per quali \(\beta>0\) converge \(\sum_{n\ge2}\tfrac1{n(\log n)^\beta}\)?</div>
+<div class="r">Con \(u=\log x\), \(\int_2^{+\infty}\tfrac{dx}{x(\log x)^\beta}=\int_{\log2}^{+\infty}u^{-\beta}du\), che converge se e solo se \(\beta>1\). Quindi la serie converge se e solo se \(\beta>1\).</div></div>
+</section>
+
+<section data-tappa="allenarsi">
+<h2>Esercizi</h2>
+
+<div class="ex" data-id="18.0.1" data-g="0"><div class="titolo"><span class="g">0</span>Un integrale per verifica</div>
+<div class="testo">Calcola \(\displaystyle\int_0^1(3x^2+2)\,dx\).</div>
+<div class="auto" data-chiede="valore:" data-val="3"></div>
+<div class="hint">Una primitiva di \(3x^2+2\) è \(x^3+2x\).</div>
+<div class="sol">\(\Big[x^3+2x\Big]_0^1=(1+2)-0=3\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="18.1.1" data-g="1"><div class="titolo"><span class="g">1</span>Sostituzione immediata</div>
+<div class="testo">Calcola \(\displaystyle\int_0^1xe^{x^2}\,dx\).</div>
+<div class="auto" data-chiede="valore:" data-val="(e-1)/2|(e−1)/2|0.5(e-1)|(e-1)*0.5"></div>
+<div class="hint">\(x\,dx\) è, a meno del fattore \(2\), il differenziale di \(x^2\).</div>
+<div class="sol">Una primitiva è \(\tfrac12e^{x^2}\) (derivala: \(\tfrac12e^{x^2}\cdot2x=xe^{x^2}\)). Quindi l'integrale vale \(\tfrac12(e-1)={{integrali.e11}}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="18.1.2" data-g="1"><div class="titolo"><span class="g">1</span>Derivata di una funzione integrale</div>
+<div class="testo">Sia \(F(x)=\displaystyle\int_1^{x^2}\log(1+t)\,dt\). Calcola \(F'(x)\).</div>
+<div class="hint">Teorema fondamentale e derivata della composta, senza calcolare l'integrale.</div>
+<div class="sol">\(F=G\circ\varphi\) con \(G(u)=\int_1^u\log(1+t)\,dt\), \(\varphi(x)=x^2\). \(G'(u)=\log(1+u)\), quindi \(F'(x)=2x\log(1+x^2)\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="18.1.3" data-g="1"><div class="titolo"><span class="g">1</span>Un improprio da sapere</div>
+<div class="testo">Calcola \(\displaystyle\int_1^{+\infty}x^{-3/2}\,dx\).</div>
+<div class="auto" data-chiede="valore:" data-val="2"></div>
+<div class="hint">\(\alpha=\tfrac32>1\): converge, e vale \(\tfrac1{\alpha-1}\).</div>
+<div class="sol">\(\int_1^Rx^{-3/2}dx=\Big[-2x^{-1/2}\Big]_1^R=2-\tfrac2{\sqrt R}\to2\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="18.2.1" data-g="2"><div class="titolo"><span class="g">2</span>Per parti con il logaritmo</div>
+<div class="testo">Calcola \(\displaystyle\int_1^ex^2\log x\,dx\).</div>
+<div class="auto" data-chiede="valore:" data-val="(2e^3+1)/9|(2*e^3+1)/9"></div>
+<div class="hint">\(f=\log x\), \(g'=x^2\), \(g=\tfrac{x^3}3\).</div>
+<div class="sol">\(\int x^2\log x\,dx=\tfrac{x^3}3\log x-\int\tfrac{x^2}3dx=\tfrac{x^3}3\log x-\tfrac{x^3}9\). Tra \(1\) e \(e\): \(\left(\tfrac{e^3}3-\tfrac{e^3}9\right)-\left(0-\tfrac19\right)={{integrali.e21}}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="18.2.2" data-g="2"><div class="titolo"><span class="g">2</span>Fratti semplici</div>
+<div class="testo">Calcola \(\displaystyle\int_0^1\frac{dx}{(x+1)(x+2)}\).</div>
+<div class="auto" data-chiede="valore:" data-val="log(4/3)|ln(4/3)|log4-log3|2log2-log3"></div>
+<div class="hint">\(\tfrac1{(x+1)(x+2)}=\tfrac1{x+1}-\tfrac1{x+2}\).</div>
+<div class="sol">Primitiva: \(\log(x+1)-\log(x+2)=\log\tfrac{x+1}{x+2}\). Tra \(0\) e \(1\): \(\log\tfrac23-\log\tfrac12=\log\tfrac43={{integrali.e22}}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="18.2.3" data-g="2"><div class="titolo"><span class="g">2</span>Improprio con parametro (un punto critico)</div>
+<div class="testo">Per quali \(\alpha\in\R\) converge \(\displaystyle\int_0^1\frac{\sin x}{x^\alpha}\,dx\)?</div>
+<div class="auto" data-chiede="converge se (α&lt;?):" data-val="2|α&lt;2|a&lt;2|alpha&lt;2"></div>
+<div class="hint">Vicino a \(0\), \(\sin x\sim x\).</div>
+<div class="sol">L'integrando è positivo in \((0,1]\) e \(\tfrac{\sin x}{x^\alpha}\sim x^{1-\alpha}\) per \(x\to0^+\). Per confronto asintotico, converge se e solo se \(1-\alpha>-1\), cioè \(\alpha&lt;2\).</div>
+<p class="sympy">Verificato con SymPy: il limite del rapporto.</p></div>
+
+<div class="ex" data-id="18.3.1" data-g="3"><div class="titolo"><span class="g">3</span>Sostituzione con radice</div>
+<div class="testo">Calcola \(\displaystyle\int_1^4\frac{dx}{x+\sqrt x}\).</div>
+<div class="auto" data-chiede="valore:" data-val="2log(3/2)|2*log(3/2)|2ln(3/2)"></div>
+<div class="hint">\(t=\sqrt x\): \(dx=2t\,dt\), \(x+\sqrt x=t^2+t=t(t+1)\).</div>
+<div class="sol">Con \(t=\sqrt x\) gli estremi diventano \(1\) e \(2\), e \(\int\tfrac{2t\,dt}{t(t+1)}=\int\tfrac2{t+1}dt=2\log(t+1)\). Tra \(1\) e \(2\): \(2\log3-2\log2={{integrali.e31}}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="18.3.2" data-g="3"><div class="titolo"><span class="g">3</span>Somme di Riemann</div>
+<div class="testo">Calcola \(\displaystyle\lim_{n\to+\infty}\frac1n\sum_{k=1}^n\left(\frac kn\right)^2\). (Riconosci una somma di Riemann.)</div>
+<div class="auto" data-chiede="limite:" data-val="1/3"></div>
+<div class="hint">La somma è \(\sum_kf(x_k)\,\tfrac1n\) con \(f(x)=x^2\) e \(x_k=\tfrac kn\) sull'intervallo \([0,1]\).</div>
+<div class="sol">È la somma superiore di \(x^2\) su \([0,1]\) con \(n\) intervalli uguali (la funzione è crescente e valutata nell'estremo destro). Vale \(\tfrac{(n+1)(2n+1)}{6n^2}\to\tfrac13=\int_0^1x^2dx\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="18.F.1" data-g="F" data-esame data-pt="10"><div class="titolo"><span class="g">F</span>Problema d'esame: studio di una funzione integrale</div>
+<div class="testo">Sia \(F(x)=\displaystyle\int_0^x(t-1)e^{-t}\,dt\).
+(a) Calcola esplicitamente \(F(x)\).
+(b) Studia \(F\): limiti per \(x\to\pm\infty\), monotonia ed estremi, convessità e flessi.
+(c) Quante soluzioni ha \(F(x)=-\tfrac1{2e}\)?</div>
+<div class="auto" data-chiede="(a) F(x) =" data-val="-xe^(-x)|-x*e^(-x)|-x/e^x|-xe^-x"></div>
+<div class="hint">(a) Per parti con \(f=t-1\), \(g'=e^{-t}\), oppure verifica che \(-te^{-t}\) è una primitiva. (c) Usa monotonia e limiti.</div>
+<div class="sol">(a) \(f(t)=(t-1)e^{-t}\) è continua in \(\R\). \(\int(t-1)e^{-t}dt=-(t-1)e^{-t}+\int e^{-t}dt=-(t-1)e^{-t}-e^{-t}=-te^{-t}\), quindi \(F(x)=-xe^{-x}\) (\(F(0)=0\)).
+(b) \(F'(x)=(x-1)e^{-x}\): negativa per \(x&lt;1\), positiva per \(x>1\). \(F\) decresce in \((-\infty,1]\), cresce in \([1,+\infty)\), con minimo assoluto in \(x=1\), \(F(1)=-\tfrac1e={{integrali.F1_min}}\). Limiti: \(F(x)\to+\infty\) per \(x\to-\infty\) (\(-xe^{-x}=|x|e^{|x|}\)); per \(x\to+\infty\), \(-xe^{-x}\to0^-\) (esponenziale batte potenza), quindi \(y=0\) è asintoto orizzontale a destra. \(F''(x)=(2-x)e^{-x}\): convessa per \(x&lt;2\), concava per \(x>2\), flesso in \(x=2\), \(F(2)={{integrali.F1_flesso}}\).
+(c) \(-\tfrac1{2e}\) sta tra il minimo \(-\tfrac1e\) e \(0\). In \((-\infty,1)\), \(F\) scende da \(+\infty\) a \(-\tfrac1e\): per il teorema dei valori intermedi e la stretta monotonia assume \(-\tfrac1{2e}\) esattamente una volta. In \((1,+\infty)\), \(F\) sale da \(-\tfrac1e\) verso \(0\) senza raggiungerlo: assume il valore una volta (continuità e monotonia, con limite \(0^->-\tfrac1{2e}\)). In totale \(2\) soluzioni.</div>
+<p class="fonte">Esercizio nello stile dei temi d'esame, costruito per il sito.</p>
+<p class="sympy">Verificato con SymPy: la primitiva, \(F'\), \(F''\), limiti e valori.</p></div>
+
+<div class="ex" data-id="18.F.2" data-g="F" data-esame data-pt="8"><div class="titolo"><span class="g">F</span>Problema d'esame: integrale improprio con parametro</div>
+<div class="testo">Al variare di \(\alpha\in\R\), studia la convergenza di \(\displaystyle\int_0^{+\infty}\frac{\log(1+x^2)}{x^\alpha\,(1+x^3)}\,dx\).</div>
+<div class="auto" data-chiede="estremo superiore di α (converge per −2&lt;α&lt;…):" data-val="3"></div>
+<div class="hint">Spezza in \(\int_0^1\) e \(\int_1^{+\infty}\). In zero \(\log(1+x^2)\sim x^2\). All'infinito \(\log(1+x^2)\sim2\log x\) e \(\log x\) è più lento di ogni potenza positiva.</div>
+<div class="sol">L'integrando è positivo in \((0,+\infty)\). <b>Vicino a \(0\):</b> \(f(x)\sim x^{2-\alpha}\), quindi \(\int_0^1\) converge se e solo se \(2-\alpha>-1\), cioè \(\alpha&lt;3\).
+<b>Vicino a \(+\infty\):</b> \(f(x)\sim\tfrac{2\log x}{x^{\alpha+3}}\). Se \(\alpha+3>1\), scelto \(p\) con \(1&lt;p&lt;\alpha+3\), si ha \(\tfrac{\log x}{x^{\alpha+3}}\cdot x^p=\tfrac{\log x}{x^{\alpha+3-p}}\to0\): definitivamente \(f(x)\le x^{-p}\) e \(\int^{+\infty}x^{-p}\) converge. Se \(\alpha+3\le1\), \(f(x)\ge\tfrac{c}{x}\) per \(x\) grande (perché \(\log x\to+\infty\)) e l'integrale diverge. Quindi \(\int_1^{+\infty}\) converge se e solo se \(\alpha>-2\).
+<b>Conclusione:</b> converge se e solo se \(-2&lt;\alpha&lt;3\).</div>
+<p class="fonte">Esercizio nello stile dei temi d'esame, costruito per il sito.</p>
+<p class="sympy">Verificato con SymPy: i limiti del rapporto e \(\log x\,x^{-p}\to0\).</p></div>
+
+<div class="ex" data-id="18.F.3" data-g="F" data-esame data-pt="8"><div class="titolo"><span class="g">F</span>Problema d'esame: limite con integrale e serie</div>
+<div class="testo">(a) Calcola \(\displaystyle\lim_{x\to0}\frac1{x^3}\int_0^x\left(e^{t^2}-1\right)dt\).
+(b) Per quali \(\beta>0\) converge la serie \(\displaystyle\sum_{n=2}^{+\infty}\frac1{n(\log n)^\beta}\)?</div>
+<div class="auto" data-chiede="(a) limite:" data-val="1/3"></div>
+<div class="hint">(a) De l'Hôpital, con il teorema fondamentale per derivare il numeratore; oppure sviluppa \(e^{t^2}\). (b) Criterio integrale.</div>
+<div class="sol">(a) Forma \(\tfrac00\) (numeratore \(\to0\) perché integrale su intervallo che si riduce). Il numeratore è derivabile con derivata \(e^{x^2}-1\) (teorema fondamentale, integrando continuo); De l'Hôpital: \(\lim\tfrac{e^{x^2}-1}{3x^2}=\tfrac13={{integrali.F3}}\) (perché \(e^{x^2}-1\sim x^2\)). Il limite del rapporto delle derivate esiste, quindi esiste quello cercato.
+(b) \(f(x)=\tfrac1{x(\log x)^\beta}\) è positiva e decrescente per \(x\ge2\). \(\int_2^{+\infty}\tfrac{dx}{x(\log x)^\beta}=\int_{\log2}^{+\infty}u^{-\beta}du\) (\(u=\log x\)) converge se e solo se \(\beta>1\). Per il criterio integrale la serie converge se e solo se \(\beta>1\).</div>
+<p class="fonte">Esercizio nello stile dei temi d'esame, costruito per il sito.</p>
+<p class="sympy">Verificato con SymPy: il limite e i due integrali.</p></div>
+
+<div class="ex" data-id="18.R.1" data-g="R"><div class="titolo"><span class="g">R</span>Ripasso: Taylor</div>
+<div class="testo">Scrivi lo sviluppo di Maclaurin di ordine \(3\) di \(e^x\sin x\) e indica il coefficiente di \(x^3\).</div>
+<div class="auto" data-chiede="coefficiente di x³:" data-val="1/3"></div>
+<div class="sol">\(e^x=1+x+\tfrac{x^2}2+\dots\), \(\sin x=x-\tfrac{x^3}6+o(x^3)\): il prodotto è \(x+x^2+\left(\tfrac12-\tfrac16\right)x^3+o(x^3)=x+x^2+\tfrac13x^3+o(x^3)\). Coefficiente: \({{integrali.R1}}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<h2>Crocette</h2>
+<div class="mc" data-id="18.c.1" data-ans="B" data-sim><div class="q">Una primitiva di \(\dfrac1{x^2+4}\) è</div>
+<ol><li>\(\arctan\dfrac x2\)</li><li>\(\dfrac12\arctan\dfrac x2\)</li><li>\(\log(x^2+4)\)</li><li>\(\dfrac14\arctan x\)</li></ol>
+<div class="spieg">Derivando (B): \(\tfrac12\cdot\tfrac{1/2}{1+x^2/4}=\tfrac1{4+x^2}\). (A) ha derivata \(\tfrac2{x^2+4}\): è la primitiva di \(\tfrac2{x^2+4}\). (C) ha derivata \(\tfrac{2x}{x^2+4}\). (D) ha derivata \(\tfrac1{4(1+x^2)}\), con un denominatore diverso.</div></div>
+<div class="mc" data-id="18.c.2" data-ans="C" data-sim><div class="q">L'integrale \(\displaystyle\int_{-1}^1\frac{dx}{x^2}\)</div>
+<ol><li>vale \(-2\)</li><li>vale \(0\) perché la funzione è pari</li><li>diverge a \(+\infty\)</li><li>vale \(2\)</li></ol>
+<div class="spieg">Il punto \(x=0\) è critico: \(\tfrac1{x^2}\) non è limitata e \(\int_0^1x^{-2}\) diverge (\(\alpha=2\ge1\)). (A) si ottiene applicando ciecamente la formula fondamentale con \(-\tfrac1x\) ignorando la singolarità (una funzione positiva non può avere integrale negativo). (B) è falso: una funzione pari ha \(\int_{-1}^1=2\int_0^1\), non \(0\). (D) è la stessa applicazione cieca con un segno cambiato.</div></div>
+<div class="mc" data-id="18.c.3" data-ans="A" data-sim><div class="q">\(\displaystyle\int_1^{+\infty}\frac{dx}{x^\alpha}\) converge se e solo se</div>
+<ol><li>\(\alpha>1\)</li><li>\(\alpha\ge1\)</li><li>\(\alpha&lt;1\)</li><li>\(\alpha>0\)</li></ol>
+<div class="spieg">Per \(\alpha=1\) l'integrale è \(\log R\to+\infty\), quindi (B) è sbagliata. (C) è la soglia dell'integrale in zero (\(\int_0^1\)). (D) confonde l'integrale con la condizione di infinitesimo della funzione: \(x^{-1/2}\to0\) ma l'integrale diverge.</div></div>
+<div class="mc" data-id="18.c.4" data-ans="B" data-sim><div class="q">Sia \(F(x)=\int_0^x|t|\,dt\). Allora</div>
+<ol><li>\(F\) non è derivabile in \(0\) perché \(|t|\) non lo è</li><li>\(F\) è derivabile in \(0\) con \(F'(0)=0\), ma \(F'\) non è derivabile in \(0\)</li><li>\(F\) è due volte derivabile in \(0\)</li><li>\(F\) è discontinua in \(0\)</li></ol>
+<div class="spieg">\(|t|\) è continua, quindi \(F'(x)=|x|\) per ogni \(x\) (teorema fondamentale): \(F\) è derivabile, con \(F'(0)=0\). Ma \(F'=|x|\) non è derivabile in \(0\), quindi (C) è falsa. (A) confonde la non derivabilità dell'integrando con quella di \(F\): integrare migliora la regolarità. (D) è falsa: \(F\) è derivabile, quindi continua.</div></div>
+<div class="mc" data-id="18.c.5" data-ans="B" data-sim><div class="q">Il valor medio di \(f(x)=x^2\) su \([0,3]\) è</div>
+<ol><li>\(9\)</li><li>\(3\)</li><li>\(\sqrt3\)</li><li>\(\dfrac92\)</li></ol>
+<div class="spieg">\(\tfrac13\int_0^3x^2dx=\tfrac13\cdot9=3\). (A) è l'integrale, senza dividere per la lunghezza. (C) è il punto \(c\) in cui \(f(c)=3\), non il valore medio. (D) è \(\int_0^3x\,dx\), l'integrale di \(x\) e non di \(x^2\).</div></div>
+<div class="mc" data-id="18.c.6" data-ans="B" data-sim><div class="q">\(\displaystyle\int_1^{+\infty}\sin\!\left(\frac1x\right)\frac1{x^{\alpha}}\,dx\) converge se e solo se</div>
+<ol><li>\(\alpha>1\)</li><li>\(\alpha>0\)</li><li>\(\alpha>-1\)</li><li>\(\alpha>2\)</li></ol>
+<div class="spieg">\(\sin\tfrac1x\sim\tfrac1x\), quindi l'integrando \(\sim x^{-\alpha-1}\) (positivo), e per confronto asintotico si ha convergenza se e solo se \(\alpha+1>1\), cioè \(\alpha>0\). (A) dimentica il fattore \(\sin\tfrac1x\sim\tfrac1x\). (C) e (D) sbagliano il conto dell'esponente.</div></div>
+<div class="mc" data-id="18.c.7" data-ans="C"><div class="q">La serie \(\displaystyle\sum_{n=2}^{+\infty}\frac1{n\log n}\)</div>
+<ol><li>converge perché il termine generale tende a \(0\)</li><li>converge perché \(\tfrac1{n\log n}&lt;\tfrac1n\)</li><li>diverge</li><li>è irregolare</li></ol>
+<div class="spieg">Per il criterio integrale: \(\int_2^R\tfrac{dx}{x\log x}=\log\log R-\log\log2\to+\infty\). (A) usa la condizione necessaria come se fosse sufficiente. (B) usa un confronto nel verso sbagliato: da \(a_n\le\tfrac1n\) con \(\sum\tfrac1n\) divergente non si deduce nulla. (D) è falsa perché i termini sono positivi.</div></div>
+<div class="mc" data-id="18.c.8" data-ans="D"><div class="q">Sia \(f\) continua in \([a,b]\) e \(F(x)=\int_a^xf\). Allora</div>
+<ol><li>\(F'(x)=f(x)\) solo se \(f\) è crescente</li><li>\(F(b)=f(b)-f(a)\)</li><li>\(F\) è una costante</li><li>\(F\) è derivabile e \(F'=f\) in \([a,b]\)</li></ol>
+<div class="spieg">(D) è il teorema fondamentale: basta la continuità, non la monotonia (A). (B) confonde \(F\) con una primitiva di \(f'\): vale \(\int_a^bf'=f(b)-f(a)\). (C) è falsa: la derivata di \(F\) è \(f\), non nulla in generale.</div></div>
+
+<h2>Esempi (Parte C)</h2>
+<div class="esc" data-id="18.e.1"><div class="testo">Enuncia il teorema fondamentale del calcolo integrale. Fornisci una funzione \(f\) non continua per cui la funzione integrale \(F(x)=\int_0^xf\) non è derivabile in un punto.</div>
+<div class="hint">Cerca \(f\) con un salto: \(F\) avrà un punto angoloso.</div>
+<div class="sol">Enunciato: se \(f\) è continua in un intervallo \(I\) e \(a\in I\), \(F(x)=\int_a^xf\) è derivabile in \(I\) e \(F'=f\). Esempio: \(f(t)=1\) per \(t&lt;1\), \(f(t)=-1\) per \(t\ge1\). Allora \(F(x)=x\) per \(x\le1\) e \(F(x)=2-x\) per \(x\ge1\); in \(x=1\) la derivata sinistra vale \(1\), la destra \(-1\): \(F\) non è derivabile.</div></div>
+<div class="esc" data-id="18.e.2"><div class="testo">Dimostra che due primitive della stessa funzione in un intervallo differiscono per una costante. Dai un esempio in cui, su un insieme che non è un intervallo, ciò è falso.</div>
+<div class="sol">Siano \(F,G\) primitive di \(f\) in \(I\): \((G-F)'=f-f=0\) in \(I\), e una funzione con derivata nulla in un intervallo è costante. Controesempio: su \(\R\setminus\{0\}\), \(F=\log|x|\) e \(G=\log|x|\) per \(x&lt;0\), \(G=\log x+1\) per \(x>0\) hanno entrambe derivata \(\tfrac1x\) ma \(G-F\) vale \(0\) a sinistra e \(1\) a destra.</div></div>
+<div class="esc" data-id="18.e.3"><div class="testo">Enuncia il teorema del confronto per integrali impropri di funzioni non negative. Mostra con un esempio che l'ipotesi \(f\ge0\) non si può togliere.</div>
+<div class="sol">Se \(0\le f\le g\) in \([a,b)\) continue: \(\int g\) convergente implica \(\int f\) convergente; \(\int f\) divergente implica \(\int g\) divergente. Senza \(f\ge0\): \(f(x)=-1\), \(g(x)=\tfrac1{x^2}\) su \([1,+\infty)\) verificano \(f\le g\) e \(\int g=1\) converge, ma \(\int_1^{+\infty}f=-\infty\) diverge.</div></div>
+<div class="esc" data-id="18.e.4"><div class="testo">Dai la definizione di funzione integrabile secondo Riemann in \([a,b]\). Che cosa garantisce l'integrabilità? Dai un esempio di funzione limitata non integrabile.</div>
+<div class="sol">\(f\) limitata è integrabile se \(\sup_Ps(f,P)=\inf_PS(f,P)\) (somme inferiori e superiori sulle partizioni di \([a,b]\)). Sono integrabili le funzioni continue e quelle monotone in \([a,b]\). Un esempio di non integrabile è la funzione di Dirichlet (uguale a \(1\) sui razionali e a \(0\) sugli irrazionali): in ogni sottointervallo \(\inf=0\) e \(\sup=1\), quindi \(s=0\) e \(S=b-a\) per ogni partizione.</div></div>
+</section>

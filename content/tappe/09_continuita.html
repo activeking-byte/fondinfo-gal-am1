@@ -1,0 +1,269 @@
+<!--meta {"id": "continuita", "n": 9, "t": "Funzioni continue", "fonte": "Lezioni (Sezione 4) · Esercitazioni 7-8 · Biagi-Punzo, funzioni continue", "req": ["limiti_funzioni"]}-->
+<section data-tappa="capire">
+<p class="apertura">Una funzione è continua se il suo grafico si può tracciare senza staccare la penna dal foglio. È un'idea giusta ma imprecisa: non dice che cosa succede in un punto in cui la penna si stacca, né come si dimostra che non si stacca. Questa tappa risponde a quattro domande:</p>
+<ul>
+<li>come si traduce «nessun salto» in una definizione con i limiti?</li>
+<li>quali funzioni sono continue senza doverlo verificare ogni volta, e che cosa si può dire delle somme e delle composizioni?</li>
+<li>che tipi di rottura esistono (salto, buco, esplosione) e come si riconoscono?</li>
+<li>come si sceglie un parametro in modo che una funzione definita a tratti sia continua?</li>
+</ul>
+
+<h2>Che cosa vuol dire continua</h2>
+<p>Prendiamo \(f(x)=2x+1\) e \(x_0=1\), con \(f(1)=3\). Se \(x\) è vicino a \(1\), il valore \(f(x)\) è vicino a \(3\): per stare entro \(\tfrac1{10}\) da \(3\) basta \(|x-1|&lt;\tfrac1{20}\), perché \(|f(x)-3|=2|x-1|\). Per ogni tolleranza esiste un raggio. Per \(\tfrac{\sin x}x\) in \(x_0=0\) è tutto diverso: la funzione non esiste in \(0\), e se la si definisce con \(f(0)=0\) il valore \(0\) non è quello verso cui i valori si avvicinano (cioè \(1\)). Quindi la continuità è il limite <i>con in più</i> l'ipotesi che il valore in \(x_0\) sia proprio quello giusto.</p>
+<div class="def" id="d-continua" data-req="d-limite-funzione d-accumulazione"><span class="nome">Funzione continua</span>
+Sia \(f:A\to\R\) e \(x_0\in A\). \(f\) è <i>continua in \(x_0\)</i> se \(\forall\eps>0\ \exists\delta>0\) tale che per ogni \(x\in A\) con \(|x-x_0|&lt;\delta\) si ha \(|f(x)-f(x_0)|&lt;\eps\). Equivalentemente: o \(x_0\) è un punto isolato di \(A\), oppure \(x_0\) è di accumulazione e \(\displaystyle\lim_{x\to x_0}f(x)=f(x_0)\). \(f\) è continua in \(A\) se è continua in ogni punto di \(A\). Si dice continua <i>da destra</i> (<i>da sinistra</i>) in \(x_0\) se \(\lim_{x\to x_0^+}f(x)=f(x_0)\) (\(\lim_{x\to x_0^-}\)).</div>
+<p>Rispetto al limite cambiano due cose: \(x=x_0\) è ammesso (la disuguaglianza \(|f(x_0)-f(x_0)|&lt;\eps\) è sempre vera, quindi non crea problemi) e il valore del limite non è più un numero a scelta ma deve essere \(f(x_0)\). In pratica per verificare la continuità in \(x_0\) si controllano tre cose: che \(f(x_0)\) esista, che il limite esista finito, che i due coincidano. Un punto isolato del dominio è automaticamente di continuità: non ci sono altri punti vicini che possano disturbare.</p>
+<p>Un esempio con la radice: \(f(x)=\sqrt x\) in \(x_0=4\). Si ha \(|\sqrt x-2|=\dfrac{|x-4|}{\sqrt x+2}\le\dfrac{|x-4|}2\), quindi per \(\eps=\tfrac1{10}\) basta \(\delta={{continuita.d2_delta}}\). Per \(2x+1\) e \(\eps=\tfrac1{10}\) basta \(\delta={{continuita.d1_delta}}\).</p>
+<p class="sympy">Verificato con SymPy.</p>
+<p>Nella figura la fascia orizzontale è centrata su \(f(x_0)\) (non su un candidato limite). <b>Cosa osservare:</b> con la prima funzione ogni \(\eps\) ha il suo \(\delta\). Con «valore sbagliato» il limite è \(2\) ma \(f(1)=3\): se \(\eps&lt;1\) la fascia attorno a \(3\) non contiene i valori vicini a \(x_0\) e nessun \(\delta\) funziona. Con «salto» i valori a destra sono vicini a \(f(x_0)\) e quelli a sinistra no. L'ultima funzione, \(\tfrac1x\) con \(f(0)=0\), esce da ogni fascia.</p>
+<div class="viz" data-viz="contdelta_09"><p class="cap">Continuità in \(x_0\): fascia \(\eps\) attorno a \(f(x_0)\) e raggio \(\delta\).</p></div>
+<div class="qq" data-id="q09-tre-condizioni"><div class="d">Quali sono le tre cose da verificare per la continuità in un punto di accumulazione \(x_0\), e quale fallisce per \(\tfrac{\sin x}x\) con \(f(0)=0\)?</div>
+<div class="r">(1) \(f(x_0)\) esiste; (2) \(\lim_{x\to x_0}f(x)\) esiste finito; (3) i due valori coincidono. Qui (1) e (2) valgono (il limite è \(1\)), ma (3) no: \(f(0)=0\neq1\).</div></div>
+<div class="qq" data-id="q09-isolato"><div class="d">Una funzione definita su \(A=(0,1)\cup\{2\}\) è continua in \(2\)?</div>
+<div class="r">Sì: \(2\) è un punto isolato; per \(\delta=\tfrac12\) l'unico \(x\in A\) con \(|x-2|&lt;\delta\) è \(2\) stesso, e \(|f(2)-f(2)|=0&lt;\eps\).</div></div>
+
+<h2>Le funzioni continue di tutti i giorni</h2>
+<p>Non si verifica la definizione ogni volta. Le funzioni elementari sono continue nel loro dominio, e le operazioni conservano la continuità. La ragione è che l'algebra dei limiti dice: se \(\lim f=f(x_0)\) e \(\lim g=g(x_0)\), allora \(\lim(f+g)=f(x_0)+g(x_0)\), e così per prodotto e quoziente (con denominatore \(\neq0\)).</p>
+<div class="thm" id="t-continuita-elementari" data-tipo="teo" data-req="d-continua t-algebra t-notevoli-funz t-seno-su-x"><span class="nome">Continuità delle funzioni elementari</span>
+<div class="enunciato">Sono continue in tutti i punti del loro dominio: le costanti e \(x\mapsto x\); somma, prodotto e quoziente (dove il denominatore non si annulla) di funzioni continue, quindi polinomi e funzioni razionali; \(\sin x\), \(\cos x\), \(e^x\). Anche \(\tan x\), \(\arctan x\), \(\log x\), \(\sqrt[n]x\), \(x^\alpha\), \(|x|\), \(\sinh x\), \(\cosh x\) sono continue nei loro domini.</div>
+<p class="dim-titolo">Dimostrazione (costanti, polinomi, seno, coseno, esponenziale)</p>
+<ol class="dim">
+<li>La costante \(c\) e l'identità sono continue: \(|c-c|=0\) e \(|x-x_0|&lt;\eps\) per \(\delta=\eps\).
+<span class="why">Si verifica la definizione con \(\delta=\eps\) (e con qualunque \(\delta\) nel caso della costante).</span></li>
+<li>Per l'algebra dei limiti, somme, prodotti e quozienti di funzioni continue sono continui: quindi ogni polinomio (somma di prodotti di \(x\) e costanti) e ogni funzione razionale, dove il denominatore non si annulla.
+<span class="why">Il limite della somma è la somma dei limiti, che sono i valori in \(x_0\): coincide con il valore della somma.</span></li>
+<li>Per il seno: \(\sin x-\sin x_0=2\sin\tfrac{x-x_0}2\cos\tfrac{x+x_0}2\), e \(|\sin t|\le|t|\) per ogni \(t\), \(|\cos t|\le1\). Quindi \(|\sin x-\sin x_0|\le|x-x_0|\) e basta \(\delta=\eps\).
+<span class="why">Formula di prostaferesi; \(|\sin t|\le|t|\) segue da \(\sin t&lt;t\) per \(t>0\) e dalla disparità.</span></li>
+<li>Per il coseno: \(\cos x-\cos x_0=-2\sin\tfrac{x+x_0}2\sin\tfrac{x-x_0}2\), e come sopra \(|\cos x-\cos x_0|\le|x-x_0|\).
+<span class="why">Prostaferesi con il coseno, e le stesse due maggiorazioni.</span></li>
+<li>Per l'esponenziale: \(e^x-e^{x_0}=e^{x_0}\bigl(e^{h}-1\bigr)\) con \(h=x-x_0\). Poiché \(\tfrac{e^h-1}h\to1\) per \(h\to0\), si ha \(e^h-1=h\tfrac{e^h-1}h\to0\cdot1=0\), quindi \(e^x\to e^{x_0}\).
+<span class="why">Si usa il limite notevole e l'algebra dei limiti per il prodotto \(h\cdot\tfrac{e^h-1}h\).</span></li>
+</ol>
+<p class="senza">Le altre funzioni elencate: \(\tan x=\tfrac{\sin x}{\cos x}\) è un quoziente di continue; \(\log x\), \(\arctan x\) e le radici sono inverse di funzioni continue e strettamente monotone, e la loro continuità segue dal teorema sulla continuità della funzione inversa (tappa 10); \(x^\alpha=e^{\alpha\log x}\) e \(|x|\) sono composizioni di continue (vedi sotto).</p>
+<ul class="falsi"><li data-perche="In 0 la funzione 1/x non è definita: la continuità si chiede solo nei punti del dominio, e 1/x è continua in ogni punto del suo dominio. Il punto 0 sarebbe un problema solo se si volesse estendere la funzione (e lì c'è una discontinuità di II specie).">\(f(x)=\tfrac1x\) non è continua perché «ha un buco in \(0\)».</li></ul></div>
+
+<div class="thm" id="t-continuita-composta" data-tipo="teo" data-req="d-continua"><span class="nome">Continuità della funzione composta</span>
+<div class="enunciato">Siano \(f:A\to\R\), \(g:B\to\R\) con \(f(A)\subseteq B\). Se \(f\) è continua in \(x_0\) e \(g\) è continua in \(f(x_0)\), allora \(g\circ f\) è continua in \(x_0\).</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>Fissiamo \(\eps>0\). Poiché \(g\) è continua in \(y_0=f(x_0)\), esiste \(\eta>0\) tale che \(y\in B\), \(|y-y_0|&lt;\eta\Rightarrow|g(y)-g(y_0)|&lt;\eps\).
+<span class="why">Definizione di continuità di \(g\) in \(y_0\).</span></li>
+<li>Poiché \(f\) è continua in \(x_0\), applicata con tolleranza \(\eta\) (al posto di \(\eps\)): esiste \(\delta>0\) tale che \(x\in A\), \(|x-x_0|&lt;\delta\Rightarrow|f(x)-f(x_0)|&lt;\eta\).
+<span class="why">Il valore \(\eta\) ottenuto al passo 1 fa da tolleranza per \(f\): così i valori \(f(x)\) finiscono nell'intorno in cui \(g\) è controllata.</span></li>
+<li>Per \(x\in A\) con \(|x-x_0|&lt;\delta\): \(y=f(x)\in B\) e \(|y-y_0|&lt;\eta\), quindi \(|g(f(x))-g(f(x_0))|&lt;\eps\).
+<span class="why">Si concatenano i due passi: prima \(f\), poi \(g\).</span></li>
+</ol>
+<ul class="falsi"><li data-perche="Serve che g sia continua nel punto f(x0). Controesempio: f(x)=x^2 è continua, g(y)=0 per y=0 e g(y)=1 per y diverso da 0 non lo è in 0; g(f(x)) vale 0 in x=0 e 1 altrove, quindi è discontinua in 0.">Se \(f\) è continua, \(g\circ f\) è continua qualunque sia \(g\).</li></ul></div>
+<p>Una conseguenza di uso continuo: se \(g\) è continua in \(\ell\) e \(f(x)\to\ell\), allora \(g(f(x))\to g(\ell)\). Cioè si può portare il limite <i>dentro</i> una funzione continua: \(\displaystyle\lim_{x\to x_0}\sqrt{f(x)}=\sqrt{\lim f(x)}\), \(\lim e^{f(x)}=e^{\lim f(x)}\), \(\lim\log f(x)=\log\lim f(x)\) (se \(\lim f>0\)). Si usa continuamente nel calcolo dei limiti.</p>
+<div class="thm" id="t-permanenza-continua" data-tipo="prop" data-req="d-continua t-permanenza-funz"><span class="nome">Permanenza del segno per funzioni continue</span>
+<div class="enunciato">Se \(f\) è continua in \(x_0\) e \(f(x_0)>0\), esiste \(\delta>0\) tale che \(f(x)>0\) per ogni \(x\in A\) con \(|x-x_0|&lt;\delta\). (Analogamente se \(f(x_0)&lt;0\).)</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>Applichiamo la definizione di continuità con \(\eps=\tfrac{f(x_0)}2>0\): esiste \(\delta>0\) con \(|f(x)-f(x_0)|&lt;\tfrac{f(x_0)}2\) per \(|x-x_0|&lt;\delta\).
+<span class="why">\(\tfrac{f(x_0)}2\) è la metà della distanza di \(f(x_0)\) da \(0\).</span></li>
+<li>Quindi \(f(x)>f(x_0)-\tfrac{f(x_0)}2=\tfrac{f(x_0)}2>0\) per ogni tale \(x\).
+<span class="why">Si usa la metà sinistra di \(-\tfrac{f(x_0)}2&lt;f(x)-f(x_0)\); a differenza del limite, qui anche \(x=x_0\) è incluso.</span></li>
+</ol></div>
+<p>La differenza dal teorema analogo sui limiti è che l'intorno ora contiene anche \(x_0\): il segno si conserva nell'intero intorno, non solo nell'intorno bucato.</p>
+
+<h2>Quando la penna si stacca: le discontinuità</h2>
+<p>Se la funzione non è continua in un punto \(x_0\) in cui ha senso chiederselo (\(x_0\) di accumulazione del dominio), il punto si chiama di discontinuità. Ce ne sono di tre tipi, e conviene riconoscerli dai limiti destro e sinistro.</p>
+<div class="def" id="d-discontinuita" data-req="d-continua d-limite-unilatero"><span class="nome">Punti di discontinuità</span>
+Sia \(x_0\) di accumulazione per il dominio di \(f\) e \(f\) non continua in \(x_0\) (oppure non definita in \(x_0\)). Il punto \(x_0\) è di discontinuità:
+<br>\(\bullet\) <i>eliminabile</i> se \(\lim_{x\to x_0}f(x)=\ell\in\R\) esiste ma \(f\) non è definita in \(x_0\) o \(f(x_0)\neq\ell\);
+<br>\(\bullet\) di <i>I specie</i> (<i>salto</i>) se i limiti destro e sinistro esistono finiti e sono diversi: il salto è \(\lim_{x\to x_0^+}f-\lim_{x\to x_0^-}f\);
+<br>\(\bullet\) di <i>II specie</i> se almeno uno dei due limiti unilateri è infinito o non esiste.
+<br>Se \(x_0\) è eliminabile, si chiama <i>prolungamento continuo</i> di \(f\) la funzione \(F\) uguale a \(f\) per \(x\neq x_0\) e con \(F(x_0)=\ell\): è continua in \(x_0\).</div>
+<p>Il criterio pratico è un'unica domanda: che cosa fanno i due limiti unilateri? Se sono finiti e uguali, è eliminabile; se sono finiti e diversi, è un salto; altrimenti è di II specie (compreso il caso in cui \(f\to+\infty\) da entrambi i lati). Un salto non si può riparare cambiando il valore in un punto: per questo il corso dice che ogni prolungamento ha un salto. Invece una discontinuità eliminabile si ripara scegliendo il valore giusto. Se i limiti non esistono finiti, nessun valore va bene.</p>
+<p>Nella figura scegli il tipo di funzione e muovi la maniglia verso \(0\). <b>Cosa osservare:</b> in «eliminabile» il cerchio vuoto sta a quota \(1\), il punto rosso a quota \(0\): il limite c'è ma il valore è sbagliato. In «salto» i due cerchi vuoti sono a \(\pm\tfrac\pi2\). Negli altri tre casi i valori vanno a \(\pm\infty\) o oscillano.</p>
+<div class="viz" data-viz="discont_09"><p class="cap">Galleria delle discontinuità; la maniglia mostra \(f(x)\) vicino a \(0\).</p></div>
+<p>Nella figura seguente il valore \(c\) assegnato in \(0\) si regola con il cursore: la funzione prolungata \(F\) è continua solo se \(c\) è il limite. Con \(\tfrac{|x|}x\) o \(\tfrac1x\) nessun valore va bene.</p>
+<div class="viz" data-viz="prolung_09"><p class="cap">Prolungamento continuo: unico valore giusto per \(F(0)\).</p></div>
+<div class="qq" data-id="q09-salto-non-eliminabile"><div class="d">Perché un salto non è eliminabile, cioè non esiste un valore \(f(x_0)\) che rende \(f\) continua?</div>
+<div class="r">Perché la continuità richiede che i due limiti unilaterali siano uguali a \(f(x_0)\), quindi uguali tra loro. In un salto sono diversi: qualunque valore \(c\) in \(x_0\) è diverso da almeno uno dei due.</div></div>
+<div class="qq" data-id="q09-II-specie-limite"><div class="d">\(f(x)=\tfrac1{x^2}\) ha limite \(+\infty\) in \(0\): perché è comunque una discontinuità di II specie?</div>
+<div class="r">La classificazione guarda se i limiti unilateri sono finiti: sono entrambi \(+\infty\), non numeri reali, e nessun valore \(f(0)\in\R\) può essere il limite. La II specie comprende i limiti infiniti e i limiti inesistenti (\(\sin\tfrac1x\)).</div></div>
+
+<h2>Tre esempi di classificazione</h2>
+<p><b>\(f(x)=\arctan\tfrac1x\)</b>, dominio \(\R\setminus\{0\}\). Per \(x\to0^+\), \(\tfrac1x\to+\infty\) e \(f\to{{continuita.a_dx}}\); per \(x\to0^-\), \(f\to{{continuita.a_sx}}\). I limiti sono finiti e diversi: salto di ampiezza \({{continuita.a_salto}}\), discontinuità di I specie.</p>
+<p><b>\(g(x)=\log|\sin2x|-\log|x|\)</b>. Il dominio richiede \(x\neq0\) e \(\sin2x\neq0\), cioè \(x\neq\tfrac{k\pi}2\) con \(k\in\Z\). Per \(x\to0\): \(g=\log\bigl|\tfrac{\sin2x}x\bigr|\to\log2={{continuita.g_log2}}\): eliminabile (e il prolungamento vale \(\log2\)). Per \(x\to\tfrac{k\pi}2\) con \(k\neq0\): \(\log|\sin2x|\to-\infty\) mentre \(\log|x|\) resta finito, quindi \(g\to-\infty\): II specie.</p>
+<p><b>\(h(x)=\dfrac1{x\sqrt{4+1/x^2}}\)</b>. Per \(x>0\): \(x\sqrt{4+\tfrac1{x^2}}=\sqrt{4x^2+1}\), quindi \(h=\tfrac1{\sqrt{4x^2+1}}\to1\). Per \(x&lt;0\): \(x\sqrt{\cdot}=-\sqrt{4x^2+1}\), \(h\to-1\). Salto di ampiezza \({{continuita.h_salto}}\): I specie.</p>
+<p class="sympy">Verificato con SymPy.</p>
+
+<h2>Funzioni a tratti e parametri</h2>
+<p>Un tipo di problema d'esame: una funzione è data con formule diverse su intervalli diversi, contiene dei parametri, e si chiede per quali valori è continua. Il ragionamento è sempre lo stesso: dentro ogni tratto, la funzione è composta da funzioni elementari, quindi è continua dove è definita. L'unica cosa che può andare storta sono i punti in cui si cambia formula. Lì si calcolano i limiti destro e sinistro (di solito con le equivalenze asintotiche della tappa precedente) e si impone che siano uguali al valore assegnato in quel punto.</p>
+<p>Esempio. Si vogliono \(\alpha,\beta\) tali che \(f\) sia continua, con \(f(x)=\alpha\dfrac{\sqrt{1+6|x|}-1}{|x|}\) per \(x&lt;0\), \(f(0)=\beta\), \(f(x)=\dfrac{1-\cos2x}{x\log(1+x)}\) per \(0&lt;x&lt;1\). Per \(x\to0^-\): \(\sqrt{1+6|x|}-1\sim3|x|\), quindi \(f\to3\alpha\). Per \(x\to0^+\): \(1-\cos2x\sim2x^2\) e \(x\log(1+x)\sim x^2\), quindi \(f\to2\). Continuità in \(0\): \(3\alpha=\beta=2\), cioè \(\alpha={{continuita.p_al}}\), \(\beta={{continuita.p_be}}\). Nella figura i cursori mostrano che solo quella scelta fa coincidere tre valori.</p>
+<div class="viz" data-viz="parametri_09"><p class="cap">Funzione a tratti: limite sinistro \(3\alpha\), limite destro \(2\), valore \(\beta\).</p></div>
+<p>Altri casi: parametro nell'esponente. Per \(f(x)=\dfrac{e^{x^2}-\cos x}{|x|^\alpha}\) con \(f(0)=0\), poiché \(e^{x^2}-\cos x=(e^{x^2}-1)+(1-\cos x)\sim x^2+\tfrac{x^2}2=\tfrac32x^2\), il limite vale \(\tfrac32|x|^{2-\alpha}\to0\) se \(\alpha&lt;2\) (continua), \({{continuita.x_32}}\) se \(\alpha=2\) (eliminabile: il limite non è \(f(0)=0\)), \(+\infty\) se \(\alpha>2\) (II specie).</p>
+<p class="sympy">Verificato con SymPy.</p>
+
+<h2>Il procedimento d'esame, in ordine</h2>
+<ol>
+<li>Trova il dominio e individua i punti sospetti: dove si annulla un denominatore, dove l'argomento di un logaritmo si annulla, dove un valore assoluto cambia espressione, dove la definizione a tratti cambia formula.</li>
+<li>Negli altri punti la funzione è continua perché è composta da funzioni elementari: scrivilo.</li>
+<li>Nei punti sospetti calcola i limiti unilateri (equivalenze, limiti notevoli, \(1^\infty\) con l'esponenziale).</li>
+<li>Confronta con il valore \(f(x_0)\), se esiste, e classifica: continua, eliminabile, I specie (salto, di quanto), II specie.</li>
+<li>Se ci sono parametri, imponi l'uguaglianza dei tre valori (limite sinistro, valore, limite destro) in ogni punto di raccordo, e risolvi il sistema.</li>
+<li>Se chiedono il prolungamento continuo, scrivi \(F\) con \(F(x_0)=\ell\).</li>
+</ol>
+
+<h2>In sintesi</h2>
+<ul class="sintesi">
+<li>\(f\) è continua in \(x_0\) se \(\forall\eps\ \exists\delta\): \(|x-x_0|&lt;\delta\Rightarrow|f(x)-f(x_0)|&lt;\eps\); in un punto di accumulazione: \(\lim_{x\to x_0}f(x)=f(x_0)\).</li>
+<li>Polinomi, razionali, \(\sin,\cos,e^x,\log,\arctan,\sqrt{\ },|x|\) sono continue nei loro domini; somma, prodotto, quoziente e <b>composizione</b> di continue sono continue.</li>
+<li>Una funzione continua con \(f(x_0)>0\) è positiva in tutto un intorno di \(x_0\).</li>
+<li>Discontinuità: <b>eliminabile</b> (limite finito \(\ne f(x_0)\) o \(f(x_0)\) non definita), <b>I specie</b> (salto: limiti unilateri finiti e diversi), <b>II specie</b> (un limite unilatero infinito o inesistente).</li>
+<li>Il prolungamento continuo esiste solo per le discontinuità eliminabili. Con i parametri: si uguagliano limite sinistro, valore e limite destro.</li>
+</ul>
+</section>
+
+<section data-tappa="vedere">
+<h2>Classificare due punti</h2>
+<p>Sia \(f(x)=\dfrac{|x-1|}{x^2-1}\), con dominio \(\R\setminus\{-1,1\}\). Fattorizziamo \(x^2-1=(x-1)(x+1)\), quindi per \(x>1\): \(f=\dfrac1{x+1}\) e per \(x&lt;1\): \(f=-\dfrac1{x+1}\) (con \(x\neq-1\)).</p>
+<p><b>In \(x=1\):</b> da destra \(f\to\tfrac12\), da sinistra \(f\to-\tfrac12\). Limiti finiti e diversi: salto di ampiezza \(1\), I specie.</p>
+<p><b>In \(x=-1\):</b> qui \(x&lt;1\), \(f=-\tfrac1{x+1}\): per \(x\to-1^+\), \(x+1\to0^+\) e \(f\to-\infty\); per \(x\to-1^-\), \(f\to+\infty\). II specie.</p>
+<p class="sympy">Verificato con SymPy.</p>
+<div class="qq tuo"><div class="d">Studia \(f(x)=\dfrac{x^3-8}{x-2}\) in \(x_0=2\): di che tipo è la discontinuità e qual è il prolungamento continuo?</div>
+<div class="r">\(x^3-8=(x-2)(x^2+2x+4)\), quindi \(f(x)=x^2+2x+4\) per \(x\neq2\), e il limite in \(2\) è \(12\). La funzione non è definita in \(2\): discontinuità eliminabile. Il prolungamento continuo ha \(F(2)=12\).</div></div>
+
+<h2>Un parametro nell'esponente</h2>
+<p>Studiamo la continuità in \(0\) di \(f(x)=\dfrac{1-\cos x}{|x|^\alpha}\) per \(x\neq0\), \(f(0)=0\). Poiché \(1-\cos x\sim\tfrac{x^2}2\), il quoziente è \(\sim\tfrac12|x|^{2-\alpha}\).</p>
+<div class="qq tuo"><div class="d">Passo 1: che cosa vale il limite se \(\alpha&lt;2\)? Che cosa si conclude?</div>
+<div class="r">\(2-\alpha>0\), quindi \(|x|^{2-\alpha}\to0\) e il limite è \(0=f(0)\): \(f\) è continua in \(0\).</div></div>
+<div class="qq tuo"><div class="d">Passo 2: e se \(\alpha=2\)?</div>
+<div class="r">Il limite è \(\tfrac12\), diverso da \(f(0)=0\): discontinuità eliminabile, e il prolungamento continuo ha \(F(0)=\tfrac12\).</div></div>
+<div class="qq tuo"><div class="d">Passo 3: e se \(\alpha>2\)?</div>
+<div class="r">\(|x|^{2-\alpha}\to+\infty\): il limite è \(+\infty\), discontinuità di II specie.</div></div>
+<p class="sympy">Verificato con SymPy: i tre casi, con \(\alpha=1,2,3\).</p>
+</section>
+
+<section data-tappa="allenarsi">
+<h2>Esercizi</h2>
+
+<div class="ex" data-id="09.0.1" data-g="0"><div class="titolo"><span class="g">0</span>Quanto vicino</div>
+<div class="testo">Per \(f(x)=2x+1\) in \(x_0=1\) e \(\eps=\tfrac1{10}\), qual è il più grande \(\delta\) tale che \(|x-1|&lt;\delta\Rightarrow|f(x)-f(1)|&lt;\eps\)?</div>
+<div class="auto" data-chiede="δ:" data-val="1/20|0.05"></div>
+<div class="hint">\(|f(x)-3|=2|x-1|\).</div>
+<div class="sol">\(2|x-1|&lt;\tfrac1{10}\iff|x-1|&lt;\tfrac1{20}\): \(\delta={{continuita.e01}}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="09.0.2" data-g="0"><div class="titolo"><span class="g">0</span>Un limite unilatero</div>
+<div class="testo">Calcola \(\displaystyle\lim_{x\to0^+}\arctan\tfrac1x\).</div>
+<div class="auto" data-chiede="limite:" data-val="π/2|pi/2"></div>
+<div class="hint">\(\tfrac1x\to+\infty\) e \(\arctan\) tende a \(\tfrac\pi2\) a \(+\infty\).</div>
+<div class="sol">\(\tfrac1x\to+\infty\), quindi \(\arctan\tfrac1x\to{{continuita.e02}}\).</div></div>
+
+<div class="ex" data-id="09.1.1" data-g="1"><div class="titolo"><span class="g">1</span>Un parametro di raccordo</div>
+<div class="testo">Per quale \(\alpha\) la funzione \(f(x)=3x+\alpha\) per \(x&lt;2\), \(f(x)=x^2\) per \(x\ge2\) è continua in \(\R\)?</div>
+<div class="auto" data-chiede="α:" data-val="-2"></div>
+<div class="hint">Limite sinistro in \(2\): \(6+\alpha\); valore: \(4\).</div>
+<div class="sol">Fuori da \(2\) \(f\) è continua. In \(2\): \(\lim_{x\to2^-}f=6+\alpha\), \(f(2)=\lim_{x\to2^+}f=4\). Si impone \(6+\alpha=4\): \(\alpha={{continuita.e11}}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="09.1.2" data-g="1"><div class="titolo"><span class="g">1</span>Prolungamento continuo</div>
+<div class="testo">Per \(f(x)=\dfrac{x^3-8}{x-2}\) (\(x\neq2\)), quanto vale \(F(2)\) nel prolungamento continuo?</div>
+<div class="auto" data-chiede="F(2):" data-val="12"></div>
+<div class="hint">\(x^3-8=(x-2)(x^2+2x+4)\).</div>
+<div class="sol">\(f(x)=x^2+2x+4\to12\): \(F(2)={{continuita.e12}}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="09.1.3" data-g="1"><div class="titolo"><span class="g">1</span>Un salto o una II specie?</div>
+<div class="testo">Classifica la discontinuità di \(f(x)=\dfrac1{x^2}\) in \(0\).</div>
+<div class="hint">Calcola i limiti unilateri.</div>
+<div class="sol">\(\lim_{x\to0^\pm}\tfrac1{x^2}=+\infty\): non finito, quindi discontinuità di II specie (asintoto verticale).</div></div>
+
+<div class="ex" data-id="09.2.1" data-g="2"><div class="titolo"><span class="g">2</span>Due punti sospetti</div>
+<div class="testo">Classifica le discontinuità di \(f(x)=\dfrac{|x-1|}{x^2-1}\). Quanto vale il limite destro in \(x=1\)?</div>
+<div class="auto" data-chiede="limite destro in 1:" data-val="1/2|0.5"></div>
+<div class="hint">Per \(x>1\), \(|x-1|=x-1\); per \(x&lt;1\), \(|x-1|=1-x\).</div>
+<div class="sol">In \(1\): destro \({{continuita.e21_dx}}\), sinistro \({{continuita.e21_sx}}\): salto di ampiezza \(1\), I specie. In \(-1\): \(f=-\tfrac1{x+1}\) vicino a \(-1\), tende a \(\mp\infty\) da destra/sinistra: II specie.</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="09.2.2" data-g="2"><div class="titolo"><span class="g">2</span>Continuità al variare di \(\alpha\)</div>
+<div class="testo">Per \(f(x)=\dfrac{1-\cos x}{|x|^\alpha}\) (\(x\neq0\)), \(f(0)=0\), studia la continuità in \(0\) al variare di \(\alpha>0\). Per \(\alpha=2\) qual è il valore da dare a \(f(0)\) per renderla continua?</div>
+<div class="auto" data-chiede="valore per α=2:" data-val="1/2|0.5"></div>
+<div class="hint">\(1-\cos x\sim\tfrac{x^2}2\).</div>
+<div class="sol">Il limite è quello di \(\tfrac12|x|^{2-\alpha}\): \(0\) se \(\alpha&lt;2\) (continua), \({{continuita.e22}}\) se \(\alpha=2\) (eliminabile, \(F(0)=\tfrac12\)), \(+\infty\) se \(\alpha>2\) (II specie).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="09.2.3" data-g="2"><div class="titolo"><span class="g">2</span>Due punti da riparare</div>
+<div class="testo">Per \(f(x)=\dfrac{\sin\pi x}{x(x-1)}\), classifica \(x=0\) e \(x=1\) e dai il valore del prolungamento continuo in \(0\).</div>
+<div class="auto" data-chiede="F(0):" data-val="-π|-pi"></div>
+<div class="hint">In \(1\) usa \(\sin\pi x=-\sin\pi(x-1)\).</div>
+<div class="sol">In \(0\): \(\sin\pi x\sim\pi x\), \(f\sim\tfrac{\pi x}{x\cdot(-1)}=-\pi\). In \(1\): \(\sin\pi x=-\sin(\pi(x-1))\sim-\pi(x-1)\), \(f\sim\tfrac{-\pi(x-1)}{1\cdot(x-1)}=-\pi\). Entrambi eliminabili, con \(F(0)=F(1)={{continuita.e23}}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="09.3.1" data-g="3"><div class="titolo"><span class="g">3</span>Il valore assoluto è continuo</div>
+<div class="testo">Dimostra con la definizione che \(f(x)=|x|\) è continua in ogni \(x_0\in\R\).</div>
+<div class="hint">Disuguaglianza triangolare: \(\bigl||x|-|x_0|\bigr|\le|x-x_0|\).</div>
+<div class="sol">Per la disuguaglianza triangolare \(\bigl||x|-|x_0|\bigr|\le|x-x_0|\) (la si ottiene da \(|x|\le|x-x_0|+|x_0|\) e simmetricamente). Fissato \(\eps>0\) si prende \(\delta=\eps\): se \(|x-x_0|&lt;\delta\) allora \(\bigl||x|-|x_0|\bigr|&lt;\eps\).</div>
+<p class="sympy">Verificato con SymPy su una griglia di punti.</p></div>
+
+<div class="ex" data-id="09.3.2" data-g="3"><div class="titolo"><span class="g">3</span>Continua in un solo punto</div>
+<div class="testo">Sia \(f(x)=x\) se \(x\in\Q\) e \(f(x)=0\) se \(x\notin\Q\). Dimostra che \(f\) è continua in \(0\) e discontinua in ogni \(x_0\neq0\).</div>
+<div class="hint">In \(0\): \(|f(x)|\le|x|\). Altrove: teorema ponte con una successione di razionali e una di irrazionali.</div>
+<div class="sol">In \(0\): \(|f(x)-f(0)|=|f(x)|\le|x|&lt;\eps\) se \(|x|&lt;\eps\): continua con \(\delta=\eps\). Sia \(x_0\neq0\). Esistono \(a_n\in\Q\), \(a_n\to x_0\) e \(b_n\notin\Q\), \(b_n\to x_0\) (per esempio \(b_n=a_n+\tfrac{\sqrt2}n\)). Allora \(f(a_n)=a_n\to x_0\) e \(f(b_n)=0\to0\), con \(x_0\neq0\): due successioni con limiti diversi, quindi per il teorema ponte \(f\) non ha limite in \(x_0\), e non è continua.</div></div>
+
+<div class="ex" data-id="09.F.1" data-g="F" data-esame data-pt="8"><div class="titolo"><span class="g">F</span>Problema d'esame: parametri e continuità</div>
+<div class="testo">Siano \(\alpha,\beta\in\R\) e
+\(f(x)=\alpha\dfrac{\sqrt{1+6|x|}-1}{|x|}\) per \(x&lt;0\); \(f(0)=\beta\); \(f(x)=\dfrac{1-\cos2x}{x\log(1+x)}\) per \(0&lt;x&lt;1\).
+(a) Determina \(\alpha,\beta\) in modo che \(f\) sia continua in \((-\infty,1)\).
+(b) Per \(\alpha=1\) e \(\beta=3\): classifica la discontinuità in \(0\).
+(c) Per \(\alpha=1\), qual è l'unico \(\beta\) che rende \(0\) un punto di continuità da sinistra?</div>
+<div class="auto" data-chiede="(a) α:" data-val="2/3"></div>
+<div class="hint">Limite sinistro \(3\alpha\), limite destro \(2\).</div>
+<div class="sol">(a) \(\sqrt{1+6|x|}-1\sim3|x|\), quindi il limite sinistro è \(3\alpha\); \(1-\cos2x\sim2x^2\) e \(x\log(1+x)\sim x^2\) danno limite destro \(2\). La continuità in \(0\) richiede \(3\alpha=\beta=2\): \(\alpha={{continuita.p_al}}\), \(\beta={{continuita.p_be}}\). Fuori da \(0\) la funzione è composta da elementari, quindi continua.
+(b) Limite sinistro \(3\), destro \(2\): finiti e diversi, salto di ampiezza \(-1\) (da \(3\) a \(2\)): I specie, qualunque sia \(\beta\).
+(c) Continuità da sinistra: \(\beta=3\alpha=3\).</div>
+<p class="fonte">Esercizio nello stile dei temi d'esame, costruito per il sito.</p>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="09.F.2" data-g="F" data-esame data-pt="8"><div class="titolo"><span class="g">F</span>Problema d'esame: classificazione al variare di \(\alpha\)</div>
+<div class="testo">Sia \(f(x)=\dfrac{e^{x^2}-\cos x}{|x|^\alpha}\) per \(x\neq0\), \(f(0)=0\), con \(\alpha>0\).
+(a) Classifica \(x=0\) al variare di \(\alpha\).
+(b) Per \(\alpha=2\), quale valore va dato a \(f(0)\) per ottenere il prolungamento continuo?</div>
+<div class="auto" data-chiede="(b) F(0):" data-val="3/2|1.5"></div>
+<div class="hint">\(e^{x^2}-\cos x=(e^{x^2}-1)+(1-\cos x)\).</div>
+<div class="sol">\(e^{x^2}-1\sim x^2\) e \(1-\cos x\sim\tfrac{x^2}2\), entrambi positivi: la somma è \(\sim\tfrac32x^2\). Il limite è \(\tfrac32|x|^{2-\alpha}\): \(0=f(0)\) se \(\alpha&lt;2\) (continua); \({{continuita.x_32}}\ne0\) se \(\alpha=2\) (eliminabile); \(+\infty\) se \(\alpha>2\) (II specie). (b) \(F(0)=\tfrac32\).</div>
+<p class="fonte">Esercizio nello stile dei temi d'esame, costruito per il sito.</p>
+<p class="sympy">Verificato con SymPy per \(\alpha=1,2,3\).</p></div>
+
+<div class="ex" data-id="09.R.1" data-g="R"><div class="titolo"><span class="g">R</span>Ripasso: un limite \(1^\infty\)</div>
+<div class="testo">Calcola \(\displaystyle\lim_{x\to0}(1+\sin x)^{1/x}\).</div>
+<div class="auto" data-chiede="limite:" data-val="e|exp(1)"></div>
+<div class="hint">\(\tfrac1x\log(1+\sin x)\sim\tfrac{\sin x}x\).</div>
+<div class="sol">\(\tfrac1x\log(1+\sin x)\sim\tfrac{\sin x}x\to1\): il limite è \({{continuita.eR1}}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<h2>Crocette</h2>
+<div class="mc" data-id="09.c.1" data-ans="B" data-sim><div class="q">La funzione \(f(x)=\dfrac{|x|}x\) per \(x\neq0\), \(f(0)=0\) ha in \(0\)</div>
+<ol><li>una discontinuità eliminabile</li><li>una discontinuità di I specie</li><li>una discontinuità di II specie</li><li>è continua</li></ol>
+<div class="spieg">I limiti unilateri sono \(1\) e \(-1\): finiti e diversi, quindi salto (B). Non è eliminabile (A) perché i due limiti sono diversi; non è II specie (C) perché sono finiti; non è continua (D) perché il limite non esiste.</div></div>
+<div class="mc" data-id="09.c.2" data-ans="C" data-sim><div class="q">\(f(x)=\dfrac{\sin x}x\) per \(x\neq0\), \(f(0)=0\). Allora in \(0\)</div>
+<ol><li>\(f\) è continua</li><li>c'è un salto</li><li>la discontinuità è eliminabile</li><li>la discontinuità è di II specie</li></ol>
+<div class="spieg">Il limite è \(1\neq0=f(0)\): eliminabile (C), e riparabile ponendo \(f(0)=1\). (A) richiederebbe \(f(0)=1\). (B) e (D) richiedono limiti unilateri diversi o non finiti.</div></div>
+<div class="mc" data-id="09.c.3" data-ans="D" data-sim><div class="q">Quale funzione è continua in tutto \(\R\)?</div>
+<ol><li>\(\tfrac1x\)</li><li>\(\tfrac{|x|}x\)</li><li>\(\log x\)</li><li>\(\sqrt{x^2+1}\)</li></ol>
+<div class="spieg">(D) è composta di continue e definita ovunque. (A) e (B) non sono definite in \(0\); (C) è definita solo per \(x>0\).</div></div>
+<div class="mc" data-id="09.c.4" data-ans="A" data-sim><div class="q">Se \(f\) è continua e \(g\) è continua, allora</div>
+<ol><li>\(g\circ f\) è continua dove è definita</li><li>\(f/g\) è continua ovunque</li><li>\(f\circ g=g\circ f\)</li><li>\(f+g\) è continua solo se \(f=g\)</li></ol>
+<div class="spieg">(A) è il teorema sulla composta. (B) è falsa dove \(g=0\). (C) non c'è nessuna ragione: \(\sin(x^2)\neq\sin^2x\). (D) la somma di continue è sempre continua.</div></div>
+<div class="mc" data-id="09.c.5" data-ans="C"><div class="q">\(f(x)=e^{1/x}\) per \(x\neq0\) ha in \(0\)</div>
+<ol><li>una discontinuità eliminabile</li><li>un salto</li><li>una discontinuità di II specie</li><li>è continuabile con \(f(0)=0\)</li></ol>
+<div class="spieg">Da destra \(e^{1/x}\to+\infty\): non finito, quindi II specie (C). Da sinistra il limite è \(0\): (D) sistemerebbe solo un lato. (A) e (B) richiedono limiti finiti da entrambi i lati.</div></div>
+<div class="mc" data-id="09.c.6" data-ans="B"><div class="q">Il prolungamento continuo di \(\dfrac{x^2-9}{x-3}\) in \(3\) ha valore</div>
+<ol><li>\(0\)</li><li>\(6\)</li><li>\(3\)</li><li>non esiste</li></ol>
+<div class="spieg">\(\tfrac{x^2-9}{x-3}=x+3\to6\) (B). (A) sostituisce solo il numeratore; (C) sostituisce \(x=3\) nel solo \(x\); (D) dimentica che il limite esiste finito.</div></div>
+<div class="mc" data-id="09.c.7" data-ans="D"><div class="q">Se \(f\) è continua in \(x_0\) e \(f(x_0)=-2\), allora</div>
+<ol><li>\(f(x)=-2\) vicino a \(x_0\)</li><li>\(f\) è monotona vicino a \(x_0\)</li><li>\(f(x)&lt;-2\) vicino a \(x_0\)</li><li>\(f(x)&lt;0\) in tutto un intorno di \(x_0\)</li></ol>
+<div class="spieg">È la permanenza del segno (D). (A) e (B) non seguono dalla continuità. (C) è falsa: \(f(x)=-2+x^2\) è continua e \(>-2\) intorno a \(0\).</div></div>
+
+<h2>Esempi (Parte C)</h2>
+<div class="esc" data-id="09.e.1"><div class="testo">Si dia un esempio di funzione continua in un punto e discontinua in tutti gli altri.</div>
+<div class="hint">Funzione che vale \(x\) sui razionali e \(0\) sugli irrazionali.</div>
+<div class="sol">\(f(x)=x\) se \(x\in\Q\), \(f(x)=0\) altrimenti: continua solo in \(0\) (esercizio 3.2).</div></div>
+<div class="esc" data-id="09.e.2"><div class="testo">Si diano \(f,g\) discontinue in \(x_0\) con \(f+g\) continua, e \(f\) discontinua con \(|f|\) continua.</div>
+<div class="sol">\(f(x)=\tfrac{|x|}x\) (per \(x\neq0\), \(f(0)=0\)) e \(g=-f\): entrambe discontinue in \(0\), \(f+g=0\) continua. Per il secondo: \(f(x)=1\) se \(x\ge0\), \(f(x)=-1\) se \(x&lt;0\): salto in \(0\), ma \(|f|=1\) è continua.</div></div>
+<div class="esc" data-id="09.e.3"><div class="testo">Si dia un esempio di \(f\) continua e \(g\) discontinua tali che \(g\circ f\) sia discontinua, e uno in cui \(g\circ f\) è continua pur essendo \(g\) discontinua.</div>
+<div class="sol">\(f(x)=x^2\), \(g(y)=0\) se \(y=0\), \(g(y)=1\) se \(y\neq0\): \(g\circ f=g(x^2)\) vale \(0\) in \(0\) e \(1\) altrove, discontinua. Invece con \(f\equiv1\) costante e la stessa \(g\): \(g\circ f\equiv1\) è continua, pur essendo \(g\) discontinua in \(0\) (il punto \(0\) non è raggiunto da \(f\)).</div></div>
+</section>

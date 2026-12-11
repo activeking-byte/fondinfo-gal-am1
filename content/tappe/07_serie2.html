@@ -1,0 +1,298 @@
+<!--meta {"id": "serie2", "n": 7, "t": "Serie: rapporto, radice, serie alternate", "fonte": "Lezioni (Sezione 3) · Esercitazione 6 · Biagi-Punzo, serie numeriche", "req": ["serie1", "asintotici"]}-->
+<section data-tappa="capire">
+<p class="apertura">Con il confronto asintotico si studiano le serie i cui termini sono potenze di \(n\): \(\tfrac1{n^2}\), \(\tfrac{n+1}{n^3+2}\). Ma ci sono serie in cui il termine non ha nessuna potenza di \(n\) a cui assomigliare: \(\tfrac{2^n}{n!}\), \(\bigl(\tfrac{n}{2n+1}\bigr)^n\). E ci sono serie con i segni alterni, \(1-\tfrac12+\tfrac13-\tfrac14+\dots\), dove il confronto non si può nemmeno cominciare perché i termini non sono positivi. Questa tappa risponde a tre domande:</p>
+<ul>
+<li>come si confronta una serie con una geometrica senza dover indovinare la geometrica? (criteri del rapporto e della radice)</li>
+<li>che cosa succede se i segni si alternano, e perché in questo caso la somma si può anche stimare? (criterio di Leibnitz)</li>
+<li>che differenza c'è tra convergere "assolutamente" e convergere e basta, e come si studia una serie che dipende da un parametro?</li>
+</ul>
+
+<h2>Il criterio del rapporto: una geometrica nascosta</h2>
+<p>Una serie geometrica \(\sum q^n\) ha una proprietà molto semplice: il rapporto tra un termine e il precedente è sempre \(q\). Se il rapporto \(\tfrac{a_{n+1}}{a_n}\) di una serie qualunque, per \(n\) grande, è vicino a un numero \(\ell\), la serie "si comporta come" una geometrica di ragione \(\ell\), e per la geometrica sappiamo tutto: converge se \(\ell&lt;1\), diverge se \(\ell>1\).
+Esempio a numeri piccoli: per \(a_n=\tfrac{2^n}{n!}\) i termini sono \(2,2,\tfrac43,\tfrac23,\tfrac4{15},\dots\), e il rapporto tra un termine e il precedente è \(\tfrac{a_{n+1}}{a_n}=\tfrac2{n+1}\): da \(n=2\) in poi non supera \(\tfrac23\), e tende a \(0\). I termini calano più in fretta di una geometrica di ragione \(\tfrac23\), quindi la somma è finita.</p>
+<div class="thm" id="t-serie-rapporto" data-tipo="teo" data-star data-req="t-serie-confronto t-serie-geometrica t-serie-necessaria"><span class="nome">Criterio del rapporto</span>
+<div class="enunciato">Sia \(a_n>0\) definitivamente e supponiamo che \(\dfrac{a_{n+1}}{a_n}\to\ell\in[0,+\infty]\). Se \(\ell&lt;1\), la serie \(\sum a_n\) converge. Se \(\ell>1\) (anche \(\ell=+\infty\)), la serie diverge a \(+\infty\). Se \(\ell=1\) il criterio non permette di concludere.</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>Sia \(\ell&lt;1\). Scegliamo \(q\) con \(\ell&lt;q&lt;1\) (per esempio \(q=\tfrac{\ell+1}2\)). Poiché \(\tfrac{a_{n+1}}{a_n}\to\ell&lt;q\), esiste \(N_0\) tale che \(\tfrac{a_{n+1}}{a_n}&lt;q\) per ogni \(n\ge N_0\).
+<span class="why">Definizione di limite con \(\eps=q-\ell>0\): da un certo punto in poi il rapporto è minore di \(\ell+\eps=q\).</span></li>
+<li>Per induzione, \(a_n\le a_{N_0}\,q^{\,n-N_0}\) per ogni \(n\ge N_0\).
+<span class="why">Per \(n=N_0\) è un'uguaglianza; se vale per \(n\), allora \(a_{n+1}&lt;q\,a_n\le q\,a_{N_0}q^{n-N_0}=a_{N_0}q^{n+1-N_0}\).</span></li>
+<li>La serie \(\sum_{n\ge N_0}a_{N_0}q^{n-N_0}=\dfrac{a_{N_0}}{q^{N_0}}\sum_{n\ge N_0}q^n\) converge, perché è un multiplo di una serie geometrica con \(0&lt;q&lt;1\). Per il criterio del confronto converge anche \(\sum a_n\).
+<span class="why">\(0&lt;a_n\le a_{N_0}q^{n-N_0}\) per \(n\ge N_0\), e una serie convergente non cambia carattere se si tolgono i primi termini.</span></li>
+<li>Sia \(\ell>1\). Allora esiste \(N_0\) tale che \(\tfrac{a_{n+1}}{a_n}>1\) per \(n\ge N_0\): con \(\eps=\ell-1\) se \(\ell\) è finito, con \(M=1\) se \(\ell=+\infty\).
+<span class="why">Definizione di limite finito o infinito: il rapporto è definitivamente maggiore di \(1\).</span></li>
+<li>Quindi \(a_{n+1}>a_n\) per \(n\ge N_0\): la successione è crescente da \(N_0\) in poi, e \(a_n\ge a_{N_0}>0\). Allora \(a_n\not\to0\) e la serie non converge; avendo termini positivi, diverge a \(+\infty\).
+<span class="why">Condizione necessaria per la convergenza, e teorema sulle serie a termini non negativi: sono regolari.</span></li>
+<li>Per \(\ell=1\) esistono serie di entrambi i tipi: \(a_n=\tfrac1n\) e \(a_n=\tfrac1{n^2}\) hanno \(\tfrac{a_{n+1}}{a_n}\to1\), ma la prima diverge e la seconda converge.
+<span class="why">Basta un controesempio per ciascun comportamento: \(\tfrac n{n+1}\to1\) e \(\bigl(\tfrac n{n+1}\bigr)^2\to1\).</span></li>
+</ol>
+<ul class="falsi">
+<li data-perche="Il caso ℓ = 1 è proprio quello in cui non si può concludere: 1/n ha rapporto che tende a 1 e diverge, 1/n^2 ha rapporto che tende a 1 e converge.">Se \(\tfrac{a_{n+1}}{a_n}\to1\), la serie diverge perché i termini non decrescono.</li>
+<li data-perche="Conta il limite del rapporto, non il fatto che sia minore di 1 per ogni n. Per a_n = 1/n è a_{n+1}/a_n = n/(n+1) &lt; 1 per ogni n, ma il limite è 1 e la serie diverge.">Se \(\tfrac{a_{n+1}}{a_n}&lt;1\) per ogni \(n\), la serie converge.</li>
+</ul></div>
+<p>Il criterio si usa quando compaiono fattoriali, potenze con \(n\) all'esponente e prodotti di questo tipo: il rapporto semplifica quasi tutto. Per \(\tfrac{2^n}{n!}\): \(\tfrac{a_{n+1}}{a_n}=\tfrac{2^{n+1}}{(n+1)!}\cdot\tfrac{n!}{2^n}=\tfrac2{n+1}\to0&lt;1\): converge. Per \(\dfrac{(n!)^2}{(2n)!}\): \(\dfrac{a_{n+1}}{a_n}=\dfrac{(n+1)^2}{(2n+2)(2n+1)}\to{{serie2.rap1}}&lt;1\): converge. Per \(\dfrac{3^nn!}{n^n}\) il rapporto è \(3\bigl(\tfrac n{n+1}\bigr)^n=\dfrac3{(1+\frac1n)^n}\to\dfrac3e\approx{{serie2.rap2_dec}}>1\): <b>diverge</b>. Qui compare il numero di Nepero, e conta che \(e\approx2{,}718\) sia minore di \(3\).</p>
+<p>Nella figura è disegnato il rapporto \(\tfrac{a_{n+1}}{a_n}\) al variare di \(n\), accanto alla retta orizzontale \(1\), che separa le due zone. <b>Cosa osservare:</b> con \(n\,x^n\) e \(x^n/n!\) cambia il parametro \(x\) e il rapporto si assesta su \(x\) oppure sparisce verso \(0\); con \(n!\,x^n/n^n\) si assesta su \(\tfrac xe\) (a \(x=e\) c'è il caso limite). L'ultima scelta, \(\tfrac1{n^p}\), è l'avvertimento: il rapporto tende sempre a \(1\), da sotto, ma la serie converge se \(p>1\) e diverge se \(p\le1\). Il criterio non decide.</p>
+<div class="viz" data-viz="serieRapporto07"><p class="cap">Il rapporto \(a_{n+1}/a_n\) e la soglia \(1\).</p></div>
+<div class="qq" data-id="q07-rapporto-uno"><div class="d">Dato \(\tfrac{a_{n+1}}{a_n}\to1\), che cosa si può dire sulla serie? Come si procede?</div>
+<div class="r">Niente: può convergere o divergere. Si cambia strumento: per esempio il confronto asintotico, se \(a_n\) è riconducibile a \(\tfrac c{n^\alpha}\). Succede spesso con rapporti di polinomi, dove il rapporto tende sempre a \(1\): per questo il criterio del rapporto non serve per i polinomi, serve per fattoriali ed esponenziali.</div></div>
+
+<h2>Il criterio della radice</h2>
+<p>Quando il termine è una potenza \(n\)-esima, \(a_n=b_n^{\,n}\), il rapporto è scomodo ma la radice \(n\)-esima è immediata: \(\sqrt[n]{a_n}=b_n\). L'idea è la stessa di prima: se \(\sqrt[n]{a_n}\to\ell\), allora \(a_n\) è circa \(\ell^n\).</p>
+<div class="thm" id="t-serie-radice" data-tipo="teo" data-req="t-serie-confronto t-serie-geometrica t-serie-necessaria"><span class="nome">Criterio della radice</span>
+<div class="enunciato">Sia \(a_n\ge0\) definitivamente e supponiamo che \(\sqrt[n]{a_n}\to\ell\in[0,+\infty]\). Se \(\ell&lt;1\), la serie \(\sum a_n\) converge. Se \(\ell>1\), diverge a \(+\infty\). Se \(\ell=1\), non permette di concludere.</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>Sia \(\ell&lt;1\) e \(q\) con \(\ell&lt;q&lt;1\). Definitivamente \(\sqrt[n]{a_n}&lt;q\), cioè \(a_n&lt;q^n\).
+<span class="why">Definizione di limite con \(\eps=q-\ell\); elevare alla \(n\) conserva la disuguaglianza perché le quantità sono non negative.</span></li>
+<li>La serie \(\sum q^n\) converge (\(0&lt;q&lt;1\)): per il confronto converge \(\sum a_n\).
+<span class="why">Serie geometrica e criterio del confronto.</span></li>
+<li>Sia \(\ell>1\). Definitivamente \(\sqrt[n]{a_n}>1\), cioè \(a_n>1\): il termine non tende a \(0\), la serie non converge e, avendo termini non negativi, diverge a \(+\infty\).
+<span class="why">Condizione necessaria e serie a termini non negativi.</span></li>
+<li>Per \(\ell=1\) servono controesempi: \(\sqrt[n]{1/n}\to1\) e \(\sqrt[n]{1/n^2}\to1\), ma \(\sum\tfrac1n\) diverge e \(\sum\tfrac1{n^2}\) converge.
+<span class="why">Dal limite notevole \(\sqrt[n]n\to1\).</span></li>
+</ol></div>
+<p>Esempi. \(\sum\bigl(\tfrac n{2n+1}\bigr)^n\): \(\sqrt[n]{a_n}=\tfrac n{2n+1}\to\tfrac12&lt;1\): converge. \(\sum n\bigl(\tfrac13\bigr)^n\): \(\sqrt[n]{a_n}=\tfrac{\sqrt[n]n}3\to\tfrac13\) (si usa \(\sqrt[n]n\to1\)): converge. \(\sum e^{-n^2}\): \(\sqrt[n]{a_n}=e^{-n}\to0\): converge.</p>
+<div class="qq" data-id="q07-radice-rapporto"><div class="d">Quale dei due criteri conviene per \(\dfrac{n!}{n^n}\)? E per \(\Bigl(\dfrac{2n}{n+1}\Bigr)^n\)?</div>
+<div class="r">Per \(\tfrac{n!}{n^n}\) il rapporto (con i fattoriali che si semplificano): \(\bigl(\tfrac n{n+1}\bigr)^n\to\tfrac1e&lt;1\), converge. Per \(\bigl(\tfrac{2n}{n+1}\bigr)^n\) la radice: \(\sqrt[n]{a_n}=\tfrac{2n}{n+1}\to2>1\), la serie diverge a \(+\infty\). Regola pratica: fattoriali e prodotti di termini consecutivi, rapporto; potenze \(n\)-esime di un'espressione, radice. Se esiste il limite del rapporto, esiste anche quello della radice e coincidono: si può usare quello che costa meno fatica.</div></div>
+
+<h2>Serie a segni alterni</h2>
+<p>Una serie è <i>a segni alterni</i> se i termini sono \((-1)^na_n\) con \(a_n\ge0\). Per esempio \(1-\tfrac12+\tfrac13-\tfrac14+\dots=\sum\tfrac{(-1)^{n+1}}n\). Pensa a camminare lungo una retta: un passo avanti lungo \(1\), uno indietro lungo \(\tfrac12\), uno avanti lungo \(\tfrac13\), e così via con passi sempre più corti. Non puoi andare lontano: ogni passo indietro annulla in parte quello avanti, e i passi piccoli finiscono per farti fermare. Le somme parziali saltano a destra e a sinistra e si stringono attorno a un punto, la somma, che è sempre compresa tra due somme parziali consecutive.
+Nella figura sono disegnate le somme parziali di tre serie alternate e di una quarta in cui l'alternanza non basta. <b>Cosa osservare:</b> nelle prime tre i punti oscillano attorno alla retta verde, a destra e a sinistra, e la fascia gialla tra \(s_N\) e \(s_{N+1}\) contiene sempre il limite; la sua ampiezza è \(a_{N+1}\). Nell'ultima serie i termini non diminuiscono ad ogni passo, e il risultato è che le somme parziali salgono senza fermarsi.</p>
+<div class="viz" data-viz="serieAlterna07"><p class="cap">Somme parziali di una serie alternata e fascia tra \(s_N\) e \(s_{N+1}\).</p></div>
+<div class="thm" id="t-leibnitz" data-tipo="teo" data-req="d-serie t-monotone t-serie-necessaria"><span class="nome">Criterio di Leibnitz</span>
+<div class="enunciato">Sia \(a_n\ge0\) definitivamente, con \(a_n\to0\) e \(a_{n+1}\le a_n\) definitivamente (cioè \(\{a_n\}\) è non crescente). Allora la serie \(\sum(-1)^na_n\) converge. Se le ipotesi valgono da \(n=0\) e \(S\) è la somma, \(S\) sta tra \(s_N\) e \(s_{N+1}\) per ogni \(N\), e quindi \(|S-s_N|\le a_{N+1}\).</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>Possiamo supporre che le ipotesi valgano da \(n=0\): altrimenti si tolgono i primi termini, e il carattere non cambia.
+<span class="why">Togliere un numero finito di termini cambia le somme parziali di una costante.</span></li>
+<li>Per \(k\ge1\): \(s_{2k+1}=s_{2k-1}+a_{2k}-a_{2k+1}\ge s_{2k-1}\). Le somme parziali di indice dispari sono crescenti.
+<span class="why">I termini \(2k\) e \(2k+1\) sono \(+a_{2k}\) e \(-a_{2k+1}\), e \(a_{2k}\ge a_{2k+1}\) perché \(\{a_n\}\) non cresce.</span></li>
+<li>Per \(k\ge0\): \(s_{2k+2}=s_{2k}-a_{2k+1}+a_{2k+2}\le s_{2k}\). Le somme parziali di indice pari sono decrescenti.
+<span class="why">Stesso calcolo: ora \(-a_{2k+1}+a_{2k+2}\le0\), perché \(a_{2k+2}\le a_{2k+1}\).</span></li>
+<li>Inoltre \(s_{2k+1}=s_{2k}-a_{2k+1}\le s_{2k}\), quindi \(s_1\le s_{2k+1}\le s_{2k}\le s_0\) per ogni \(k\). Le due sottosuccessioni sono monotone e limitate: convergono, \(s_{2k+1}\to S_d\) e \(s_{2k}\to S_p\).
+<span class="why">Teorema sulle successioni monotone: monotona e limitata converge.</span></li>
+<li>Poiché \(s_{2k}-s_{2k+1}=a_{2k+1}\to0\), si ha \(S_p-S_d=0\): i due limiti coincidono, \(S_p=S_d=:S\).
+<span class="why">Algebra dei limiti: \(a_{2k+1}\) è una sottosuccessione di \(a_n\to0\).</span></li>
+<li>Allora \(s_N\to S\): fissato \(\eps\), esistono \(K_1,K_2\) con \(|s_{2k}-S|&lt;\eps\) per \(k\ge K_1\) e \(|s_{2k+1}-S|&lt;\eps\) per \(k\ge K_2\); per \(N\ge2\max\{K_1,K_2\}+1\) vale \(|s_N-S|&lt;\eps\).
+<span class="why">Ogni indice \(N\) grande è pari o dispari, e in entrambi i casi la sottosuccessione corrispondente è già dentro la fascia.</span></li>
+<li>Poiché \(s_{2k+1}\) cresce verso \(S\) e \(s_{2k}\) decresce verso \(S\), è \(s_{2k+1}\le S\le s_{2k}\) per ogni \(k\): \(S\) sta sempre tra due somme parziali consecutive, e \(|S-s_N|\le|s_{N+1}-s_N|=a_{N+1}\).
+<span class="why">Una successione crescente sta sotto il suo limite, una decrescente sta sopra.</span></li>
+</ol>
+<ul class="falsi">
+<li data-perche="Serve anche che a_n sia (definitivamente) non crescente. Per a_n = 1/√n + (-1)^n/n si ha a_n ≥ 0 e a_n → 0, ma a_3 ≈ 0,244 &lt; a_4 = 0,75. La serie Σ (-1)^n a_n = Σ (-1)^n/√n + Σ 1/n diverge a +∞, perché la prima converge (Leibnitz) e la seconda diverge.">Basta \(a_n\ge0\) e \(a_n\to0\) perché \(\sum(-1)^na_n\) converga.</li>
+<li data-perche="Gli asintotici non conservano la monotonia. a_n = 1/√n + (-1)^n/n ~ 1/√n, che è decrescente, ma a_n non lo è (a_3 &lt; a_4) e la serie Σ (-1)^n a_n diverge, mentre Σ (-1)^n/√n converge.">Per verificare che \(a_n\) è non crescente basta sostituirla con una successione asintotica più semplice.</li>
+</ul></div>
+<p>La stima dell'errore è utile: per \(\sum_{n\ge1}\tfrac{(-1)^{n+1}}{n^2}\) le somme parziali sono \(s_4=1-\tfrac14+\tfrac19-\tfrac1{16}={{serie2.alt_s4}}\approx{{serie2.alt_s4_dec}}\) e \(s_5=s_4+\tfrac1{25}\approx{{serie2.alt_s5_dec}}\), quindi la somma è compresa tra questi due numeri e l'errore con \(s_4\) è al più \(\tfrac1{25}\).</p>
+<div class="qq" data-id="q07-leibnitz-decrescente"><div class="d">Come si verifica, in pratica, che \(a_n=\dfrac n{n^2+1}\) è non crescente? E perché non basta \(a_n\to0\)?</div>
+<div class="r">Si studia \(a_{n+1}\le a_n\), cioè \(\dfrac{n+1}{(n+1)^2+1}\le\dfrac n{n^2+1}\iff(n+1)(n^2+1)\le n(n^2+2n+2)\iff0\le n^2+n-1\), vero per \(n\ge1\). Oppure \(a_n=f(n)\) con \(f\) funzione monotona nota (radice, composizione di crescenti). Non basta \(a_n\to0\): senza monotonia le somme parziali possono non stringersi e la serie può divergere, come per \(\tfrac1{\sqrt n}+\tfrac{(-1)^n}n\).</div></div>
+
+<h2>Convergenza assoluta e convergenza semplice</h2>
+<p>Una serie con segni diversi può convergere per due ragioni molto diverse. Prendi \(\sum\tfrac{(-1)^n}{n^2}\): i termini sono così piccoli che la serie converge anche se rendiamo tutti i segni positivi. Prendi \(\sum\tfrac{(-1)^n}n\): converge grazie alle compensazioni, ma togliendo i segni diventa la serie armonica, che diverge. La prima è più solida della seconda, e merita un nome.</p>
+<div class="def" id="d-conv-assoluta" data-req="d-serie"><span class="nome">Convergenza assoluta e semplice</span>
+La serie \(\sum a_n\) <i>converge assolutamente</i> se converge la serie \(\sum|a_n|\). Si dice che <i>converge semplicemente</i> se converge \(\sum a_n\) (senza altre condizioni).</div>
+<p>Il teorema seguente dice che il nome è ben scelto: la convergenza assoluta è una condizione più forte, e implica quella semplice.</p>
+<div class="thm" id="t-assoluta-semplice" data-tipo="teo" data-star data-req="d-conv-assoluta t-serie-confronto"><span class="nome">La convergenza assoluta implica la convergenza semplice</span>
+<div class="enunciato">Se \(\sum|a_n|\) converge, allora \(\sum a_n\) converge.</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>Per ogni \(n\): \(-|a_n|\le a_n\le|a_n|\), quindi \(0\le a_n+|a_n|\le2|a_n|\).
+<span class="why">Si somma \(|a_n|\) a tutti i membri della disuguaglianza \(-|a_n|\le a_n\le|a_n|\).</span></li>
+<li>La serie \(\sum2|a_n|\) converge, perché multiplo di una serie convergente. Per il criterio del confronto converge anche \(\sum(a_n+|a_n|)\), che ha termini non negativi.
+<span class="why">Si applica il confronto con \(0\le a_n+|a_n|\le2|a_n|\).</span></li>
+<li>Poiché \(a_n=(a_n+|a_n|)-|a_n|\), la serie \(\sum a_n\) è differenza di due serie convergenti, quindi converge.
+<span class="why">Le somme parziali di una differenza sono la differenza delle somme parziali; si applica l'algebra dei limiti.</span></li>
+</ol>
+<ul class="falsi">
+<li data-perche="Il viceversa è falso: Σ (-1)^n/n converge (Leibnitz) ma Σ |(-1)^n/n| = Σ 1/n diverge. Esistono serie che convergono solo grazie ai cambi di segno.">Se \(\sum a_n\) converge, allora converge anche \(\sum|a_n|\).</li>
+<li data-perche="Per le serie con segno non vale: a_n = (-1)^n/√n dà una serie convergente (Leibnitz), ma a_n² = 1/n dà la serie armonica, che diverge.">Se \(\sum a_n\) converge, allora converge anche \(\sum a_n^2\).</li>
+</ul></div>
+<p>Il quadro completo, per una serie \(\sum a_n\) a termini di segno qualsiasi, è questo. Se \(\sum|a_n|\) converge: la serie converge assolutamente (e quindi semplicemente). Se \(\sum|a_n|\) diverge, ci sono tre possibilità: la serie converge semplicemente ma non assolutamente (\(\sum\tfrac{(-1)^n}n\)); diverge a \(\pm\infty\); è irregolare. La convergenza semplice si decide di solito con Leibnitz, la convergenza assoluta con i criteri per termini non negativi applicati a \(|a_n|\).
+Il rapporto e la radice, applicati a \(|a_n|\), dicono qualcosa di più: se il limite \(\ell&lt;1\) la serie converge assolutamente; se \(\ell>1\) allora \(|a_n|\to+\infty\) (o almeno non tende a \(0\)), quindi \(a_n\not\to0\) e la serie non converge nemmeno semplicemente (ma può essere irregolare e non divergere).</p>
+<p>Nella figura \(\sum(-1)^{n+1}\tfrac1{n^p}\) viene confrontata con \(\sum\tfrac1{n^p}\). <b>Cosa osservare:</b> trascina \(p\). Per \(p>1\) le due somme parziali si fermano entrambe: convergenza assoluta. Per \(0&lt;p\le1\) la linea blu (la serie alternata) resta limitata mentre quella gialla (i moduli) continua a salire: convergenza semplice ma non assoluta.</p>
+<div class="viz" data-viz="serieAssoluta07"><p class="cap">Somme parziali di \(\sum a_n\) e di \(\sum|a_n|\) con \(a_n=(-1)^{n+1}/n^p\).</p></div>
+<p>Una conseguenza dell'algebra delle serie, utile negli esercizi: se \(\sum a_n\) e \(\sum b_n\) sono regolari e la somma dei loro valori non è una forma indeterminata (\(+\infty-\infty\)), allora \(\sum(a_n+b_n)\) è regolare e vale la somma. Esempio: \(\sum\tfrac{(-1)^n}{\sqrt n}\) converge (Leibnitz) e \(\sum\tfrac1n=+\infty\), quindi \(\sum\bigl(\tfrac{(-1)^n}{\sqrt n}+\tfrac1n\bigr)=+\infty\).</p>
+<div class="qq" data-id="q07-assoluta-viceversa"><div class="d">Se \(\sum|a_n|\) converge, a che cosa converge \(\sum a_n\)? Si può dire che le due somme coincidono?</div>
+<div class="r">\(\sum a_n\) converge (convergenza assoluta implica semplice), ma la somma di \(\sum a_n\) in generale è diversa da quella di \(\sum|a_n|\): vale la disuguaglianza triangolare \(\bigl|\sum a_n\bigr|\le\sum|a_n|\), con uguale solo se tutti i termini hanno lo stesso segno. Per \(a_n=\tfrac{(-1)^n}{2^n}\), \(n\ge0\): \(\sum a_n=\tfrac23\) e \(\sum|a_n|=2\).</div></div>
+
+<h2>Serie con parametro: il procedimento d'esame, in ordine</h2>
+<p>Nei temi d'esame la serie dipende da un parametro \(\alpha\) (o \(x\)) e si chiede "per quali valori converge assolutamente, semplicemente, diverge". Si procede così.</p>
+<ol>
+<li><b>Condizione necessaria sul modulo.</b> Cerca i valori del parametro per cui \(|a_n|\) non tende a \(0\) (di solito perché una potenza \(q^n\) con \(|q|\ge1\) comanda). Per quei valori la serie non converge: se i termini sono positivi diverge a \(+\infty\), se alternano il segno è irregolare.</li>
+<li><b>Convergenza assoluta.</b> Studia \(\sum|a_n|\) con rapporto, radice o confronto asintotico. Il risultato è un intervallo di valori del parametro: dove \(\ell&lt;1\) (o \(\alpha>1\)) la serie converge assolutamente.</li>
+<li><b>Valori critici.</b> Sono quelli in cui il criterio dà \(\ell=1\) o l'esponente vale \(1\): sostituisci il valore e studia la serie numerica che ne risulta, a mano.</li>
+<li><b>Se il valore critico dà una serie alternata</b>, usa Leibnitz per la convergenza semplice e il confronto asintotico sui moduli per quella assoluta.</li>
+<li><b>Riassumi</b> in un elenco ordinato per intervalli di valori: converge assolutamente, converge semplicemente ma non assolutamente, diverge a \(+\infty\), è irregolare.</li>
+</ol>
+
+<h2>In sintesi</h2>
+<ul class="sintesi">
+<li><b>Rapporto</b>: \(a_n>0\), \(\tfrac{a_{n+1}}{a_n}\to\ell\): \(\ell&lt;1\) converge, \(\ell>1\) diverge a \(+\infty\), \(\ell=1\) nulla. Si usa con fattoriali ed esponenziali. <b>Radice</b>: lo stesso con \(\sqrt[n]{a_n}\), si usa con potenze \(n\)-esime.</li>
+<li><b>Leibnitz</b>: \(\sum(-1)^na_n\) con \(a_n\ge0\), \(a_n\to0\), \(a_n\) non crescente converge; la somma sta tra \(s_N\) e \(s_{N+1}\), l'errore è al più \(a_{N+1}\). Senza monotonia non vale.</li>
+<li><b>Assoluta</b>: \(\sum|a_n|\) converge \(\Rightarrow\) \(\sum a_n\) converge. Non viceversa: \(\sum\tfrac{(-1)^n}n\) converge semplicemente ma non assolutamente.</li>
+<li>Con rapporto o radice su \(|a_n|\): \(\ell&lt;1\) convergenza assoluta; \(\ell>1\) la serie non converge.</li>
+<li>Serie con parametro: prima \(a_n\not\to0\), poi convergenza assoluta con un criterio, poi i valori critici uno per uno, infine il riassunto per intervalli.</li>
+</ul>
+</section>
+
+<section data-tappa="vedere">
+<h2>Il rapporto con il fattoriale e il numero di Nepero</h2>
+<p>Studiamo \(\displaystyle\sum_{n=1}^{+\infty}\frac{3^n\,n!}{n^n}\).</p>
+<p><b>Passo 1: scelta del criterio.</b> Compaiono \(n!\) e \(n^n\): conviene il rapporto. I termini sono positivi.</p>
+<p><b>Passo 2: il rapporto.</b> \(\dfrac{a_{n+1}}{a_n}=\dfrac{3^{n+1}(n+1)!}{(n+1)^{n+1}}\cdot\dfrac{n^n}{3^nn!}=3\cdot\dfrac{(n+1)}{(n+1)}\cdot\dfrac{n^n}{(n+1)^n}=3\Bigl(\dfrac n{n+1}\Bigr)^n=\dfrac3{\bigl(1+\frac1n\bigr)^n}\), perché \((n+1)!=(n+1)\,n!\) e \((n+1)^{n+1}=(n+1)(n+1)^n\).</p>
+<p><b>Passo 3: il limite.</b> \(\bigl(1+\tfrac1n\bigr)^n\to e\), quindi il rapporto tende a \(\dfrac3e\approx{{serie2.rap2_dec}}>1\), perché \(e&lt;3\). Per il criterio del rapporto la serie diverge a \(+\infty\).</p>
+<p class="sympy">Verificato con SymPy: la semplificazione del rapporto e il limite \(\tfrac3e\).</p>
+<div class="qq tuo"><div class="d">Con lo stesso procedimento studia \(\displaystyle\sum_{n=1}^{+\infty}\frac{2^n\,n!}{n^n}\).</div>
+<div class="r">Il rapporto è \(\dfrac2{(1+\frac1n)^n}\to\dfrac2e\approx{{serie2.rap3_dec}}&lt;1\): la serie converge.</div></div>
+
+<h2>Un parametro: tutti i casi, con radice e Leibnitz</h2>
+<p>Al variare di \(\alpha\in\R\), \(\alpha\ne-2\), studiamo \(\displaystyle\sum_{n=1}^{+\infty}\Bigl(\frac\alpha{\alpha+2}\Bigr)^n\frac n{n^2+1}\). Poniamo \(q:=\dfrac\alpha{\alpha+2}\) e \(a_n:=q^n\,\dfrac n{n^2+1}\).</p>
+<p><b>Passo 1: la radice del modulo.</b> \(|a_n|^{1/n}=|q|\cdot\Bigl(\dfrac n{n^2+1}\Bigr)^{1/n}\to|q|\cdot1\), perché \(\dfrac n{n^2+1}\sim\dfrac1n\) e \(\sqrt[n]{1/n}\to1\). Dunque il limite è \(|q|\).</p>
+<p><b>Passo 2: quando \(|q|&lt;1\).</b> \(|q|&lt;1\iff\alpha^2&lt;(\alpha+2)^2\iff0&lt;4\alpha+4\iff\alpha>-1\). Per \(\alpha>-1\) (\(\alpha\ne-2\) è automatico) la serie converge assolutamente, quindi anche semplicemente.</p>
+<p><b>Passo 3: quando \(|q|>1\).</b> Cioè \(\alpha&lt;-1\): per la radice \(|a_n|\) non tende a \(0\), la serie non converge. Se \(\alpha&lt;-2\) è \(q>1\) e i termini sono positivi: diverge a \(+\infty\). Se \(-2&lt;\alpha&lt;-1\) è \(q&lt;-1\): i termini alternano il segno e \(|a_n|\to+\infty\): la serie è irregolare.</p>
+<p><b>Passo 4: il valore critico \(\alpha=-1\).</b> Qui \(q=-1\) e \(a_n=(-1)^n\dfrac n{n^2+1}\). Leibnitz: \(\tfrac n{n^2+1}\ge0\), tende a \(0\) ed è non crescente (\(a_{n+1}\le a_n\iff0\le n^2+n-1\), vero per \(n\ge1\)): converge semplicemente. Ma \(\dfrac n{n^2+1}\sim\dfrac1n\) e la serie armonica diverge: per il confronto asintotico non converge assolutamente.</p>
+<p><b>Riassunto.</b> Converge assolutamente per \(\alpha>-1\); converge semplicemente ma non assolutamente per \(\alpha=-1\); è irregolare per \(-2&lt;\alpha&lt;-1\); diverge a \(+\infty\) per \(\alpha&lt;-2\).</p>
+<p class="sympy">Verificato con SymPy: la disequazione \(|q|&lt;1\), il segno e il modulo di \(q\) nei tre intervalli, \(\sqrt[n]{n/(n^2+1)}\to1\), la monotonia di \(\tfrac n{n^2+1}\).</p>
+<div class="qq tuo"><div class="d">Perché per \(-2&lt;\alpha&lt;-1\) non si può dire "diverge a \(+\infty\)"?</div>
+<div class="r">Perché \(q&lt;0\) e \(q^n\) cambia segno ad ogni passo: \(a_n\) è positivo per \(n\) pari e negativo per \(n\) dispari, e in modulo cresce senza limite. Le somme parziali pari vanno a \(+\infty\) e quelle dispari a \(-\infty\): la successione \(\{s_N\}\) non ha limite.</div></div>
+<div class="qq tuo"><div class="d">Dove abbiamo usato la convergenza assoluta, e dove no?</div>
+<div class="r">Per \(\alpha>-1\) abbiamo studiato \(\sum|a_n|\) con la radice e dedotto la convergenza semplice dal teorema. Per \(\alpha=-1\) la radice dà \(\ell=1\) e non decide: il caso si studia a mano, con Leibnitz per la convergenza semplice e il confronto asintotico per quella assoluta.</div></div>
+
+<h2>Stimare una somma con Leibnitz</h2>
+<p>Quanti termini servono per approssimare \(S=\sum_{n=1}^{+\infty}\dfrac{(-1)^{n+1}}{n^2}\) con errore minore di \(\tfrac1{50}\)? Con \(a_n=\tfrac1{n^2}\) (non crescente, tende a \(0\)), l'errore di \(s_N\) è al più \(a_{N+1}=\tfrac1{(N+1)^2}\). Basta \(\tfrac1{(N+1)^2}&lt;\tfrac1{50}\), cioè \((N+1)^2>50\), \(N+1\ge8\): \(N={{serie2.stima_N}}\), per esempio. Il risultato non richiede di conoscere \(S\).</p>
+<div class="qq tuo"><div class="d">Con quanti termini si approssima \(\sum_{n=1}^{+\infty}\tfrac{(-1)^{n+1}}n\) con errore minore di \(\tfrac1{100}\)?</div>
+<div class="r">\(a_{N+1}=\tfrac1{N+1}&lt;\tfrac1{100}\iff N+1>100\iff N\ge100\): servono \(100\) termini. Molti più che per \(\tfrac1{n^2}\), perché \(a_n\) tende a zero più lentamente.</div></div>
+<p class="sympy">Verificato con SymPy: la stima e i valori delle somme parziali.</p>
+</section>
+
+<section data-tappa="allenarsi">
+<h2>Esercizi</h2>
+
+<div class="ex" data-id="07.0.1" data-g="0"><div class="titolo"><span class="g">0</span>Il limite del rapporto</div>
+<div class="testo">Per \(a_n=\dfrac{2^n}{n!}\) calcola \(\displaystyle\lim_{n\to+\infty}\frac{a_{n+1}}{a_n}\).</div>
+<div class="auto" data-chiede="limite:" data-val="0"></div>
+<div class="hint">Scrivi \(\dfrac{2^{n+1}}{(n+1)!}\cdot\dfrac{n!}{2^n}\).</div>
+<div class="sol">\(\dfrac{a_{n+1}}{a_n}=\dfrac2{n+1}\to{{serie2.e01}}\). Poiché \(0&lt;1\), la serie \(\sum\tfrac{2^n}{n!}\) converge.</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="07.0.2" data-g="0"><div class="titolo"><span class="g">0</span>Il limite della radice</div>
+<div class="testo">Per \(a_n=\Bigl(\dfrac n{3n+1}\Bigr)^n\) calcola \(\displaystyle\lim_{n\to+\infty}\sqrt[n]{a_n}\).</div>
+<div class="auto" data-chiede="limite:" data-val="1/3"></div>
+<div class="hint">La radice \(n\)-esima elimina la potenza \(n\)-esima.</div>
+<div class="sol">\(\sqrt[n]{a_n}=\dfrac n{3n+1}\to{{serie2.e02}}&lt;1\): la serie converge.</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="07.1.1" data-g="1"><div class="titolo"><span class="g">1</span>Esponenziale su fattoriale</div>
+<div class="testo">Studia il carattere di \(\displaystyle\sum_{n=0}^{+\infty}\frac{3^n}{n!}\).</div>
+<div class="auto" data-chiede="carattere:" data-val="converge"></div>
+<div class="hint">Criterio del rapporto.</div>
+<div class="sol">I termini sono positivi e \(\dfrac{a_{n+1}}{a_n}=\dfrac3{n+1}\to{{serie2.e11}}&lt;1\): la serie converge.</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="07.1.2" data-g="1"><div class="titolo"><span class="g">1</span>Alternata con \(1/n\)</div>
+<div class="testo">La serie \(\displaystyle\sum_{n=1}^{+\infty}\frac{(-1)^n}{n+2}\) converge assolutamente? E semplicemente?</div>
+<div class="auto" data-chiede="converge assolutamente? (sì / no)" data-val="no"></div>
+<div class="hint">Leibnitz per la convergenza semplice; confronto asintotico sui moduli per quella assoluta.</div>
+<div class="sol">Semplice: \(a_n=\tfrac1{n+2}\ge0\), \(a_n\to0\), \(a_{n+1}=\tfrac1{n+3}\le a_n\): per Leibnitz converge. Assoluta: \(\tfrac1{n+2}\sim\tfrac1n\), la serie armonica diverge, quindi \(\sum\bigl|\tfrac{(-1)^n}{n+2}\bigr|\) diverge. La serie converge semplicemente ma non assolutamente: la risposta alla prima domanda è no.</div>
+<p class="sympy">Verificato con SymPy: \(\lim\tfrac{n}{n+2}=1\).</p></div>
+
+<div class="ex" data-id="07.1.3" data-g="1"><div class="titolo"><span class="g">1</span>Quanti termini bastano</div>
+<div class="testo">Usando la stima di Leibnitz, qual è il più piccolo \(N\) per cui \(s_N\) approssima \(\sum_{n=1}^{+\infty}\dfrac{(-1)^{n+1}}{n^2}\) con errore garantito minore di \(\tfrac1{100}\)?</div>
+<div class="auto" data-chiede="N =" data-val="10"></div>
+<div class="hint">L'errore è al più \(a_{N+1}=\tfrac1{(N+1)^2}\).</div>
+<div class="sol">\(\tfrac1{(N+1)^2}&lt;\tfrac1{100}\iff(N+1)^2>100\iff N+1>10\iff N\ge{{serie2.e13}}\). Con \(N=9\) l'errore garantito è \(\tfrac1{100}\), non minore.</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="07.2.1" data-g="2"><div class="titolo"><span class="g">2</span>Coefficienti binomiali</div>
+<div class="testo">Studia il carattere di \(\displaystyle\sum_{n=1}^{+\infty}\frac{(2n)!}{(n!)^2}\) calcolando il limite del rapporto.</div>
+<div class="auto" data-chiede="limite del rapporto:" data-val="4"></div>
+<div class="hint">\((2n+2)!=(2n+2)(2n+1)(2n)!\) e \(((n+1)!)^2=(n+1)^2(n!)^2\).</div>
+<div class="sol">\(\dfrac{a_{n+1}}{a_n}=\dfrac{(2n+2)(2n+1)}{(n+1)^2}=\dfrac{2(2n+1)}{n+1}\to{{serie2.e21}}>1\): la serie diverge a \(+\infty\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="07.2.2" data-g="2"><div class="titolo"><span class="g">2</span>Alternata con un logaritmo</div>
+<div class="testo">Studia la convergenza semplice e assoluta di \(\displaystyle\sum_{n=1}^{+\infty}(-1)^n\log\Bigl(1+\frac1n\Bigr)\).</div>
+<div class="hint">\(\log\bigl(1+\tfrac1n\bigr)\) è decrescente perché \(\log\) è crescente e \(1+\tfrac1n\) decresce. Poi confronto asintotico.</div>
+<div class="sol">Semplice: \(a_n=\log\bigl(1+\tfrac1n\bigr)>0\), tende a \(0\), ed è decrescente (composizione di \(\log\), crescente, con \(1+\tfrac1n\), decrescente): per Leibnitz converge. Assoluta: \(\log\bigl(1+\tfrac1n\bigr)\sim\tfrac1n\), la serie dei moduli diverge (è telescopica con somme parziali \(\log(N+1)\)). Converge semplicemente ma non assolutamente.</div>
+<p class="sympy">Verificato con SymPy: \(\lim n\log(1+\tfrac1n)=1\) e la monotonia sui primi termini.</p></div>
+
+<div class="ex" data-id="07.2.3" data-g="2"><div class="titolo"><span class="g">2</span>Un seno che oscilla</div>
+<div class="testo">Studia la convergenza di \(\displaystyle\sum_{n=1}^{+\infty}\frac{\sin n}{n^2}\).</div>
+<div class="hint">Non è alternata né a termini positivi: guarda il modulo, e ricorda \(|\sin n|\le1\).</div>
+<div class="sol">\(\bigl|\tfrac{\sin n}{n^2}\bigr|\le\tfrac1{n^2}\) e \(\sum\tfrac1{n^2}\) converge: per il confronto converge \(\sum\bigl|\tfrac{\sin n}{n^2}\bigr|\), quindi la serie converge assolutamente e dunque semplicemente. Non serve conoscere i segni di \(\sin n\).</div>
+<p class="sympy">Verificato con SymPy: la disuguaglianza sui primi termini.</p></div>
+
+<div class="ex" data-id="07.3.1" data-g="3"><div class="titolo"><span class="g">3</span>Moltiplicare per una limitata</div>
+<div class="testo">Siano \(\sum a_n\) convergente assolutamente e \(\{b_n\}\) limitata. Dimostra che \(\sum a_nb_n\) converge assolutamente. Si può dire lo stesso se \(\sum a_n\) converge solo semplicemente?</div>
+<div class="hint">Sia \(|b_n|\le K\). Confronta \(|a_nb_n|\) con \(K|a_n|\).</div>
+<div class="sol">Se \(|b_n|\le K\), allora \(0\le|a_nb_n|\le K|a_n|\), e \(\sum K|a_n|\) converge. Per il confronto converge \(\sum|a_nb_n|\): la serie converge assolutamente. Se \(\sum a_n\) converge solo semplicemente non vale: \(a_n=\tfrac{(-1)^n}{\sqrt n}\), \(b_n=(-1)^n\) (limitata) dà \(a_nb_n=\tfrac1{\sqrt n}\), che diverge.</div>
+<p class="sympy">Verificato con SymPy: \(a_nb_n=\tfrac1{\sqrt n}\) nel controesempio.</p></div>
+
+<div class="ex" data-id="07.3.2" data-g="3"><div class="titolo"><span class="g">3</span>Somma di due serie</div>
+<div class="testo">Studia la convergenza semplice e assoluta di \(\displaystyle\sum_{n=1}^{+\infty}\Bigl(\frac{(-1)^n}n+\frac1{n^{3/2}}\Bigr)\).</div>
+<div class="hint">Le due serie \(\sum\tfrac{(-1)^n}n\) e \(\sum\tfrac1{n^{3/2}}\) hanno carattere noto. Per l'assoluta, ragiona per assurdo.</div>
+<div class="sol">Semplice: \(\sum\tfrac{(-1)^n}n\) converge (Leibnitz) e \(\sum\tfrac1{n^{3/2}}\) converge (armonica con \(\alpha=\tfrac32>1\)); la somma converge. Assoluta: se \(\sum|a_n|\) convergesse, dalla disuguaglianza \(\tfrac1n=\bigl|\tfrac{(-1)^n}n\bigr|\le|a_n|+\tfrac1{n^{3/2}}\) e dalla convergenza di \(\sum\tfrac1{n^{3/2}}\) seguirebbe, per il confronto, la convergenza di \(\sum\tfrac1n\): assurdo. Quindi converge semplicemente ma non assolutamente.</div>
+<p class="sympy">Verificato con SymPy: la disuguaglianza \(\tfrac1n\le|a_n|+\tfrac1{n^{3/2}}\) sui primi termini.</p></div>
+
+<div class="ex" data-id="07.F.1" data-g="F" data-esame data-pt="8"><div class="titolo"><span class="g">F</span>Problema d'esame: rapporto con parametro</div>
+<div class="testo">Al variare di \(\alpha>0\), studia il carattere della serie \(\displaystyle\sum_{n=1}^{+\infty}\frac{n!\,\alpha^n}{n^n}\).</div>
+<div class="auto" data-chiede="converge se e solo se \(\alpha&lt;\)" data-val="e"></div>
+<div class="hint">Il rapporto vale \(\dfrac\alpha{(1+\frac1n)^n}\). Per \(\alpha=e\) ricorda che \((1+\tfrac1n)^n\) è crescente e tende a \(e\): quindi \((1+\tfrac1n)^n&lt;e\) per ogni \(n\).</div>
+<div class="sol">I termini sono positivi. \(\dfrac{a_{n+1}}{a_n}=\dfrac{(n+1)!\,\alpha^{n+1}}{(n+1)^{n+1}}\cdot\dfrac{n^n}{n!\,\alpha^n}=\alpha\Bigl(\dfrac n{n+1}\Bigr)^n=\dfrac\alpha{(1+\frac1n)^n}\to\dfrac\alpha e\).
+Se \(\alpha&lt;e\): il limite è minore di \(1\), la serie converge. Se \(\alpha>e\): maggiore di \(1\), diverge a \(+\infty\).
+Se \(\alpha=e\): il rapporto è \(\dfrac e{(1+\frac1n)^n}>1\) per ogni \(n\), perché \((1+\tfrac1n)^n&lt;e\) (la successione è crescente e converge a \(e\)). Quindi \(a_{n+1}>a_n\), la successione \(\{a_n\}\) è crescente e positiva, \(a_n\not\to0\): la serie diverge a \(+\infty\).
+Conclusione: converge se e solo se \(\alpha&lt;{{serie2.eF1}}\), diverge a \(+\infty\) per \(\alpha\ge e\).</div>
+<p class="fonte">Esercizio nello stile dei temi d'esame, costruito per il sito.</p>
+<p class="sympy">Verificato con SymPy: il limite del rapporto e \((1+\tfrac1n)^n&lt;e\) sui primi valori.</p></div>
+
+<div class="ex" data-id="07.F.2" data-g="F" data-esame data-pt="8"><div class="titolo"><span class="g">F</span>Problema d'esame: alternata con parametro</div>
+<div class="testo">Al variare di \(\alpha\in\R\) studia la convergenza semplice e assoluta di \(\displaystyle\sum_{n=1}^{+\infty}\frac{(-1)^n}{n^\alpha+1}\).</div>
+<div class="auto" data-chiede="converge semplicemente se e solo se \(\alpha&gt;\)" data-val="0"></div>
+<div class="hint">Distingui \(\alpha\le0\), \(0&lt;\alpha\le1\), \(\alpha>1\). Per \(\alpha\le0\) guarda il limite del termine.</div>
+<div class="sol">\(\alpha&lt;0\): \(n^\alpha\to0\), quindi \(\tfrac1{n^\alpha+1}\to1\) e \(|a_n|\to1\): la serie non converge; i segni alternano e le somme parziali oscillano: irregolare. \(\alpha=0\): \(a_n=\tfrac{(-1)^n}2\), non tende a \(0\): irregolare.
+\(\alpha>0\): \(b_n=\tfrac1{n^\alpha+1}>0\) tende a \(0\) ed è decrescente (\(n^\alpha\) è crescente). Per Leibnitz la serie converge semplicemente. Per l'assoluta: \(\tfrac1{n^\alpha+1}\sim\tfrac1{n^\alpha}\), quindi \(\sum|a_n|\) converge se e solo se \(\alpha>1\).
+Riassunto: converge assolutamente per \(\alpha>1\); converge semplicemente ma non assolutamente per \(0&lt;\alpha\le1\); è irregolare per \(\alpha\le{{serie2.eF2}}\).</div>
+<p class="fonte">Esercizio nello stile dei temi d'esame, costruito per il sito.</p>
+<p class="sympy">Verificato con SymPy: i limiti di \(|a_n|\) nei vari casi e \(n^\alpha b_n\to1\).</p></div>
+
+<div class="ex" data-id="07.R.1" data-g="R"><div class="titolo"><span class="g">R</span>Ripasso: una telescopica (tappa 6)</div>
+<div class="testo">Calcola la somma di \(\displaystyle\sum_{n=2}^{+\infty}\frac1{n^2-1}\).</div>
+<div class="auto" data-chiede="somma:" data-val="3/4|0.75"></div>
+<div class="hint">\(\dfrac1{n^2-1}=\dfrac12\Bigl(\dfrac1{n-1}-\dfrac1{n+1}\Bigr)\).</div>
+<div class="sol">\(s_N=\dfrac12\Bigl(1+\dfrac12-\dfrac1N-\dfrac1{N+1}\Bigr)\to\dfrac12\cdot\dfrac32={{serie2.eR1}}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<h2>Crocette</h2>
+<div class="mc" data-id="07.c.1" data-ans="C" data-sim><div class="q">Sia \(a_n>0\) con \(\dfrac{a_{n+1}}{a_n}\to1\). Allora \(\sum a_n\)</div>
+<ol><li>diverge</li><li>converge</li><li>può convergere o divergere</li><li>converge assolutamente ma non semplicemente</li></ol>
+<div class="spieg">(C): per \(\tfrac1n\) diverge, per \(\tfrac1{n^2}\) converge, entrambe con rapporto che tende a \(1\). (A) e (B) credono di sapere. (D) è impossibile: la convergenza assoluta implica quella semplice.</div></div>
+<div class="mc" data-id="07.c.2" data-ans="B" data-sim><div class="q">La serie \(\displaystyle\sum_{n=1}^{+\infty}\frac{(-1)^n}{\sqrt n}\)</div>
+<ol><li>converge assolutamente</li><li>converge semplicemente ma non assolutamente</li><li>diverge a \(+\infty\)</li><li>è irregolare</li></ol>
+<div class="spieg">(B): Leibnitz dà la convergenza semplice (\(\tfrac1{\sqrt n}\) positiva, decrescente, infinitesima), mentre \(\sum\tfrac1{\sqrt n}\) diverge (\(\alpha=\tfrac12\le1\)). (A) ignora i moduli. (C) e (D) dimenticano che le somme parziali si stringono.</div></div>
+<div class="mc" data-id="07.c.3" data-ans="A" data-sim><div class="q">La serie \(\displaystyle\sum_{n=0}^{+\infty}\frac{n^2}{2^n}\)</div>
+<ol><li>converge</li><li>diverge, perché \(n^2\to+\infty\)</li><li>diverge, perché il rapporto tende a \(1\)</li><li>converge solo semplicemente</li></ol>
+<div class="spieg">(A): \(\dfrac{a_{n+1}}{a_n}=\dfrac12\Bigl(\dfrac{n+1}n\Bigr)^2\to\dfrac12&lt;1\). (B) trascura che \(2^n\) cresce più in fretta (confronto tra infiniti). (C) calcola male il limite. (D) è senza senso: i termini sono positivi.</div></div>
+<div class="mc" data-id="07.c.4" data-ans="B" data-sim><div class="q">Per applicare il criterio di Leibnitz a \(\sum(-1)^na_n\) con \(a_n\ge0\) quali ipotesi servono?</div>
+<ol><li>\(a_n\to0\) e basta</li><li>\(a_n\to0\) e \(\{a_n\}\) non crescente (almeno definitivamente)</li><li>\(\{a_n\}\) limitata e non crescente</li><li>\(\sum a_n\) convergente</li></ol>
+<div class="spieg">(B). Per (A) vale il controesempio con \(\tfrac1{\sqrt n}+\tfrac{(-1)^n}n\). (C) non basta: \(a_n=1\) è limitata e costante, la serie è irregolare. (D) è la convergenza assoluta, che è più forte e non è necessaria (\(\tfrac1n\)).</div></div>
+<div class="mc" data-id="07.c.5" data-ans="C"><div class="q">Per quali \(x\in\R\) converge \(\displaystyle\sum_{n=1}^{+\infty}\frac{x^n}n\)?</div>
+<ol><li>\(-1&lt;x&lt;1\)</li><li>\(-1\le x\le1\)</li><li>\(-1\le x&lt;1\)</li><li>\(-1&lt;x\le1\)</li></ol>
+<div class="spieg">La radice dà \(|x|\): converge assolutamente per \(|x|&lt;1\). Per \(x=1\) è la serie armonica, che diverge; per \(x=-1\) è \(\sum\tfrac{(-1)^n}n\), che converge per Leibnitz. Quindi \(-1\le x&lt;1\): (C). (A) dimentica \(x=-1\); (B) e (D) credono che \(x=1\) converga.</div></div>
+<div class="mc" data-id="07.c.6" data-ans="D"><div class="q">Sia \(a_n=(-1)^n\dfrac n{n+1}\). Allora \(\sum a_n\)</div>
+<ol><li>converge per Leibnitz</li><li>converge assolutamente</li><li>diverge a \(+\infty\)</li><li>non converge</li></ol>
+<div class="spieg">(D): \(\tfrac n{n+1}\to1\), quindi \(a_n\not\to0\) e manca la condizione necessaria; in più le somme parziali oscillano (la serie è irregolare). (A) dimentica che \(\tfrac n{n+1}\) non tende a \(0\). (B) è falsa per lo stesso motivo. (C) è falsa: i termini cambiano segno.</div></div>
+<div class="mc" data-id="07.c.7" data-ans="A"><div class="q">Se \(\sum a_n\) converge assolutamente, quale affermazione è sempre vera?</div>
+<ol><li>\(\sum a_n\) converge</li><li>\(a_n\ge0\) definitivamente</li><li>\(\sum a_n=\sum|a_n|\)</li><li>\(\sum a_n^2\) diverge</li></ol>
+<div class="spieg">(A) è il teorema. (B) è falsa: \(\tfrac{(-1)^n}{n^2}\). (C) è falsa se i segni cambiano: vale solo \(|\sum a_n|\le\sum|a_n|\). (D) è falsa: da \(|a_n|\to0\) segue \(a_n^2\le|a_n|\) definitivamente e converge.</div></div>
+
+<h2>Esempi (Parte C)</h2>
+<div class="esc" data-id="07.e.1"><div class="testo">Si dia un esempio di serie che converge semplicemente ma non assolutamente. Si giustifichi.</div>
+<div class="hint">Alternata con termine \(\tfrac1n\).</div>
+<div class="sol">\(\sum\tfrac{(-1)^n}n\): per Leibnitz converge (\(\tfrac1n\) positiva, decrescente, infinitesima). Ma \(\sum\bigl|\tfrac{(-1)^n}n\bigr|=\sum\tfrac1n\) diverge: la serie non converge assolutamente.</div></div>
+<div class="esc" data-id="07.e.2"><div class="testo">Si diano una serie convergente e una divergente, entrambe a termini positivi, con \(\tfrac{a_{n+1}}{a_n}\to1\).</div>
+<div class="hint">Armoniche generalizzate.</div>
+<div class="sol">\(a_n=\tfrac1{n^2}\): \(\tfrac{a_{n+1}}{a_n}=\bigl(\tfrac n{n+1}\bigr)^2\to1\) e la serie converge. \(a_n=\tfrac1n\): \(\tfrac{a_{n+1}}{a_n}=\tfrac n{n+1}\to1\) e la serie diverge. Mostra che per \(\ell=1\) il criterio del rapporto non decide.</div></div>
+<div class="esc" data-id="07.e.3"><div class="testo">Sia \(\sum a_n\) assolutamente convergente. Dimostra che \(\sum a_n^2\) converge.</div>
+<div class="hint">\(|a_n|\to0\): da un certo punto \(|a_n|\le1\).</div>
+<div class="sol">Poiché \(\sum|a_n|\) converge, \(|a_n|\to0\), quindi \(|a_n|\le1\) definitivamente. Allora \(0\le a_n^2=|a_n|\cdot|a_n|\le|a_n|\) definitivamente, e per il confronto converge \(\sum a_n^2\). (Senza l'ipotesi di convergenza assoluta è falso: \(a_n=\tfrac{(-1)^n}{\sqrt n}\).)</div></div>
+</section>
