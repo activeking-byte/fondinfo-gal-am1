@@ -1,6 +1,6 @@
 :root {
-  --bg: #f6f2e8; --pan: #fffdf7; --pan2: #f1ebdd; --tx: #24272e; --mu: #6c6f77;
-  --ac: #0e7490; --ok: #2b8a55; --ko: #c23b3b; --gi: #a96c00; --bd: #ddd3bf; --vi: #8b3fae;
+  --bg: #e8eef4; --pan: #f9fbfd; --pan2: #dce5ee; --tx: #24272e; --mu: #6c6f77;
+  --ac: #1f5fa8; --ok: #2b8a55; --ko: #c23b3b; --gi: #a96c00; --bd: #c2cedb; --vi: #8b3fae;
   --serif: Charter, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
@@ -160,7 +160,7 @@ table { display: block; max-width: 100%; overflow-x: auto; }
 /* figure interattive */
 .viz { background: var(--pan2); border-radius: .5rem; padding: .6rem; margin: .4rem 0 1rem; }
 .viz > .cap { margin: 0 0 .4rem; font-weight: 600; }
-.viz-svg { display: block; width: 100%; max-width: 340px; margin: 0 auto; touch-action: none; background: #fffefa; border: 1px solid var(--bd); border-radius: .4rem; }
+.viz-svg { display: block; width: 100%; max-width: 340px; margin: 0 auto; touch-action: none; background: #fcfdff; border: 1px solid var(--bd); border-radius: .4rem; }
 .viz-svg .gr { stroke: #ece5d5; stroke-width: 1; } .viz-svg .ax { stroke: #9d9584; stroke-width: 1.3; }
 .viz-svg .gb { stroke: #6fb58b; stroke-width: 1; opacity: .5; }
 .viz-svg .v { stroke-width: 3; } .viz-svg .tr { stroke-dasharray: 5 4; stroke-width: 2; opacity: .8; }
@@ -265,7 +265,7 @@ ul.sintesi li::before { content: "→"; position: absolute; left: 0; color: var(
 .viz-due .viz-svg { max-width: 100%; }
 .viz-tit { font: 600 .85rem var(--sans); text-align: center; margin: 0 0 .25rem; color: var(--mu); }
 .viz-largo { max-width: 560px; }
-.viz-svg .ins { fill: #f1ece0; stroke: #9d9584; } .viz-svg .pd { fill: var(--ac); } .viz-svg .pd.buco { fill: #fff; stroke: var(--ko); stroke-width: 2; }
+.viz-svg .ins { fill: #e1e8f0; stroke: #8693a3; } .viz-svg .pd { fill: var(--ac); } .viz-svg .pd.buco { fill: #fff; stroke: var(--ko); stroke-width: 2; }
 .viz-svg .fr { stroke: #555; stroke-width: 1.6; } .viz-svg .fr.ko { stroke: var(--ko); } .viz-svg .fp { fill: #555; } .viz-svg .fp.ko { fill: var(--ko); }
 .viz-svg .ft { font: 600 15px system-ui, sans-serif; text-anchor: middle; } .viz-svg .fl { font: italic 15px serif; text-anchor: middle; }
 .viz-svg .ko { fill: var(--ko); }
@@ -281,5 +281,5 @@ ul.sintesi li::before { content: "→"; position: absolute; left: 0; color: var(
 .viz-svg .cv { fill: none; stroke-width: 2.4; } .viz-svg .cv.c1 { stroke: var(--ac); } .viz-svg .cv.c2 { stroke: var(--gi); }
 .viz-svg .cv-b { fill: none; stroke: var(--ok); stroke-width: 1.4; opacity: .6; }
 .viz-svg .pt { stroke: none; } .viz-svg .pt.ok { fill: var(--ok); } .viz-svg .pt.cp { fill: var(--ko); }
-.viz-svg .pt.vuoto { fill: #fffefa; stroke: var(--ac); stroke-width: 2; }
+.viz-svg .pt.vuoto { fill: #fcfdff; stroke: var(--ac); stroke-width: 2; }
 .viz-svg .lb.fine { text-anchor: end; }
