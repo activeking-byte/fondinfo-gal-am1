@@ -64,6 +64,6 @@ MIT (`site/tre_d/LICENSE-three`).
 
 1. Crea un repository pubblico su GitHub e carica il progetto con branch `main`.
 2. Su GitHub: Settings → Pages → Source: **GitHub Actions**.
-3. Ogni push su `main` esegue `.github/workflows/pages.yml`: lancia `make all` e pubblica
+3. Ogni push su `main` esegue il workflow alla radice del repository (`.github/workflows/pages.yml`): lancia `make all` e pubblica
    `dist/C89_piramide.html` come `index.html`. Il workflow si può lanciare anche a mano (Actions →
    Pubblica il sito → Run workflow).
