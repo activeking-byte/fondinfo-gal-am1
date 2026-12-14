@@ -1,0 +1,120 @@
+name: Pubblica il sito
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  c89:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: c89
+    steps:
+      - uses: actions/checkout@v4
+      # gcc e python3 sono gia' presenti; valgrind serve ai test delle lezioni 18 e 19
+      - name: Installa gli strumenti
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc python3 valgrind
+      - name: Test, controlli e build
+        run: make all
+      # La prova nel browser e' facoltativa: un problema con Playwright non blocca la pubblicazione.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Prova dell'interfaccia (facoltativa)
+        continue-on-error: true
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+          make test-ui
+      - uses: actions/upload-artifact@v4
+        with:
+          name: c89
+          path: c89/dist/C89_piramide.html
+
+  gal:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: gal
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install sympy==1.14.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: gal/package-lock.json
+      - run: npm ci
+      # playwright solo in CI: in locale si usa quello installato globalmente
+      - run: npm i --no-save playwright@1
+      - run: npx playwright install --with-deps chromium
+      - run: make all NODE_PATH=$PWD/node_modules
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gal
+          path: gal/dist/GAL.html
+
+  analisi1:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: analisi1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install sympy==1.14.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: analisi1/package-lock.json
+      - run: npm ci
+      - run: npm i --no-save playwright@1
+      - run: npx playwright install --with-deps chromium
+      - run: make all NODE_PATH=$PWD/node_modules
+      - uses: actions/upload-artifact@v4
+        with:
+          name: analisi1
+          path: analisi1/dist/GAL.html
+
+  deploy:
+    needs: [c89, gal, analisi1]
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: parts
+      - name: Assembla il sito
+        run: |
+          mkdir -p _site/c89 _site/gal _site/analisi1
+          cp site-root/index.html _site/index.html
+          cp parts/c89/C89_piramide.html _site/c89/index.html
+          cp parts/gal/GAL.html _site/gal/index.html
+          cp parts/analisi1/GAL.html _site/analisi1/index.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
