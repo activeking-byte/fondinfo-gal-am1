@@ -1,6 +1,6 @@
 # GAL a piramide
 
-Sito di studio per l'esame di **Geometria e Algebra Lineare**.
+Sito di studio per l'esame di **Geometria e Algebra Lineare** (Politecnico di Milano).
 È un solo file HTML, funziona anche offline e salva i progressi nel browser.
 
 ## Come si studia
