@@ -1,0 +1,14 @@
+<div class="ex" data-id="P.019" data-g="3" data-lez="04,06" data-schemi="terminatore,precedente" data-usa=""><div class="et"><span>P.019</span>Su e giù</div>
+<p>Leggi interi fino al terminatore 0, che non fa parte dei dati. Stampa <code>si</code> se la sequenza va a zig-zag, altrimenti <code>no</code>. Una sequenza va a zig-zag se ogni dato, dal secondo in poi, è diverso dal precedente e se il verso del confronto cambia a ogni passo: su, giù, su, … oppure giù, su, giù, … Una sequenza con meno di due dati va a zig-zag. Per esempio <code>1 3 2 4</code> va a zig-zag (su, giù, su); <code>1 2 3</code> no (su, su); <code>2 2</code> no.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>1 3 2 4 0</code> → <code>si</code></div>
+<div><code>1 2 3 0</code> → <code>no</code></div>
+<div><code>5 0</code> → <code>si</code></div>
+<div><code>0</code> → <code>si</code></div>
+<div><code>2 2 0</code> → <code>no</code></div>
+<div><code>4 1 3 0</code> → <code>si</code></div>
+</div>
+<div class="ind1"><p>Due schemi: la lettura è <a href="#schema-terminatore" data-go="schema-terminatore">Lettura fino a un terminatore</a> e il confronto tra dati consecutivi è <a href="#schema-precedente" data-go="schema-precedente">Confronto con il precedente</a>. Rileggi nella seconda scheda perché il primo dato non ha un precedente e va trattato prima del ciclo.</p></div>
+<div class="ind2"><p>Stato: <code>prec</code> = il dato precedente, <code>dir</code> = il verso dell'ultimo passo (1 per su, -1 per giù, 0 se non c'è ancora stato nessun passo), <code>ok</code> = 1 finché la sequenza è a zig-zag. Inizio: <code>ok = 1</code>, <code>dir = 0</code>; il primo dato diventa <code>prec</code>. Passo: confronta <code>x</code> con <code>prec</code>: uguale, <code>ok</code> diventa 0; maggiore, se <code>dir</code> era già 1 <code>ok</code> diventa 0 e poi <code>dir = 1</code>; minore, in modo simmetrico. Poi <code>prec = x</code> e leggi il dato successivo.</p></div>
+<details class="sol"><summary>Soluzione</summary><p>Dopo il primo dato non c'è ancora un passo, quindi <code>dir</code> vale 0. Ogni dato successivo forma un passo con il precedente: se è uguale la sequenza non va a zig-zag; se è maggiore il passo è «su», e va male se anche l'ultimo passo era «su»; se è minore il passo è «giù», con la regola simmetrica. Dopo il confronto il dato diventa il precedente. Il flag <code>ok</code> si abbassa una volta per sempre e non serve interrompere il ciclo: si continuano a leggere i dati fino al terminatore, ma il risultato è già deciso. Con meno di due dati il ciclo non fa nessun confronto e <code>ok</code> resta 1. Se il primo valore è già il terminatore non si legge altro e <code>prec</code> non viene usato.</p><!--code:palestra/019.c#main--></details>
+</div>

@@ -1,0 +1,248 @@
+<h2>Esercizi: la scala</h2>
+<p class="ladder">Il gradino 0 prende un elemento per volta (scrivere attraverso un puntatore, <code>*p = *q</code>, <code>p = q</code>, <code>NULL</code>, il passaggio di un indirizzo, <code>V + k</code>), alcuni da tracciare su carta e altri con il main già scritto. Il gradino 1 usa un puntatore alla volta: per leggere e scrivere una variabile, per seguirne il valore su carta, per scegliere tra due variabili, per scambiarle in una funzione, per scorrere un array. Il secondo gradino costruisce funzioni che restituiscono risultati attraverso puntatori; il terzo le fa collaborare e usa due puntatori sullo stesso array; il problema finale è un tema d'esame di tracciamento. Quando un esercizio dice che il main, i tipi o altre funzioni sono «già scritti», il file che consegni li contiene tutti: copia il testo fornito, aggiungi in cima le righe <code>#include</code> che servono (<code>stdio.h</code> e, dove si usano, <code>string.h</code> o <code>stdlib.h</code>) e scrivi la parte richiesta prima del codice che la usa.</p>
+
+<h3 class="step">Gradino 0 · base base</h3>
+
+<div class="ex" data-id="13.0.1" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.1</span>Scrivere attraverso un puntatore</div>
+<p>Scrivi un programma con una variabile <code>int x</code> e un puntatore <code>int *p</code>. Il programma legge un intero in x, pone <code>p = &amp;x;</code>, aumenta di 1 la variabile soltanto con l'istruzione <code>*p = *p + 1;</code> e stampa x. Per esempio, con <code>21</code> si stampa <code>22</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>21</code> → <code>22</code></div>
+<div><code>0</code> → <code>1</code></div>
+<div><code>-1</code> → <code>0</code></div>
+</div>
+<details><summary>Soluzione</summary><p><code>&amp;x</code> è l'indirizzo della scatola x e <code>p</code> lo conserva. <code>*p</code> indica la scatola che sta a quell'indirizzo, cioè x stessa: leggerla o scriverla è come leggere o scrivere x. Per questo l'istruzione <code>*p = *p + 1;</code> legge x, aggiunge 1 e riscrive il risultato in x, e il <code>printf</code> di x vede il valore nuovo senza che il nome x compaia nell'incremento.</p><!--code:ex/13_0_1.c#main--></details>
+</div>
+
+<div class="ex" data-id="13.0.2" data-g="0" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>0.2</span>Copiare il contenuto: *p = *q</div>
+<p>Il programma seguente legge due interi a e b. Prima di eseguirlo, prevedi che cosa stampa con a = 3 e b = 4, disegnando le scatole a, b, p, q e una freccia per ogni puntatore. Poi controlla con gli altri casi.</p>
+<!--code:ex/13_0_2.c#dato|Il programma-->
+<div class="prova"><b>Prova con</b>
+<div><code>3 4</code> → <code>4 4</code></div>
+<div><code>5 5</code> → <code>5 5</code></div>
+<div><code>0 -1</code> → <code>-1 -1</code></div>
+</div>
+<details><summary>Soluzione</summary><p><code>p</code> punta ad a e <code>q</code> punta a b. L'istruzione <code>*p = *q;</code> copia il contenuto della scatola puntata da q nella scatola puntata da p: il valore di b va in a, mentre i due puntatori restano dove sono. Con 3 e 4 si stampa quindi <code>4 4</code>; con due valori già uguali non cambia nulla.</p></details>
+</div>
+
+<div class="ex" data-id="13.0.3" data-g="0" data-carta="1" data-usa="13.0.2" data-schemi=""><div class="et"><span>0.3</span>Copiare l'indirizzo: p = q</div>
+<p>Il programma seguente legge due interi a e b. Prima di eseguirlo, prevedi che cosa stampa con a = 3 e b = 4, disegnando le scatole e le frecce, e confronta il risultato con quello di 0.2. Poi controlla con gli altri casi.</p>
+<!--code:ex/13_0_3.c#dato|Il programma-->
+<div class="prova"><b>Prova con</b>
+<div><code>3 4</code> → <code>3 0</code></div>
+<div><code>0 5</code> → <code>0 0</code></div>
+<div><code>7 0</code> → <code>7 0</code></div>
+</div>
+<details><summary>Soluzione</summary><p><code>p = q;</code> copia l'indirizzo: da quel momento p e q puntano alla stessa scatola, cioè b, e a non è più raggiungibile da p. Perciò <code>*p = 0;</code> scrive 0 in b e a resta com'era: con 3 e 4 si stampa <code>3 0</code>. In 0.2 l'istruzione <code>*p = *q;</code> lasciava invece i puntatori dove erano e cambiava il contenuto di a.</p></details>
+</div>
+
+<div class="ex" data-id="13.0.4" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.4</span>Il puntatore NULL</div>
+<p>Il programma legge un intero x. Se x è positivo pone <code>p = &amp;x;</code>, altrimenti pone <code>p = NULL;</code>. Poi, se p è <code>NULL</code> stampa <code>nessuno</code>, altrimenti stampa il valore puntato da p. Per esempio, con <code>5</code> si stampa <code>5</code>, con <code>0</code> si stampa <code>nessuno</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>5</code> → <code>5</code></div>
+<div><code>0</code> → <code>nessuno</code></div>
+<div><code>-2</code> → <code>nessuno</code></div>
+</div>
+<details><summary>Soluzione</summary><p><code>NULL</code> è il valore di un puntatore che non punta a nulla. Si può confrontare con <code>==</code>, ma non si può seguire: scrivere <code>*p</code> con <code>p</code> uguale a <code>NULL</code> fa terminare il programma. Per questo il controllo viene prima: <code>*p</code> si usa solo nel ramo in cui p è diverso da <code>NULL</code>. Con 0 e con i negativi p non è mai stato assegnato a &amp;x, quindi resta <code>NULL</code>.</p><!--code:ex/13_0_4.c#main--></details>
+</div>
+
+<div class="ex" data-id="13.0.5" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.5</span>Passare un indirizzo a una funzione</div>
+<p>Scrivi la procedura <code>void Incrementa(int *p)</code>, che aumenta di 1 la variabile puntata da p. Il main è già scritto: legge a, chiama <code>Incrementa(&amp;a)</code> e stampa a. Per esempio, con <code>5</code> si stampa <code>6</code>. Scrivi la procedura prima del main.</p>
+<!--code:ex/13_0_5.c#dato|Il main fornito-->
+<div class="prova"><b>Prova con</b>
+<div><code>5</code> → <code>6</code></div>
+<div><code>0</code> → <code>1</code></div>
+<div><code>-1</code> → <code>0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Alla funzione non si passa il valore di a ma il suo indirizzo, <code>&amp;a</code>. Il parametro <code>p</code> è ancora una copia, ma di un indirizzo: copiato o no, indica sempre la scatola a del main, e <code>*p = *p + 1;</code> la modifica davvero. Nella lezione 12 una procedura con un parametro <code>int</code> modificava invece solo una copia, e il main non vedeva il cambiamento.</p><!--code:ex/13_0_5.c#main--></details>
+</div>
+
+<div class="ex" data-id="13.0.6" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.6</span>Un elemento con V + k</div>
+<p>Dichiara <code>int V[5];</code>, leggi cinque interi con un ciclo e poi un intero k (0 ≤ k &lt; 5). Stampa l'elemento di posizione k scrivendolo come <code>*(V + k)</code>, senza usare le parentesi quadre nella stampa. Per esempio, con <code>10 20 30 40 50 3</code> si stampa <code>40</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>10 20 30 40 50 3</code> → <code>40</code></div>
+<div><code>10 20 30 40 50 0</code> → <code>10</code></div>
+<div><code>10 20 30 40 50 4</code> → <code>50</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Il nome dell'array vale l'indirizzo del suo primo elemento, quindi <code>V</code> è <code>&amp;V[0]</code>. Sommare k a un puntatore lo sposta di k elementi, non di k byte: <code>V + k</code> è l'indirizzo di <code>V[k]</code> e <code>*(V + k)</code> è il valore che vi sta dentro. Le parentesi intorno a <code>V + k</code> sono necessarie: <code>*V + k</code> sarebbe il valore di <code>V[0]</code> più k.</p><!--code:ex/13_0_6.c#main--></details>
+</div>
+
+<h3 class="step">Gradino 1 · mattoni</h3>
+<div class="ex" data-id="13.1.1" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.1</span>Raddoppiare attraverso un puntatore</div>
+<p>Scrivi un programma con una variabile <code>int x</code> e un puntatore <code>int *p</code> che contiene l'indirizzo di x. Senza mai scrivere il nome x nella scanf e nel calcolo, il programma legge un intero in x attraverso p, lo raddoppia attraverso p e infine stampa x. Esempio: con <code>21</code> si stampa <code>42</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>21</code> → <code>42</code></div>
+<div><code>0</code> → <code>0</code></div>
+<div><code>-5</code> → <code>-10</code></div>
+</div>
+<details><summary>Soluzione</summary><p>scanf vuole l'indirizzo della variabile in cui scrivere, e p contiene già quell'indirizzo: si passa p, senza &amp;. In <code>*p = *p * 2</code> l'asterisco a destra legge la scatola puntata, cioè x, e quello a sinistra scrive nella stessa scatola. La printf finale usa il nome x e mostra che la variabile è stata davvero modificata.</p><!--code:ex/13_1_1.c#main--></details>
+</div>
+
+<div class="ex" data-id="13.1.2" data-g="1" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>1.2</span>Tracciare &amp; e *</div>
+<p>Il programma seguente legge due interi a e b. Prima di eseguirlo, prevedi su carta che cosa stampa con a = 3 e b = 4, disegnando le scatole a, b, p, q e una freccia per ogni puntatore; aggiorna il disegno istruzione per istruzione. Poi controlla con gli altri casi.</p>
+<!--code:ex/13_1_2.c#main-->
+<div class="prova"><b>Prova con</b>
+<div><code>3 4</code> → <code>7 8</code></div>
+<div><code>0 5</code> → <code>5 10</code></div>
+<div><code>-1 1</code> → <code>0 2</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Con a = 3 e b = 4, dopo le prime due assegnazioni p punta ad a e q punta a b. L'istruzione <code>*p = *p + *q</code> legge a e b e scrive 7 in a. L'istruzione <code>p = q</code> copia un indirizzo: non tocca né a né b, ma da qui in poi p punta a b. Perciò <code>*p = *p * 2</code> raddoppia b, che diventa 8, e si stampa <code>7 8</code>. In generale il programma stampa a + b e 2·b. L'errore tipico è pensare che dopo <code>p = q</code> l'ultima istruzione agisca ancora su a.</p></details>
+</div>
+
+<div class="ex" data-id="13.1.3" data-g="1" data-usa="" data-schemi="massimo"><div class="et"><span>1.3</span>Un puntatore che sceglie</div>
+<p>Scrivi un programma che legge due interi a e b e usa un puntatore <code>pmax</code>, inizializzato a <code>NULL</code>, per indicare la variabile con il valore maggiore; se i valori sono uguali pmax resta <code>NULL</code>. Poi, se pmax è <code>NULL</code>, stampa <code>uguali</code>; altrimenti stampa il valore puntato e azzera, attraverso pmax, la variabile scelta. In ogni caso stampa infine a e b su una nuova riga, separati da uno spazio. Esempio: con <code>3 9</code> si stampano le righe <code>9</code> e <code>3 0</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>3 9</code> → <code>9↵3 0</code></div>
+<div><code>7 2</code> → <code>7↵0 2</code></div>
+<div><code>4 4</code> → <code>uguali↵4 4</code></div>
+</div>
+<details><summary>Soluzione</summary><p>La scelta si fa una volta sola, quando si assegna pmax; dopo, <code>*pmax = 0</code> azzera la variabile giusta senza bisogno di un altro if che distingua a da b. <code>NULL</code> è il valore convenzionale di un puntatore che non punta a niente, e va controllato prima di usare <code>*pmax</code>: seguire un puntatore NULL fa terminare il programma.</p><!--code:ex/13_1_3.c#main--></details>
+</div>
+
+<div class="ex" data-id="13.1.4" data-g="1" data-usa="" data-schemi="scambio"><div class="et"><span>1.4</span>Scambia</div>
+<p>Scrivi la procedura <code>void Scambia(int *p, int *q)</code>, che scambia i valori delle due variabili puntate. Il main legge a e b, chiama <code>Scambia(&amp;a, &amp;b)</code> e stampa a e b separati da uno spazio. Esempio: con <code>1 2</code> si stampa <code>2 1</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>1 2</code> → <code>2 1</code></div>
+<div><code>5 5</code> → <code>5 5</code></div>
+<div><code>-3 8</code> → <code>8 -3</code></div>
+</div>
+<details><summary>Soluzione</summary><p>È lo scambio con variabile ausiliaria della lezione 1, eseguito sulle scatole puntate. La funzione riceve copie degli indirizzi di a e b, e attraverso <code>*p</code> e <code>*q</code> arriva alle variabili originali del main. La variabile aux invece è un intero normale, locale alla procedura, e serve a non perdere il primo valore durante la copia.</p><!--code:ex/13_1_4.c#main--></details>
+</div>
+
+<div class="ex" data-id="13.1.5" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.5</span>Un array senza parentesi quadre</div>
+<p>Scrivi un programma che legge 5 interi in un array v e li stampa in ordine inverso su una riga, separati da uno spazio. Non usare le parentesi quadre se non nella dichiarazione: per indicare l'elemento i usa l'aritmetica dei puntatori, sia nella scanf sia nella printf. Esempio: con <code>1 2 3 4 5</code> si stampa <code>5 4 3 2 1</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>1 2 3 4 5</code> → <code>5 4 3 2 1</code></div>
+<div><code>7 0 0 0 9</code> → <code>9 0 0 0 7</code></div>
+<div><code>-1 -2 -3 -4 -5</code> → <code>-5 -4 -3 -2 -1</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Il nome v vale l'indirizzo di v[0], e <code>v + i</code> è l'indirizzo dell'elemento i, perché sommare i a un puntatore lo sposta di i elementi, non di i byte. Quindi <code>v + i</code> è ciò che scanf vuole, e <code>*(v + i)</code> è il valore da stampare. Il secondo ciclo scorre gli indici da 4 a 0 e stampa lo spazio dopo ogni elemento tranne l'ultimo stampato.</p><!--code:ex/13_1_5.c#main--></details>
+</div>
+
+<h3 class="step">Gradino 2 · combinare</h3>
+<div class="ex" data-id="13.2.1" data-g="2" data-usa="13.1.4" data-schemi="scambio"><div class="et"><span>2.1</span>Ordinare due variabili</div>
+<p class="uses">Parte da: 1.4</p>
+<p>Scrivi la procedura <code>void Ordina2(int *p, int *q)</code>, che sistema le due variabili puntate in modo che <code>*p</code> contenga il minore e <code>*q</code> il maggiore, usando <code>Scambia</code> dell'esercizio 1.4. Il main legge a e b, chiama <code>Ordina2(&amp;a, &amp;b)</code> e stampa a e b. Esempio: con <code>9 4</code> si stampa <code>4 9</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>9 4</code> → <code>4 9</code></div>
+<div><code>1 3</code> → <code>1 3</code></div>
+<div><code>6 6</code> → <code>6 6</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Si scambia solo se le due variabili sono in ordine sbagliato. Il confronto riguarda i valori, quindi si scrive <code>*p &gt; *q</code>; scrivere <code>p &gt; q</code> confronterebbe gli indirizzi. Nella chiamata a Scambia si passano p e q così come sono: contengono già gli indirizzi di a e b, mentre <code>&amp;p</code> sarebbe l'indirizzo del parametro p, un'altra cosa.</p><!--code:ex/13_2_1.c#main--></details>
+</div>
+
+<div class="ex" data-id="13.2.2" data-g="2" data-usa="13.1.4,13.2.1" data-schemi="scambio"><div class="et"><span>2.2</span>Ordinare tre variabili</div>
+<p class="uses">Parte da: 1.4, 2.1</p>
+<p>Scrivi la procedura <code>void Ordina3(int *pa, int *pb, int *pc)</code>, che ordina in senso crescente le tre variabili puntate usando soltanto chiamate a <code>Ordina2</code> dell'esercizio 2.1. Il main legge tre interi, li ordina e li stampa. Esempio: con <code>3 1 2</code> si stampa <code>1 2 3</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>3 1 2</code> → <code>1 2 3</code></div>
+<div><code>9 8 7</code> → <code>7 8 9</code></div>
+<div><code>5 5 1</code> → <code>1 5 5</code></div>
+</div>
+<details><summary>Soluzione</summary><p>È un bubble sort (lezione 9) su tre variabili. Le prime due chiamate fanno scorrere il massimo fino a <code>*pc</code>: dopo Ordina2(pa, pb) il maggiore dei primi due è in <code>*pb</code>, e Ordina2(pb, pc) porta il maggiore di tutti in <code>*pc</code>. Restano da ordinare i primi due, e lo fa la terza chiamata. Ordina3 passa i suoi puntatori a Ordina2 senza &amp;, per la stessa ragione vista in 2.1.</p><!--code:ex/13_2_2.c#main--></details>
+</div>
+
+<div class="ex" data-id="13.2.3" data-g="2" data-usa="13.1.1" data-schemi=""><div class="et"><span>2.3</span>Quoziente e resto</div>
+<p class="uses">Parte da: 1.1</p>
+<p>Scrivi la procedura <code>void Divisione(int a, int b, int *pq, int *pr)</code>, che con a ≥ 0 e b &gt; 0 scrive in <code>*pq</code> il quoziente e in <code>*pr</code> il resto della divisione intera, calcolati per sottrazioni successive come nella lezione 7, senza usare / e %. Il main legge a e b e stampa quoziente e resto. Esempio: con <code>17 5</code> si stampa <code>3 2</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>17 5</code> → <code>3 2</code></div>
+<div><code>4 7</code> → <code>0 4</code></div>
+<div><code>12 3</code> → <code>4 0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Una funzione può restituire un solo valore con return; qui i risultati sono due, e la procedura li scrive direttamente nelle variabili del chiamante, come in 1.1 si scriveva in x attraverso p. Lo stato è il resto parziale, che parte da a, e il numero di sottrazioni fatte, che parte da 0; si toglie b finché il resto parziale è almeno b. Per incrementare il quoziente servono le parentesi: <code>(*pq)++</code> incrementa la variabile puntata, mentre <code>*pq++</code> sposterebbe il puntatore.</p><!--code:ex/13_2_3.c#main--></details>
+</div>
+
+<div class="ex" data-id="13.2.4" data-g="2" data-usa="13.1.3,13.1.5" data-schemi="massimo"><div class="et"><span>2.4</span>Un puntatore al massimo</div>
+<p class="uses">Parte da: 1.3, 1.5</p>
+<p>Scrivi un programma che legge 6 interi in un array v e trova il massimo con un puntatore <code>pmax</code> che, alla fine, punta al massimo (alla prima occorrenza, se il massimo compare più volte). Il programma stampa su una riga il valore massimo e la sua posizione, calcolata come <code>pmax - v</code>; poi azzera il massimo attraverso pmax e stampa l'array su una seconda riga. Esempio: con <code>3 8 1 8 2 5</code> si stampano le righe <code>8 1</code> e <code>3 0 1 8 2 5</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>3 8 1 8 2 5</code> → <code>8 1↵3 0 1 8 2 5</code></div>
+<div><code>9 1 1 1 1 1</code> → <code>9 0↵0 1 1 1 1 1</code></div>
+<div><code>1 2 3 4 5 6</code> → <code>6 5↵1 2 3 4 5 0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>È la ricerca del massimo della lezione 8, in cui lo stato non è il valore massimo ma il puntatore all'elemento massimo, come in 1.3 il puntatore indicava la variabile scelta. Si parte con pmax che punta al primo elemento; ogni elemento strettamente maggiore di <code>*pmax</code> diventa il nuovo candidato, e la disuguaglianza stretta conserva la prima occorrenza. La differenza tra due puntatori nello stesso array è la loro distanza in elementi, quindi <code>pmax - v</code> è l'indice; il cast a int serve a stamparla con %d.</p><!--code:ex/13_2_4.c#main--></details>
+</div>
+
+<h3 class="step">Gradino 3 · ragionare</h3>
+<div class="ex" data-id="13.3.1" data-g="3" data-usa="13.2.3" data-schemi=""><div class="et"><span>3.1</span>Differenza tra orari</div>
+<p class="uses">Parte da: 2.3</p>
+<p>Scrivi un programma che legge due orari dello stesso giorno, ciascuno come ore, minuti e secondi (sei interi in tutto), con il secondo non precedente al primo, e stampa il tempo trascorso tra i due come ore, minuti e secondi. Organizzalo in due funzioni: <code>int InSecondi(int h, int m, int s)</code>, che restituisce i secondi trascorsi dalla mezzanotte, e <code>void DaSecondi(int t, int *ph, int *pm, int *ps)</code>, che fa il contrario e restituisce i tre risultati attraverso puntatori, come in 2.3. Esempio: con <code>10 30 0 12 15 30</code> si stampa <code>1 45 30</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>10 30 0 12 15 30</code> → <code>1 45 30</code></div>
+<div><code>8 0 0 8 0 0</code> → <code>0 0 0</code></div>
+<div><code>0 0 59 23 59 59</code> → <code>23 59 0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Sottrarre direttamente ore, minuti e secondi obbligherebbe a gestire i prestiti, come nella sottrazione in colonna. Conviene invece portare entrambi gli orari a un'unica unità, i secondi, dove la differenza è una sottrazione tra interi, e poi riconvertire. InSecondi ha un solo risultato e usa return; DaSecondi ne ha tre e li scrive nelle variabili del main. Dentro DaSecondi il parametro t viene ridotto al resto delle ore, ma è una copia, quindi non tocca nulla del chiamante.</p><!--code:ex/13_3_1.c#main--></details>
+</div>
+
+<div class="ex" data-id="13.3.2" data-g="3" data-usa="13.1.4,13.2.3,12.3.1" data-schemi=""><div class="et"><span>3.2</span>Ridurre una frazione sul posto</div>
+<p class="uses">Parte da: 1.4, 2.3 e l'esercizio 3.1 della lezione 12</p>
+<p>Scrivi la procedura <code>void Riduci(int *pn, int *pd)</code>, che riduce ai minimi termini la frazione con numeratore <code>*pn</code> e denominatore <code>*pd ≠ 0</code>, modificando le due variabili del chiamante. Il risultato deve avere il denominatore positivo (il segno va nel numeratore), e una frazione con numeratore 0 diventa 0/1. Usa la funzione <code>MCD</code> della lezione 12. Il main legge numeratore e denominatore, chiama Riduci e stampa i due valori. Esempio: con <code>6 8</code> si stampa <code>3 4</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>6 8</code> → <code>3 4</code></div>
+<div><code>4 -6</code> → <code>-2 3</code></div>
+<div><code>0 5</code> → <code>0 1</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Il lavoro si divide in tre passi. Prima si sistema il segno: se il denominatore è negativo si cambiano di segno entrambi, e la frazione non cambia valore. Poi si calcola il MCD tra il valore assoluto del numeratore e il denominatore, perché l'algoritmo di Euclide è pensato per numeri non negativi. Infine si dividono entrambi per il MCD. Il caso del numeratore 0 non richiede codice a parte: MCD(0, d) vale d, e la frazione diventa 0/1. Come in 1.4 e 2.3, la procedura non restituisce nulla: i risultati stanno nelle variabili del chiamante.</p><!--code:ex/13_3_2.c#main--></details>
+</div>
+
+<div class="ex" data-id="13.3.3" data-g="3" data-usa="13.1.4,13.1.5" data-schemi="dueindici,scambio"><div class="et"><span>3.3</span>Invertire un array con due puntatori</div>
+<p class="uses">Parte da: 1.4, 1.5</p>
+<p>Scrivi un programma che legge un intero n (da 1 a 20) e poi n interi in un array, inverte l'ordine degli elementi nell'array stesso, senza usare un secondo array, e lo stampa su una riga. Usa due puntatori: p, che parte dal primo elemento e avanza, e q, che parte dall'ultimo e arretra; gli scambi si fanno con <code>Scambia</code> di 1.4. Esempio: con <code>5 1 2 3 4 5</code> si stampa <code>5 4 3 2 1</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>5 1 2 3 4 5</code> → <code>5 4 3 2 1</code></div>
+<div><code>1 7</code> → <code>7</code></div>
+<div><code>4 1 2 3 4</code> → <code>4 3 2 1</code></div>
+</div>
+<details><summary>Soluzione</summary><p>A ogni passo gli elementi prima di p e dopo q sono già al loro posto; si scambiano <code>*p</code> e <code>*q</code>, poi p avanza e q arretra. Ci si ferma quando i due puntatori si incontrano o si incrociano: con n dispari l'elemento centrale resta dov'è, con n pari l'ultimo scambio riguarda i due elementi centrali. Andare oltre rimetterebbe tutto come prima. Il confronto <code>p &lt; q</code> tra puntatori nello stesso array confronta le posizioni. Scambia riceve p e q, che sono già indirizzi di elementi dell'array.</p><!--code:ex/13_3_3.c#main--></details>
+</div>
+
+<h3 class="step">Problema finale</h3>
+<div class="ex final" data-id="13.F.1" data-g="F" data-carta="1" data-usa="13.1.2,13.1.5,13.2.4" data-schemi=""><div class="et"><span>F</span>Tema d'esame: array di puntatori</div>
+<p class="uses">Si costruisce con: 1.2, 1.5, 2.4</p>
+<p>Il programma seguente, tratto da un tema d'esame, usa un array <code>parr</code> di 5 puntatori a int, che puntano a elementi di <code>arr</code>. Nel testo originale il valore base era fissato a 20; qui viene letto, per poter provare più casi. Senza eseguirlo, stabilisci che cosa stampa con base = 20: disegna arr e parr, con una freccia da ogni elemento di parr verso l'elemento di arr a cui punta, e aggiorna i valori di arr a ogni ciclo. Poi spiega che cosa stampa per un valore qualsiasi di base.</p>
+<!--code:ex/13_F_1.c#main-->
+<div class="prova"><b>Prova con</b>
+<div><code>20</code> → <code>28↵24</code></div>
+<div><code>0</code> → <code>8↵4</code></div>
+<div><code>100</code> → <code>108↵104</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Il primo ciclo si legge con la regola di 1.5: <code>*(parr + i)</code> è parr[i] e <code>arr + 9 - 2 * i</code> è l'indirizzo di arr[9 − 2i]. Quindi parr[0], parr[1], …, parr[4] puntano ad arr[9], arr[7], arr[5], arr[3], arr[1]. Il secondo ciclo scrive arr[i] = base + i.</p>
+<p>La prima printf si decifra dall'interno, come in 1.2: <code>*parr</code> è parr[0], cioè l'indirizzo di arr[9]; togliendo 1 si ottiene l'indirizzo di arr[8], e l'asterisco esterno legge arr[8] = base + 8, cioè 28 con base 20.</p>
+<p>Il terzo ciclo incrementa i anche nel corpo, quindi modifica solo gli indici 1, 3, 5, 7, 9, ciascuno raddoppiando la propria parte i. La seconda printf legge <code>*(parr + 3)</code>, cioè parr[3], l'indirizzo di arr[3]; aggiungendo 1 si arriva ad arr[4], come in 2.4 un puntatore si sposta lungo l'array. L'indice 4 è pari e non è mai stato toccato: si stampa base + 4, cioè 24.</p></details>
+</div>
+
+<h3 class="step">Ripasso</h3>
+
+<div class="ex" data-id="13.R.1" data-g="R" data-usa="09.2.1,13.1.4" data-schemi="selezione,scambio,contatore"><div class="et"><span>R1</span>Selezione con Scambia</div>
+<p class="uses">Ti servono: la <a href="#algarray">lezione 9</a> (ordinamento per selezione), la <a href="#puntatori">lezione 13</a>, gli schemi <a href="#schema-selezione">ordinamento per selezione</a>, <a href="#schema-scambio">scambio con variabile ausiliaria</a> e <a href="#schema-contatore">contatore</a> e gli esercizi <a href="#algarray/ex-09.2.1">2.1 della lezione 9</a> e <a href="#puntatori/ex-13.1.4">1.4 della lezione 13</a>.</p>
+<p>Scrivi la funzione prima del main. <code>void Scambia(int *a, int *b)</code> scambia i valori delle due variabili a cui puntano a e b, come in 1.4. Il main legge n (1 ≤ n ≤ 100) e poi n interi, li ordina in modo crescente con l'ordinamento per selezione, facendo ogni scambio con <code>Scambia</code>, e stampa i numeri ordinati su una riga, separati da uno spazio. Sulla riga dopo stampa <code>scambi: k</code>, dove k è quante volte è stata chiamata <code>Scambia</code>. La funzione si chiama solo se il minimo trovato non è già nella posizione che gli spetta. Per esempio con <code>3 1 4 2</code> si stampa <code>1 2 3 4</code> e <code>scambi: 3</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>4↵3 1 4 2</code> → <code>1 2 3 4↵scambi: 3</code></div>
+<div><code>1↵7</code> → <code>7↵scambi: 0</code></div>
+<div><code>3↵1 2 3</code> → <code>1 2 3↵scambi: 0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>L'algoritmo è la selezione di 2.1 della lezione 9: per ogni posizione i si cerca la posizione <code>imin</code> del minimo da i in poi e si scambiano V[i] e V[imin]. Lo scambio con variabile ausiliaria diventa la funzione di 1.4, che lavora su variabili del main e quindi riceve i loro indirizzi: gli elementi dell'array sono variabili come le altre e l'indirizzo di V[i] si scrive <code>&amp;V[i]</code>. Il contatore <code>scambi</code> cresce a ogni chiamata, che avviene solo se <code>imin != i</code>: scambiare un elemento con se stesso non cambierebbe l'array ma verrebbe contato. Con <code>3 1 4 2</code> si scambiano 3 e 1 (<code>1 3 4 2</code>), poi 3 e 2 (<code>1 2 4 3</code>), poi 4 e 3: tre scambi. Un array già ordinato non richiede nessuno scambio.</p><!--code:ex/13_R_1.c#main--></details>
+</div>
+
+<div class="ex" data-id="13.R.2" data-g="R" data-usa="07.1.5,13.2.3" data-schemi="cifre,accumulatore"><div class="et"><span>R2</span>Cambio di base</div>
+<p class="uses">Ti servono: la <a href="#algoritmi">lezione 7</a> (numero costruito cifra per cifra e basi), la <a href="#stringhe">lezione 10</a>, la <a href="#puntatori">lezione 13</a>, gli schemi <a href="#schema-cifre">cifre di un numero</a> e <a href="#schema-accumulatore">accumulatore: somma e prodotto</a> e gli esercizi <a href="#algoritmi/ex-07.1.5">1.5 della lezione 7</a> e <a href="#puntatori/ex-13.2.3">2.3 della lezione 13</a>.</p>
+<p>Scrivi la funzione prima del main. <code>void Dividi(int n, int b, int *q, int *r)</code> scrive in <code>*q</code> il quoziente e in <code>*r</code> il resto della divisione di n per b, come in 2.3. Il main legge due basi b1 e b2 (2 ≤ b1, b2 ≤ 9) e poi una parola di 1-9 cifre, che è un numero scritto in base b1 con tutte le cifre minori di b1. Stampa lo stesso numero scritto in base b2, senza zeri iniziali. Per esempio con <code>2 8 1011</code> si stampa <code>13</code>: 1011 in base 2 vale 11, e 11 si scrive 13 in base 8.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>2 8 1011</code> → <code>13</code></div>
+<div><code>8 2 17</code> → <code>1111</code></div>
+<div><code>9 3 0</code> → <code>0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Il problema ha due parti. Prima si ricava il valore del numero: si scorre la parola fino a <code>'\0'</code> e a ogni cifra si calcola <code>v = v * b1 + (S[i] - '0')</code>, come in 1.5 della lezione 7, dove <code>S[i] - '0'</code> è il valore della cifra a partire dal suo carattere. Poi lo si riscrive in base b2 con le divisioni ripetute per b2: i resti sono le cifre, e la prima a uscire è la meno significativa. Per questo si salvano nell'array <code>C</code> e si stampano dall'ultima alla prima. Ogni passo ha bisogno di quoziente e resto insieme, e una funzione restituisce un solo valore: <code>Dividi</code> riceve gli indirizzi di due variabili del main, <code>&amp;q</code> e <code>&amp;r</code>, e ci scrive attraverso <code>*q</code> e <code>*r</code>. Il <code>do-while</code> fa un giro anche per v = 0, che si scrive con una cifra. Il numero ha al più 9 cifre in base 9 e vale meno di 4 · 10<sup>8</sup>, quindi sta in un <code>int</code>, e in base 2 ha al più 29 cifre: <code>C</code> con 32 elementi basta.</p><!--code:ex/13_R_2.c#main--></details>
+</div>
+
+<div class="ex" data-id="13.R.3" data-g="R" data-usa="06.3.1,06.1.1" data-schemi="terminatore,massimo,contatore"><div class="et"><span>R3</span>Primo e secondo massimo</div>
+<p class="uses">Ti servono: la <a href="#metodo">lezione 6</a> (oro e argento), la <a href="#puntatori">lezione 13</a>, gli schemi <a href="#schema-terminatore">lettura fino a un terminatore</a>, <a href="#schema-massimo">massimo e minimo</a> e <a href="#schema-contatore">contatore</a> e gli esercizi <a href="#metodo/ex-06.3.1">3.1 della lezione 6</a> e <a href="#metodo/ex-06.1.1">1.1 della lezione 6</a>.</p>
+<p>Scrivi la funzione prima del main. <code>void Aggiorna(int x, int visti, int *m1, int *m2)</code> riceve un nuovo numero x, il numero <code>visti</code> dei numeri esaminati prima di x, e gli indirizzi di <code>m1</code> e <code>m2</code>, il massimo e il secondo massimo di quelli già esaminati; li aggiorna tenendo conto di x. Il secondo massimo conta le ripetizioni: nella sequenza 9, 9 il primo è 9 e il secondo è 9. Il main legge interi diversi da 0 fino al terminatore 0, che non fa parte della sequenza, e alla fine stampa <code>primo: a secondo: b</code>; se i numeri letti sono meno di due stampa <code>servono almeno due numeri</code>. Per esempio con <code>4 9 7 9 0</code> si stampa <code>primo: 9 secondo: 9</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>4 9 7 9 0</code> → <code>primo: 9 secondo: 9</code></div>
+<div><code>-5 -2 -9 0</code> → <code>primo: -2 secondo: -5</code></div>
+<div><code>5 0</code> → <code>servono almeno due numeri</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Lo stato è quello di 3.1 della lezione 6: <code>m1</code> è il massimo e <code>m2</code> il secondo. Se x è maggiore di <code>m1</code>, il vecchio primo scende a secondo, <code>*m2 = *m1</code>, e x diventa il primo; altrimenti, se x è maggiore di <code>m2</code>, x diventa il secondo. Le due variabili devono cambiare nel main, e per questo la funzione le riceve per indirizzo e scrive con <code>*m1</code> e <code>*m2</code>. Non esiste un valore con cui inizializzarle che vada bene per ogni sequenza, perché i numeri possono essere tutti negativi: i primi due numeri si trattano a parte, e per questo la funzione conosce <code>visti</code>. Con <code>visti == 0</code> il numero è il primo; con <code>visti == 1</code> il confronto con <code>m1</code> decide quale dei due è il primo e quale il secondo; dal terzo numero vale il passo generale. Il main è lo schema del terminatore, con un contatore <code>visti</code> che aumenta a ogni numero. Con un solo numero, o nessuno, <code>m2</code> non è mai stato scritto, e il main non lo stampa.</p><!--code:ex/13_R_3.c#main--></details>
+</div>

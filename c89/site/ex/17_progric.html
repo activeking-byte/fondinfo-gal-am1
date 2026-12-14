@@ -1,0 +1,253 @@
+<h2>Esercizi: la scala</h2>
+<p class="ladder">Il gradino 0 prende un elemento per volta (la parte di array che ogni chiamata vede, la riduzione <code>V + 1, n - 1</code>, una lettura dentro la ricorsione, l'ordine tra chiamata e stampa, un parametro in più, una stringa) con funzioni di poche righe. La scala segue le quattro domande della lezione. Il gradino 1 introduce una cosa per volta: la riduzione "primo elemento più resto" con <code>V + 1, n - 1</code>, la scelta della posizione della chiamata rispetto alla stampa, il parametro aggiuntivo che porta informazione su ciò che sta prima della parte ricevuta. Il secondo gradino combina due di queste idee; il terzo prepara i due temi d'esame finali, InvertiCond e AlmenoN, isolandone l'idea difficile. Quando un esercizio dice che il main, i tipi o altre funzioni sono «già scritti», il file che consegni li contiene tutti: copia il testo fornito, aggiungi in cima le righe <code>#include</code> che servono (<code>stdio.h</code> e, dove si usano, <code>string.h</code> o <code>stdlib.h</code>) e scrivi la parte richiesta prima del codice che la usa.</p>
+
+<h3 class="step">Gradino 0 · base base</h3>
+
+<div class="ex" data-id="17.0.1" data-g="0" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>0.1</span>Che cosa vede ogni chiamata</div>
+<p>Il programma seguente legge n (da 0 a 100) e n interi e chiama <code>Mostra(A, n)</code>, che stampa il primo elemento della parte che ha ricevuto e il numero di elementi, poi chiama se stessa su <code>V + 1</code> e <code>n - 1</code>. Prima di eseguirlo, prevedi che cosa stampa con <code>3 4 8 1</code> (n = 3 e poi i tre valori). Poi controlla gli altri casi.</p>
+<!--code:ex/17_0_1.c#dato|Il programma-->
+<div class="prova"><b>Prova con</b>
+<div><code>3 4 8 1</code> → <code>V[0]=4 n=3↵V[0]=8 n=2↵V[0]=1 n=1↵fine</code></div>
+<div><code>1 7</code> → <code>V[0]=7 n=1↵fine</code></div>
+<div><code>0</code> → <code>fine</code></div>
+</div>
+<details><summary>Soluzione</summary><p>La prima chiamata riceve tutto l'array: V[0] è 4 e n è 3. La seconda riceve l'indirizzo <code>V + 1</code>, cioè l'array a partire dal secondo elemento: per lei V[0] è 8 e gli elementi sono 2. La terza vede solo l'1, con n uguale a 1. La quarta riceve n = 0 e si ferma senza leggere V[0], che non esiste più: è il caso base. L'array in memoria non cambia mai; cambia soltanto il punto da cui ogni chiamata comincia a guardarlo.</p></details>
+</div>
+
+<div class="ex" data-id="17.0.2" data-g="0" data-usa="" data-schemi="ricorsione"><div class="et"><span>0.2</span>L'ultimo elemento, per riduzione</div>
+<p>Scrivi la funzione ricorsiva <code>int Ultimo(int V[], int n)</code>, che con n ≥ 1 restituisce l'ultimo dei primi n elementi di V, senza cicli e senza usare <code>V[n - 1]</code>: la riduzione è <code>V + 1</code> e <code>n - 1</code>. Il main è già scritto: legge n (da 1 a 100) e n interi e stampa il risultato. Per esempio, con <code>3 4 5 6</code> (n = 3 e poi i tre valori) si stampa <code>6</code>. Scrivi la funzione prima del main.</p>
+<!--code:ex/17_0_2.c#dato|Il main fornito-->
+<div class="prova"><b>Prova con</b>
+<div><code>3 4 5 6</code> → <code>6</code></div>
+<div><code>1 9</code> → <code>9</code></div>
+<div><code>2 8 8</code> → <code>8</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Se la parte ha un solo elemento, quello è l'ultimo: è il caso base, n = 1. Altrimenti l'ultimo elemento della parte è l'ultimo di ciò che resta dopo aver tolto il primo, quindi la chiamata <code>Ultimo(V + 1, n - 1)</code> dà già la risposta e la funzione la restituisce senza modificarla. Ci si fida della chiamata: n diminuisce a ogni passo e arriva a 1.</p><!--code:ex/17_0_2.c#main--></details>
+</div>
+
+<div class="ex" data-id="17.0.3" data-g="0" data-usa="" data-schemi="ricorsione"><div class="et"><span>0.3</span>Leggere dentro la ricorsione</div>
+<p>Scrivi la procedura ricorsiva <code>void Eco(void)</code>, che legge un intero n; se n è diverso da −1 lo stampa su una riga e si richiama per leggere il successivo, se n è −1 termina senza stampare nulla. Non usa cicli. Il main è già scritto: chiama Eco e poi stampa <code>fine</code>. L'input è una sequenza di interi non negativi terminata da −1. Per esempio, con <code>3 5 -1</code> si stampano le righe <code>3</code>, <code>5</code> e <code>fine</code>. Scrivi la procedura prima del main.</p>
+<!--code:ex/17_0_3.c#dato|Il main fornito-->
+<div class="prova"><b>Prova con</b>
+<div><code>3 5 -1</code> → <code>3↵5↵fine</code></div>
+<div><code>-1</code> → <code>fine</code></div>
+<div><code>7 -1</code> → <code>7↵fine</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Il caso base è il terminatore: se il dato letto è −1 non si fa nulla. Altrimenti si stampa il dato e si lascia alla chiamata successiva il resto della sequenza. Ogni chiamata ha il suo n, ma qui basta usarlo prima della chiamata: l'ordine è "leggi, stampa, chiama", e i dati escono nell'ordine in cui sono arrivati.</p><!--code:ex/17_0_3.c#main--></details>
+</div>
+
+<div class="ex" data-id="17.0.4" data-g="0" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>0.4</span>Leggi, chiama, stampa</div>
+<p>Il programma seguente legge interi non negativi terminati da −1. La procedura <code>Inverti</code> legge un intero n e, se n è diverso da −1, chiama se stessa e solo dopo stampa n. Prima di eseguirlo, prevedi che cosa stampa con <code>3 5 -1</code>. Poi controlla gli altri casi.</p>
+<!--code:ex/17_0_4.c#dato|Il programma-->
+<div class="prova"><b>Prova con</b>
+<div><code>3 5 -1</code> → <code>5↵3↵fine</code></div>
+<div><code>-1</code> → <code>fine</code></div>
+<div><code>7 -1</code> → <code>7↵fine</code></div>
+</div>
+<details><summary>Soluzione</summary><p>La prima chiamata legge 3 e chiama la seconda senza stampare. La seconda legge 5 e chiama la terza. La terza legge −1 e termina senza stampare. Al ritorno la seconda stampa 5 e poi la prima stampa 3. Ogni chiamata conserva il proprio n finché la chiamata successiva non è finita, quindi le stampe avvengono in ordine inverso rispetto alla lettura: i valori n delle chiamate in attesa fanno da array.</p></details>
+</div>
+
+<div class="ex" data-id="17.0.5" data-g="0" data-usa="" data-schemi="accumulo"><div class="et"><span>0.5</span>Un parametro in più</div>
+<p>Scrivi la procedura ricorsiva <code>void StampaConPos(int V[], int n, int pos)</code>, che stampa gli n elementi di V, uno per riga, nel formato <code>pos: elemento</code>, dove pos è la posizione dell'elemento nell'array intero. La riduzione è <code>V + 1</code> e <code>n - 1</code>, e alla chiamata si passa <code>pos + 1</code>. Il main è già scritto: legge n (da 1 a 100) e n interi e chiama <code>StampaConPos(A, n, 0)</code>. Per esempio, con <code>3 7 8 9</code> si stampano le righe <code>0: 7</code>, <code>1: 8</code> e <code>2: 9</code>. Scrivi la procedura prima del main.</p>
+<!--code:ex/17_0_5.c#dato|Il main fornito-->
+<div class="prova"><b>Prova con</b>
+<div><code>3 7 8 9</code> → <code>0: 7↵1: 8↵2: 9</code></div>
+<div><code>1 5</code> → <code>0: 5</code></div>
+<div><code>2 -1 0</code> → <code>0: -1↵1: 0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Ogni chiamata vede V[0] come primo elemento della propria parte, quindi da sola non sa a quale posizione dell'array intero corrisponda. L'informazione si porta in un parametro in più: pos vale 0 alla prima chiamata e aumenta di 1 a ogni passo, come l'indice di un ciclo. Il caso base è n = 0: non c'è nulla da stampare.</p><!--code:ex/17_0_5.c#main--></details>
+</div>
+
+<div class="ex" data-id="17.0.6" data-g="0" data-usa="" data-schemi="ricorsione"><div class="et"><span>0.6</span>Una stringa, senza n</div>
+<p>Scrivi la funzione ricorsiva <code>int Lunghezza(char S[])</code>, che restituisce il numero di caratteri della stringa S, senza cicli e senza <code>strlen</code>. Per una stringa non serve il parametro n: la parte che resta dopo il primo carattere è <code>S + 1</code> e la fine è il terminatore. Il main è già scritto: legge una parola di al massimo 49 caratteri e stampa il risultato. Per esempio, con <code>ciao</code> si stampa <code>4</code>. Scrivi la funzione prima del main.</p>
+<!--code:ex/17_0_6.c#dato|Il main fornito-->
+<div class="prova"><b>Prova con</b>
+<div><code>ciao</code> → <code>4</code></div>
+<div><code>a</code> → <code>1</code></div>
+<div><code>precipitevolissimevolmente</code> → <code>26</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Il caso base è il terminatore: se <code>S[0]</code> è <code>'\0'</code> la stringa è vuota e la lunghezza è 0. Altrimenti la stringa è un carattere più la stringa che inizia da <code>S + 1</code>, quindi la lunghezza è <code>1 + Lunghezza(S + 1)</code>. La parte residua si accorcia a ogni chiamata e arriva al terminatore, dove la ricorsione si ferma.</p><!--code:ex/17_0_6.c#main--></details>
+</div>
+
+<h3 class="step">Gradino 1 · mattoni</h3>
+<div class="ex" data-id="17.1.1" data-g="1" data-usa="16.1.5" data-schemi="ricorsione"><div class="et"><span>1.1</span>Somma: primo elemento più resto</div>
+<p>Riscrivi la somma degli elementi di un array (esercizio 1.5 della lezione 16) con la riduzione di questa lezione: <code>int SommaRic(int V[], int n)</code> somma il primo elemento V[0] e il risultato della chiamata sulla parte che inizia da V[1], cioè <code>SommaRic(V + 1, n - 1)</code>. Con n = 0 la somma è 0. Il main legge n (al più 100), poi n interi, e stampa la somma. Esempio: con <code>4 3 1 4 1</code> si stampa <code>9</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>4 3 1 4 1</code> → <code>9</code></div>
+<div><code>0</code> → <code>0</code></div>
+<div><code>1 -5</code> → <code>-5</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Prima domanda: si riduce togliendo il primo elemento; <code>V + 1</code> è l'indirizzo di V[1] (lezione 13), quindi la chiamata vede un array di n − 1 elementi che comincia da lì. Seconda domanda: se la chiamata restituisce la somma del resto, basta aggiungere V[0]. Il caso base è la parte vuota, n = 0. Dentro ogni chiamata V[0] indica un elemento diverso dell'array originale.</p><!--code:ex/17_1_1.c#main--></details>
+</div>
+
+<div class="ex" data-id="17.1.2" data-g="1" data-usa="" data-schemi="ricorsione"><div class="et"><span>1.2</span>Presente o no</div>
+<p>Scrivi la funzione ricorsiva <code>int Presente(int V[], int n, int x)</code>, che restituisce 1 se x compare tra gli n elementi di V e 0 altrimenti, con la riduzione <code>V + 1, n - 1</code>. Appena trova x non deve fare altre chiamate. Il main legge n (da 0 a 100), poi n interi, poi x, e stampa <code>si</code> oppure <code>no</code>. Esempio: con <code>5 4 8 1 9 3 9</code> (elementi 4 8 1 9 3, poi x = 9) si stampa <code>si</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>5 4 8 1 9 3 9</code> → <code>si</code></div>
+<div><code>3 4 8 1 7</code> → <code>no</code></div>
+<div><code>0 5</code> → <code>no</code></div>
+<div><code>3 4 8 1 1</code> → <code>si</code></div>
+</div>
+<details><summary>Soluzione</summary><p>I casi base sono due: la parte vuota, dove x non può esserci, e il primo elemento uguale a x, dove la risposta è già nota. Solo se nessuno dei due si verifica la risposta è quella della chiamata sul resto. È la ricerca lineare con cortocircuito della lezione 8: il secondo caso base sostituisce la condizione che fermava il ciclo. L'ordine dei due casi base conta, perché con n = 0 V[0] non va letto.</p><!--code:ex/17_1_2.c#main--></details>
+</div>
+
+<div class="ex" data-id="17.1.3" data-g="1" data-usa="" data-schemi="ricorsione"><div class="et"><span>1.3</span>Stampa nell'ordine</div>
+<p>Scrivi la procedura ricorsiva <code>void StampaDiretta(int V[], int n)</code>, che stampa gli n elementi di V uno per riga, dal primo all'ultimo, senza cicli. Il main legge n (da 1 a 100), poi n interi, e chiama la procedura. Esempio: con <code>3 1 2 3</code> si stampano le righe 1, 2, 3.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>3 1 2 3</code> → <code>1↵2↵3</code></div>
+<div><code>1 42</code> → <code>42</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Ogni chiamata ha un solo elemento da stampare, V[0], e affida il resto alla chiamata su <code>V + 1, n - 1</code>. La terza domanda è la posizione: perché V[0] esca prima degli elementi successivi, la stampa va <strong>prima</strong> della chiamata. Con la parte vuota non si stampa nulla.</p><!--code:ex/17_1_3.c#main--></details>
+</div>
+
+<div class="ex" data-id="17.1.4" data-g="1" data-usa="" data-schemi="ricorsione"><div class="et"><span>1.4</span>Stampa al contrario</div>
+<p>Scrivi la procedura ricorsiva <code>void StampaInversa(int V[], int n)</code>, che stampa gli n elementi di V uno per riga, dall'ultimo al primo, senza cicli e senza usare V[n − 1]. Il main legge n (da 1 a 100), poi n interi, e chiama la procedura. Esempio: con <code>3 1 2 3</code> si stampano le righe 3, 2, 1.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>3 1 2 3</code> → <code>3↵2↵1</code></div>
+<div><code>1 42</code> → <code>42</code></div>
+<div><code>4 5 0 0 7</code> → <code>7↵0↵0↵5</code></div>
+</div>
+<details><summary>Soluzione</summary><p>È la procedura di 1.3 con le due istruzioni scambiate. Ora ogni chiamata lascia prima stampare tutto il resto, e quindi tutti gli elementi che vengono dopo il suo, e solo al ritorno stampa V[0]. La chiamata più profonda con una parte non vuota vede l'ultimo elemento ed è la prima a stampare.</p><!--code:ex/17_1_4.c#main--></details>
+</div>
+
+<div class="ex" data-id="17.1.5" data-g="1" data-usa="" data-schemi="ricorsione,accumulo"><div class="et"><span>1.5</span>Elementi uguali alla propria posizione</div>
+<p>Scrivi la funzione ricorsiva <code>int ContaPosUguali(int V[], int n, int pos)</code>, che conta gli indici i dell'array per cui V[i] = i, con la riduzione <code>V + 1, n - 1</code>. Dato che dentro ogni chiamata l'elemento corrente si chiama sempre V[0], la sua vera posizione nell'array si porta in un parametro in più, pos, che alla chiamata del main vale 0. Il main legge n (al più 100), poi n interi, e stampa <code>ContaPosUguali(V, n, 0)</code>. Esempio: con <code>5 0 5 2 1 4</code> si stampa <code>3</code> (V[0] = 0, V[2] = 2, V[4] = 4).</p>
+<div class="prova"><b>Prova con</b>
+<div><code>5 0 5 2 1 4</code> → <code>3</code></div>
+<div><code>3 1 2 3</code> → <code>0</code></div>
+<div><code>1 0</code> → <code>1</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Una chiamata che riceve solo una parte dell'array non sa da dove la parte comincia: l'informazione va passata. pos è la posizione, nell'array completo, dell'elemento che la chiamata vede come V[0]; il resto comincia una posizione dopo, quindi alla chiamata si passa pos + 1. Per il resto è lo schema di 1.1: uno in più se il primo elemento soddisfa la condizione.</p><!--code:ex/17_1_5.c#main--></details>
+</div>
+
+<h3 class="step">Gradino 2 · combinare</h3>
+<div class="ex" data-id="17.2.1" data-g="2" data-usa="17.1.4" data-schemi="ricorsione,terminatore"><div class="et"><span>2.1</span>Inverti una sequenza letta</div>
+<p class="uses">Parte da: 1.4</p>
+<p>Scrivi la procedura ricorsiva <code>void Inverti(void)</code>, che legge interi non negativi terminati da un numero negativo e li stampa in ordine inverso, uno per riga, senza usare array. Il terminatore non si stampa. Il main chiama solo <code>Inverti()</code>. Esempio: con <code>1 2 3 -1</code> si stampano le righe 3, 2, 1.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>1 2 3 -1</code> → <code>3↵2↵1</code></div>
+<div><code>7 -1</code> → <code>7</code></div>
+<div><code>0 5 -3</code> → <code>5↵0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>È 1.4 con i dati che arrivano dalla tastiera invece che da un array: ogni chiamata legge un dato e lo conserva nella propria variabile n, poi lascia leggere e stampare il resto, e stampa il suo dato al ritorno. L'ordine è "leggi, chiama, stampa". Il caso base è la lettura del terminatore, a cui si risponde tornando senza stampare. Le variabili n delle chiamate in attesa fanno da array.</p><!--code:ex/17_2_1.c#main--></details>
+</div>
+
+<div class="ex" data-id="17.2.2" data-g="2" data-usa="17.1.2,17.1.5" data-schemi="ricorsione,accumulo"><div class="et"><span>2.2</span>Posizione della prima occorrenza</div>
+<p class="uses">Parte da: 1.2, 1.5</p>
+<p>Scrivi la funzione ricorsiva <code>int Posizione(int V[], int n, int x, int pos)</code>, che restituisce l'indice della prima occorrenza di x tra gli n elementi di V, oppure −1 se x non compare. Come in 1.5, pos è la posizione di V[0] nell'array completo, e il main chiama <code>Posizione(V, n, x, 0)</code>. Il main legge n (da 0 a 100), poi n interi, poi x, e stampa il risultato. Esempio: con <code>5 4 8 1 8 3 8</code> si stampa <code>1</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>5 4 8 1 8 3 8</code> → <code>1</code></div>
+<div><code>3 4 8 1 7</code> → <code>-1</code></div>
+<div><code>2 6 9 6</code> → <code>0</code></div>
+<div><code>3 4 8 1 1</code> → <code>2</code></div>
+</div>
+<details><summary>Soluzione</summary><p>La struttura è quella di 1.2, con gli stessi due casi base nello stesso ordine; cambia solo che cosa si restituisce. Nel caso "trovato" la risposta è la posizione dell'elemento corrente nell'array completo, che è proprio pos, il parametro di 1.5. Nel caso "parte vuota" la risposta è −1. Alla chiamata sul resto si passa pos + 1.</p><!--code:ex/17_2_2.c#main--></details>
+</div>
+
+<div class="ex" data-id="17.2.3" data-g="2" data-usa="17.1.3,17.1.4" data-schemi="ricorsione"><div class="et"><span>2.3</span>Stampa a specchio</div>
+<p class="uses">Parte da: 1.3, 1.4</p>
+<p>Scrivi la procedura ricorsiva <code>void Specchio(int V[], int n)</code>, che stampa gli n elementi di V dal primo all'ultimo e subito dopo dall'ultimo al primo, uno per riga, con una sola procedura e senza cicli. Il main legge n (da 1 a 100), poi n interi, e chiama la procedura. Esempio: con <code>3 1 2 3</code> si stampano le righe 1, 2, 3, 3, 2, 1.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>3 1 2 3</code> → <code>1↵2↵3↵3↵2↵1</code></div>
+<div><code>1 5</code> → <code>5↵5</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Una stampa prima della chiamata produce l'ordine diretto (1.3), una stampa dopo produce l'ordine inverso (1.4); nulla impedisce di farle entrambe. Le stampe "prima" avvengono tutte mentre la pila cresce, le stampe "dopo" tutte mentre si svuota, perciò la prima metà dell'output è in ordine e la seconda al contrario.</p><!--code:ex/17_2_3.c#main--></details>
+</div>
+
+<div class="ex" data-id="17.2.4" data-g="2" data-usa="17.1.1,17.1.2" data-schemi="ricorsione"><div class="et"><span>2.4</span>Array palindromo</div>
+<p class="uses">Parte da: 1.1, 1.2</p>
+<p>Scrivi la funzione ricorsiva <code>int Palindromo(int V[], int n)</code>, che restituisce 1 se gli n elementi di V si leggono uguali nei due versi e 0 altrimenti. Un array con 0 o 1 elementi è palindromo. Il main legge n (da 0 a 100), poi n interi, e stampa <code>si</code> oppure <code>no</code>. Esempio: con <code>5 1 2 3 2 1</code> si stampa <code>si</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>5 1 2 3 2 1</code> → <code>si</code></div>
+<div><code>4 1 2 2 1</code> → <code>si</code></div>
+<div><code>3 1 2 3</code> → <code>no</code></div>
+<div><code>1 9</code> → <code>si</code></div>
+</div>
+<details><summary>Suggerimento</summary><p>Quanti elementi perde la parte se si tolgono sia il primo sia l'ultimo?</p></details>
+<details><summary>Soluzione</summary><p>La riduzione di 1.1 toglie un elemento in testa; qui se ne toglie uno anche in coda, quindi la parte interna comincia da <code>V + 1</code> e ha n − 2 elementi. I casi base, come in 1.2, sono due: con meno di due elementi la risposta è 1, con gli estremi diversi è 0. Con n pari si arriva alla parte vuota, con n dispari a un solo elemento: per questo il caso base è n ≤ 1 e non n == 0, che con n dispari verrebbe saltato.</p><!--code:ex/17_2_4.c#main--></details>
+</div>
+
+<h3 class="step">Gradino 3 · ragionare</h3>
+<div class="ex" data-id="17.3.1" data-g="3" data-usa="17.1.1,17.2.4" data-schemi="ricorsione,cifre"><div class="et"><span>3.1</span>Coppie di cifre uguali</div>
+<p class="uses">Parte da: 1.1, 2.4</p>
+<p>Scrivi la funzione ricorsiva <code>int Coppie(int n, int b)</code>, che con n ≥ 0 e 2 ≤ b ≤ 10 restituisce il numero di coppie di cifre adiacenti uguali nella scrittura di n in base b, contando anche le coppie sovrapposte. Il main legge n e b e stampa il risultato. Esempio: 7732201 in base 10 ha le coppie 77 e 22, e si stampa <code>2</code>; 8883 ha due coppie 88 sovrapposte.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>7732201 10</code> → <code>2</code></div>
+<div><code>8883 10</code> → <code>2</code></div>
+<div><code>5 10</code> → <code>0</code></div>
+<div><code>15 2</code> → <code>3</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Le quattro domande. Riduzione: togliere l'ultima cifra, n / b. Completamento: le coppie di n sono quelle di n / b più, eventualmente, la coppia formata dalle ultime due cifre, esattamente come in 1.1 si aggiungeva il primo elemento; come in 2.4 si confrontano due elementi, qui l'ultima cifra n % b e la penultima (n / b) % b. Posizione: indifferente, perché nulla viene stampato. Caso base: una sola cifra, n &lt; b, senza coppie. Nell'ultimo caso 15 si scrive 1111 in base 2.</p><!--code:ex/17_3_1.c#main--></details>
+</div>
+
+<div class="ex" data-id="17.3.2" data-g="3" data-usa="17.1.1,17.2.1" data-schemi="ricorsione,terminatore"><div class="et"><span>3.2</span>Somme dei suffissi, all'indietro</div>
+<p class="uses">Parte da: 1.1, 2.1</p>
+<p>Scrivi la funzione ricorsiva <code>int SommeInverse(void)</code>, che legge interi non negativi terminati da un negativo, senza array, e restituisce la somma dei dati letti. Inoltre, per ogni dato letto, stampa su una riga la somma di quel dato e di tutti quelli letti dopo di lui; queste somme escono in ordine inverso rispetto ai dati. Il main chiama solo <code>SommeInverse()</code> e ne ignora il risultato. Esempio: con <code>1 2 3 -1</code> si stampano le righe 3 (= 3), 5 (= 2 + 3) e 6 (= 1 + 2 + 3).</p>
+<div class="prova"><b>Prova con</b>
+<div><code>1 2 3 -1</code> → <code>3↵5↵6</code></div>
+<div><code>4 -1</code> → <code>4</code></div>
+<div><code>5 0 -2</code> → <code>0↵5</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Lo schema è "leggi, chiama, stampa" di 2.1, ma ora la chiamata non si limita a stampare: <strong>restituisce</strong> un'informazione sui dati letti dopo, cioè la loro somma. La chiamata che ha letto n riceve quella somma, aggiunge il proprio dato come in 1.1, stampa il totale e lo restituisce a chi l'ha chiamata, che lo userà allo stesso modo. Il caso base è il terminatore: nessun dato da lì in poi, somma 0, nessuna stampa. È la tecnica che serve per il problema finale F1.</p><!--code:ex/17_3_2.c#main--></details>
+</div>
+
+<div class="ex" data-id="17.3.3" data-g="3" data-usa="17.1.1,17.1.5" data-schemi="ricorsione,accumulo"><div class="et"><span>3.3</span>Positivi subito dopo un negativo</div>
+<p class="uses">Parte da: 1.1, 1.5</p>
+<p>Scrivi la funzione ricorsiva <code>int ContaDopoNeg(int V[], int n, int precNeg)</code>, con la riduzione <code>V + 1, n - 1</code>, che conta gli elementi positivi di V il cui elemento precedente è negativo. Il parametro precNeg vale 1 se l'elemento che sta subito prima di V[0] nell'array completo è negativo, 0 altrimenti; il main chiama <code>ContaDopoNeg(V, n, 0)</code>, perché il primo elemento non ha un precedente. Il main legge n (al più 100), poi n interi, e stampa il risultato. Esempio: con <code>6 -1 4 -2 -3 5 7</code> si stampa <code>2</code> (il 4 dopo −1 e il 5 dopo −3).</p>
+<div class="prova"><b>Prova con</b>
+<div><code>6 -1 4 -2 -3 5 7</code> → <code>2</code></div>
+<div><code>3 1 2 3</code> → <code>0</code></div>
+<div><code>1 -5</code> → <code>0</code></div>
+<div><code>2 -1 1</code> → <code>1</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Il resto <code>V + 1</code> non contiene più V[0], quindi la chiamata non potrebbe sapere se il suo primo elemento segue un negativo: l'informazione le va passata, come in 1.5 si passava la posizione. Ogni chiamata usa precNeg per decidere su V[0] e calcola il valore da passare al resto, che è semplicemente <code>V[0] &lt; 0</code> (1 o 0). Il conteggio si completa come in 1.1. È la stessa idea del parametro k di AlmenoN, dove al posto di un sì/no si porta avanti un contatore.</p><!--code:ex/17_3_3.c#main--></details>
+</div>
+
+<h3 class="step">Problema finale</h3>
+<div class="ex final" data-id="17.F.1" data-g="F" data-usa="17.2.1,17.3.2" data-schemi="ricorsione,terminatore"><div class="et"><span>F1</span>InvertiCond</div>
+<p class="uses">Si costruisce con: 2.1, 3.2</p>
+<p>Si legge da tastiera una sequenza di interi non negativi terminata da un numero negativo, che non fa parte della sequenza. Scrivi la funzione ricorsiva <code>int InvertiCond(void)</code> che, senza usare array né altre strutture dati, stampa in ordine inverso rispetto alla lettura, uno per riga, i soli valori <strong>strettamente maggiori</strong> del valore letto subito prima di loro. Il primo valore non ha un precedente e non si stampa mai. La funzione restituisce il valore che essa stessa ha letto. Il main chiama solo <code>InvertiCond()</code>. Esempio: con <code>3 2 5 4 1 7 3 6 -2</code> i valori maggiori del precedente sono 5 (dopo 2), 7 (dopo 1) e 6 (dopo 3), e si stampano le righe 6, 7, 5.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>3 2 5 4 1 7 3 6 -2</code> → <code>6↵7↵5</code></div>
+<div><code>1 2 3 -1</code> → <code>3↵2</code></div>
+<div><code>4 4 5 -1</code> → <code>5</code></div>
+</div>
+<details><summary>Suggerimento</summary><p>La chiamata che ha letto n chiama se stessa e riceve m, il valore letto dalla chiamata successiva. Sono due valori: n e m. Dopo la chiamata si può decidere se stampare m confrontandolo con n; poi la chiamata restituisce n al suo chiamante.</p></details>
+<details><summary>Soluzione</summary><p>Dall'esercizio 2.1 viene lo schema "leggi, chiama, stampa", che produce l'ordine inverso senza array. La difficoltà è che per decidere se stampare un valore bisogna confrontarlo con un altro, e ogni chiamata conosce solo il proprio dato. Dall'esercizio 3.2 viene la soluzione: la chiamata restituisce un'informazione al chiamante, qui il valore che ha letto. Così la chiamata che ha letto n riceve m, il dato letto subito dopo n, e al ritorno stampa m se m &gt; n. Se m è il terminatore (negativo) non si stampa nulla. Il primo valore letto non viene mai confrontato con un precedente, perché è il main a ricevere il suo valore, e lo ignora. Nel terzo caso di prova, 4 4 5, il secondo 4 non si stampa perché non è strettamente maggiore.</p><!--code:ex/17_F_1.c#main--></details>
+</div>
+
+<div class="ex final" data-id="17.F.2" data-g="F" data-usa="17.1.2,17.1.5,17.3.3" data-schemi="ricorsione,accumulo"><div class="et"><span>F2</span>Almeno N minuscole consecutive</div>
+<p class="uses">Si costruisce con: 1.2, 1.5, 3.3</p>
+<p>Scrivi la funzione ricorsiva <code>int AlmenoN(char S[], int N, int k)</code> che restituisce 1 se la stringa S contiene almeno N (N ≥ 1) lettere minuscole consecutive, e 0 altrimenti. La funzione scorre la stringa con la riduzione <code>S + 1</code>; il parametro k indica quante minuscole consecutive terminano subito prima di S[0] nella stringa completa, e alla chiamata del main vale 0. Il main legge N e poi una parola di al più 100 caratteri, senza spazi, e stampa <code>si</code> oppure <code>no</code>. Esempio: con N = 4, la parola <code>erAvamobCDf</code> contiene "vamob", che ha 5 minuscole consecutive, e si stampa <code>si</code>; la parola <code>erAvam</code> ha al più 3 minuscole consecutive e si stampa <code>no</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>4 erAvamobCDf</code> → <code>si</code></div>
+<div><code>4 erAvam</code> → <code>no</code></div>
+<div><code>4 erAvamo</code> → <code>si</code></div>
+<div><code>2 AbCdE</code> → <code>no</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Come in 3.3, il resto della stringa non sa che cosa c'era prima, e un pezzo come "mo" di "erAvamo" da solo non basta a decidere: per questo c'è k, che però stavolta è un contatore e non un sì/no. Se S[0] è minuscola la sequenza attiva si allunga e al resto si passa k + 1; altrimenti si interrompe e si passa 0. I casi base sono due, come in 1.2, e il loro ordine conta: prima "k ≥ N, risposta 1", poi "stringa finita, risposta 0". Con l'ordine opposto la parola <code>erAvamo</code>, in cui la sequenza di quattro minuscole si completa sull'ultimo carattere, darebbe la risposta sbagliata: la chiamata che riceve la stringa vuota con k = 4 risponderebbe 0.</p><!--code:ex/17_F_2.c#main--></details>
+</div>
+
+<h3 class="step">Ripasso</h3>
+
+<div class="ex" data-id="17.R.1" data-g="R" data-usa="07.3.2,17.0.6" data-schemi="accumulo,ricorsione,cifre"><div class="et"><span>R1</span>Valore di una stringa in base b</div>
+<p class="uses">Ti servono: la <a href="#algoritmi">lezione 7</a> (Horner), la <a href="#progric">lezione 17</a>, gli schemi <a href="#schema-accumulo">parametro in più nella ricorsione</a>, <a href="#schema-ricorsione">caso base e passo ricorsivo</a> e <a href="#schema-cifre">cifre di un numero</a> e gli esercizi <a href="#algoritmi/ex-07.3.2">3.2 della lezione 7</a> e <a href="#progric/ex-17.0.6">0.6 della lezione 17</a>.</p>
+<p>Scrivi la funzione prima del main. <code>int Valore(char S[], int b, int acc)</code> restituisce il valore, in base 10, del numero che le cifre di S scrivono in base b, sapendo che le cifre già esaminate formano il numero acc; dal main si chiama con acc uguale a 0. Deve essere ricorsiva, senza cicli, e usare <code>S + 1</code> per la parte che resta, come in 0.6. Il main legge la base b (2 ≤ b ≤ 10) e una stringa S di 1-9 cifre, tutte valide in base b, con <code>scanf("%d %9s", &amp;b, S)</code>, e stampa il valore. Per esempio con <code>2 1101</code> si stampa <code>13</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>2 1101</code> → <code>13</code></div>
+<div><code>10 0</code> → <code>0</code></div>
+<div><code>8 777</code> → <code>511</code></div>
+</div>
+<details><summary>Soluzione</summary><p>È lo schema di Horner di 3.2 della lezione 7: partendo da 0, ogni cifra letta da sinistra aggiorna il valore con <code>v = v * b + cifra</code>. In un ciclo v sarebbe una variabile; nella ricorsione è il parametro in più <code>acc</code>, che ogni chiamata aggiorna e passa alla successiva: con <code>2 1101</code> vale 0, 1, 3, 6 e infine 13. Il valore di una cifra si ottiene con <code>S[0] - '0'</code>, perché i codici delle cifre sono consecutivi. Il caso base è <code>S[0] == '\0'</code>: tutte le cifre sono state consumate e il risultato è acc, che la chiamata restituisce così com'è, senza nessun calcolo al ritorno. Nel passo la parte che resta è <code>S + 1</code>, come in 0.6, e non serve alcuna lunghezza. La chiamata dal main parte da acc uguale a 0, il valore del numero senza cifre; con la stringa <code>0</code> il nuovo acc resta 0 e il risultato è 0.</p><!--code:ex/17_R_1.c#main--></details>
+</div>
+
+<div class="ex" data-id="17.R.2" data-g="R" data-usa="06.2.4,17.1.1" data-schemi="ricorsione,precedente,flag,matrice"><div class="et"><span>R2</span>Quante righe crescenti</div>
+<p class="uses">Ti servono: la <a href="#metodo">lezione 6</a> (il confronto con il precedente), la <a href="#matrici">lezione 11</a>, la <a href="#progric">lezione 17</a>, gli schemi <a href="#schema-ricorsione">caso base e passo ricorsivo</a>, <a href="#schema-precedente">confronto con il precedente</a>, <a href="#schema-flag">verifica "per ogni" ed "esiste"</a> e <a href="#schema-matrice">scansione di una matrice</a> e gli esercizi <a href="#metodo/ex-06.2.4">2.4 della lezione 6</a> e <a href="#progric/ex-17.1.1">1.1 della lezione 17</a>.</p>
+<p>Scrivi le funzioni prima del main, dopo <code>#define DIM 10</code>. <code>int RigaCrescente(int M[][DIM], int i, int c)</code> restituisce 1 se i primi c elementi della riga i di M sono in ordine strettamente crescente, 0 altrimenti. <code>int Righe(int M[][DIM], int i, int r, int c)</code> restituisce quante delle righe da i a r - 1 sono strettamente crescenti: deve essere ricorsiva, senza cicli, con il parametro i che dice da quale riga si comincia, e usare RigaCrescente. Il main legge r e c (1 ≤ r, c ≤ 10), poi una matrice di r righe e c colonne di interi, e stampa <code>righe crescenti: k</code>, con k il valore di <code>Righe(M, 0, r, c)</code>. Una riga di una sola colonna è crescente. Per esempio con le righe <code>1 2 3</code>, <code>3 2 1</code> e <code>1 5 9</code> si stampa <code>righe crescenti: 2</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>3 3↵1 2 3↵3 2 1↵1 5 9</code> → <code>righe crescenti: 2</code></div>
+<div><code>1 1↵5</code> → <code>righe crescenti: 1</code></div>
+<div><code>2 2↵2 2↵3 3</code> → <code>righe crescenti: 0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Il problema si divide in due parti. Che una riga sia crescente lo dice il confronto con il precedente di 2.4 della lezione 6, applicato a una riga della matrice: si scorre da <code>j = 1</code> e al primo elemento che non supera il suo predecessore si risponde 0; se il ciclo finisce, la risposta è 1, ed è la verifica "per ogni coppia di vicini". Con una sola colonna il ciclo non gira e la riga è crescente. Contare le righe è la ricorsione: il parametro <code>i</code> porta con sé da dove si deve ancora guardare, e la chiamata sul resto riceve <code>i + 1</code>, come nella somma di 1.1 che riceve il resto dell'array. Il caso base è <code>i == r</code>, nessuna riga rimasta, e la risposta è 0. Nel passo la riga i vale 0 o 1 e la si somma a quante ne contano le righe seguenti. La matrice arriva alle funzioni come indirizzo, con il numero di colonne <code>DIM</code> scritto nell'intestazione perché serve a calcolare dove comincia ogni riga; r e c sono parametri a parte, perché la matrice non porta con sé le sue dimensioni.</p><!--code:ex/17_R_2.c#main--></details>
+</div>

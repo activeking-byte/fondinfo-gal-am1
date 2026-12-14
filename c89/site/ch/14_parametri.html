@@ -1,0 +1,48 @@
+<!--meta {"id":"parametri","n":"14","lv":4,"t":"Array, stringhe e matrici come parametri; più risultati","min":40,"req":["puntatori","stringhe","matrici"],"goal":"Scrivere l'intestazione giusta per ogni tipo di dato e restituire più di un risultato."}-->
+<div class="read">
+<div class="key"><b>IDEA CHIAVE</b>Passare un array significa passare l'indirizzo del primo elemento: l'array non viene copiato e la funzione lavora sull'originale. Una struct invece viene copiata tutta, come un int.</div>
+
+<h2>Quale intestazione</h2>
+<table><tr><th>Dato</th><th>Intestazione</th><th>La funzione può modificarlo?</th></tr>
+<tr><td>int, float, char</td><td><code>f(int x)</code></td><td>no (copia); per modificarlo: <code>f(int *px)</code> e chiamata <code>f(&amp;x)</code></td></tr>
+<tr><td>array</td><td><code>f(int V[], int n)</code> oppure <code>f(int *V, int n)</code></td><td>sì, sempre</td></tr>
+<tr><td>stringa</td><td><code>f(char S[])</code></td><td>sì; la lunghezza si trova con <code>'\0'</code></td></tr>
+<tr><td>matrice</td><td><code>f(int M[][C], int righe)</code></td><td>sì; tutte le dimensioni tranne la prima vanno scritte</td></tr>
+<tr><td>struct</td><td><code>f(Tipo s)</code> oppure <code>f(Tipo *ps)</code></td><td>solo nella seconda forma</td></tr></table>
+<p>Il parametro n di un array non è la sua dimensione, che è fissa, ma quanti elementi elaborare. Passando <code>V + 1</code> e <code>n − 1</code> si fa lavorare la funzione sulla parte di array che parte dal secondo elemento: servirà moltissimo nella ricorsione.</p>
+
+<h2>Più risultati</h2>
+<p>Un risultato esce con <code>return</code> (spesso un esito: trovato, valido), gli altri attraverso parametri puntatore che indicano variabili del chiamante.</p>
+</div>
+<!--trace:t13_minmax|MinMax: un esito e due risultati|{"22":"Si passano l'array (il suo indirizzo) e gli indirizzi di mn e mx.","7":"*pmin è mn del main: la funzione scrive direttamente lì.","16":"Il valore restituito dice se mn e mx sono significativi."}-->
+<div class="read">
+<div class="trap"><b>Errori tipici.</b> <code>f(int M[][])</code>: manca il numero di colonne. Passare una struct per valore e aspettarsi che venga modificata. Restituire l'indirizzo di una variabile locale: al ritorno quel record non esiste più.</div>
+
+<h2>Verifica</h2>
+<div class="quiz"><p class="qq">Una procedura riceve <code>int V[]</code> e scrive <code>V[0] = 99;</code>. Il chiamante vede la modifica?</p><div class="opts">
+<button data-ok>sì</button><button>no, è una copia</button><button>solo se si passa &amp;V</button></div>
+<p class="qe">Viene passato l'indirizzo: V nella funzione indica lo stesso array del chiamante.</p></div>
+<div class="quiz"><p class="qq">Quale intestazione è corretta per una matrice 10×20 di float?</p><div class="opts">
+<button><code>void f(float M[][])</code></button><button data-ok><code>void f(float M[][20], int r)</code></button><button><code>void f(float M[10][], int r)</code></button></div>
+<p class="qe">Serve il numero di colonne (20) per calcolare la posizione di M[i][j].</p></div>
+
+<h2>Esercizi</h2>
+<div class="ex"><div class="et"><span>★★</span>Vocali e consonanti</div><p>Scrivi una procedura che riceve una stringa e scrive, attraverso due puntatori, il numero di vocali e di consonanti.</p>
+<details><summary>Soluzione</summary><pre class="c">void ContaVC(char S[], int *pv, int *pc)
+{
+   int i;
+   *pv = 0;
+   *pc = 0;
+   for (i = 0; S[i] != '\0'; i++)
+      if (S[i] == 'a' || S[i] == 'e' || S[i] == 'i' || S[i] == 'o' || S[i] == 'u')
+         (*pv)++;
+      else if (S[i] &gt;= 'a' &amp;&amp; S[i] &lt;= 'z')
+         (*pc)++;
+}</pre></details></div>
+<div class="ex"><div class="et"><span>★★</span>string.h come funzioni</div><p>Nella lezione 10 hai riscritto strlen, strcpy, strcat e strcmp dentro il main. Ora trasformale in funzioni che ricevono le stringhe come parametri.</p>
+<details><summary>Soluzione</summary><p>Le stringhe arrivano come indirizzi, quindi <code>MiaStrcpy</code> scrive direttamente nell'array del chiamante. <code>MiaStrcat</code> riusa <code>MiaStrcpy</code> passandole <code>dest + MiaStrlen(dest)</code>, l'indirizzo del terminatore di dest.</p><!--code:c03_stringhe.c#libreria--></details></div>
+<div class="ex"><div class="et"><span>★★★</span>Tema d'esame: correttore ortografico</div><p>Parole di 35 caratteri, dizionario di 100.000 parole. La distanza tra due parole è la somma delle distanze alfabetiche posizione per posizione, più 26 per ogni lettera in più della parola più lunga ("casa"–"cane" = 9, "test"–"tasto" = 30). (a) Prototipi di <code>Esiste</code>, <code>Distanza</code>, <code>Suggerimento</code>; (b) definizioni.</p>
+<details><summary>Soluzione</summary><p>Si definiscono prima i tipi. Distanza: tratto comune, poi 26 per ogni carattere residuo (si sceglie con un if quale delle due parole è rimasta: oltre il terminatore dell'altra non si può leggere). Suggerimento: ricerca del minimo con posizione, calcolando la distanza una sola volta per parola.</p><!--code:c06_puntatori_funzioni.c#dizionario--></details></div>
+
+<div class="sum"><b>In sintesi.</b> Array, stringhe e matrici arrivano per indirizzo; le struct per copia. Per modificare un dato semplice o una struct del chiamante si passa il suo indirizzo. Più risultati: uno con return, gli altri con puntatori.</div>
+</div>

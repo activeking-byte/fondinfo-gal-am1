@@ -1,0 +1,12 @@
+<div class="ex" data-id="P.032" data-g="2" data-lez="08,09" data-schemi="selezione" data-usa=""><div class="et"><span>P.032</span>Classifica per punteggio</div>
+<p>Leggi un intero <code>n</code> da 1 a 50, poi <code>n</code> punteggi interi, tutti diversi, compresi tra 0 e 1000: il primo è del concorrente numero 1, il secondo del numero 2, e così via. Stampa i numeri dei concorrenti in ordine di punteggio decrescente, separati da uno spazio. Per esempio, con i punteggi 70 95 80 60 il migliore è il numero 2 (95), poi il 3 (80), il 1 (70) e il 4 (60): si stampa <code>2 3 1 4</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>4↵70 95 80 60</code> → <code>2 3 1 4</code></div>
+<div><code>1↵5</code> → <code>1</code></div>
+<div><code>3↵10 20 30</code> → <code>3 2 1</code></div>
+<div><code>5↵0 1000 500 1 999</code> → <code>2 5 3 4 1</code></div>
+</div>
+<div class="ind1"><p>Si ordina per punteggio, quindi vale lo schema <a href="#schema-selezione" data-go="schema-selezione">Ordinamento per selezione</a>, con il massimo al posto del minimo. Rileggi nella scheda come si sceglie con chi scambiare, e pensa a come far viaggiare insieme ai punteggi i numeri dei concorrenti.</p></div>
+<div class="ind2"><p>Due array paralleli: <code>P[i]</code> è il punteggio e <code>N[i]</code> il numero del concorrente nella stessa posizione; all'inizio <code>N[i] = i + 1</code>. Passo di selezione, per <code>i</code> da 0 a <code>n - 2</code>: trova <code>imax</code>, la posizione del punteggio più grande in <code>P[i..n-1]</code>, e scambia <code>P[i]</code> con <code>P[imax]</code> e anche <code>N[i]</code> con <code>N[imax]</code>. Alla fine <code>N</code> contiene i numeri nell'ordine richiesto.</p></div>
+<details class="sol"><summary>Soluzione</summary><p>Ordinare solo i punteggi farebbe perdere l'informazione su chi li ha ottenuti. Si tiene quindi un secondo array <code>N</code>, che nella stessa posizione contiene il numero del concorrente, e ogni scambio viene fatto su entrambi gli array, così che <code>P[i]</code> e <code>N[i]</code> restino sempre riferiti alla stessa persona. Il resto è la selezione: al passo <code>i</code> la parte già sistemata <code>P[0..i-1]</code> contiene i punteggi più alti, in ordine, e si porta in posizione <code>i</code> il più alto tra i restanti. Poiché i punteggi sono tutti diversi, non ci sono parità da risolvere. Con 0 1000 500 1 999 l'ordine decrescente dei punteggi è 1000, 999, 500, 1, 0, e i concorrenti sono 2, 5, 3, 4, 1.</p><!--code:palestra/032.c#main--></details>
+</div>

@@ -1,0 +1,364 @@
+{
+ "01_macchina": [
+  {
+   "f": "op:=",
+   "strength": "full",
+   "quote": "L'assegnamento `x = espressione;` calcola il valore a destra e lo scrive nella scatola a sinistra, cancellando quello che c'era."
+  },
+  {
+   "f": "kw:int",
+   "strength": "full",
+   "quote": "Il tipo decide quali valori ci stanno (`int` interi, `float` reali, `char` caratteri)"
+  },
+  {
+   "f": "kw:float",
+   "strength": "partial",
+   "quote": "Il tipo decide quali valori ci stanno (`int` interi, `float` reali, `char` caratteri)"
+  },
+  {
+   "f": "kw:char",
+   "strength": "partial",
+   "quote": "Il tipo decide quali valori ci stanno (`int` interi, `float` reali, `char` caratteri)"
+  },
+  {
+   "f": "lib:scanf",
+   "strength": "partial",
+   "quote": "tastierascanf legge da qui"
+  },
+  {
+   "f": "lib:printf",
+   "strength": "partial",
+   "quote": "schermoprintf scrive qui"
+  },
+  {
+   "f": "pp:#include",
+   "strength": "partial",
+   "quote": "`#include <stdio.h>` rende disponibili le istruzioni di ingresso e uscita"
+  },
+  {
+   "f": "hdr:stdio.h",
+   "strength": "partial",
+   "quote": "`#include <stdio.h>` rende disponibili le istruzioni di ingresso e uscita"
+  },
+  {
+   "f": "fmt:%d",
+   "strength": "partial",
+   "quote": "al posto di ogni `%d` il valore di una variabile e al posto di `\\n` un a capo"
+  },
+  {
+   "f": "esc:\\n",
+   "strength": "partial",
+   "quote": "al posto di ogni `%d` il valore di una variabile e al posto di `\\n` un a capo"
+  },
+  {
+   "f": "kw:return",
+   "strength": "partial",
+   "quote": "`return 0;` chiude il programma"
+  }
+ ],
+ "02_programma": [
+  {
+   "f": "op:/",
+   "strength": "full",
+   "quote": "Tra due `int`, `/` è la divisione intera: `7 / 2` vale 3, qualunque sia il tipo della variabile che riceverà il risultato."
+  },
+  {
+   "f": "pp:#define",
+   "strength": "partial",
+   "quote": "Le costanti del problema si chiamano per nome con `#define`, così chi legge capisce cosa significano e si cambiano in un punto solo."
+  },
+  {
+   "f": "kw:int",
+   "strength": "full",
+   "quote": "| `int` | interi con segno (di solito 32 bit) | `%d` | `%d`"
+  },
+  {
+   "f": "kw:float",
+   "strength": "full",
+   "quote": "| `float` | reali, circa 7 cifre | `%f`, `%.2f` | `%f`"
+  },
+  {
+   "f": "kw:double",
+   "strength": "full",
+   "quote": "| `double` | reali, circa 15 cifre | `%f` | `%lf`"
+  },
+  {
+   "f": "kw:char",
+   "strength": "full",
+   "quote": "| `char` | un carattere, cioè un intero piccolo (il suo codice) | `%c` | `%c`"
+  },
+  {
+   "f": "fmt:%d",
+   "strength": "full",
+   "quote": "| `int` | interi con segno (di solito 32 bit) | `%d` | `%d`"
+  },
+  {
+   "f": "fmt:%f",
+   "strength": "full",
+   "quote": "| `float` | reali, circa 7 cifre | `%f`, `%.2f` | `%f`"
+  },
+  {
+   "f": "fmt:%lf",
+   "strength": "full",
+   "quote": "| `double` | reali, circa 15 cifre | `%f` | `%lf`"
+  },
+  {
+   "f": "fmt:%c",
+   "strength": "full",
+   "quote": "`%c` no: legge il primo carattere disponibile, che spesso è l'a capo lasciato dalla lettura precedente."
+  },
+  {
+   "f": "fmt:precision",
+   "strength": "partial",
+   "quote": "Leggi due interi e stampa la loro media aritmetica con esattamente due cifre decimali. Per esempio, letti `7 8`, stampa `7.50`"
+  },
+  {
+   "f": "op:cast",
+   "strength": "full",
+   "quote": "Per forzare una conversione si scrive il tipo tra parentesi: `(float) x`."
+  },
+  {
+   "f": "lib:printf",
+   "strength": "full",
+   "quote": "`printf` stampa il testo del formato sostituendo ogni `%…` con il valore successivo della lista."
+  },
+  {
+   "f": "lib:scanf",
+   "strength": "full",
+   "quote": "`scanf` fa il contrario: legge, converte e scrive nella variabile, quindi le serve sapere dove si trova: il suo indirizzo, `&n`."
+  },
+  {
+   "f": "op:&addr",
+   "strength": "partial",
+   "quote": "quindi le serve sapere dove si trova: il suo indirizzo, `&n`."
+  },
+  {
+   "f": "esc:\\n",
+   "strength": "partial",
+   "quote": "Che cosa c'è in c?\n`'x'`l'a capo `'\\n'``'4'`"
+  },
+  {
+   "f": "pp:#include",
+   "strength": "full",
+   "quote": "La prima riga, `#include <stdio.h>`, chiede al preprocessore di copiare nel programma il file `stdio.h` (standard input/output)"
+  },
+  {
+   "f": "hdr:stdio.h",
+   "strength": "full",
+   "quote": "La prima riga, `#include <stdio.h>`, chiede al preprocessore di copiare nel programma il file `stdio.h` (standard input/output)"
+  },
+  {
+   "f": "kw:return",
+   "strength": "full",
+   "quote": "L'ultima istruzione, `return 0;`, termina main e comunica al sistema operativo che il programma è finito senza errori."
+  },
+  {
+   "f": "op:%",
+   "strength": "full",
+   "quote": "c'è l'operatore `%`, il resto della divisione intera: `17 % 5` vale 2"
+  },
+  {
+   "f": "lit:char",
+   "strength": "full",
+   "quote": "Un carattere scritto tra apici singoli, come `'a'` o `'7'`, è un valore di tipo carattere"
+  }
+ ],
+ "03_bit": [
+  {
+   "f": "op:%",
+   "strength": "partial",
+   "quote": "| n % 2 | 0 | 0 | 1 | 1 | 1 | 0 | 0 | 1"
+  },
+  {
+   "f": "kw:int",
+   "strength": "full",
+   "quote": "Gli `int` del C funzionano allo stesso modo su 32 bit, da −2147483648 a 2147483647."
+  },
+  {
+   "f": "kw:float",
+   "strength": "full",
+   "quote": "Un `float` scrive il numero come ±1,mantissa × 2esponente, con 1 bit per il segno, 8 per l'esponente"
+  },
+  {
+   "f": "lit:fsuffix",
+   "strength": "partial",
+   "quote": "sommando dieci volte `0.1f` si ottiene 1,00000012, non 1."
+  },
+  {
+   "f": "op:==",
+   "strength": "partial",
+   "quote": "Due reali non si confrontano con `==`."
+  },
+  {
+   "f": "lit:exp",
+   "strength": "partial",
+   "quote": "Si controlla che la loro distanza sia minore di una soglia: `if (x - y < 1e-6 && y - x < 1e-6)`."
+  },
+  {
+   "f": "kw:char",
+   "strength": "full",
+   "quote": "Un `char` contiene il codice ASCII del carattere."
+  },
+  {
+   "f": "lit:char",
+   "strength": "full",
+   "quote": "Per questo `c - '0'` è il valore della cifra c, `c - 'a'` è la posizione di una minuscola nell'alfabeto, e `c - 'a' + 'A'` è la sua maiuscola."
+  },
+  {
+   "f": "esc:\\0",
+   "strength": "partial",
+   "quote": "Il terminatore di stringa `'\\0'` vale 0"
+  },
+  {
+   "f": "esc:\\n",
+   "strength": "partial",
+   "quote": "l'a capo `'\\n'` vale 10."
+  }
+ ],
+ "02b_lab": [
+  {
+   "f": "lib:scanf",
+   "strength": "partial",
+   "quote": "Il primo avviso dice che a `scanf` manca la `&` (le serve l'indirizzo di n)"
+  },
+  {
+   "f": "fmt:%d",
+   "strength": "partial",
+   "quote": "il secondo che `%f` sta stampando un intero, che va stampato con `%d`."
+  }
+ ],
+ "04_decisioni": [
+  {
+   "f": "op:==",
+   "strength": "full",
+   "quote": "`== != < > <= >=` producono 1 (vero) o 0 (falso)."
+  },
+  {
+   "f": "op:!=",
+   "strength": "full",
+   "quote": "`== != < > <= >=` producono 1 (vero) o 0 (falso)."
+  },
+  {
+   "f": "op:<",
+   "strength": "full",
+   "quote": "`== != < > <= >=` producono 1 (vero) o 0 (falso)."
+  },
+  {
+   "f": "op:>",
+   "strength": "full",
+   "quote": "`== != < > <= >=` producono 1 (vero) o 0 (falso)."
+  },
+  {
+   "f": "op:<=",
+   "strength": "full",
+   "quote": "`== != < > <= >=` producono 1 (vero) o 0 (falso)."
+  },
+  {
+   "f": "op:>=",
+   "strength": "full",
+   "quote": "`== != < > <= >=` producono 1 (vero) o 0 (falso)."
+  },
+  {
+   "f": "op:&&",
+   "strength": "full",
+   "quote": "In `A && B`, se A è falsa B non viene nemmeno valutata; in `A || B`, se A è vera neppure."
+  },
+  {
+   "f": "op:||",
+   "strength": "full",
+   "quote": "Si combinano con `&&` (e), `||` (o), `!` (non)."
+  },
+  {
+   "f": "op:!",
+   "strength": "full",
+   "quote": "Per negare una condizione composta si usa De Morgan: `!(A && B)` equivale a `!A || !B`."
+  },
+  {
+   "f": "op:%",
+   "strength": "full",
+   "quote": "Il resto `%` è il test di divisibilità: `n % 2 == 0` significa \"n è pari\"."
+  },
+  {
+   "f": "kw:if",
+   "strength": "full",
+   "quote": "`if (condizione) A else B` esegue A se la condizione è vera, altrimenti B. Ogni ramo è una sola istruzione: per eseguirne di più servono le graffe."
+  },
+  {
+   "f": "kw:else",
+   "strength": "full",
+   "quote": "Un `else` si lega sempre all'`if` più vicino che ne è privo, indipendentemente da come il codice è indentato: nel dubbio, graffe."
+  },
+  {
+   "f": "kw:switch",
+   "strength": "full",
+   "quote": "Quando si sceglie in base al valore di un intero o di un carattere tra pochi casi costanti, `switch` è più leggibile."
+  },
+  {
+   "f": "kw:case",
+   "strength": "full",
+   "quote": "Il controllo salta al `case` giusto e prosegue fino al primo `break`: dimenticarlo fa \"cadere\" nei casi successivi."
+  },
+  {
+   "f": "kw:break",
+   "strength": "full",
+   "quote": "Il controllo salta al `case` giusto e prosegue fino al primo `break`: dimenticarlo fa \"cadere\" nei casi successivi."
+  },
+  {
+   "f": "op:=",
+   "strength": "partial",
+   "quote": "`if (x = 0)` assegna 0 a x e vale 0, quindi è sempre falso: il confronto è `==`."
+  },
+  {
+   "f": "kw:default",
+   "strength": "full",
+   "quote": "Il ramo `default:` si esegue quando il valore non coincide con nessun `case`"
+  }
+ ],
+ "05_cicli": [
+  {
+   "f": "kw:while",
+   "strength": "full",
+   "quote": "| `while (c) corpo` | prima di ogni giro: il corpo può essere eseguito 0 volte | si continua finché succede qualcosa"
+  },
+  {
+   "f": "kw:do",
+   "strength": "full",
+   "quote": "| `do corpo while (c);` | dopo ogni giro: almeno una esecuzione | lettura con controllo di validità"
+  },
+  {
+   "f": "kw:for",
+   "strength": "full",
+   "quote": "| `for (init; c; agg) corpo` | prima di ogni giro | numero di giri noto: contare, scorrere un array"
+  },
+  {
+   "f": "op:-=",
+   "strength": "partial",
+   "quote": "i vale 10, 7, 4, 1: quattro giri. Dopo, i vale −2 e la condizione è falsa."
+  },
+  {
+   "f": "op:++",
+   "strength": "partial",
+   "quote": "nel `for (i = 0; i < n; i++)` è la distanza n − i, che cala di 1 a ogni giro"
+  },
+  {
+   "f": "op:++",
+   "strength": "full",
+   "quote": "`i++` aumenta i di 1 e `i--` la diminuisce di 1"
+  },
+  {
+   "f": "op:--",
+   "strength": "full",
+   "quote": "`i++` aumenta i di 1 e `i--` la diminuisce di 1"
+  },
+  {
+   "f": "op:-=",
+   "strength": "full",
+   "quote": "`i -= 3`, che equivale a `i = i - 3`"
+  },
+  {
+   "f": "op:+=",
+   "strength": "full",
+   "quote": "Per passi diversi da 1 si scrive `i += 3`, che equivale a `i = i + 3`"
+  }
+ ]
+}

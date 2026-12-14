@@ -1,0 +1,10 @@
+<!--schema {"id": "modlista", "nome": "Inserimento e cancellazione in una lista", "lez": "19_liste", "cosa": "Aggiungere o togliere nodi in una lista dinamica"}-->
+<div class="read">
+<div class="key"><b>QUANDO RICONOSCERLO</b>Il testo chiede di inserire in ordine, in fondo, dopo un certo nodo, o di eliminare nodi da una lista dinamica liberandone la memoria.</div>
+<table><tr><th>Stato</th><th>Inizio</th><th>Passo</th><th>Fine</th></tr>
+<tr><td>due puntatori: prec (il nodo prima) e cur (il nodo in esame)</td><td><code>prec = NULL</code>, <code>cur = Lista</code></td><td>avanza entrambi finché cur non è il punto giusto</td><td>si aggancia o si scavalca il nodo; se prec è NULL l'operazione riguarda il primo nodo e la funzione restituisce la nuova testa</td></tr></table>
+<!--code:schemi/modlista.c#ins|Inserimento in ordine-->
+<!--code:schemi/modlista.c#canc|Cancellazione della prima occorrenza-->
+<div class="pq"><b>PERCHÉ SERVE prec</b>In una lista ogni nodo conosce solo il successivo. Per inserire prima di cur o per eliminarlo bisogna modificare il campo prox del nodo che lo precede, e da cur non c'è modo di tornare indietro: quel nodo va ricordato mentre si avanza.</div>
+<div class="trap"><b>Errori tipici.</b> Dimenticare il caso in testa (prec NULL) e perdere il primo nodo. Fare <code>free</code> del nodo prima di staccarlo, o non farlo affatto. Non restituire la nuova testa, o non assegnarla nel chiamante: <code>L = Cancella(L, x);</code>.</div>
+</div>

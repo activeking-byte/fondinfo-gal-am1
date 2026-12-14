@@ -1,0 +1,9 @@
+<!--schema {"id": "ricerca", "nome": "Ricerca lineare", "lez": "08_array", "cosa": "Cercare un valore in un array e dire dove compare"}-->
+<div class="read">
+<div class="key"><b>QUANDO RICONOSCERLO</b>Il testo chiede se un valore compare, in che posizione compare per la prima volta, o di trovare il primo elemento con una certa proprietà.</div>
+<table><tr><th>Stato</th><th>Inizio</th><th>Passo</th><th>Fine</th></tr>
+<tr><td>l'indice i dell'elemento in esame</td><td><code>i = 0</code></td><td><code>i++</code> finché l'elemento non è quello cercato</td><td>due uscite: <code>i &lt; n</code> vuol dire trovato in posizione i, <code>i == n</code> vuol dire assente</td></tr></table>
+<!--code:schemi/ricerca.c#main|Prima occorrenza di x-->
+<div class="pq"><b>PERCHÉ L'ORDINE NELLA CONDIZIONE</b>Con <code>&amp;&amp;</code> la seconda condizione si valuta solo se la prima è vera (cortocircuito). Mettendo prima <code>i &lt; n</code>, l'accesso <code>V[i]</code> avviene solo con un indice valido.</div>
+<div class="trap"><b>Errori tipici.</b> Scrivere la condizione come <code>V[i] != x &amp;&amp; i &lt; n</code>: quando i vale n si legge una cella che non esiste. Decidere "assente" dentro il ciclo al primo elemento diverso. Usare un <code>for</code> che arriva sempre in fondo quando basta fermarsi alla prima occorrenza.</div>
+</div>

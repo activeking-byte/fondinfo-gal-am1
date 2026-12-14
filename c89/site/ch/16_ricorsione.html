@@ -1,0 +1,42 @@
+<!--meta {"id":"ricorsione","n":"16","lv":5,"t":"Ricorsione: come funziona","min":40,"req":["parametri"],"goal":"Vedere che una funzione ricorsiva è una pila di chiamate, ognuna con le sue variabili, e riconoscere quando la ricorsione è la scelta giusta."}-->
+<div class="read">
+<div class="key"><b>IDEA CHIAVE</b>Una funzione ricorsiva risolve il problema usando la soluzione dello stesso problema su un caso più piccolo. Servono sempre due parti: un <strong>caso base</strong> risolto direttamente, e un <strong>passo</strong> che si avvicina al caso base.</div>
+
+<h2>Una pila di chiamate</h2>
+<p>4! = 4 · 3!, 3! = 3 · 2!, …, 1! = 1. Ogni chiamata ha il suo record con il suo n. Le moltiplicazioni avvengono <em>al ritorno</em>, quando la chiamata più profonda ha risposto. Guarda la pila crescere e poi svuotarsi.</p>
+</div>
+<!--trace:t15_fatt|Fatt(4)|{"7":"Non è il caso base: serve prima Fatt(n - 1). Questa chiamata resta in attesa.","6":"Caso base: risponde subito, senza altre chiamate.","8":"Al ritorno: si moltiplica il risultato ricevuto per il proprio n."}-->
+<div class="read">
+<div class="pq"><b>PERCHÉ È CORRETTA E PERCHÉ TERMINA</b>Se la funzione dà la risposta giusta nel caso base, e dà la risposta giusta ogni volta che la chiamata sul caso più piccolo l'ha data, allora è giusta per ogni n: per 1 direttamente, per 2 perché lo è per 1, per 3 perché lo è per 2, e così via. È il principio di induzione. Termina perché il parametro diminuisce a ogni chiamata e non può farlo per sempre senza raggiungere il caso base.</div>
+<p class="schref">Scheda dello schema: <a href="#schema-ricorsione" data-go="schema-ricorsione">Caso base e passo ricorsivo</a>.</p>
+<h2>I classici</h2>
+<!--code:c07_ricorsione.c#base|Fattoriale, MCD, potenza in log(e) chiamate-->
+<p>La potenza riduce l'esponente da e a e/2 e <strong>riusa</strong> il risultato elevandolo al quadrato. Chiamare due volte <code>Potenza(b, e/2)</code> darebbe lo stesso risultato con un numero di chiamate enormemente maggiore.</p>
+<!--code:c07_ricorsione.c#binric|Ricerca binaria ricorsiva: caso base "intervallo vuoto"-->
+
+<h2>Hanoi: dove la ricorsione vince</h2>
+<p>Per spostare n dischi da A a C: sposta gli n−1 sopra da A a B, sposta il disco grande in C, rimetti gli n−1 da B a C. Mosse totali 2<sup>n</sup> − 1. La versione iterativa è difficile; questa è di tre righe.</p>
+<!--code:c07_ricorsione.c#hanoi|Torre di Hanoi-->
+
+<h2>Fibonacci: dove la ricorsione ingenua perde</h2>
+<p>fib(n) = fib(n−1) + fib(n−2) ricalcola gli stessi valori moltissime volte: il numero di chiamate cresce esponenzialmente. Il rimedio è la <strong>memorizzazione</strong>: un array conserva i valori già calcolati.</p>
+<!--code:c07_ricorsione.c#fibo|Fibonacci ingenuo e con memoria-->
+
+<div class="trap"><b>Errori tipici.</b> Caso base mancante o irraggiungibile (la pila cresce finché il programma crolla). Parametro che non si riduce. Chiamare due volte la ricorsione sullo stesso sottoproblema.</div>
+
+<h2>Verifica</h2>
+<div class="quiz"><p class="qq">Quanti record di <code>Fatt</code> esistono contemporaneamente, al massimo, calcolando Fatt(4)?</p><div class="opts">
+<button>1</button><button data-ok>4</button><button>24</button></div>
+<p class="qe">Fatt(4), Fatt(3), Fatt(2), Fatt(1): quando si raggiunge il caso base le quattro chiamate sono tutte attive.</p></div>
+<div class="quiz"><p class="qq">Quante mosse servono per Hanoi con 5 dischi?</p><div class="opts">
+<button>25</button><button data-ok>31</button><button>32</button></div>
+<p class="qe">2<sup>5</sup> − 1 = 31.</p></div>
+
+<h2>Esercizi</h2>
+<div class="ex"><div class="et"><span>★</span>Somma e massimo di un array</div><p>Scrivi due funzioni ricorsive che ricevono un array e il numero di elementi.</p>
+<details><summary>Soluzione</summary><p>Schema "primo elemento + resto", con <code>V + 1</code> e <code>n − 1</code>. Nel massimo il risultato della chiamata si salva in una variabile.</p><!--code:c07_ricorsione.c#sommaric--></details></div>
+<div class="ex"><div class="et"><span>★★</span>Stringhe e cifre</div><p>Ricorsive: occorrenze di un carattere in una stringa; somma delle cifre di n; array ordinato sì/no.</p>
+<details><summary>Soluzione</summary><!--code:c10_eserciziario.c#e9--></details></div>
+
+<div class="sum"><b>In sintesi.</b> Caso base + passo che riduce. Ogni chiamata ha il suo record; i calcoli dopo la chiamata avvengono al ritorno. La ricorsione è ottima quando divide il problema senza ripetere calcoli.</div>
+</div>

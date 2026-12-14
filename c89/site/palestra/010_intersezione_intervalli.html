@@ -1,0 +1,12 @@
+<div class="ex" data-id="P.010" data-g="2" data-lez="04" data-schemi="" data-usa=""><div class="et"><span>P.010</span>Intersezione di due intervalli</div>
+<p>Leggi quattro interi <code>a1 b1 a2 b2</code>, con <code>a1 &lt;= b1</code> e <code>a2 &lt;= b2</code>: sono gli estremi di due intervalli chiusi [a1, b1] e [a2, b2] sulla retta dei numeri. Se gli intervalli non hanno nessun punto in comune stampa <code>vuota</code>; altrimenti stampa i due estremi dell'intersezione separati da uno spazio. Per esempio con <code>1 5 3 9</code> l'intersezione è [3, 5] e si stampa <code>3 5</code>. Due intervalli che si toccano in un solo punto hanno un'intersezione di quel punto.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>1 5 3 9</code> → <code>3 5</code></div>
+<div><code>1 3 3 5</code> → <code>3 3</code></div>
+<div><code>1 2 4 6</code> → <code>vuota</code></div>
+<div><code>2 8 3 4</code> → <code>3 4</code></div>
+</div>
+<div class="ind1"><p>Nessuno schema del catalogo: sono due scelte del maggiore e del minore tra due valori, ciascuna con un <code>if</code> ed <code>else</code> della <a href="#decisioni" data-go="decisioni">lezione 4</a>. Disegna i due intervalli su una retta e guarda dove cade l'estremo sinistro dell'intersezione.</p></div>
+<div class="ind2"><p>Variabili: <code>a1</code>, <code>b1</code>, <code>a2</code>, <code>b2</code> e due nuove, <code>sinistro</code> e <code>destro</code>. L'estremo sinistro dell'intersezione è il maggiore dei due estremi sinistri; quello destro è il minore dei due estremi destri. Se alla fine <code>sinistro</code> supera <code>destro</code> i due intervalli non si incontrano.</p></div>
+<details class="sol"><summary>Soluzione</summary><p>Un punto sta in entrambi gli intervalli solo se è almeno <code>a1</code> e almeno <code>a2</code>, quindi almeno il maggiore dei due; e se è al più <code>b1</code> e al più <code>b2</code>, quindi al più il minore dei due. L'intersezione è dunque l'intervallo tra <code>sinistro</code> e <code>destro</code>, ed è vuota se <code>sinistro &gt; destro</code>. Con <code>1 3 3 5</code> si ha <code>sinistro = 3</code> e <code>destro = 3</code>: i due estremi coincidono e l'intersezione è il solo punto 3, non vuota. Per questo il confronto è con <code>&gt;</code> e non con <code>&gt;=</code>.</p><!--code:palestra/010.c#main--></details>
+</div>

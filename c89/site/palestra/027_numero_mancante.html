@@ -1,0 +1,12 @@
+<div class="ex" data-id="P.027" data-g="2" data-lez="08" data-schemi="ricerca" data-usa=""><div class="et"><span>P.027</span>Il numero mancante</div>
+<p>Leggi un intero <code>n</code> da 1 a 100, poi <code>n</code> interi tutti diversi e tutti compresi tra 0 e <code>n</code>. I valori possibili sono <code>n + 1</code> (da 0 a <code>n</code>) e ne sono stati letti <code>n</code>: ne manca esattamente uno. Stampa il valore mancante. Usa un secondo array <code>P</code> in cui <code>P[v]</code> vale 1 se il valore <code>v</code> è comparso e 0 altrimenti. Per esempio, con <code>n</code> = 4 e i valori 3 0 1 4 manca il 2.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>4↵3 0 1 4</code> → <code>2</code></div>
+<div><code>1↵0</code> → <code>1</code></div>
+<div><code>1↵1</code> → <code>0</code></div>
+<div><code>3↵0 1 2</code> → <code>3</code></div>
+</div>
+<div class="ind1"><p>Il secondo passo è una ricerca: si cerca la prima cella di <code>P</code> che vale 0, cioè lo schema <a href="#schema-ricerca" data-go="schema-ricerca">Ricerca lineare</a>. Prima, però, bisogna riempire <code>P</code>: rileggi la scheda per capire quando fermarsi.</p></div>
+<div class="ind2"><p>Stato: <code>P[0..n]</code>, con <code>P[v] = 1</code> se <code>v</code> è già comparso. Inizio: tutte le celle di <code>P</code> valgono 0 (sono <code>n + 1</code>, da 0 a <code>n</code>). Passo di lettura: letto <code>v</code>, <code>P[v] = 1</code>. Poi si scorre <code>P</code> da <code>i = 0</code> finché <code>P[i]</code> vale 1: il primo <code>i</code> con <code>P[i] = 0</code> è il valore mancante.</p></div>
+<details class="sol"><summary>Soluzione</summary><p>L'array <code>P</code> è un registro delle presenze: ogni valore letto serve solo a segnare la sua cella, quindi non occorre nemmeno memorizzare i dati. Le celle sono <code>n + 1</code> perché i valori possibili vanno da 0 a <code>n</code>, e vanno azzerate prima della lettura, perché in C89 un array locale contiene valori qualsiasi. Dopo la lettura una sola cella vale ancora 0, e la ricerca lineare dall'indice 0 la trova senza controllare la fine di <code>P</code>: un valore mancante esiste per il testo, quindi il ciclo si ferma al più in posizione <code>n</code>. Con <code>n</code> = 1 e il dato 1 manca lo 0; con il dato 0 manca l'1.</p><!--code:palestra/027.c#main--></details>
+</div>

@@ -1,0 +1,243 @@
+<h2>Esercizi: la scala</h2>
+<p class="ladder">Il gradino 0 prende un elemento per volta (il terminatore, la lettura di una parola, <code>strlen</code>, la cella in una posizione, <code>strcmp</code>, <code>strcpy</code>) con programmi di poche righe. Dal gradino 1 in poi ogni programma legge parole con <code>scanf("%99s", …)</code>, cioè sequenze di caratteri senza spazi. Il primo gradino prende un gesto alla volta sulla stringa (contare fino al terminatore, confrontare caratteri, calcolare con i codici, costruire una stringa chiudendola con il terminatore, usare strcmp); il secondo li combina con due indici che si avvicinano o che avanzano insieme; il terzo li ripete su ogni posizione o su ogni parola letta; il problema finale è un tema d'esame che li riunisce.</p>
+
+<h3 class="step">Gradino 0 · base base</h3>
+
+<div class="ex" data-id="10.0.1" data-g="0" data-usa="" data-schemi="terminatore"><div class="et"><span>0.1</span>Il terminatore</div>
+<p>Dichiara <code>char S[8] = "ciao";</code> e leggi un intero k tra 0 e 7. Se <code>S[k]</code> è il terminatore <code>'\0'</code> stampa <code>fine</code>, altrimenti stampa il carattere <code>S[k]</code>. Per esempio, con k = 1 si stampa <code>i</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>1</code> → <code>i</code></div>
+<div><code>4</code> → <code>fine</code></div>
+<div><code>7</code> → <code>fine</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Le prime quattro celle contengono c, i, a, o; l'inizializzazione scrive il terminatore nella quinta e azzera anche le tre celle che restano, quindi da <code>S[4]</code> a <code>S[7]</code> ogni cella vale <code>'\0'</code>. Il confronto è tra due <code>char</code>: il terminatore si scrive con gli apici singoli, perché è un carattere e non una stringa. Il confronto con <code>'\0'</code> è lo stesso che, nei cicli sulle stringhe, decide quando fermarsi.</p><!--code:ex/10_0_1.c#main--></details>
+</div>
+
+<div class="ex" data-id="10.0.2" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.2</span>Leggere una parola</div>
+<p>Dichiara <code>char S[20];</code>, leggi una parola con <code>scanf("%19s", S)</code> e stampala con <code>printf("%s\n", S)</code>. Per esempio, con <code>ciao</code> si stampa <code>ciao</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>ciao</code> → <code>ciao</code></div>
+<div><code>ciao mondo</code> → <code>ciao</code></div>
+<div><code>x</code> → <code>x</code></div>
+</div>
+<details><summary>Soluzione</summary><p><code>%s</code> legge una sequenza di caratteri senza spazi e scrive da solo il terminatore dopo l'ultimo; il 19 impedisce di scrivere oltre l'array, che ha 20 celle e quindi al massimo 19 caratteri utili. Nella <code>scanf</code> non serve la <code>&amp;</code>, perché il nome dell'array è già un indirizzo. La lettura si ferma al primo spazio: con <code>ciao mondo</code> in S entra solo <code>ciao</code>, e <code>mondo</code> resta in attesa di essere letto.</p><!--code:ex/10_0_2.c#main--></details>
+</div>
+
+<div class="ex" data-id="10.0.3" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.3</span>La lunghezza con strlen</div>
+<p>Il programma legge una parola (al massimo 99 caratteri, senza spazi) e stampa quanti caratteri ha, usando la funzione <code>strlen</code> di <code>string.h</code>. Per esempio, con <code>ciao</code> stampa 4.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>ciao</code> → <code>4</code></div>
+<div><code>x</code> → <code>1</code></div>
+<div><code>precipitevolissimevolmente</code> → <code>26</code></div>
+</div>
+<details><summary>Soluzione</summary><p><code>strlen(S)</code> conta i caratteri che precedono il terminatore, che non è compreso nel conto. Per stamparlo con <code>%d</code> si usa il cast <code>(int)</code> spiegato nella lezione, sotto la tabella di string.h. L'array ha 100 celle e la lettura con <code>%99s</code> lascia sempre posto al terminatore.</p><!--code:ex/10_0_3.c#main--></details>
+</div>
+
+<div class="ex" data-id="10.0.4" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.4</span>Il carattere in una posizione</div>
+<p>Il programma legge una parola (al massimo 99 caratteri, senza spazi) e poi, separato da uno spazio, un intero k compreso tra 0 e la lunghezza della parola meno uno. Stampa il carattere che sta in posizione k. Per esempio, con <code>ciao 2</code> stampa <code>a</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>ciao 2</code> → <code>a</code></div>
+<div><code>ciao 0</code> → <code>c</code></div>
+<div><code>x 0</code> → <code>x</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Una stringa è un array di <code>char</code>, quindi <code>S[k]</code> è la cella k e si stampa con <code>%c</code>. Le posizioni partono da 0: in <code>ciao</code> la <code>c</code> sta in posizione 0 e la <code>a</code> in posizione 2. Nella <code>scanf</code> la parola non vuole la <code>&amp;</code>, mentre k sì.</p><!--code:ex/10_0_4.c#main--></details>
+</div>
+
+<div class="ex" data-id="10.0.5" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.5</span>Uguali o diverse con strcmp</div>
+<p>Il programma legge due parole (al massimo 99 caratteri ciascuna, senza spazi). Stampa <code>uguali</code> se sono formate dagli stessi caratteri nello stesso ordine, altrimenti <code>diverse</code>. Usa <code>strcmp</code>. Per esempio, <code>ciao ciao</code> dà <code>uguali</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>ciao ciao</code> → <code>uguali</code></div>
+<div><code>ciao cia</code> → <code>diverse</code></div>
+<div><code>a b</code> → <code>diverse</code></div>
+</div>
+<details><summary>Soluzione</summary><p><code>strcmp(A, B)</code> restituisce 0 quando le due stringhe sono uguali, un numero negativo o positivo quando differiscono, secondo l'ordine dei codici. Per questo il confronto da scrivere è <code>strcmp(A, B) == 0</code>. Scrivere <code>A == B</code> confronterebbe gli indirizzi dei due array, che sono sempre diversi. In <code>ciao cia</code> la seconda parola è un prefisso della prima, ma nel punto in cui finisce ha il terminatore mentre la prima ha ancora una <code>o</code>: le stringhe sono diverse.</p><!--code:ex/10_0_5.c#main--></details>
+</div>
+
+<div class="ex" data-id="10.0.6" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.6</span>Copiare con strcpy</div>
+<p>Dichiara due array <code>char S[20]</code> e <code>char D[20]</code>. Il programma legge una parola in S (al massimo 19 caratteri, senza spazi), la copia in D con <code>strcpy(D, S)</code>, scrive il carattere <code>'*'</code> in <code>D[0]</code> e stampa S e D sulla stessa riga, separati da uno spazio. Per esempio, con <code>ciao</code> stampa <code>ciao *iao</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>ciao</code> → <code>ciao *iao</code></div>
+<div><code>x</code> → <code>x *</code></div>
+<div><code>ab</code> → <code>ab *b</code></div>
+</div>
+<details><summary>Soluzione</summary><p><code>strcpy(D, S)</code> copia in D tutti i caratteri di S, terminatore compreso, e vuole la destinazione per prima. D deve avere almeno tanti caratteri quanti ne ha S, più uno per il terminatore: qui entrambi hanno 20 celle. Dopo la copia i due array sono indipendenti, quindi modificare <code>D[0]</code> non tocca S. L'assegnamento <code>D = S;</code> invece non compila: gli array si copiano elemento per elemento, e <code>strcpy</code> lo fa per le stringhe.</p><!--code:ex/10_0_6.c#main--></details>
+</div>
+
+<h3 class="step">Gradino 1 · mattoni</h3>
+<div class="ex" data-id="10.1.1" data-g="1" data-usa="" data-schemi="terminatore,contatore"><div class="et"><span>1.1</span>Lunghezza contata a mano</div>
+<p>Il programma legge una parola (al massimo 99 caratteri, senza spazi) e stampa il numero dei suoi caratteri, contandoli fino al terminatore senza usare string.h. Per esempio, con <code>ciao</code> stampa 4.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>ciao</code> → <code>4</code></div>
+<div><code>x</code> → <code>1</code></div>
+<div><code>precipitevolissimevolmente</code> → <code>26</code></div>
+</div>
+<details><summary>Soluzione</summary><p><code>scanf("%99s", S)</code> legge la parola e scrive da sola il <code>'\0'</code> dopo l'ultimo carattere; il limite 99 lascia nell'array di 100 la cella per il terminatore. Poi si avanza con un indice finché <code>S[i]</code> non è il terminatore: quando il ciclo si ferma, i è la posizione del <code>'\0'</code>, che coincide con il numero di caratteri che lo precedono, perché gli indici partono da 0.</p><!--code:ex/10_1_1.c#main--></details>
+</div>
+
+<div class="ex" data-id="10.1.2" data-g="1" data-usa="" data-schemi="terminatore,contatore"><div class="et"><span>1.2</span>Quante volte un carattere</div>
+<p>Il programma legge una parola (al massimo 99 caratteri, senza spazi) e poi, separato da uno spazio, un carattere c, e stampa quante volte c compare nella parola. Per esempio, con <code>banana a</code> stampa 3.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>banana a</code> → <code>3</code></div>
+<div><code>banana z</code> → <code>0</code></div>
+<div><code>aaa a</code> → <code>3</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Si scorre la stringa fino al terminatore, come in 1.1, e si conta quando <code>S[i] == c</code>. Il carattere si legge con <code>" %c"</code>: lo spazio prima di %c salta lo spazio (e gli a capo) che separano la parola dal carattere; senza, c varrebbe <code>' '</code>. Il confronto è tra due <code>char</code>, cioè tra due codici numerici.</p><!--code:ex/10_1_2.c#main--></details>
+</div>
+
+<div class="ex" data-id="10.1.3" data-g="1" data-usa="" data-schemi="terminatore"><div class="et"><span>1.3</span>In maiuscolo</div>
+<p>Il programma legge una parola (al massimo 99 caratteri, senza spazi), trasforma le lettere minuscole nelle corrispondenti maiuscole lasciando invariati tutti gli altri caratteri, e stampa la parola. Per esempio, <code>C3po</code> diventa <code>C3PO</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>ciao</code> → <code>CIAO</code></div>
+<div><code>C3po</code> → <code>C3PO</code></div>
+<div><code>x</code> → <code>X</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Nel codice ASCII (lezione 3) le minuscole da <code>'a'</code> a <code>'z'</code> sono consecutive, e così le maiuscole. Una minuscola dista <code>S[i] - 'a'</code> posizioni da <code>'a'</code>; la maiuscola corrispondente sta alla stessa distanza da <code>'A'</code>, quindi è <code>S[i] - 'a' + 'A'</code>. Il test <code>S[i] &gt;= 'a' &amp;&amp; S[i] &lt;= 'z'</code> limita la modifica alle minuscole. Il terminatore non viene toccato, quindi la stringa resta valida.</p><!--code:ex/10_1_3.c#main--></details>
+</div>
+
+<div class="ex" data-id="10.1.4" data-g="1" data-usa="" data-schemi="terminatore,dueindici"><div class="et"><span>1.4</span>Copia raddoppiando</div>
+<p>Il programma legge una parola (al massimo 99 caratteri, senza spazi) e costruisce, carattere per carattere e senza usare string.h, una seconda stringa T in cui ogni carattere della parola compare due volte di seguito; poi stampa T. Per esempio, <code>ciao</code> diventa <code>cciiaaoo</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>ciao</code> → <code>cciiaaoo</code></div>
+<div><code>a</code> → <code>aa</code></div>
+<div><code>xyz</code> → <code>xxyyzz</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Come nella copia selettiva della lezione 9 servono due indici: i legge S e avanza di 1, j scrive in T e avanza di 2. T deve avere spazio per 2·99 caratteri più il terminatore. Il punto da non dimenticare è la fine: il ciclo si ferma <em>sul</em> terminatore di S senza copiarlo, quindi <code>T[j] = '\0'</code> va scritto esplicitamente. Senza, <code>printf("%s", T)</code> continuerebbe a stampare quello che trova in memoria dopo l'ultimo carattere.</p><!--code:ex/10_1_4.c#main--></details>
+</div>
+
+<div class="ex" data-id="10.1.5" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.5</span>In ordine con strcmp</div>
+<p>Il programma legge due parole (al massimo 99 caratteri ciascuna) e le stampa su una riga, separate da uno spazio, nell'ordine stabilito da <code>strcmp</code>: prima quella che strcmp considera minore. Se sono uguali stampa <code>uguali</code>. Per esempio, con <code>pera mela</code> stampa <code>mela pera</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>pera mela</code> → <code>mela pera</code></div>
+<div><code>casa casa</code> → <code>uguali</code></div>
+<div><code>Zeta alfa</code> → <code>Zeta alfa</code></div>
+</div>
+<details><summary>Soluzione</summary><p><code>strcmp(a, b)</code> confronta le due stringhe carattere per carattere e restituisce un valore negativo se a viene prima, 0 se sono uguali, positivo se viene dopo. Si guarda solo il segno, mai il valore preciso. Il confronto è sui codici dei caratteri, non sull'alfabeto: in ASCII tutte le maiuscole precedono tutte le minuscole, per questo <code>Zeta</code> viene prima di <code>alfa</code>. Scrivere <code>a == b</code> invece confronterebbe gli indirizzi dei due array, che sono sempre diversi.</p><!--code:ex/10_1_5.c#main--></details>
+</div>
+
+<h3 class="step">Gradino 2 · combinare</h3>
+<div class="ex" data-id="10.2.1" data-g="2" data-usa="10.1.1" data-schemi="dueindici,flag"><div class="et"><span>2.1</span>Palindroma</div>
+<p class="uses">Parte da: 1.1</p>
+<p>Il programma legge una parola (al massimo 99 caratteri, senza spazi) e stampa <code>palindroma</code> se si legge allo stesso modo nei due versi, altrimenti <code>non palindroma</code>. Per esempio, <code>radar</code> è palindroma, <code>ab</code> no.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>radar</code> → <code>palindroma</code></div>
+<div><code>ab</code> → <code>non palindroma</code></div>
+<div><code>a</code> → <code>palindroma</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Prima si trova la lunghezza come in 1.1; l'ultimo carattere utile sta in posizione lunghezza−1. Poi due indici, <code>i</code> dall'inizio e <code>j</code> dalla fine, si avvicinano finché i caratteri corrispondenti coincidono e <code>i &lt; j</code>. Il ciclo ha due uscite: se si è fermato perché <code>i &gt;= j</code>, tutte le coppie sono state controllate e la parola è palindroma; altrimenti si è fermato su una differenza. Con una sola lettera i = j = 0 e il ciclo non parte.</p><!--code:ex/10_2_1.c#main--></details>
+</div>
+
+<div class="ex" data-id="10.2.2" data-g="2" data-usa="10.2.1,09.1.2" data-schemi="dueindici,scambio"><div class="et"><span>2.2</span>Invertire nello stesso array</div>
+<p class="uses">Parte da: 2.1 e lo scambio della lezione 9 (9.1.2)</p>
+<p>Il programma legge una parola (al massimo 99 caratteri, senza spazi), la inverte nello stesso array (senza usarne un secondo) e la stampa. Per esempio, <code>rosa</code> diventa <code>asor</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>rosa</code> → <code>asor</code></div>
+<div><code>abc</code> → <code>cba</code></div>
+<div><code>x</code> → <code>x</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Lo schema è quello di 2.1: due indici che partono dagli estremi e si avvicinano. Invece di confrontare <code>S[i]</code> e <code>S[j]</code> li si scambia, con la variabile ausiliaria; il ciclo continua finché <code>i &lt; j</code>, senza uscite anticipate. Bisogna fermarsi a metà: proseguendo, ogni coppia verrebbe scambiata una seconda volta e la parola tornerebbe com'era. Il terminatore resta al suo posto.</p><!--code:ex/10_2_2.c#main--></details>
+</div>
+
+<div class="ex" data-id="10.2.3" data-g="2" data-usa="10.1.1,10.1.2" data-schemi="contatore"><div class="et"><span>2.3</span>Quanto coincidono all'inizio</div>
+<p class="uses">Parte da: 1.1, 1.2</p>
+<p>Il programma legge due parole (al massimo 99 caratteri ciascuna) e stampa la lunghezza del loro prefisso comune più lungo, cioè quanti caratteri coincidono a partire dall'inizio. Per esempio, con <code>carta cartone</code> stampa 4 (<code>cart</code>).</p>
+<div class="prova"><b>Prova con</b>
+<div><code>carta cartone</code> → <code>4</code></div>
+<div><code>sole luna</code> → <code>0</code></div>
+<div><code>tre tre</code> → <code>3</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Si scorrono le due stringhe con lo stesso indice k, confrontando carattere per carattere come in 1.2, finché <code>A[k]</code> non è il terminatore e coincide con <code>B[k]</code>. Non serve controllare anche la fine di B: se B finisce prima, <code>B[k]</code> è <code>'\0'</code>, che è diverso da <code>A[k]</code> (non ancora finita), e il ciclo si ferma lo stesso. Se le parole sono uguali ci si ferma sul terminatore comune. Il valore finale di k è la risposta. Questo mattone è il cuore dei due esercizi che seguono.</p><!--code:ex/10_2_3.c#main--></details>
+</div>
+
+<div class="ex" data-id="10.2.4" data-g="2" data-usa="10.1.1,10.1.4" data-schemi="dueindici"><div class="et"><span>2.4</span>Cognome, nome</div>
+<p class="uses">Parte da: 1.1, 1.4</p>
+<p>Il programma legge un nome e un cognome (due parole, al massimo 40 caratteri ciascuna) e costruisce in un terzo array la stringa <code>cognome, nome</code> usando <code>strcpy</code> e <code>strcat</code>; poi la stampa e, sulla riga successiva, ne stampa la lunghezza calcolata con <code>strlen</code>. Per esempio, con <code>Ada Lovelace</code> stampa <code>Lovelace, Ada</code> e poi 13.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>Ada Lovelace</code> → <code>Lovelace, Ada↵13</code></div>
+<div><code>Al Bo</code> → <code>Bo, Al↵6</code></div>
+<div><code>X Y</code> → <code>Y, X↵4</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Le funzioni di string.h fanno ciò che si è fatto a mano: <code>strlen</code> è il conteggio di 1.1 (con il cast <code>(int)</code> della lezione per stamparlo), <code>strcpy</code> è la copia di 1.4 (senza raddoppio, terminatore compreso), <code>strcat</code> copia la seconda stringa a partire dal terminatore della prima. Si copia il cognome, si accoda <code>", "</code> (una stringa di due caratteri, non un carattere), poi il nome. Nessuna delle tre controlla lo spazio disponibile: con parole di al massimo 40 caratteri servono 40 + 2 + 40 + 1 = 83 celle, e T ne ha 100.</p><!--code:ex/10_2_4.c#main--></details>
+</div>
+
+<h3 class="step">Gradino 3 · ragionare</h3>
+<div class="ex" data-id="10.3.1" data-g="3" data-usa="10.2.3,10.1.1" data-schemi="flag"><div class="et"><span>3.1</span>Tutte le occorrenze di una parola</div>
+<p class="uses">Parte da: 2.3, 1.1</p>
+<p>Il programma legge un testo T e una parola P (due parole senza spazi, al massimo 99 caratteri ciascuna) e stampa su una riga, separate da uno spazio, tutte le posizioni di T in cui comincia una copia di P, comprese quelle che si sovrappongono; se non ce ne sono stampa <code>assente</code>. Per esempio, <code>aba</code> compare in <code>abababa</code> nelle posizioni 0, 2 e 4.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>abababa aba</code> → <code>0 2 4</code></div>
+<div><code>ccccp cccp</code> → <code>1</code></div>
+<div><code>ciao xyz</code> → <code>assente</code></div>
+</div>
+<details><summary>Suggerimento</summary><p>P comincia in posizione i se il prefisso comune tra P e la parte di T che parte da i (2.3) è lungo quanto tutta P.</p></details>
+<details><summary>Soluzione</summary><p>Per ogni posizione i di T si misura, come in 2.3, quanti caratteri di P coincidono con quelli di T a partire da i: si confrontano <code>T[i+k]</code> e <code>P[k]</code> finché P non finisce e i caratteri coincidono. P compare in i se il confronto è arrivato al terminatore di P. Se T finisce prima, <code>T[i+k]</code> è <code>'\0'</code>, diverso da <code>P[k]</code>, e il ciclo si ferma: non si legge mai oltre il terminatore di T. Ogni tentativo riparte da i+1, cioè dal carattere dopo l'inizio del tentativo precedente, ed è per questo che in <code>ccccp</code> si trova <code>cccp</code> in posizione 1. È la stessa regola della ricerca con la variabile <code>inizio</code> spiegata nella lezione, scritta con due cicli. Il contatore <code>trovate</code> regola gli spazi e il caso <code>assente</code>.</p><!--code:ex/10_3_1.c#main--></details>
+</div>
+
+<div class="ex" data-id="10.3.2" data-g="3" data-usa="10.1.2,10.2.3" data-schemi="contatore"><div class="et"><span>3.2</span>Parola anche non consecutiva</div>
+<p class="uses">Parte da: 1.2, 2.3</p>
+<p>Il programma legge un testo T e una parola P (due parole senza spazi, al massimo 99 caratteri ciascuna) e stampa quante volte i caratteri di P compaiono in T nello stesso ordine, anche separati da altri caratteri. T si scorre una volta sola da sinistra: ogni carattere di T può servire a una sola copia, e quando una copia di P è completa se ne comincia una nuova con i caratteri successivi. Per esempio, <code>treno</code> compare 3 volte in <code>tratreorenonpartiresenonintreno</code>; <code>ab</code> compare 0 volte in <code>ba</code>, perché l'ordine conta.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>tratreorenonpartiresenonintreno treno</code> → <code>3</code></div>
+<div><code>abab ab</code> → <code>2</code></div>
+<div><code>ba ab</code> → <code>0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Lo stato è n, il numero di caratteri iniziali di P già trovati in ordine; il prossimo carattere atteso è quindi <code>P[n]</code>. Si scorre T come in 1.2, confrontando ogni carattere con quello atteso: se coincide n cresce, e se <code>P[n]</code> diventa il terminatore la copia è completa, si conta e n torna a 0. Se non coincide n resta com'è: a differenza di 2.3 e 3.1 non c'è vincolo di consecutività, quindi un carattere diverso non fa fallire il tentativo.</p><!--code:ex/10_3_2.c#main--></details>
+</div>
+
+<div class="ex" data-id="10.3.3" data-g="3" data-usa="10.2.1,10.1.5" data-schemi="terminatore,dueindici,contatore"><div class="et"><span>3.3</span>Quante parole palindrome</div>
+<p class="uses">Parte da: 2.1, 1.5 e la lettura fino al terminatore della lezione 6</p>
+<p>Il programma legge una sequenza di parole minuscole (al massimo 99 caratteri ciascuna) separate da spazi, terminata dalla parola <code>fine</code>, che non fa parte della sequenza. Stampa quante delle parole sono palindrome. Per esempio, con <code>radar casa anna x fine</code> stampa 3: radar, anna e x.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>radar casa anna x fine</code> → <code>3</code></div>
+<div><code>fine</code> → <code>0</code></div>
+<div><code>oro fine</code> → <code>1</code></div>
+</div>
+<details><summary>Soluzione</summary><p>È la lettura fino a un terminatore della lezione 6: una lettura prima del ciclo e una in fondo al corpo, così la condizione esamina sempre l'ultima parola letta. Qui il terminatore è una stringa, e il confronto si fa con <code>strcmp(S, "fine") != 0</code> come in 1.5. Per ogni parola letta si ripete 2.1: lunghezza, due indici che si avvicinano, esito. Se la prima parola è già <code>fine</code> il corpo non viene mai eseguito e si stampa 0.</p><!--code:ex/10_3_3.c#main--></details>
+</div>
+
+<h3 class="step">Problema finale</h3>
+<div class="ex final" data-id="10.F.1" data-g="F" data-usa="10.2.3,10.3.1,10.1.4" data-schemi="massimo"><div class="et"><span>F</span>Tema d'esame: la più lunga sequenza comune</div>
+<p class="uses">Si costruisce con: 2.3, 3.1, 1.4</p>
+<p>Il programma legge due testi T1 e T2 (due parole senza spazi, al massimo 99 caratteri ciascuna) e trova la più lunga sequenza di caratteri <em>consecutivi</em> che compare in entrambi. La copia in un terzo array S, chiusa dal terminatore, e la stampa tra parentesi quadre. Se ci sono più sequenze della stessa lunghezza massima si sceglie quella che comincia per prima in T1; se i testi non hanno caratteri in comune si stampa <code>[]</code>. Per esempio, con <code>alternativamente</code> e <code>eternita</code> si stampa <code>[tern]</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>alternativamente eternita</code> → <code>[tern]</code></div>
+<div><code>abc xyz</code> → <code>[]</code></div>
+<div><code>abxcd cdxab</code> → <code>[ab]</code></div>
+</div>
+<details><summary>Suggerimento</summary><p>Una sequenza comune comincia in una posizione i di T1 e in una posizione j di T2. Per ogni coppia (i, j), quanto è lunga la coincidenza?</p></details>
+<details><summary>Soluzione</summary><p>Si scompone in tre passi già fatti. Primo, per una coppia fissata di partenze, i in T1 e j in T2, la lunghezza della coincidenza è il prefisso comune di 2.3 applicato alle parti di testo che partono da i e da j: si confrontano <code>T1[i+k]</code> e <code>T2[j+k]</code>. Secondo, si provano tutte le coppie (i, j) con due cicli annidati fino ai terminatori, come le partenze di 3.1, e si conserva il massimo con la sua posizione di inizio in T1 (lmax, imax), come il massimo della lezione 8; il confronto stretto <code>k &gt; lmax</code> fa vincere, a parità, la prima coppia trovata, cioè la sequenza che comincia prima in T1. Terzo, si copiano in S i lmax caratteri a partire da imax e si scrive il terminatore, come in 1.4. Con lmax = 0 S è la stringa vuota e si stampa <code>[]</code>.</p><!--code:ex/10_F_1.c#main--></details>
+</div>
+
+<h3 class="step">Ripasso</h3>
+
+<div class="ex" data-id="10.R.1" data-g="R" data-usa="06.2.3,10.1.5" data-schemi="terminatore,precedente,contatore,massimo"><div class="et"><span>R1</span>Corsa di parole in ordine</div>
+<p class="uses">Ti servono: la <a href="#metodo">lezione 6</a> (la corsa più lunga), la <a href="#stringhe">lezione 10</a>, gli schemi <a href="#schema-terminatore">lettura fino a un terminatore</a>, <a href="#schema-precedente">confronto con il precedente</a>, <a href="#schema-contatore">contatore</a> e <a href="#schema-massimo">massimo e minimo</a> e gli esercizi <a href="#metodo/ex-06.2.3">2.3 della lezione 6</a> e <a href="#stringhe/ex-10.1.5">1.5 della lezione 10</a>.</p>
+<p>Il programma legge parole. Le parole sono di lettere minuscole, lunghe al più 99 caratteri, separate da spazi o a capo; la parola <code>fine</code> chiude la lettura e non fa parte della sequenza. Una corsa è un gruppo di parole consecutive in ordine alfabetico non decrescente, cioè ciascuna uguale o successiva alla precedente nell'ordine di <code>strcmp</code>. Stampa la lunghezza della corsa più lunga nella forma <code>corsa: k</code>; se non c'è nessuna parola stampa <code>corsa: 0</code>. Per esempio in <code>ape casa cane dado dado fine</code> la corsa <code>ape casa</code> ha lunghezza 2, perché <code>cane</code> precede <code>casa</code>, e la corsa <code>cane dado dado</code> ha lunghezza 3: si stampa <code>corsa: 3</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>ape casa cane dado dado fine</code> → <code>corsa: 3</code></div>
+<div><code>zeta ape fine</code> → <code>corsa: 1</code></div>
+<div><code>fine</code> → <code>corsa: 0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>È la corsa più lunga di 2.3 della lezione 6, con parole al posto dei numeri. Lo stato è <code>k</code>, la lunghezza della corsa che finisce nella parola appena letta, e <code>max</code>, la più lunga vista finora. Per decidere se la corsa continua si confronta la parola con la precedente, come nello schema del confronto con il precedente, e la precedente va conservata in <code>P</code>: una stringa non si copia con <code>=</code>, quindi alla fine di ogni giro si usa <code>strcpy(P, S)</code>. Il confronto è <code>strcmp(P, S) &lt;= 0</code>, che vale quando P precede S oppure è uguale a S, come in 1.5 di questa lezione. La prima parola non ha una precedente: <code>k</code> vale 0 e la condizione <code>k &gt; 0</code>, valutata per prima, impedisce di leggere <code>P</code> prima che sia stata scritta. La lettura è quella dello schema del terminatore, prima del ciclo e in fondo al corpo, con <code>strcmp(S, "fine") != 0</code> al posto del confronto fra numeri. Con la sola parola <code>fine</code> il ciclo non gira e <code>max</code> resta 0.</p><!--code:ex/10_R_1.c#main--></details>
+</div>
+
+<div class="ex" data-id="10.R.2" data-g="R" data-usa="05.2.2,10.1.1" data-schemi="flag,terminatore"><div class="et"><span>R2</span>Periodo di una parola</div>
+<p class="uses">Ti servono: la <a href="#cicli">lezione 5</a> (i divisori), la <a href="#array">lezione 8</a>, la <a href="#stringhe">lezione 10</a>, gli schemi <a href="#schema-flag">verifica "per ogni" ed "esiste"</a> e <a href="#schema-terminatore">lettura fino a un terminatore</a> e gli esercizi <a href="#cicli/ex-05.2.2">2.2 della lezione 5</a> e <a href="#stringhe/ex-10.1.1">1.1 della lezione 10</a>.</p>
+<p>Il programma legge una parola di lettere minuscole, lunga da 1 a 99 caratteri. Il periodo è il più piccolo numero p tale che la parola sia formata dai suoi primi p caratteri ripetuti un numero intero di volte. Stampa <code>periodo: p</code> e, sulla riga dopo, <code>ripetizioni: r</code>, dove r è la lunghezza della parola divisa per p. Per esempio <code>abcabcabc</code> è <code>abc</code> ripetuta 3 volte: periodo 3, ripetizioni 3. Una parola che non si ripete ha come periodo la propria lunghezza e una sola ripetizione.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>abcabcabc</code> → <code>periodo: 3↵ripetizioni: 3</code></div>
+<div><code>abcab</code> → <code>periodo: 5↵ripetizioni: 1</code></div>
+<div><code>x</code> → <code>periodo: 1↵ripetizioni: 1</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Prima si ottiene la lunghezza n scorrendo fino al terminatore, come in 1.1. Il periodo deve dividere n, perché la parola è una ripetizione intera: i candidati sono i divisori di n, come in 2.2 della lezione 5, controllati dal più piccolo, così il primo che funziona è anche il minimo. Un candidato p funziona se ogni carattere di posizione i ≥ p è uguale a quello p posizioni prima, <code>S[i] == S[i - p]</code>: è una verifica «per ogni» dello schema della lezione 8, con <code>trovato</code> posto a 1 prima del ciclo e azzerato al primo carattere che non coincide. Il candidato p = n funziona sempre, perché per lui il ciclo non ha nessun confronto da fare: la ricerca termina e <code>while (!trovato)</code> non richiede un controllo sul limite di p. Quando p non divide n, il corpo dell'<code>if</code> non viene eseguito, <code>trovato</code> resta 0 e si passa al candidato successivo.</p><!--code:ex/10_R_2.c#main--></details>
+</div>
+
+<div class="ex" data-id="10.R.3" data-g="R" data-usa="06.2.2,08.3.3" data-schemi="terminatore,contatore,massimo"><div class="et"><span>R3</span>La lettera più frequente</div>
+<p class="uses">Ti servono: la <a href="#metodo">lezione 6</a> (massimo con posizione), la <a href="#array">lezione 8</a> (un contatore per ogni valore), la <a href="#stringhe">lezione 10</a>, gli schemi <a href="#schema-terminatore">lettura fino a un terminatore</a>, <a href="#schema-contatore">contatore</a> e <a href="#schema-massimo">massimo e minimo</a> e gli esercizi <a href="#metodo/ex-06.2.2">2.2 della lezione 6</a> e <a href="#array/ex-08.3.3">3.3 della lezione 8</a>.</p>
+<p>Il programma legge parole. Le parole sono di lettere minuscole, lunghe al più 99 caratteri, separate da spazi o a capo; la parola <code>fine</code> chiude la lettura e non fa parte della sequenza. Stampa la lettera che compare più volte in tutte le parole insieme e il numero delle sue occorrenze, nella forma <code>l k</code>. Se due lettere compaiono lo stesso numero di volte si stampa quella che viene prima nell'alfabeto. Se non c'è nessuna parola prima di <code>fine</code> si stampa <code>nessuna lettera</code>. Per esempio, in <code>treno ora fine</code> la <code>o</code> e la <code>r</code> compaiono due volte e la <code>o</code> viene prima: si stampa <code>o 2</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>treno ora fine</code> → <code>o 2</code></div>
+<div><code>zzz a fine</code> → <code>z 3</code></div>
+<div><code>fine</code> → <code>nessuna lettera</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Per contare le occorrenze di ogni lettera serve un contatore per lettera, cioè un array <code>F</code> di 26 elementi in cui <code>F[k]</code> è quante volte compare la k-esima lettera dell'alfabeto, come nei conteggi di 3.3 della lezione 8. L'indice di una lettera si ottiene dalla sua distanza da <code>'a'</code>, perché i codici delle minuscole sono consecutivi (lezione 3): <code>F[S[i] - 'a']++</code>. Le parole si leggono con lo schema del terminatore, e dentro il ciclo ogni parola si scorre fino a <code>'\0'</code>. Finita la lettura, la lettera più frequente è il massimo con posizione di 2.2 della lezione 6 applicato a <code>F</code>: si confronta con <code>&gt;</code> stretto, per cui a parità resta la prima trovata, cioè la prima in ordine alfabetico, come richiesto. Per ricostruire la lettera dalla posizione si somma <code>'a'</code> e si stampa con <code>%c</code>. Se il massimo è 0 nessuna lettera è stata letta.</p><!--code:ex/10_R_3.c#main--></details>
+</div>

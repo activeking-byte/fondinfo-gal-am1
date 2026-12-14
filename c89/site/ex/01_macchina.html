@@ -1,0 +1,225 @@
+<h2>Esercizi: la scala</h2>
+<p class="ladder">Tutti gli esercizi si fanno su carta, scrivendo lo stato delle variabili dopo ogni assegnamento. Il gradino 0 prende un'istruzione per volta: scrivere un valore, copiare, usare la variabile a destra. Il primo gradino isola una regola alla volta (l'assegnamento copia, la destra si calcola prima, lo stato cambia a ogni riga, una variabile non inizializzata è indeterminata, lo scambio richiede un'ausiliaria); il secondo le combina; il terzo chiede di progettare sequenze; il problema finale chiede una sequenza e la dimostrazione che non se ne può fare a meno dell'ausiliaria. Nei blocchi "Prova con" a sinistra c'è lo stato iniziale e a destra lo stato finale: servono a controllare il tuo metodo su altri valori.</p>
+
+<h3 class="step">Gradino 0 · base base</h3>
+
+<div class="ex" data-id="01.0.1" data-g="0" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>0.1</span>Scrivere un valore in una scatola</div>
+<p>Partendo da <code>a = 0</code>, esegui l'istruzione <code>a = 7;</code> e scrivi il valore di a. Poi di' che cosa c'era nella scatola prima dell'istruzione e che fine ha fatto.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>a = 0</code> → <code>a = 7</code></div>
+<div><code>a = 7</code> → <code>a = 7</code></div>
+<div><code>a = -3</code> → <code>a = 7</code></div>
+</div>
+<details><summary>Soluzione</summary><p>L'assegnamento scrive il numero 7 nella scatola a. Il valore precedente viene cancellato e non si può più recuperare: in tutti e tre i casi di prova lo stato finale è lo stesso, qualunque cosa ci fosse prima. Anche nel secondo caso, in cui a valeva già 7, l'istruzione riscrive 7 sopra 7 e lo stato non cambia.</p></details>
+</div>
+
+<div class="ex" data-id="01.0.2" data-g="0" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>0.2</span>L'ultimo valore scritto</div>
+<p>Partendo da <code>a = 1</code>, esegui <code>a = 3; a = 8; a = 5;</code> e scrivi il valore finale di a. Compila una tabella con una riga per ogni istruzione.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>a = 1</code> → <code>a = 5</code></div>
+<div><code>a = 0</code> → <code>a = 5</code></div>
+<div><code>a = -4</code> → <code>a = 5</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Le istruzioni si eseguono una dopo l'altra, nell'ordine in cui sono scritte, e ognuna cancella il valore lasciato dalla precedente. Lo stato di a è:</p><table><tr><th>dopo</th><th>a</th></tr><tr><td>(inizio)</td><td>1</td></tr><tr><td><code>a = 3;</code></td><td>3</td></tr><tr><td><code>a = 8;</code></td><td>8</td></tr><tr><td><code>a = 5;</code></td><td>5</td></tr></table><p>Conta soltanto l'ultimo assegnamento: i primi due non lasciano traccia nello stato finale.</p></details>
+</div>
+
+<div class="ex" data-id="01.0.3" data-g="0" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>0.3</span>Copiare da un'altra variabile</div>
+<p>Partendo da <code>a = 2, b = 9</code>, esegui <code>a = b;</code> e scrivi i valori di a e di b. Per esempio, partendo da <code>a = 1, b = 4</code> si ottiene <code>a = 4, b = 4</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>a = 2, b = 9</code> → <code>a = 9, b = 9</code></div>
+<div><code>a = 0, b = 0</code> → <code>a = 0, b = 0</code></div>
+<div><code>a = 5, b = -1</code> → <code>a = -1, b = -1</code></div>
+</div>
+<details><summary>Soluzione</summary><p>A destra del segno <code>=</code> c'è la scatola b: l'istruzione ne legge il valore, 9, e lo scrive nella scatola a. La scatola b viene soltanto letta, quindi conserva il suo valore. Alla fine le due scatole contengono lo stesso numero ma restano due scatole distinte.</p></details>
+</div>
+
+<div class="ex" data-id="01.0.4" data-g="0" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>0.4</span>Una variabile a destra e a sinistra</div>
+<p>Partendo da <code>a = 4</code>, esegui <code>a = a + 1;</code> e scrivi il valore di a. Ripeti con gli stati di partenza <code>a = 0</code> e <code>a = -1</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>a = 4</code> → <code>a = 5</code></div>
+<div><code>a = 0</code> → <code>a = 1</code></div>
+<div><code>a = -1</code> → <code>a = 0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>La macchina calcola prima il lato destro: <code>a + 1</code> usa il valore che a ha in quel momento, per esempio 4 + 1 = 5. Solo dopo scrive il risultato nella scatola a, cancellando il vecchio 4. A destra il nome a significa &laquo;il valore di a adesso&raquo;, a sinistra significa &laquo;la scatola a&raquo;. Il terzo caso mostra che il risultato può essere 0 senza che l'istruzione sia speciale.</p></details>
+</div>
+
+<div class="ex" data-id="01.0.5" data-g="0" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>0.5</span>Un calcolo con due variabili</div>
+<p>Partendo da <code>a = 2, b = 3, c = 0</code>, esegui <code>c = a + b;</code> e scrivi lo stato finale delle tre variabili. Quali variabili sono cambiate e quali no?</p>
+<div class="prova"><b>Prova con</b>
+<div><code>a = 2, b = 3, c = 0</code> → <code>a = 2, b = 3, c = 5</code></div>
+<div><code>a = 0, b = 0, c = 9</code> → <code>a = 0, b = 0, c = 0</code></div>
+<div><code>a = -4, b = 4, c = 1</code> → <code>a = -4, b = 4, c = 0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Il lato destro legge i valori di a e di b senza modificarli e ne calcola la somma, 5. Il risultato viene scritto nella sola scatola che sta a sinistra, c. Una scatola cambia solo se compare a sinistra di un assegnamento: a e b compaiono soltanto a destra, quindi restano come erano. Il valore iniziale di c, qualunque fosse, è andato perso.</p></details>
+</div>
+
+<div class="ex" data-id="01.0.6" data-g="0" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>0.6</span>Due istruzioni una dopo l'altra</div>
+<p>Partendo da <code>a = 3</code>, esegui <code>a = a * 2; a = a + 1;</code> e compila la tabella dello stato dopo ogni istruzione. Poi ripeti con <code>a = 0</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>a = 3</code> → <code>a = 7</code></div>
+<div><code>a = 0</code> → <code>a = 1</code></div>
+<div><code>a = -2</code> → <code>a = -3</code></div>
+</div>
+<details><summary>Soluzione</summary><p>La seconda istruzione parte dallo stato lasciato dalla prima, non da quello iniziale.</p><table><tr><th>dopo</th><th>a</th></tr><tr><td>(inizio)</td><td>3</td></tr><tr><td><code>a = a * 2;</code></td><td>6</td></tr><tr><td><code>a = a + 1;</code></td><td>7</td></tr></table><p>Con a = 0 si ottiene prima 0 e poi 1. Con le istruzioni in ordine inverso, <code>a = a + 1; a = a * 2;</code>, da 3 si arriverebbe a 8: l'ordine cambia lo stato finale.</p></details>
+</div>
+
+<h3 class="step">Gradino 1 · mattoni</h3>
+
+<div class="ex" data-id="01.1.1" data-g="1" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>1.1</span>L'assegnamento copia</div>
+<p>Partendo dallo stato <code>a = 4, b = 1</code>, esegui <code>b = a; a = 9;</code> e scrivi i valori finali di a e b. Poi spiega perché il secondo assegnamento non cambia b.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>a = 0, b = 0</code> → <code>a = 9, b = 0</code></div>
+<div><code>a = 9, b = 5</code> → <code>a = 9, b = 9</code></div>
+<div><code>a = -2, b = 7</code> → <code>a = 9, b = -2</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Lo stato finale è <code>a = 9, b = 4</code>. Il primo assegnamento legge il valore che a contiene in quel momento, 4, e ne scrive una copia nella scatola b; il valore precedente di b, 1, è perso. Il secondo scrive 9 nella scatola a e non tocca b: le due scatole sono indipendenti, e b non "ricorda" di aver ricevuto il valore da a. Il valore iniziale di b non influisce sul risultato, come mostrano i casi di prova.</p></details>
+</div>
+
+<div class="ex" data-id="01.1.2" data-g="1" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>1.2</span>La stessa variabile a destra e a sinistra</div>
+<p>Partendo da <code>x = 3</code>, esegui <code>x = x * 2; x = x + 1;</code> e scrivi il valore di x dopo ciascuno dei due assegnamenti.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>x = 0</code> → <code>x = 1</code></div>
+<div><code>x = -1</code> → <code>x = -1</code></div>
+<div><code>x = 10</code> → <code>x = 21</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Dopo il primo assegnamento x vale 6, dopo il secondo 7. In <code>x = x * 2</code> la x di destra indica il valore attuale (3): la macchina calcola 3 · 2 = 6 e solo allora scrive 6 nella scatola x. Il secondo assegnamento parte quindi da 6, non da 3. In generale la sequenza trasforma x nel numero 2x + 1.</p></details>
+</div>
+
+<div class="ex" data-id="01.1.3" data-g="1" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>1.3</span>La tabella degli stati</div>
+<p>Partendo da <code>a = 2, b = 5</code>, esegui <code>a = a + b; b = a - 1; a = a * b;</code> e compila una tabella con una riga per ogni istruzione e una colonna per ogni variabile, che mostri lo stato dopo l'istruzione.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>a = 0, b = 0</code> → <code>a = 0, b = -1</code></div>
+<div><code>a = 1, b = 0</code> → <code>a = 0, b = 0</code></div>
+<div><code>a = -3, b = 3</code> → <code>a = 0, b = -1</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Ogni riga si calcola usando solo la riga precedente, cioè lo stato corrente; i valori iniziali servono solo per la prima istruzione.</p>
+<table><tr><th>dopo</th><th>a</th><th>b</th></tr>
+<tr><td>(inizio)</td><td>2</td><td>5</td></tr>
+<tr><td><code>a = a + b;</code></td><td>7</td><td>5</td></tr>
+<tr><td><code>b = a - 1;</code></td><td>7</td><td>6</td></tr>
+<tr><td><code>a = a * b;</code></td><td>42</td><td>6</td></tr></table>
+<p>Nella seconda riga b vale 6 e non 1, perché a è già diventata 7: chi usasse il valore iniziale di a commetterebbe l'errore più comune nel tracciamento.</p></details>
+</div>
+
+<div class="ex" data-id="01.1.4" data-g="1" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>1.4</span>Valori indeterminati</div>
+<p>Si esegue <code>int a, b, c; a = 4; c = a + b; b = 2; a = c - b;</code>. Per ciascuna delle tre variabili, alla fine, di' se il suo valore è determinato e, se sì, quale. Indica l'istruzione in cui nasce il problema.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>int x; x = 5; x = x + 1;</code> → <code>x = 6</code></div>
+<div><code>int x, y; y = x; x = 1;</code> → <code>x = 1, y indeterminato</code></div>
+<div><code>int x, y; x = 3; y = x; x = y + x;</code> → <code>x = 6, y = 3</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Alla fine b = 2 è determinato, mentre a e c sono indeterminati. Il problema nasce in <code>c = a + b;</code>: in quel momento b non ha ancora ricevuto un valore e contiene ciò che si trovava in quella memoria, quindi la somma è imprevedibile. L'assegnamento successivo <code>b = 2</code> non ripara nulla, perché c è già stata calcolata, e <code>a = c - b</code> propaga il valore imprevedibile ad a. L'ordine delle istruzioni conta: lo stesso <code>b = 2</code> scritto prima della somma avrebbe reso tutto determinato.</p></details>
+</div>
+
+<div class="ex" data-id="01.1.5" data-g="1" data-carta="1" data-usa="" data-schemi="scambio"><div class="et"><span>1.5</span>Lo scambio</div>
+<p>Scrivi tre assegnamenti che scambiano i valori di p e q usando una variabile ausiliaria t, e tracciali partendo da <code>p = 8, q = 3</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>p = 1, q = 2</code> → <code>p = 2, q = 1</code></div>
+<div><code>p = 5, q = 5</code> → <code>p = 5, q = 5</code></div>
+<div><code>p = 0, q = -7</code> → <code>p = -7, q = 0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>La sequenza è <code>t = p; p = q; q = t;</code>. Il primo assegnamento che distrugge un valore è quello che scrive in p, quindi prima si salva p in t; poi p riceve q; infine q riceve il vecchio p, che esiste ancora solo in t. Partendo da p = 8, q = 3 gli stati sono (t = 8, p = 8, q = 3), poi (p = 3), poi (q = 8): alla fine p = 3, q = 8, e t contiene ancora 8.</p></details>
+</div>
+
+<h3 class="step">Gradino 2 · combinare</h3>
+
+<div class="ex" data-id="01.2.1" data-g="2" data-carta="1" data-usa="01.1.5" data-schemi="scambio"><div class="et"><span>2.1</span>Rotazione di tre variabili</div>
+<p class="uses">Parte da: 1.5</p>
+<p>Scrivi una sequenza di assegnamenti, con una sola variabile ausiliaria t, che porta i valori di a, b, c "a sinistra di un posto": a riceve il valore di b, b quello di c, c quello di a. Per esempio, da <code>a = 1, b = 2, c = 3</code> si deve arrivare a <code>a = 2, b = 3, c = 1</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>a = 1, b = 2, c = 3</code> → <code>a = 2, b = 3, c = 1</code></div>
+<div><code>a = 7, b = 7, c = 0</code> → <code>a = 7, b = 0, c = 7</code></div>
+<div><code>a = 0, b = 0, c = 0</code> → <code>a = 0, b = 0, c = 0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>La sequenza è <code>t = a; a = b; b = c; c = t;</code>. È lo schema dello scambio di 1.5 allungato: si salva il primo valore che verrà distrutto (quello di a), poi ogni variabile riceve il valore della successiva, che in quel momento non è ancora stato sovrascritto, e l'ultima riceve il valore salvato. L'ordine dei due assegnamenti centrali non si può invertire: scrivendo prima <code>b = c</code> e poi <code>a = b</code>, a riceverebbe il nuovo b, cioè c.</p></details>
+</div>
+
+<div class="ex" data-id="01.2.2" data-g="2" data-carta="1" data-usa="01.1.3,01.1.5" data-schemi="scambio"><div class="et"><span>2.2</span>Lo scambio sbagliato</div>
+<p class="uses">Parte da: 1.3, 1.5</p>
+<p>Uno studente scrive <code>t = a; a = b; b = a;</code> per scambiare a e b. Traccia la sequenza con una tabella degli stati partendo da <code>a = 3, b = 8</code>, spiega dove sta l'errore e correggi la sequenza. I casi di prova riportano gli stati finali prodotti dalla sequenza sbagliata.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>a = 1, b = 2</code> → <code>a = 2, b = 2</code></div>
+<div><code>a = 5, b = 5</code> → <code>a = 5, b = 5</code></div>
+<div><code>a = 0, b = -1</code> → <code>a = -1, b = -1</code></div>
+</div>
+<details><summary>Soluzione</summary>
+<table><tr><th>dopo</th><th>a</th><th>b</th><th>t</th></tr>
+<tr><td>(inizio)</td><td>3</td><td>8</td><td>?</td></tr>
+<tr><td><code>t = a;</code></td><td>3</td><td>8</td><td>3</td></tr>
+<tr><td><code>a = b;</code></td><td>8</td><td>8</td><td>3</td></tr>
+<tr><td><code>b = a;</code></td><td>8</td><td>8</td><td>3</td></tr></table>
+<p>Alla fine a e b valgono entrambe 8. Il valore 3 era stato salvato correttamente in t, ma l'ultimo assegnamento legge a, che dalla seconda riga contiene già il nuovo valore. La correzione è <code>b = t;</code>, come in 1.5. Il secondo caso di prova mostra perché verificare solo con valori uguali non basta: la sequenza sbagliata sembra funzionare.</p></details>
+</div>
+
+<div class="ex" data-id="01.2.3" data-g="2" data-carta="1" data-usa="01.1.2" data-schemi=""><div class="et"><span>2.3</span>Potenza ottava</div>
+<p class="uses">Parte da: 1.2</p>
+<p>Usando solo la variabile x, scrivi tre assegnamenti che, partendo da un valore qualsiasi di x, lasciano in x la sua potenza ottava. Traccia la sequenza partendo da <code>x = 3</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>x = 2</code> → <code>x = 256</code></div>
+<div><code>x = -1</code> → <code>x = 1</code></div>
+<div><code>x = 0</code> → <code>x = 0</code></div>
+</div>
+<details><summary>Suggerimento</summary><p>Che cosa contiene x dopo un solo <code>x = x * x;</code>? E se lo si ripete?</p></details>
+<details><summary>Soluzione</summary><p>La sequenza è <code>x = x * x; x = x * x; x = x * x;</code>. Per la regola di 1.2 ogni assegnamento usa il valore corrente di x, quindi eleva al quadrato il risultato del precedente: dopo il primo x contiene x², dopo il secondo (x²)² = x⁴, dopo il terzo (x⁴)² = x⁸. Partendo da 3 gli stati sono 9, 81, 6561. Bastano tre moltiplicazioni invece delle sette di <code>x * x * x * x * x * x * x * x</code>.</p></details>
+</div>
+
+<div class="ex" data-id="01.2.4" data-g="2" data-carta="1" data-usa="01.1.3,01.1.5" data-schemi=""><div class="et"><span>2.4</span>Scambio senza ausiliaria</div>
+<p class="uses">Parte da: 1.3, 1.5</p>
+<p>Partendo da <code>x = 5, y = 2</code>, esegui <code>x = x + y; y = x - y; x = x - y;</code> con una tabella degli stati. Che cosa fa la sequenza? Dimostra che lo fa per qualunque coppia di valori iniziali, purché le somme non superino i limiti degli <code>int</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>x = 3, y = 3</code> → <code>x = 3, y = 3</code></div>
+<div><code>x = 0, y = -4</code> → <code>x = -4, y = 0</code></div>
+<div><code>x = 10, y = 1</code> → <code>x = 1, y = 10</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Gli stati sono (x = 7, y = 2), (x = 7, y = 5), (x = 2, y = 5): la sequenza scambia x e y. Per dimostrarlo in generale si chiamano X e Y i valori iniziali e si traccia con le lettere al posto dei numeri. Dopo il primo assegnamento x = X + Y; dopo il secondo y = (X + Y) − Y = X; dopo il terzo x = (X + Y) − X = Y. Il trucco funziona perché la somma conserva l'informazione su entrambi i valori, ma è meno chiaro dello scambio di 1.5 e con valori grandi la somma può superare i limiti degli <code>int</code> (lezione 3): all'esame si usa la versione con t.</p></details>
+</div>
+
+<h3 class="step">Gradino 3 · ragionare</h3>
+
+<div class="ex" data-id="01.3.1" data-g="3" data-carta="1" data-usa="01.1.5,01.2.1" data-schemi="scambio"><div class="et"><span>3.1</span>Invertire quattro variabili</div>
+<p class="uses">Parte da: 1.5, 2.1</p>
+<p>Con una sola variabile ausiliaria t, scrivi la sequenza più corta possibile che inverte l'ordine dei valori di a, b, c, d: a riceve il valore di d, b quello di c, c quello di b, d quello di a. Per esempio, da <code>a = 1, b = 2, c = 3, d = 4</code> si arriva a <code>a = 4, b = 3, c = 2, d = 1</code>. Quanti assegnamenti servono?</p>
+<div class="prova"><b>Prova con</b>
+<div><code>a = 1, b = 2, c = 3, d = 4</code> → <code>a = 4, b = 3, c = 2, d = 1</code></div>
+<div><code>a = 5, b = 6, c = 6, d = 5</code> → <code>a = 5, b = 6, c = 6, d = 5</code></div>
+<div><code>a = 0, b = 0, c = 0, d = 9</code> → <code>a = 9, b = 0, c = 0, d = 0</code></div>
+</div>
+<details><summary>Suggerimento</summary><p>Prima di scrivere assegnamenti, guarda dove deve andare ogni valore. Si forma un unico giro come in 2.1, o qualcosa di diverso?</p></details>
+<details><summary>Soluzione</summary><p>Seguendo i valori si vede che a e d si scambiano tra loro, e così b e c: non c'è un giro unico come in 2.1, ma due scambi indipendenti. Ciascuno si fa con lo schema di 1.5, riusando la stessa t: <code>t = a; a = d; d = t; t = b; b = c; c = t;</code>, sei assegnamenti. Non se ne possono usare meno: in ogni scambio entrambe le variabili cambiano, quindi ricevono un assegnamento ciascuna, e il primo dei due distrugge un valore che deve prima essere salvato in t con un assegnamento in più; i due scambi non condividono variabili, quindi costano tre assegnamenti l'uno.</p></details>
+</div>
+
+<div class="ex" data-id="01.3.2" data-g="3" data-carta="1" data-usa="01.1.2,01.2.3" data-schemi=""><div class="et"><span>3.2</span>Potenza settima con quattro moltiplicazioni</div>
+<p class="uses">Parte da: 1.2, 2.3</p>
+<p>Senza modificare a, scrivi al più quattro assegnamenti, ciascuno con una sola moltiplicazione, che lasciano in y il valore di a<sup>7</sup>. Traccia la sequenza partendo da <code>a = 3</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>a = 2</code> → <code>y = 128</code></div>
+<div><code>a = -1</code> → <code>y = -1</code></div>
+<div><code>a = 0</code> → <code>y = 0</code></div>
+</div>
+<details><summary>Suggerimento</summary><p>In 2.3 elevare al quadrato raddoppiava l'esponente; moltiplicare per a lo aumenta di 1. Scrivi 7 partendo da 1 con le operazioni "raddoppia" e "aggiungi 1".</p></details>
+<details><summary>Soluzione</summary><p>Conviene seguire l'esponente contenuto in y invece del valore. <code>y = y * y</code> raddoppia l'esponente, come in 2.3, e <code>y = y * a</code> lo aumenta di 1; si tratta di arrivare a 7. Con 7 = 2·3 + 1 e 3 = 2 + 1 la sequenza è <code>y = a * a; y = y * a; y = y * y; y = y * a;</code>, con esponenti 2, 3, 6, 7. Il primo assegnamento serve anche a dare un valore iniziale a y, che altrimenti sarebbe indeterminata (1.4). Partendo da a = 3 gli stati di y sono 9, 27, 729, 2187.</p></details>
+</div>
+
+<h3 class="step">Problema finale</h3>
+
+<div class="ex final" data-id="01.F.1" data-g="F" data-carta="1" data-usa="01.1.3,01.1.5,01.2.1,01.3.1" data-schemi="scambio"><div class="et"><span>F</span>Rotazione di quattro variabili, e perché serve l'ausiliaria</div>
+<p class="uses">Si costruisce con: 1.3, 1.5, 2.1, 3.1</p>
+<p>Prima parte. Con una sola variabile ausiliaria t, scrivi una sequenza che porta i valori di a, b, c, d "a destra di un posto": b riceve il valore di a, c quello di b, d quello di c, a quello di d. Compila la tabella degli stati partendo da <code>a = 1, b = 2, c = 3, d = 4</code>; alla fine deve valere <code>a = 4, b = 1, c = 2, d = 3</code>.</p>
+<p>Seconda parte. Si considerino solo assegnamenti di copia, della forma <code>x = y;</code> tra due variabili (niente somme come in 2.4). Dimostra che, se i quattro valori iniziali sono tutti diversi, nessuna sequenza di copie che usa soltanto a, b, c, d può produrre la rotazione.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>a = 1, b = 2, c = 3, d = 4</code> → <code>a = 4, b = 1, c = 2, d = 3</code></div>
+<div><code>a = 5, b = 5, c = 5, d = 5</code> → <code>a = 5, b = 5, c = 5, d = 5</code></div>
+<div><code>a = 0, b = 0, c = 0, d = 1</code> → <code>a = 1, b = 0, c = 0, d = 0</code></div>
+</div>
+<details><summary>Suggerimento</summary><p>Per la prima parte, è la rotazione di 2.1 nel verso opposto e con una variabile in più: chi va salvato per primo? Per la seconda, guarda il primo assegnamento della sequenza e chiediti dove si trova, dopo, il valore che ha distrutto.</p></details>
+<details><summary>Soluzione</summary><p>Prima parte. Come in 2.1 si salva il valore che verrà distrutto per primo; qui la prima variabile a essere sovrascritta deve essere d, perché il suo valore va in a e nessuno lo deve leggere prima. Poi si procede all'indietro, in modo che ogni variabile venga letta prima di essere sovrascritta: <code>t = d; d = c; c = b; b = a; a = t;</code>.</p>
+<table><tr><th>dopo</th><th>a</th><th>b</th><th>c</th><th>d</th><th>t</th></tr>
+<tr><td>(inizio)</td><td>1</td><td>2</td><td>3</td><td>4</td><td>?</td></tr>
+<tr><td><code>t = d;</code></td><td>1</td><td>2</td><td>3</td><td>4</td><td>4</td></tr>
+<tr><td><code>d = c;</code></td><td>1</td><td>2</td><td>3</td><td>3</td><td>4</td></tr>
+<tr><td><code>c = b;</code></td><td>1</td><td>2</td><td>2</td><td>3</td><td>4</td></tr>
+<tr><td><code>b = a;</code></td><td>1</td><td>1</td><td>2</td><td>3</td><td>4</td></tr>
+<tr><td><code>a = t;</code></td><td>4</td><td>1</td><td>2</td><td>3</td><td>4</td></tr></table>
+<p>Nella colonna di ogni variabile si vede che un valore non viene mai letto dopo essere stato sovrascritto: è la condizione che mancava nello scambio sbagliato di 2.2. Come in 3.1, il numero di assegnamenti è il numero di variabili del giro più uno.</p>
+<p>Seconda parte. Una copia <code>x = x;</code> non cambia nulla e si può ignorare; si guardi allora la prima copia <code>x = y;</code> con x diversa da y. Prima di essa lo stato è ancora quello iniziale, in cui i quattro valori sono tutti diversi, quindi il valore di x si trova soltanto in x. La copia lo sostituisce con quello di y, e da quel momento il vecchio valore di x non è più in nessuna variabile. Un assegnamento di copia può solo duplicare valori già presenti nello stato, quindi quel valore non potrà mai ricomparire. Ma alla fine della rotazione tutti e quattro i valori iniziali devono essere presenti: la sequenza non può esistere. La variabile ausiliaria serve proprio a tenere in vita il valore che il primo assegnamento distrugge. Lo scambio di 2.4 sfugge al ragionamento solo perché non usa copie: la somma tiene due valori in una sola scatola.</p></details>
+</div>

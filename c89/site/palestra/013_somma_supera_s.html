@@ -1,0 +1,12 @@
+<div class="ex" data-id="P.013" data-g="1" data-lez="05" data-schemi="accumulatore" data-usa=""><div class="et"><span>P.013</span>Quando la somma supera S</div>
+<p>Leggi un intero <code>S</code> maggiore o uguale a 1. Stampa il più piccolo intero <code>n</code> maggiore o uguale a 1 per cui la somma 1 + 2 + … + n è maggiore o uguale a <code>S</code>. Per esempio con <code>S = 10</code> si stampa <code>4</code>, perché 1 + 2 + 3 + 4 = 10, mentre 1 + 2 + 3 = 6 è ancora troppo poco. Con <code>S = 11</code> si stampa <code>5</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>10</code> → <code>4</code></div>
+<div><code>1</code> → <code>1</code></div>
+<div><code>11</code> → <code>5</code></div>
+<div><code>100</code> → <code>14</code></div>
+</div>
+<div class="ind1"><p>La somma che cresce ad ogni passo è lo schema <a href="#schema-accumulatore" data-go="schema-accumulatore">Accumulatore</a>. Qui però il numero di giri non è noto in partenza: è la condizione sulla somma a dire quando fermarsi, e serve un <code>while</code>.</p></div>
+<div class="ind2"><p>Stato: <code>n</code> = l'ultimo addendo aggiunto e <code>somma</code> = 1 + 2 + … + n. Inizio: <code>n = 0</code>, <code>somma = 0</code> (la somma di nessun addendo). Passo: <code>n</code> aumenta di 1 e il nuovo <code>n</code> si aggiunge a <code>somma</code>. Il ciclo gira finché <code>somma &lt; S</code>. Fine: la condizione è falsa e <code>n</code> è la risposta.</p></div>
+<details class="sol"><summary>Soluzione</summary><p>Si aggiungono gli interi 1, 2, 3, … uno alla volta e si guarda la somma dopo ogni aggiunta. Il ciclo continua finché la somma è ancora minore di <code>S</code>; appena la somma raggiunge o supera <code>S</code> l'ultimo <code>n</code> aggiunto è il primo che basta. Lo stato iniziale è la somma di nessun addendo: <code>n = 0</code> e <code>somma = 0</code>. Dato che <code>S</code> è almeno 1, il ciclo gira almeno una volta. Con <code>S = 100</code> la somma passa da 91 (n = 13) a 105 (n = 14) e si stampa 14.</p><!--code:palestra/013.c#main--></details>
+</div>

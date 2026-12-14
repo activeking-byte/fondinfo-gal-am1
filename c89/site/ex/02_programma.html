@@ -1,0 +1,214 @@
+<h2>Esercizi: la scala</h2>
+<p class="ladder">Il gradino 0 prende un elemento per volta (stampare, leggere, <code>*</code>, <code>%</code>, <code>/</code> intera e reale) in programmi di tre o quattro righe. Il primo gradino usa un solo strumento alla volta (lettura e stampa, divisione intera e resto, divisione reale, costanti, caratteri); il secondo li combina in programmi di poche righe; il terzo chiede di trovare la formula giusta senza poter usare un <code>if</code>; il problema finale mette insieme resto, divisione intera e arrotondamento in un programma da tema d'esame. In nessun esercizio il programma stampa messaggi di richiesta: legge e basta.</p>
+
+<h3 class="step">Gradino 0 · base base</h3>
+
+<div class="ex" data-id="02.0.1" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.1</span>Stampare due righe</div>
+<p>Scrivi un programma che non legge nulla e stampa le due righe <code>Ciao</code> e <code>mondo</code>, una sotto l'altra. Ogni riga termina con <code>\n</code>. Il programma non ha variabili: contiene solo la cornice (<code>#include</code>, <code>main</code>, <code>return 0;</code>) e due <code>printf</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>(il programma non legge nulla)</code> → <code>Ciao↵mondo</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Ogni <code>printf</code> stampa il testo tra virgolette così com'è. Il carattere <code>\n</code> è l'a capo: senza di esso la seconda parola comparirebbe subito dopo la prima, sulla stessa riga. Il programma non chiama <code>scanf</code>, quindi non importa che cosa ci sia sulla tastiera.</p><!--code:ex/02_0_1.c#main--></details>
+</div>
+
+<div class="ex" data-id="02.0.2" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.2</span>Leggere e ristampare</div>
+<p>Leggi un numero intero e stampalo invariato, seguito da un a capo. Per esempio, letto <code>42</code>, stampa <code>42</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>42</code> → <code>42</code></div>
+<div><code>-7</code> → <code>-7</code></div>
+<div><code>0</code> → <code>0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Serve una scatola <code>int</code> in cui <code>scanf</code> scriva il numero letto: per questo le si passa l'indirizzo, <code>&amp;n</code>. Poi <code>printf</code> con <code>%d</code> stampa il valore di n. Il formato <code>%d</code> è lo stesso in lettura e in scrittura per gli <code>int</code>.</p><!--code:ex/02_0_2.c#main--></details>
+</div>
+
+<div class="ex" data-id="02.0.3" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.3</span>Il doppio di un numero</div>
+<p>Leggi un intero e stampa il suo doppio. Per esempio, letto <code>21</code>, stampa <code>42</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>21</code> → <code>42</code></div>
+<div><code>-4</code> → <code>-8</code></div>
+<div><code>0</code> → <code>0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>L'espressione <code>n * 2</code> si può scrivere direttamente come argomento di <code>printf</code>: viene calcolata e il suo valore, che è un <code>int</code>, è stampato da <code>%d</code>. Non serve una seconda variabile. Il simbolo della moltiplicazione è <code>*</code>.</p><!--code:ex/02_0_3.c#main--></details>
+</div>
+
+<div class="ex" data-id="02.0.4" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.4</span>L'ultima cifra</div>
+<p>Leggi un intero non negativo e stampa la sua ultima cifra. Per esempio, letto <code>1234</code>, stampa <code>4</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>1234</code> → <code>4</code></div>
+<div><code>7</code> → <code>7</code></div>
+<div><code>0</code> → <code>0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Il resto della divisione per 10 è la cifra delle unità: 1234 = 123 · 10 + 4. L'operatore è <code>%</code>, e vale solo tra interi. Quando il numero ha una sola cifra, come 7, il quoziente è 0 e il resto è il numero stesso.</p><!--code:ex/02_0_4.c#main--></details>
+</div>
+
+<div class="ex" data-id="02.0.5" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.5</span>La metà, divisione intera</div>
+<p>Leggi un intero non negativo e stampa il quoziente della divisione per 2, scartando la parte decimale. Per esempio, letto <code>7</code>, stampa <code>3</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>7</code> → <code>3</code></div>
+<div><code>8</code> → <code>4</code></div>
+<div><code>1</code> → <code>0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Tra due <code>int</code> l'operatore <code>/</code> è la divisione intera: 7 / 2 vale 3, perché 7 = 3 · 2 + 1, e il resto 1 viene scartato. Il risultato è un <code>int</code> e si stampa con <code>%d</code>. Con n = 1 il quoziente è 0.</p><!--code:ex/02_0_5.c#main--></details>
+</div>
+
+<div class="ex" data-id="02.0.6" data-g="0" data-usa="02.0.5" data-schemi=""><div class="et"><span>0.6</span>La metà, divisione reale</div>
+<p>Leggi un intero e stampa la sua metà come numero reale, con due cifre decimali. Per esempio, letto <code>7</code>, stampa <code>3.50</code>; scrivere <code>3</code> è sbagliato.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>7</code> → <code>3.50</code></div>
+<div><code>0</code> → <code>0.00</code></div>
+<div><code>-3</code> → <code>-1.50</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Se si scrivesse <code>n / 2</code> la divisione sarebbe intera e darebbe 3 prima ancora di arrivare alla <code>printf</code>. Scrivendo <code>n / 2.0</code> uno dei due operandi è reale: n viene convertito in <code>double</code> e la divisione è reale. Il risultato è un <code>double</code>, che il formato <code>%.2f</code> stampa con due cifre dopo il punto. È la differenza rispetto all'esercizio 0.5: stesso numero, operando diverso, risultato diverso.</p><!--code:ex/02_0_6.c#main--></details>
+</div>
+
+<h3 class="step">Gradino 1 · mattoni</h3>
+
+<div class="ex" data-id="02.1.1" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.1</span>Somma di due interi</div>
+<p>Scrivi un programma che legge due numeri interi separati da uno spazio e stampa la loro somma, seguita da un a capo. Per esempio, letti <code>3 4</code>, stampa <code>7</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>3 4</code> → <code>7</code></div>
+<div><code>-5 5</code> → <code>0</code></div>
+<div><code>0 0</code> → <code>0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Servono due variabili <code>int</code> in cui <code>scanf</code> scriva i valori letti, quindi le si passa con <code>&amp;</code>. La somma non ha bisogno di una terza variabile: l'espressione <code>a + b</code> si può scrivere direttamente come argomento di <code>printf</code>, che ne stampa il valore.</p><!--code:ex/02_1_1.c#main--></details>
+</div>
+
+<div class="ex" data-id="02.1.2" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.2</span>Quoziente e resto</div>
+<p>Leggi due interi <code>a</code> e <code>b</code>, con <code>a</code> ≥ 0 e <code>b</code> &gt; 0, e stampa sulla stessa riga il quoziente intero e il resto della divisione di <code>a</code> per <code>b</code>, separati da uno spazio. Per esempio, letti <code>17 5</code>, stampa <code>3 2</code>, perché 17 = 3·5 + 2.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>17 5</code> → <code>3 2</code></div>
+<div><code>4 5</code> → <code>0 4</code></div>
+<div><code>10 5</code> → <code>2 0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Tra due <code>int</code> l'operatore <code>/</code> calcola il quoziente intero, scartando la parte decimale, e <code>%</code> calcola il resto. I due risultati soddisfano sempre <code>a == (a / b) * b + a % b</code>. Il secondo caso di prova mostra che, quando il dividendo è minore del divisore, il quoziente è 0 e il resto è il dividendo stesso.</p><!--code:ex/02_1_2.c#main--></details>
+</div>
+
+<div class="ex" data-id="02.1.3" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.3</span>Media reale di due interi</div>
+<p>Leggi due interi e stampa la loro media aritmetica con esattamente due cifre decimali. Per esempio, letti <code>7 8</code>, stampa <code>7.50</code> e non <code>7.00</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>7 8</code> → <code>7.50</code></div>
+<div><code>3 3</code> → <code>3.00</code></div>
+<div><code>-1 0</code> → <code>-0.50</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Se si scrive <code>(a + b) / 2</code> tutti gli operandi sono interi e la divisione è intera: 15 / 2 vale 7. Per avere 7.5 almeno un operando deve essere reale prima che la divisione avvenga; scrivendo <code>2.0</code> la somma viene convertita in <code>double</code> e la divisione è reale. Il formato <code>%.2f</code> stampa un reale con due cifre dopo il punto.</p><!--code:ex/02_1_3.c#main--></details>
+</div>
+
+<div class="ex" data-id="02.1.4" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.4</span>Da ore e minuti a secondi</div>
+<p>Leggi due interi non negativi, un numero di ore e un numero di minuti, e stampa la durata complessiva in secondi. Usa due costanti definite con <code>#define</code>: <code>SEC_MIN</code> (secondi in un minuto, 60) e <code>MIN_ORA</code> (minuti in un'ora, 60). Per esempio, letti <code>1 30</code>, stampa <code>5400</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>1 30</code> → <code>5400</code></div>
+<div><code>0 0</code> → <code>0</code></div>
+<div><code>2 0</code> → <code>7200</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Un'ora contiene <code>MIN_ORA * SEC_MIN</code> secondi e un minuto <code>SEC_MIN</code> secondi; la durata totale è la somma dei due contributi. Con i nomi al posto di 60 chi legge capisce quale dei due 60 si sta usando, e il preprocessore sostituisce i nomi con i valori prima della compilazione.</p><!--code:ex/02_1_4.c#main--></details>
+</div>
+
+<div class="ex" data-id="02.1.5" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.5</span>Il codice di un carattere</div>
+<p>Leggi un carattere, saltando eventuali spazi che lo precedono, e stampa il carattere seguito da uno spazio e dal suo codice numerico. Per esempio, letto <code>A</code>, stampa <code>A 65</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>A</code> → <code>A 65</code></div>
+<div><code>0</code> → <code>0 48</code></div>
+<div><code>   z</code> → <code>z 122</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Un <code>char</code> contiene un numero, il codice del carattere: <code>%c</code> lo stampa come carattere, <code>%d</code> come numero, e la stessa variabile può comparire due volte con i due formati. Lo spazio in <code>" %c"</code> fa saltare gli spazi iniziali, come richiede il terzo caso; senza di esso il programma leggerebbe il primo spazio. Il secondo caso ricorda che il carattere <code>'0'</code> non vale 0 ma 48.</p><!--code:ex/02_1_5.c#main--></details>
+</div>
+
+<h3 class="step">Gradino 2 · combinare</h3>
+
+<div class="ex" data-id="02.2.1" data-g="2" data-usa="02.1.2,02.1.4" data-schemi=""><div class="et"><span>2.1</span>Da secondi a ore, minuti e secondi</div>
+<p class="uses">Parte da: 1.2, 1.4</p>
+<p>Leggi un numero intero di secondi <code>s</code> ≥ 0 e stampalo come ore, minuti e secondi nel formato <code>H h M min S s</code>, dove M e S sono compresi tra 0 e 59. Per esempio, letto <code>3725</code>, stampa <code>1 h 2 min 5 s</code>, perché 3725 = 1·3600 + 2·60 + 5.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>3725</code> → <code>1 h 2 min 5 s</code></div>
+<div><code>59</code> → <code>0 h 0 min 59 s</code></div>
+<div><code>86399</code> → <code>23 h 59 min 59 s</code></div>
+</div>
+<details><summary>Suggerimento</summary><p>È il contrario dell'esercizio 1.4. Le ore sono il quoziente di s per 3600; quello che avanza dopo aver tolto le ore è il resto della stessa divisione.</p></details>
+<details><summary>Soluzione</summary><p>Si usa la coppia quoziente e resto di 1.2 due volte. <code>s / SEC_ORA</code> conta le ore intere; <code>s % SEC_ORA</code> sono i secondi che non formano un'ora completa, e dividendoli per 60 si ottengono i minuti interi. I secondi finali sono ciò che non forma un minuto completo, cioè <code>s % SEC_MIN</code>: togliere prima le ore non cambia questo resto, perché 3600 è un multiplo di 60. Le costanti hanno un nome come in 1.4.</p><!--code:ex/02_2_1.c#main--></details>
+</div>
+
+<div class="ex" data-id="02.2.2" data-g="2" data-usa="02.1.3" data-schemi=""><div class="et"><span>2.2</span>Media di tre voti</div>
+<p class="uses">Parte da: 1.3</p>
+<p>Leggi tre voti interi e stampa la loro media con due cifre decimali, arrotondata come fa <code>%.2f</code>. Per esempio, letti <code>7 8 8</code>, stampa <code>7.67</code> (la media vale 7,666…).</p>
+<div class="prova"><b>Prova con</b>
+<div><code>7 8 8</code> → <code>7.67</code></div>
+<div><code>6 6 6</code> → <code>6.00</code></div>
+<div><code>10 9 9</code> → <code>9.33</code></div>
+</div>
+<details><summary>Soluzione</summary><p>È l'esercizio 1.3 con tre addendi e divisore 3. Anche qui conta il tipo nel punto della divisione: <code>(a + b + c) / 3</code> darebbe 7 nel primo caso, mentre con <code>3.0</code> la somma, ancora calcolata tra interi, viene convertita in <code>double</code> prima di dividere. L'arrotondamento alla seconda cifra lo fa <code>printf</code>: 7,666… diventa 7.67.</p><!--code:ex/02_2_2.c#main--></details>
+</div>
+
+<div class="ex" data-id="02.2.3" data-g="2" data-usa="02.1.5,02.1.4" data-schemi=""><div class="et"><span>2.3</span>Due cifre diventano un numero</div>
+<p class="uses">Parte da: 1.5, 1.4</p>
+<p>Leggi due caratteri cifra, eventualmente separati da spazi: il primo è la cifra delle decine, il secondo quella delle unità. Stampa il numero intero che formano. Il programma deve leggere caratteri con <code>%c</code>, non un intero con <code>%d</code>. Per esempio, letto <code>47</code>, stampa <code>47</code>; letto <code>0</code> seguito da <code>9</code>, stampa <code>9</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>47</code> → <code>47</code></div>
+<div><code>0 9</code> → <code>9</code></div>
+<div><code>00</code> → <code>0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Come si è visto in 1.5, il carattere <code>'4'</code> ha codice 52, non 4. Poiché le cifre hanno codici consecutivi a partire da <code>'0'</code> (48), il valore di una cifra c è <code>c - '0'</code>. Il numero è poi decine per 10 più unità, la stessa composizione per posizioni usata in 1.4 con ore e minuti. Lo spazio in <code>" %c"</code> rende indifferente la presenza di spazi tra le due cifre.</p><!--code:ex/02_2_3.c#main--></details>
+</div>
+
+<div class="ex" data-id="02.2.4" data-g="2" data-usa="02.1.2" data-schemi=""><div class="et"><span>2.4</span>Le cifre di un numero di tre cifre</div>
+<p class="uses">Parte da: 1.2</p>
+<p>Leggi un intero n compreso tra 100 e 999 e stampa, separate da spazi, la cifra delle centinaia, quella delle decine e quella delle unità, poi la parola <code>somma</code> e la somma delle tre cifre. Per esempio, letto <code>472</code>, stampa <code>4 7 2 somma 13</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>472</code> → <code>4 7 2 somma 13</code></div>
+<div><code>100</code> → <code>1 0 0 somma 1</code></div>
+<div><code>999</code> → <code>9 9 9 somma 27</code></div>
+</div>
+<details><summary>Suggerimento</summary><p>Quanto valgono <code>472 % 10</code> e <code>472 / 10</code>?</p></details>
+<details><summary>Soluzione</summary><p>Dividere per 10 tra interi elimina l'ultima cifra, e il resto della divisione per 10 è proprio l'ultima cifra: sono il quoziente e il resto di 1.2 con b = 10. Quindi <code>n % 10</code> è la cifra delle unità, <code>n / 10 % 10</code> quella delle decine (prima si elimina l'unità, poi si prende l'ultima cifra di ciò che resta) e <code>n / 100</code> quella delle centinaia, che per n &lt; 1000 è già una sola cifra. Le tre cifre si salvano in variabili perché servono due volte, per la stampa e per la somma.</p><!--code:ex/02_2_4.c#main--></details>
+</div>
+
+<h3 class="step">Gradino 3 · ragionare</h3>
+
+<div class="ex" data-id="02.3.1" data-g="3" data-usa="02.1.2,02.1.5,02.2.3" data-schemi=""><div class="et"><span>3.1</span>Cifrario di Cesare su una lettera</div>
+<p class="uses">Parte da: 1.2, 1.5, 2.3</p>
+<p>Leggi una lettera minuscola c e un intero k con 0 ≤ k ≤ 25, separati da uno spazio. Stampa la lettera che si trova k posizioni dopo c nell'alfabeto inglese di 26 lettere, ripartendo da <code>a</code> dopo <code>z</code>. Per esempio, letti <code>a 3</code>, stampa <code>d</code>; letti <code>y 3</code>, stampa <code>b</code>. Non si può usare <code>if</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>a 3</code> → <code>d</code></div>
+<div><code>z 1</code> → <code>a</code></div>
+<div><code>m 0</code> → <code>m</code></div>
+</div>
+<details><summary>Suggerimento</summary><p>Lavora con la posizione della lettera (da 0 a 25) invece che con il suo codice. Che cosa fa <code>% 26</code> a un numero compreso tra 0 e 50?</p></details>
+<details><summary>Soluzione</summary><p>Come la cifra in 2.3, la posizione di una minuscola nell'alfabeto è <code>c - 'a'</code>, un numero tra 0 e 25. Aggiungendo k si ottiene un numero tra 0 e 50; il resto della divisione per 26 (1.2) lascia invariati i valori da 0 a 25 e riporta quelli da 26 a 50 nell'intervallo da 0 a 24, che è esattamente il "ripartire da a". Infine si torna dalla posizione al carattere sommando <code>'a'</code>, e si stampa con <code>%c</code> come in 1.5. Nel caso <code>z 1</code> la posizione è (25 + 1) % 26 = 0, cioè <code>a</code>.</p><!--code:ex/02_3_1.c#main--></details>
+</div>
+
+<div class="ex" data-id="02.3.2" data-g="3" data-usa="02.1.3" data-schemi=""><div class="et"><span>3.2</span>Arrotondare senza if</div>
+<p class="uses">Parte da: 1.3</p>
+<p>Leggi un numero reale x ≥ 0 (in un <code>double</code>) e stampa l'intero più vicino a x; se x sta esattamente a metà tra due interi, stampa quello maggiore. Per esempio, letto <code>2.4</code>, stampa <code>2</code>; letto <code>2.5</code>, stampa <code>3</code>. Non si può usare <code>if</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>2.4</code> → <code>2</code></div>
+<div><code>2.5</code> → <code>3</code></div>
+<div><code>0</code> → <code>0</code></div>
+</div>
+<details><summary>Suggerimento</summary><p>Il cast <code>(int)</code> tronca: <code>(int) 2.9</code> vale 2. Che cosa succede se prima di troncare si aggiunge 0,5?</p></details>
+<details><summary>Soluzione</summary><p>Il cast a <code>int</code> scarta la parte decimale, quindi da solo arrotonda sempre per difetto. Se la parte decimale di x è minore di 0,5, aggiungere 0,5 non fa raggiungere l'intero successivo e il troncamento dà la parte intera di x; se è almeno 0,5, x + 0,5 supera o raggiunge l'intero successivo e il troncamento dà quello. Il ragionamento vale solo per x ≥ 0: per i negativi il troncamento va verso lo zero, cioè verso l'alto, e la formula non funziona. È un'altra conversione esplicita di tipo, nella direzione opposta a quella di 1.3.</p><!--code:ex/02_3_2.c#main--></details>
+</div>
+
+<div class="ex" data-id="02.3.3" data-g="3" data-usa="02.1.2,02.1.4" data-schemi=""><div class="et"><span>3.3</span>Quante scatole servono</div>
+<p class="uses">Parte da: 1.2, 1.4</p>
+<p>Ogni scatola contiene al massimo <code>CAP</code> oggetti, con <code>#define CAP 6</code>. Leggi il numero n ≥ 0 di oggetti da spedire e stampa quante scatole servono e quanti posti restano liberi nell'ultima, nel formato <code>scatole S liberi L</code>. Per esempio, letto <code>13</code>, stampa <code>scatole 3 liberi 5</code>. Non si può usare <code>if</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>13</code> → <code>scatole 3 liberi 5</code></div>
+<div><code>12</code> → <code>scatole 2 liberi 0</code></div>
+<div><code>0</code> → <code>scatole 0 liberi 0</code></div>
+</div>
+<details><summary>Suggerimento</summary><p><code>n / CAP</code> arrotonda per difetto, ma qui serve l'arrotondamento per eccesso. Prova <code>(n + CAP - 1) / CAP</code> con n = 12 e n = 13.</p></details>
+<details><summary>Soluzione</summary><p>Il numero di scatole è n / CAP arrotondato per eccesso. La divisione intera di 1.2 arrotonda per difetto; aggiungendo CAP − 1 al dividendo, ogni n che non è un multiplo di CAP viene spinto oltre il multiplo successivo, mentre un multiplo esatto non lo raggiunge: con CAP = 6, 12 + 5 = 17 dà ancora 2, e 13 + 5 = 18 dà 3. Per n = 0 si ottiene 5 / 6 = 0, il risultato corretto. I posti liberi sono la capacità totale delle scatole meno gli oggetti, <code>scatole * CAP - n</code>.</p><!--code:ex/02_3_3.c#main--></details>
+</div>
+
+<h3 class="step">Problema finale</h3>
+
+<div class="ex final" data-id="02.F.1" data-g="F" data-usa="02.1.2,02.2.1,02.3.2" data-schemi=""><div class="et"><span>F</span>Il resto in monete</div>
+<p class="uses">Si costruisce con: 1.2, 2.1, 3.2</p>
+<p>Una cassa automatica deve dare un resto usando il minor numero di monete. Le monete disponibili valgono 200, 100, 50, 20, 10, 5, 2 e 1 centesimi, in quantità illimitata. Il programma legge l'importo del resto in euro, come numero reale con al più due decimali (per esempio <code>3.85</code>), lo converte in centesimi e stampa su una riga il numero di centesimi seguito da due punti, poi, per ogni moneta dalla più grande alla più piccola, uno spazio, il valore della moneta, la lettera <code>x</code> e il numero di monete di quel valore. Si dà sempre il massimo numero possibile di monete grandi prima di passare alla moneta successiva. Per esempio, letto <code>3.85</code>, stampa <code>385 centesimi: 200x1 100x1 50x1 20x1 10x1 5x1 2x0 1x0</code>. Non si può usare <code>if</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>3.85</code> → <code>385 centesimi: 200x1 100x1 50x1 20x1 10x1 5x1 2x0 1x0</code></div>
+<div><code>0.29</code> → <code>29 centesimi: 200x0 100x0 50x0 20x1 10x0 5x1 2x2 1x0</code></div>
+<div><code>0</code> → <code>0 centesimi: 200x0 100x0 50x0 20x0 10x0 5x0 2x0 1x0</code></div>
+</div>
+<details><summary>Suggerimento</summary><p>Lavora solo con interi: prima trasforma gli euro in centesimi, arrotondando come in 3.2, perché un prodotto come <code>0.29 * 100</code> può valere 28,999…. Poi tratta ogni moneta come in 2.1 si trattavano le ore: quante ne stanno, e che cosa avanza.</p></details>
+<details><summary>Soluzione</summary><p>Il primo passo è la conversione in centesimi. Moltiplicare per 100 e troncare non basta: 0.29 non è rappresentabile esattamente in binario (lezione 3) e <code>0.29 * 100</code> vale 28,999…, che troncato dà 28. Si arrotonda quindi con il metodo di 3.2, <code>(int) (euro * 100 + 0.5)</code>, che dà 29. Da qui in poi tutto è intero. Il secondo passo è lo schema di 2.1 ripetuto per ogni moneta: la variabile r contiene i centesimi ancora da dare; <code>r / 200</code> è il numero di monete da 200 (il quoziente di 1.2) e <code>r % 200</code> è ciò che resta da dare dopo averle consegnate, che diventa il nuovo valore di r. Lo stesso passo si ripete per 100, 50, 20, 10, 5 e 2; quello che avanza alla fine, minore di 2, è il numero di monete da 1. Il programma, senza cicli, è necessariamente una sequenza di passi identici: nella lezione 8 lo stesso calcolo si scriverà con un array dei valori delle monete e un ciclo.</p><!--code:ex/02_F_1.c#main--></details>
+</div>

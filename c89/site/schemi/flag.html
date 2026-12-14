@@ -1,0 +1,9 @@
+<!--schema {"id": "flag", "nome": "Verifica \"per ogni\" ed \"esiste\"", "lez": "08_array", "cosa": "Stabilire se tutti, o almeno un elemento, soddisfano una proprietà"}-->
+<div class="read">
+<div class="key"><b>QUANDO RICONOSCERLO</b>Il testo chiede se tutti gli elementi hanno una proprietà (uguali, ordinati, distinti, simmetrici) oppure se ne esiste almeno uno che la ha.</div>
+<table><tr><th>Stato</th><th>Inizio</th><th>Passo</th><th>Fine</th></tr>
+<tr><td>una variabile di esito: 1 finché non si trova un controesempio (per ogni), 0 finché non si trova un esempio (esiste)</td><td>per ogni: <code>ok = 1</code>; esiste: <code>trovato = 0</code></td><td>esamina un elemento; al primo controesempio (o esempio) cambia l'esito</td><td>la variabile di esito è la risposta; la condizione del ciclo la controlla e si esce appena è nota</td></tr></table>
+<!--code:schemi/flag.c#main|Due array uguali elemento per elemento-->
+<p>"Per ogni" ed "esiste" sono l'uno la negazione dell'altro: tutti hanno la proprietà se non esiste un elemento che non la ha.</p>
+<div class="trap"><b>Errori tipici.</b> Rimettere l'esito a 1 nel ramo <code>else</code>: conta solo l'ultimo elemento. Decidere "tutti" dopo aver visto un solo elemento. Continuare il ciclo dopo che la risposta è già nota, che è corretto ma spreca giri e, con più cicli annidati, porta a errori.</div>
+</div>

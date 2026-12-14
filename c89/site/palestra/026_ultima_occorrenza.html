@@ -1,0 +1,12 @@
+<div class="ex" data-id="P.026" data-g="1" data-lez="05,08" data-schemi="contatore,ricerca" data-usa=""><div class="et"><span>P.026</span>Quante volte e l'ultima</div>
+<p>Leggi un intero <code>n</code> da 1 a 100, poi <code>n</code> interi, poi un intero <code>x</code>. Stampa quante volte <code>x</code> compare nell'array e la posizione, contando da 0, della sua ultima occorrenza, nel formato <code>compare K volte, ultima in posizione P</code>. Se <code>x</code> non compare stampa <code>assente</code>. Per esempio, con 3 7 3 1 3 e <code>x</code> = 3 si stampa <code>compare 3 volte, ultima in posizione 4</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>5↵3 7 3 1 3↵3</code> → <code>compare 3 volte, ultima in posizione 4</code></div>
+<div><code>4↵1 2 3 4↵9</code> → <code>assente</code></div>
+<div><code>1↵5↵5</code> → <code>compare 1 volte, ultima in posizione 0</code></div>
+<div><code>4↵2 2 5 5↵2</code> → <code>compare 2 volte, ultima in posizione 1</code></div>
+</div>
+<div class="ind1"><p>Due schemi sullo stesso passaggio: quante volte è un <a href="#schema-contatore" data-go="schema-contatore">Contatore</a>, e la posizione di un elemento che soddisfa una condizione è la <a href="#schema-ricerca" data-go="schema-ricerca">Ricerca lineare</a>, qui senza fermarsi alla prima occorrenza. Chiediti perché non si può uscire dal ciclo appena si trova <code>x</code>.</p></div>
+<div class="ind2"><p>Stato: <code>k</code> = quante volte <code>x</code> è comparso e <code>ult</code> = la posizione dell'ultima occorrenza vista. Inizio: <code>k = 0</code>, <code>ult = -1</code>. Passo: per ogni <code>i</code> da 0 a <code>n - 1</code>, se <code>V[i] == x</code>, <code>k</code> aumenta di 1 e <code>ult = i</code>. Fine: dopo l'ultima cella; se <code>k</code> vale 0 si stampa <code>assente</code>.</p></div>
+<details class="sol"><summary>Soluzione</summary><p>Per contare tutte le occorrenze bisogna scorrere l'intero array: una ricerca che si fermasse alla prima non saprebbe quante altre ne seguono. La posizione dell'ultima occorrenza si ottiene gratis: ogni volta che si trova <code>x</code> si sovrascrive <code>ult</code> con l'indice corrente, e alla fine vi resta l'ultimo indice scritto. Il valore iniziale -1 non è una posizione valida e non viene mai stampato, perché il caso <code>k</code> = 0 si tratta a parte. Con 3 7 3 1 3 e <code>x</code> = 3 le posizioni sono 0, 2 e 4: <code>k</code> vale 3 e <code>ult</code> vale 4.</p><!--code:palestra/026.c#main--></details>
+</div>

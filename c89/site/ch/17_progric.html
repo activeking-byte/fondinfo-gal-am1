@@ -1,0 +1,48 @@
+<!--meta {"id":"progric","n":"17","lv":5,"t":"Progettare una funzione ricorsiva","min":55,"req":["ricorsione"],"goal":"Avere un procedimento per scrivere da zero le funzioni ricorsive dei temi d'esame, comprese quelle con un parametro in più."}-->
+<div class="read">
+<div class="key"><b>IDEA CHIAVE</b>Non seguire la ricorsione dentro la testa. <strong>Supponi che la chiamata sul problema ridotto funzioni</strong> e chiediti solo: con la sua risposta, come ottengo la mia? Poi scegli i casi base e il punto in cui fare la chiamata.</div>
+
+<h2>Il procedimento in quattro domande</h2>
+<table><tr><th>Domanda</th><th>Esempio: stampa le cifre di 2019</th></tr>
+<tr><td>1. Come riduco il problema?</td><td>2019 → 201 (dividendo per la base)</td></tr>
+<tr><td>2. Se la chiamata ridotta funziona, come completo?</td><td>lei stampa 2, 0, 1; io devo stampare 9 = 2019 % 10</td></tr>
+<tr><td>3. Prima o dopo la chiamata?</td><td>dopo: le cifre più significative vanno stampate prima</td></tr>
+<tr><td>4. Caso base?</td><td>una cifra sola (N &lt; base): stampala</td></tr></table>
+<!--code:c07_ricorsione.c#cifre|Le cifre di N in base b, dalla più significativa-->
+
+<h2>Dove mettere la chiamata: Inverti</h2>
+<p>Leggere interi fino a −1 e stamparli al contrario, senza array. Tre operazioni da ordinare: leggi, chiama, stampa. "Leggi, stampa, chiama" stampa in ordine; "chiama, leggi, stampa" non termina; <strong>"leggi, chiama, stampa"</strong> funziona: ogni chiamata tiene il suo n mentre le successive leggono il resto, e stampa solo dopo. Le n delle chiamate in attesa fanno da array.</p>
+</div>
+<!--trace:t16_inverti|Inverti con input 1 2 3 −1|{"5":"Ogni chiamata legge un dato e lo conserva nel proprio n.","7":"Caso base: letto il tappo, si torna senza stampare.","8":"Ogni chiamata, prima di stampare, lascia leggere e stampare tutto il resto.","9":"Al ritorno si stampa il proprio n: l'ultimo letto esce per primo."}-->
+<div class="read">
+<h2>Lavorare su una parte di array</h2>
+<p>Si passa l'indirizzo d'inizio della parte e la sua lunghezza (<code>coeff + 1, n - 1</code>), oppure, per le matrici, gli indici di inizio e fine. L'array è sempre lo stesso: cambia la parte che ogni chiamata "vede". Per una stringa non serve la lunghezza, perché la fine è il terminatore: la parte che resta dopo il primo carattere inizia in <code>S + 1</code> e il caso base è <code>S[0] == '\0'</code>.</p>
+<!--code:c07_ricorsione.c#polric|Valore di un polinomio-->
+
+<h2>Quando la parte residua non basta: il parametro in più</h2>
+<p>Problema: la stringa contiene almeno N minuscole consecutive? Se una chiamata riceve solo "mo" di "erAvamo", non sa che prima c'erano già "va". Serve un parametro <code>k</code>: quante minuscole consecutive terminano subito prima della parte ricevuta (0 alla chiamata esterna). I casi base sono due e <strong>l'ordine conta</strong>: prima "k ≥ N → 1" (la sequenza può completarsi sull'ultimo carattere), poi "stringa finita → 0".</p>
+<p class="schref">Scheda dello schema: <a href="#schema-accumulo" data-go="schema-accumulo">Parametro in più nella ricorsione</a>.</p>
+<!--code:c07_ricorsione.c#almenon|Almeno N minuscole consecutive-->
+
+<div class="note"><b>Note sul materiale.</b> Nel materiale del corso (tabella nella lezione 21): il codice riassuntivo di <code>AlmenoNconsecutivi</code> non ha i casi base; nella variante per i negativi c'è <code>if(A &lt; 0)</code> invece di <code>if(*A &lt; 0)</code>; in <code>InvertiCond</code> manca <code>m = InvertiCond();</code>; in <code>MaxLocRic</code> manca <code>successivo = *(S+1);</code>. Le versioni qui sotto sono corrette e verificate.</div>
+
+<h2>Verifica</h2>
+<div class="quiz"><p class="qq">In <code>Inverti</code>, che cosa succede scambiando l'ordine in "leggi, stampa, chiama"?</p><div class="opts">
+<button>stampa al contrario</button><button data-ok>stampa nell'ordine di lettura</button><button>non termina</button></div>
+<p class="qe">Ogni chiamata stampa il suo dato prima di passare la mano: l'ordine è quello di arrivo.</p></div>
+<div class="quiz"><p class="qq">Quante coppie di cifre adiacenti uguali ha 8883 in base 10, contando anche le sovrapposte?</p><div class="opts">
+<button>1</button><button data-ok>2</button><button>3</button></div>
+<p class="qe">88 nelle posizioni 1-2 e 88 nelle posizioni 2-3.</p></div>
+
+<h2>Esercizi</h2>
+<div class="ex"><div class="et"><span>★★</span>Esercizio 5.5: coppie di cifre</div><p>Conta le coppie di cifre adiacenti uguali di n in base b.</p>
+<details><summary>Soluzione</summary><p>Coppie(n) = Coppie(n/b) + (1 se l'ultima cifra è uguale alla penultima). Una cifra sola: 0.</p><!--code:c07_ricorsione.c#coppie--></details></div>
+<div class="ex"><div class="et"><span>★★★</span>Esercizio 5.6: InvertiCond</div><p>Stampa in ordine inverso solo i valori maggiori di quello letto subito prima (3 2 5 4 1 7 3 6 −2 → 6 7 5).</p>
+<details><summary>Soluzione</summary><p>Ordine "leggi, chiama, stampa". Per confrontare due dati consecutivi, ogni chiamata restituisce il valore che ha letto: così riceve dalla chiamata successiva il dato letto subito dopo il proprio.</p><!--code:c07_ricorsione.c#invertilettura--></details></div>
+<div class="ex"><div class="et"><span>★★★</span>Massimi locali ricorsivi</div><p>Azzera ricorsivamente gli elementi che non sono massimi locali.</p>
+<details><summary>Soluzione</summary><p>Si elabora il resto dell'array dal secondo elemento. La chiamata può azzerare il secondo elemento e falsare il confronto col primo: quindi il suo valore si salva <strong>prima</strong> della chiamata.</p><!--code:c07_ricorsione.c#maxlocric--></details></div>
+<div class="ex"><div class="et"><span>★★</span>Palindroma e simmetria</div><p>Palindroma ricorsiva con due puntatori; simmetria di una matrice per cornici concentriche.</p>
+<details><summary>Soluzione</summary><!--code:c07_ricorsione.c#palric--><!--code:c07_ricorsione.c#simmric--></details></div>
+
+<div class="sum"><b>In sintesi.</b> Riduci, fidati della chiamata, completa, scegli i casi base. La posizione della chiamata decide l'ordine dei risultati. Se la parte residua non basta per decidere, aggiungi un parametro che porti avanti l'informazione.</div>
+</div>

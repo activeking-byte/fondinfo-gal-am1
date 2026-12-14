@@ -1,0 +1,11 @@
+<div class="ex" data-id="P.025" data-g="1" data-lez="08" data-schemi="accumulatore" data-usa=""><div class="et"><span>P.025</span>Prodotto scalare</div>
+<p>Leggi un intero <code>n</code> da 1 a 50, poi <code>n</code> interi che formano l'array <code>A</code>, poi altri <code>n</code> interi che formano l'array <code>B</code>; ogni valore è compreso tra -100 e 100. Stampa la somma dei prodotti <code>A[i] * B[i]</code> per <code>i</code> da 0 a <code>n - 1</code>. Per esempio, con <code>n</code> = 3, <code>A</code> = 1 2 3 e <code>B</code> = 4 5 6 si stampa 32, cioè 1·4 + 2·5 + 3·6.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>3↵1 2 3↵4 5 6</code> → <code>32</code></div>
+<div><code>1↵-7↵6</code> → <code>-42</code></div>
+<div><code>2↵0 5↵9 0</code> → <code>0</code></div>
+</div>
+<div class="ind1"><p>Il testo chiede una somma di termini calcolati uno per volta: è lo schema <a href="#schema-accumulatore" data-go="schema-accumulatore">Accumulatore: somma e prodotto</a>. Rileggi con quale valore parte la somma.</p></div>
+<div class="ind2"><p>Stato: <code>s</code> = somma dei prodotti delle coppie già esaminate. Inizio: <code>s = 0</code>, prima del ciclo. Passo: <code>s = s + A[i] * B[i]</code>. Fine: dopo l'ultimo indice, <code>i = n - 1</code>. Prima si leggono tutti i valori di <code>A</code>, poi tutti quelli di <code>B</code>: i dati arrivano in due blocchi, quindi servono due array.</p></div>
+<details class="sol"><summary>Soluzione</summary><p>I dati arrivano prima tutti quelli di <code>A</code> e poi tutti quelli di <code>B</code>, quindi bisogna tenerli in due array e fare il calcolo dopo la lettura. La somma parte da 0 fuori dal ciclo e a ogni giro aggiunge il prodotto delle due celle con lo stesso indice. Con i dati dell'esempio i termini sono 4, 10 e 18, e la somma è 32. Con un solo elemento il ciclo gira una volta e il risultato è il prodotto stesso, anche negativo; uno zero in una delle due celle annulla il termine.</p><!--code:palestra/025.c#main--></details>
+</div>

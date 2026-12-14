@@ -1,0 +1,11 @@
+<div class="ex" data-id="P.029" data-g="1" data-lez="08,09" data-schemi="scambio" data-usa=""><div class="et"><span>P.029</span>Scambio delle due metà</div>
+<p>Leggi un intero <code>n</code> pari da 2 a 100, poi <code>n</code> interi. Scambia la prima metà dell'array con la seconda, mantenendo l'ordine dentro ciascuna metà, e stampa l'array risultante, con gli elementi separati da uno spazio. Lavora sullo stesso array, con una variabile ausiliaria. Per esempio, con 1 2 3 4 5 6 il risultato è 4 5 6 1 2 3.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>6↵1 2 3 4 5 6</code> → <code>4 5 6 1 2 3</code></div>
+<div><code>2↵7 9</code> → <code>9 7</code></div>
+<div><code>4↵1 1 2 2</code> → <code>2 2 1 1</code></div>
+</div>
+<div class="ind1"><p>Ogni coppia di elementi da scambiare si scambia come nello schema <a href="#schema-scambio" data-go="schema-scambio">Scambio con variabile ausiliaria</a>. Rileggi nella scheda perché serve una variabile in più; gli indici da scambiare sono <code>i</code> e <code>i + n / 2</code>.</p></div>
+<div class="ind2"><p>Gli indici sono <code>i</code> (nella prima metà) e <code>i + n / 2</code> (nella seconda). Passo: per <code>i</code> da 0 a <code>n / 2 - 1</code>, scambia <code>V[i]</code> con <code>V[i + n / 2]</code> usando <code>t</code>. Fine: dopo <code>i = n / 2 - 1</code> ogni elemento è stato scambiato una volta sola. Poi stampa tutto l'array.</p></div>
+<details class="sol"><summary>Soluzione</summary><p>L'elemento in posizione <code>i</code> della prima metà va al posto di quello in posizione <code>i + n / 2</code>, e viceversa: lo scambio di una coppia fa quindi due spostamenti insieme, senza perdere nessun valore, purché si usi la variabile ausiliaria. Il ciclo deve fermarsi a metà: se andasse fino a <code>n - 1</code>, ogni coppia verrebbe scambiata una seconda volta e l'array tornerebbe com'era. Poiché <code>n</code> è pari, <code>n / 2</code> è esatto e le due metà hanno la stessa lunghezza. Con <code>n</code> = 2 si scambiano i due elementi.</p><!--code:palestra/029.c#main--></details>
+</div>

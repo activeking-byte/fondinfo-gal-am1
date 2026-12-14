@@ -1,0 +1,13 @@
+<div class="ex" data-id="P.022" data-g="2" data-lez="04,07" data-schemi="cifre,accumulatore" data-usa=""><div class="et"><span>P.022</span>Somma dei cubi delle cifre</div>
+<p>Leggi un intero <code>n</code> da 0 a 9999. Calcola la somma dei cubi delle sue cifre e stampala, seguita da uno spazio e dalla parola <code>uguale</code> se la somma è uguale a <code>n</code>, oppure <code>diversa</code> se non lo è. Per esempio 123 ha cubi 1, 8, 27 e somma 36: si stampa <code>36 diversa</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>123</code> → <code>36 diversa</code></div>
+<div><code>371</code> → <code>371 uguale</code></div>
+<div><code>0</code> → <code>0 uguale</code></div>
+<div><code>9999</code> → <code>2916 diversa</code></div>
+<div><code>1</code> → <code>1 uguale</code></div>
+</div>
+<div class="ind1"><p>Le cifre si estraggono con <a href="#schema-cifre" data-go="schema-cifre">Cifre di un numero</a>, e i cubi si sommano come nello schema <a href="#schema-accumulatore" data-go="schema-accumulatore">Accumulatore</a>. Attenzione: il ciclo sulle cifre distrugge il numero letto, e alla fine serve confrontare con il numero originale.</p></div>
+<div class="ind2"><p>Stato: <code>m</code> = la parte del numero ancora da esaminare e <code>somma</code> = la somma dei cubi delle cifre già tolte. Inizio: <code>m = n</code> (una copia, perché <code>n</code> serve ancora alla fine), <code>somma = 0</code>. Passo: <code>d = m % 10</code>, <code>somma</code> aumenta di <code>d * d * d</code>, poi <code>m = m / 10</code>. Fine: <code>m</code> vale 0; poi stampa <code>somma</code> e confrontala con <code>n</code>.</p></div>
+<details class="sol"><summary>Soluzione</summary><p>Il ciclo consuma <code>m</code> cifra per cifra fino a 0, quindi si lavora su una copia e <code>n</code> resta intatto per il confronto finale. Il cubo di una cifra <code>d</code> è <code>d * d * d</code>; non serve nessuna funzione di libreria. Per <code>n = 0</code> il ciclo non gira, la somma è 0 e coincide con <code>n</code>. Il valore massimo possibile della somma è 4 · 729 = 2916, quindi sta in un <code>int</code>. Il confronto con <code>n</code> sta dopo il ciclo e decide solo quale parola stampare.</p><!--code:palestra/022.c#main--></details>
+</div>

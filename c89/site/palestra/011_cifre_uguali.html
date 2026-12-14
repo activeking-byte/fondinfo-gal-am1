@@ -1,0 +1,12 @@
+<div class="ex" data-id="P.011" data-g="2" data-lez="02,04" data-schemi="" data-usa=""><div class="et"><span>P.011</span>Cifre uguali o diverse</div>
+<p>Leggi un intero <code>n</code> di tre cifre, da 100 a 999. Stampa <code>tutte uguali</code> se le tre cifre sono uguali, <code>tutte diverse</code> se sono a due a due diverse, <code>due uguali</code> in tutti gli altri casi. Per esempio 373 dà <code>due uguali</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>777</code> → <code>tutte uguali</code></div>
+<div><code>123</code> → <code>tutte diverse</code></div>
+<div><code>373</code> → <code>due uguali</code></div>
+<div><code>100</code> → <code>due uguali</code></div>
+</div>
+<div class="ind1"><p>Nessuno schema del catalogo serve qui: servono le cifre ricavate con <code>/</code> e <code>%</code> (<a href="#programma" data-go="programma">lezione 2</a>) e una catena di <code>if</code> (<a href="#decisioni" data-go="decisioni">lezione 4</a>). Rileggi come si separano le cifre di un numero di tre cifre.</p></div>
+<div class="ind2"><p>Variabili: <code>c</code> centinaia, <code>d</code> decine, <code>u</code> unità, ricavate con divisioni e resti. «Tutte uguali» è un solo <code>&amp;&amp;</code> tra due confronti. «Tutte diverse» richiede che nessuna delle tre coppie sia uguale. L'ultimo caso è quello che resta.</p></div>
+<details class="sol"><summary>Soluzione</summary><p>Le cifre sono <code>c = n / 100</code>, <code>d = n / 10 % 10</code>, <code>u = n % 10</code>. Tutte uguali: <code>c == d &amp;&amp; d == u</code>. Tutte diverse: le tre coppie <code>c</code> e <code>d</code>, <code>c</code> e <code>u</code>, <code>d</code> e <code>u</code> devono essere diverse, e le tre condizioni si uniscono con <code>&amp;&amp;</code>. Se non vale né l'una né l'altra, almeno due cifre sono uguali ma non tutte e tre: <code>due uguali</code>. Con 100 si ha <code>c = 1</code>, <code>d = 0</code>, <code>u = 0</code>: le ultime due coincidono e il ramo finale stampa <code>due uguali</code>.</p><!--code:palestra/011.c#main--></details>
+</div>

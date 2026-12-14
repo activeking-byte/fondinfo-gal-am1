@@ -1,0 +1,262 @@
+<h2>Esercizi: la scala</h2>
+<p class="ladder">Il gradino 0 prende un elemento per volta (il <code>for</code>, il passo diverso da 1, il <code>while</code>, il <code>do…while</code>, il contatore, l'accumulatore) in programmi di poche righe. Il primo gradino prende un ciclo alla volta (for crescente, for decrescente, while su un evento, do…while di controllo, traccia di un for); il secondo li combina tra loro e con l'if della lezione 4; il terzo chiede di ragionare sullo stato all'uscita dal ciclo e su quante volte il corpo viene eseguito; il problema finale mette insieme i tre gradini.</p>
+
+<h3 class="step">Gradino 0 · base base</h3>
+
+<div class="ex" data-id="05.0.1" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.1</span>Il primo for</div>
+<p>Stampa i numeri da 1 a 5, uno per riga, con un ciclo <code>for</code>. Il programma non legge nulla. Le tre parti tra parentesi del <code>for</code> sono l'inizializzazione, la condizione e l'aggiornamento.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>(il programma non legge nulla)</code> → <code>1↵2↵3↵4↵5</code></div>
+</div>
+<details><summary>Soluzione</summary><p>La variabile <code>i</code> parte da 1 (inizializzazione), il corpo si esegue finché <code>i &lt;= 5</code> (condizione) e dopo ogni giro <code>i++</code> la aumenta di 1 (aggiornamento). Quando <code>i</code> vale 6 la condizione è falsa e il ciclo finisce senza stampare 6. Con <code>i &lt; 5</code> il ciclo si fermerebbe a 4: il confronto <code>&lt;=</code> include l'estremo.</p><!--code:ex/05_0_1.c#main--></details>
+</div>
+
+<div class="ex" data-id="05.0.2" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.2</span>Un passo diverso da 1</div>
+<p>Stampa i numeri pari da 2 a 10, uno per riga, con un <code>for</code> il cui aggiornamento è <code>i += 2</code>. Il programma non legge nulla.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>(il programma non legge nulla)</code> → <code>2↵4↵6↵8↵10</code></div>
+</div>
+<details><summary>Soluzione</summary><p>L'istruzione <code>i += 2</code> equivale a <code>i = i + 2</code>: ad ogni giro <code>i</code> sale di 2 invece che di 1. I valori successivi sono 2, 4, 6, 8, 10, 12. Il 10 è stampato perché <code>10 &lt;= 10</code> è vero; il 12 no, perché la condizione è falsa e il ciclo termina.</p><!--code:ex/05_0_2.c#main--></details>
+</div>
+
+<div class="ex" data-id="05.0.3" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.3</span>Il primo while</div>
+<p>Leggi un intero n ≥ 1 e stampa i numeri da n fino a 1, uno per riga, con un <code>while</code>. Per esempio, letto <code>3</code>, stampa le righe 3, 2 e 1.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>3</code> → <code>3↵2↵1</code></div>
+<div><code>1</code> → <code>1</code></div>
+<div><code>5</code> → <code>5↵4↵3↵2↵1</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Il <code>while</code> controlla la condizione prima di ogni giro e non ha né inizializzazione né aggiornamento: <code>n</code> ha già il suo valore iniziale, perché è stato letto, e l'aggiornamento <code>n--</code> si scrive nel corpo. Senza <code>n--</code> la condizione resterebbe sempre vera e il ciclo non finirebbe mai. Con n = 1 il corpo si esegue una sola volta: stampa 1 e porta <code>n</code> a 0.</p><!--code:ex/05_0_3.c#main--></details>
+</div>
+
+<div class="ex" data-id="05.0.4" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.4</span>Il primo do…while</div>
+<p>Leggi un intero n ≥ 0 e stampa la parola <code>ciao</code>, una per riga, n volte; se n vale 0 la stampa comunque una volta. Usa un <code>do…while</code>. Per esempio, letto <code>2</code>, stampa due righe <code>ciao</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>3</code> → <code>ciao↵ciao↵ciao</code></div>
+<div><code>1</code> → <code>ciao</code></div>
+<div><code>0</code> → <code>ciao</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Nel <code>do…while</code> la condizione si controlla dopo ogni giro, quindi il corpo si esegue sempre almeno una volta. Con n = 0 il corpo stampa <code>ciao</code>, porta <code>n</code> a −1, la condizione <code>n &gt; 0</code> è falsa e il ciclo finisce: una sola riga. Un <code>while</code> con la stessa condizione, con n = 0, non avrebbe stampato nulla.</p><!--code:ex/05_0_4.c#main--></details>
+</div>
+
+<div class="ex" data-id="05.0.5" data-g="0" data-usa="" data-schemi="contatore"><div class="et"><span>0.5</span>Un contatore</div>
+<p>Leggi un intero n ≥ 1 e stampa quanti dei numeri da 1 a n sono multipli di 3. Per esempio, con n = 10 i multipli di 3 sono 3, 6 e 9, quindi si stampa <code>3</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>10</code> → <code>3</code></div>
+<div><code>2</code> → <code>0</code></div>
+<div><code>9</code> → <code>3</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Il contatore <code>c</code> parte da 0, che è la risposta quando non si è ancora esaminato nessun numero, e aumenta di 1 solo quando il numero <code>i</code> è un multiplo di 3, cioè quando <code>i % 3 == 0</code>. Si stampa dopo il ciclo, perché prima la risposta non è ancora completa. Con n = 2 la condizione non è mai vera e il contatore resta 0.</p><!--code:ex/05_0_5.c#main--></details>
+</div>
+
+<div class="ex" data-id="05.0.6" data-g="0" data-usa="" data-schemi="accumulatore"><div class="et"><span>0.6</span>Un accumulatore</div>
+<p>Leggi un intero n ≥ 1 e stampa la somma dei numeri da 1 a n. Per esempio, con n = 4 si calcola 1 + 2 + 3 + 4 e si stampa <code>10</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>4</code> → <code>10</code></div>
+<div><code>1</code> → <code>1</code></div>
+<div><code>100</code> → <code>5050</code></div>
+</div>
+<details><summary>Soluzione</summary><p>L'accumulatore <code>somma</code> parte da 0, la somma di nessun numero, e a ogni giro incorpora il numero <code>i</code> con <code>somma += i</code>, che equivale a <code>somma = somma + i</code>. Dopo l'ultimo giro contiene il risultato, che si stampa fuori dal ciclo. Con n = 1 il ciclo fa un solo giro e la somma è 1.</p><!--code:ex/05_0_6.c#main--></details>
+</div>
+
+<h3 class="step">Gradino 1 · mattoni</h3>
+
+<div class="ex" data-id="05.1.1" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.1</span>Da 1 a n</div>
+<p>Leggi un intero n ≥ 1 e stampa i numeri da 1 a n, uno per riga. Per esempio, con n = 3 si stampa 1, 2 e 3 su tre righe.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>4</code> → <code>1↵2↵3↵4</code></div>
+<div><code>1</code> → <code>1</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Il numero di giri è noto prima di entrare nel ciclo, quindi si usa un <code>for</code>. I tre ingredienti sono: i parte da 1 (inizializzazione), si continua finché i ≤ n (condizione), i cresce di 1 (aggiornamento). Con n = 1 il corpo si esegue una sola volta.</p><!--code:ex/05_1_1.c#main--></details>
+</div>
+
+<div class="ex" data-id="05.1.2" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.2</span>Conto alla rovescia</div>
+<p>Leggi un intero n ≥ 0 e stampa i numeri da n fino a 0 compreso, uno per riga, e poi la parola <code>via</code> su una riga a sé. Per esempio, con n = 2 si stampano le righe 2, 1, 0, via.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>3</code> → <code>3↵2↵1↵0↵via</code></div>
+<div><code>0</code> → <code>0↵via</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Cambiano solo due ingredienti rispetto a 1.1: si parte da n e l'aggiornamento è <code>i--</code>. La condizione <code>i &gt;= 0</code> include lo zero; con <code>i &gt; 0</code> lo zero non verrebbe stampato. La parola finale sta fuori dal ciclo, quindi si stampa una volta sola.</p><!--code:ex/05_1_2.c#main--></details>
+</div>
+
+<div class="ex" data-id="05.1.3" data-g="1" data-usa="" data-schemi="contatore"><div class="et"><span>1.3</span>Quanti raddoppi</div>
+<p>Leggi due interi x &gt; 0 e L. Raddoppiando x più volte, quanti raddoppi servono perché x superi strettamente L? Stampa il numero di raddoppi. Per esempio, con x = 3 e L = 20 si ottiene 3 → 6 → 12 → 24: servono 3 raddoppi. Se x supera già L, la risposta è 0.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>3 20</code> → <code>3</code></div>
+<div><code>25 20</code> → <code>0</code></div>
+<div><code>5 5</code> → <code>1</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Qui il numero di giri non è noto in anticipo: si continua finché succede qualcosa, cioè finché x non supera L. È il caso tipico del <code>while</code>. Lo stato è il valore corrente di x e il numero di raddoppi fatti; la condizione <code>x &lt;= L</code> dice che serve ancora un raddoppio. Il ciclo termina perché x &gt; 0 cresce a ogni giro. Se x supera già L la condizione è falsa subito e il corpo non si esegue mai, quindi si stampa 0.</p><!--code:ex/05_1_3.c#main--></details>
+</div>
+
+<div class="ex" data-id="05.1.4" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.4</span>Leggere finché il dato è valido</div>
+<p>Leggi interi finché non ne arriva uno compreso tra 1 e 10 (estremi inclusi), scartando quelli fuori intervallo, poi stampa <code>letto k</code>, dove k è il dato valido. Il programma non stampa messaggi di richiesta. Per esempio, con i dati 0, 15, 7 si stampa <code>letto 7</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>0↵15↵7</code> → <code>letto 7</code></div>
+<div><code>5</code> → <code>letto 5</code></div>
+<div><code>-3↵11↵10</code> → <code>letto 10</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Prima di poter controllare un dato bisogna averlo letto, quindi il corpo (la lettura) va eseguito almeno una volta: è il caso del <code>do…while</code>. La condizione descrive il dato da scartare, <code>k &lt; 1 || k &gt; 10</code>; quando diventa falsa k è valido e si esce. Attenzione al punto e virgola dopo il <code>while</code> finale, obbligatorio in questa forma.</p><!--code:ex/05_1_4.c#main--></details>
+</div>
+
+<div class="ex" data-id="05.1.5" data-g="1" data-usa="" data-schemi="accumulatore"><div class="et"><span>1.5</span>Cosa stampa? Un for con accumulo</div>
+<p>Senza eseguirlo, scrivi che cosa stampa il programma seguente quando l'input è 4. Fai la traccia su carta: una riga per giro, con i valori di i e s all'inizio del giro, l'esito della condizione e la riga stampata. Fai attenzione all'ultima riga.</p>
+<pre class="c">scanf("%d", &amp;n);
+s = 0;
+for (i = 1; i &lt;= n; i++)
+{
+   s = s + i;
+   printf("%d %d\n", i, s);
+}
+printf("fine %d %d\n", i, s);</pre>
+<div class="prova"><b>Prova con</b> (altri input, per controllare la traccia)
+<div><code>2</code> → <code>1 1↵2 3↵fine 3 3</code></div>
+<div><code>0</code> → <code>fine 1 0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>La traccia con n = 4 è questa.</p>
+<table><tr><th>i</th><th>s prima</th><th>i &lt;= 4</th><th>s dopo</th><th>stampa</th></tr>
+<tr><td>1</td><td>0</td><td>vera</td><td>1</td><td><code>1 1</code></td></tr>
+<tr><td>2</td><td>1</td><td>vera</td><td>3</td><td><code>2 3</code></td></tr>
+<tr><td>3</td><td>3</td><td>vera</td><td>6</td><td><code>3 6</code></td></tr>
+<tr><td>4</td><td>6</td><td>vera</td><td>10</td><td><code>4 10</code></td></tr>
+<tr><td>5</td><td>10</td><td>falsa</td><td></td><td><code>fine 5 10</code></td></tr></table>
+<p>L'output è quindi <code>1 1</code>, <code>2 3</code>, <code>3 6</code>, <code>4 10</code>, <code>fine 5 10</code>, su cinque righe. Il punto delicato è l'ultima riga: il ciclo termina proprio perché i è diventato 5, quindi dopo il ciclo i vale n + 1, non n. Con n = 0 la condizione è falsa al primo controllo e si stampa solo <code>fine 1 0</code>. Il programma completo, per verificare:</p><!--code:ex/05_1_5.c#main--></details>
+</div>
+
+<h3 class="step">Gradino 2 · combinare</h3>
+
+<div class="ex" data-id="05.2.1" data-g="2" data-usa="05.1.1,05.1.4" data-schemi=""><div class="et"><span>2.1</span>Tabellina su una riga</div>
+<p class="uses">Parte da: 1.1, 1.4</p>
+<p>Leggi interi finché non ne arriva uno n compreso tra 1 e 10, poi stampa su una sola riga i primi dieci multipli di n (n·1, n·2, …, n·10) separati da un solo spazio, senza spazio dopo l'ultimo. Per esempio, con n = 2 si stampa <code>2 4 6 8 10 12 14 16 18 20</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>3</code> → <code>3 6 9 12 15 18 21 24 27 30</code></div>
+<div><code>0↵12↵7</code> → <code>7 14 21 28 35 42 49 56 63 70</code></div>
+<div><code>1</code> → <code>1 2 3 4 5 6 7 8 9 10</code></div>
+</div>
+<details><summary>Soluzione</summary><p>La lettura è esattamente quella di 1.4; il ciclo di stampa è quello di 1.1 con dieci giri fissi e il corpo <code>n * i</code>. L'unica novità è il separatore: lo spazio va stampato tra due numeri, cioè dopo ogni numero tranne l'ultimo, e un <code>if (i &lt; 10)</code> esprime proprio questo. L'a capo si stampa una volta, dopo il ciclo.</p><!--code:ex/05_2_1.c#main--></details>
+</div>
+
+<div class="ex" data-id="05.2.2" data-g="2" data-usa="05.1.1" data-schemi=""><div class="et"><span>2.2</span>Divisori</div>
+<p class="uses">Parte da: 1.1</p>
+<p>Leggi un intero n ≥ 1 e stampa, uno per riga e in ordine crescente, tutti i suoi divisori. Per esempio, i divisori di 10 sono 1, 2, 5, 10.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>12</code> → <code>1↵2↵3↵4↵6↵12</code></div>
+<div><code>7</code> → <code>1↵7</code></div>
+<div><code>1</code> → <code>1</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Il ciclo è quello di 1.1: la variabile d scorre i candidati da 1 a n. Il corpo, invece di stampare sempre, stampa d solo se divide n, cioè se il resto <code>n % d</code> è zero. I divisori escono in ordine crescente perché i candidati sono esaminati in ordine crescente.</p><!--code:ex/05_2_2.c#main--></details>
+</div>
+
+<div class="ex" data-id="05.2.3" data-g="2" data-usa="05.1.3" data-schemi="accumulatore"><div class="et"><span>2.3</span>Massima potenza sotto un limite</div>
+<p class="uses">Parte da: 1.3</p>
+<p>Leggi due interi B &gt; 1 e L ≥ 1 e stampa la più grande potenza di B (1, B, B², …) che non supera L, usando solo moltiplicazioni. Per esempio, con B = 3 e L = 100 si stampa 81, perché 3⁴ = 81 ≤ 100 e 3⁵ = 243 &gt; 100.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>3 100</code> → <code>81</code></div>
+<div><code>10 1000</code> → <code>1000</code></div>
+<div><code>2 1</code> → <code>1</code></div>
+</div>
+<details><summary>Soluzione</summary><p>È il ciclo di 1.3 (moltiplicare finché si supera un limite), ma ora interessa l'ultimo valore che <em>non</em> supera L. Se il ciclo moltiplicasse finché p ≤ L, all'uscita p sarebbe già troppo grande e bisognerebbe tornare indietro. Conviene allora controllare il valore successivo: si moltiplica solo se <code>p * B</code> non supera L. Così all'uscita p è proprio la risposta, anche nel caso limite L = 1, in cui il corpo non si esegue mai e resta p = 1.</p><!--code:ex/05_2_3.c#main--></details>
+</div>
+
+<div class="ex" data-id="05.2.4" data-g="2" data-usa="05.1.2,05.1.5" data-schemi=""><div class="et"><span>2.4</span>Cosa stampa? La variabile di controllo che salta</div>
+<p class="uses">Parte da: 1.2, 1.5</p>
+<p>Il frammento viene da un tema d'esame: il corpo del <code>for</code> modifica anche la variabile di controllo. Senza eseguirlo, scrivi che cosa stampa quando l'input è 12.</p>
+<pre class="c">scanf("%d", &amp;n);
+for (i = n; i &gt;= 1; i--)
+{
+   printf("%d\n", i);
+   if (i % 5 == 0 || i % 6 == 0)
+      i--;
+}</pre>
+<div class="prova"><b>Prova con</b> (altri input, per controllare la traccia)
+<div><code>5</code> → <code>5↵3↵2↵1</code></div>
+<div><code>6</code> → <code>6↵4↵3↵2↵1</code></div>
+<div><code>1</code> → <code>1</code></div>
+</div>
+<details><summary>Soluzione</summary><p>A ogni giro si stampa i; se i è multiplo di 5 o di 6 il corpo lo diminuisce di 1, e insieme al <code>i--</code> del <code>for</code> si scende di due, saltando un valore. Con n = 12: si stampa 12 (multiplo di 6, si salta 11), 10 (multiplo di 5, si salta 9), poi 8 e 7 senza salti, 6 (si salta 5), infine 4, 3, 2, 1. L'output, una riga per numero, è <code>12 10 8 7 6 4 3 2 1</code>. Il ciclo termina comunque, perché i diminuisce di almeno 1 a ogni giro.</p><!--code:ex/05_2_4.c#main--></details>
+</div>
+
+<h3 class="step">Gradino 3 · ragionare</h3>
+
+<div class="ex" data-id="05.3.1" data-g="3" data-usa="05.2.2" data-schemi=""><div class="et"><span>3.1</span>Numero primo</div>
+<p class="uses">Parte da: 2.2</p>
+<p>Leggi un intero n ≥ 2. Se n è primo stampa <code>primo</code>; altrimenti stampa <code>non primo: divisibile per d</code>, dove d è il suo più piccolo divisore maggiore di 1. Il ciclo deve fermarsi appena trova un divisore. Per esempio, con n = 15 si stampa <code>non primo: divisibile per 3</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>13</code> → <code>primo</code></div>
+<div><code>91</code> → <code>non primo: divisibile per 7</code></div>
+<div><code>2</code> → <code>primo</code></div>
+</div>
+<details><summary>Soluzione</summary><p>In 2.2 il ciclo esaminava tutti i candidati; qui ci si ferma al primo divisore, quindi il numero di giri non è noto e si passa a un <code>while</code> la cui condizione è "d non divide n". Partendo da d = 2, il ciclo termina sicuramente, perché al più tardi d arriva a n, che divide sé stesso. Il ragionamento importante è sullo stato all'uscita: d è il più piccolo divisore di n maggiore di 1, e n è primo esattamente quando questo divisore è n stesso. Il caso n = 2 non entra mai nel ciclo ed è riconosciuto come primo.</p><!--code:ex/05_3_1.c#main--></details>
+</div>
+
+<div class="ex" data-id="05.3.2" data-g="3" data-usa="05.1.3,05.2.2" data-schemi="contatore"><div class="et"><span>3.2</span>La successione di Collatz</div>
+<p class="uses">Parte da: 1.3, 2.2</p>
+<p>Leggi un intero n ≥ 1 e applica ripetutamente questa regola: se n è pari diventa n / 2, se è dispari diventa 3n + 1. Ci si ferma quando n vale 1. Stampa, uno per riga, il valore iniziale e tutti quelli successivi fino a 1 compreso, e infine la riga <code>passi: k</code>, dove k è il numero di volte che la regola è stata applicata. Per esempio, con n = 3 la successione è 3, 10, 5, 16, 8, 4, 2, 1 e i passi sono 7.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>6</code> → <code>6↵3↵10↵5↵16↵8↵4↵2↵1↵passi: 8</code></div>
+<div><code>1</code> → <code>1↵passi: 0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Lo stato è il valore corrente di n e il numero di passi. Come in 1.3 si continua finché non succede un evento (n diventa 1), quindi si usa un <code>while</code>; il valore iniziale si stampa prima del ciclo, così ogni giro applica la regola, conta il passo e stampa il nuovo valore. Il test di parità è quello di divisibilità di 2.2 con d = 2. Con n = 1 il corpo non si esegue e i passi restano 0. Qui l'argomento di terminazione della lezione non funziona: n non diminuisce a ogni giro (con un dispari cresce). È un fatto noto che nessuno ha mai dimostrato che il ciclo termini per ogni n di partenza (è la congettura di Collatz), anche se è stato verificato per tutti i numeri che si riescono a provare.</p><!--code:ex/05_3_2.c#main--></details>
+</div>
+
+<div class="ex" data-id="05.3.3" data-g="3" data-usa="05.1.4,05.1.5" data-schemi="contatore,accumulatore"><div class="et"><span>3.3</span>Che cosa calcola?</div>
+<p class="uses">Parte da: 1.4, 1.5</p>
+<p>Considera il programma seguente. Scrivi che cosa stampa con input 10, poi spiega in generale che cosa rappresenta il valore di k stampato alla fine, per n ≥ 1, e che cosa succede con n ≤ 0.</p>
+<pre class="c">scanf("%d", &amp;n);
+a = n;
+b = 1;
+k = 0;
+do
+{
+   a = a - b;
+   b = b + 2;
+   k++;
+   printf("%d %d\n", a, b);
+} while (a &gt; 0);
+printf("%d\n", k);</pre>
+<div class="prova"><b>Prova con</b> (altri input, per controllare la traccia)
+<div><code>4</code> → <code>3 3↵0 5↵2</code></div>
+<div><code>1</code> → <code>0 3↵1</code></div>
+<div><code>0</code> → <code>-1 3↵1</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Con n = 10 la traccia dà a = 9, b = 3; poi a = 6, b = 5; poi a = 1, b = 7; poi a = −6, b = 9, e qui la condizione <code>a &gt; 0</code> è falsa. L'output è <code>9 3</code>, <code>6 5</code>, <code>1 7</code>, <code>-6 9</code>, <code>4</code>, su cinque righe.</p>
+<p>Per capire che cosa calcola, si guarda lo stato dopo k giri: b vale 2k + 1, e ad a sono stati tolti i primi k numeri dispari 1 + 3 + … + (2k − 1). Questa somma vale k² (lo si verifica sui primi casi: 1, 4, 9, 16), quindi a = n − k². Il ciclo si ferma al primo k per cui n − k² ≤ 0: per n ≥ 1, k è il più piccolo intero il cui quadrato raggiunge o supera n. Con n = 10 è 4, perché 3² = 9 &lt; 10 ≤ 16. Con n ≤ 0 il <code>do…while</code> esegue comunque il corpo una volta e stampa k = 1: è la differenza rispetto a un <code>while</code>, che non entrerebbe nel ciclo.</p><!--code:ex/05_3_3.c#main--></details>
+</div>
+
+<h3 class="step">Problema finale</h3>
+
+<div class="ex final" data-id="05.F.1" data-g="F" data-usa="05.1.4,05.2.3,05.3.3" data-schemi="contatore,accumulatore"><div class="et"><span>F</span>Radice quadrata intera senza moltiplicazioni</div>
+<p class="uses">Si costruisce con: 1.4, 2.3, 3.3</p>
+<p>Scrivi un programma che legge interi finché non ne arriva uno n ≥ 0, scartando i negativi senza stampare nulla. Poi calcola la radice quadrata intera r di n, cioè il più grande intero tale che r² ≤ n, e il resto n − r². Stampa una riga nel formato <code>radice r resto q</code>. Nel calcolo puoi usare solo somme e sottrazioni: niente moltiplicazioni, divisioni o funzioni di libreria. Per esempio, con n = 19 si ha r = 4 (perché 16 ≤ 19 &lt; 25) e si stampa <code>radice 4 resto 3</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>19</code> → <code>radice 4 resto 3</code></div>
+<div><code>-5↵16</code> → <code>radice 4 resto 0</code></div>
+<div><code>0</code> → <code>radice 0 resto 0</code></div>
+</div>
+<details><summary>Suggerimento</summary><p>Da 3.3: i quadrati 1, 4, 9, 16, … si ottengono sommando uno dopo l'altro i numeri dispari 1, 3, 5, 7, …</p></details>
+<details><summary>Soluzione</summary><p>Il problema si scompone nei passi già fatti. La lettura è il <code>do…while</code> di 1.4, con la condizione di scarto <code>n &lt; 0</code>. Il calcolo è la ricerca di 2.3: si vuole l'ultimo valore che non supera un limite, quindi si avanza solo se il <em>successivo</em> non lo supera. Lo stato è la radice candidata r con il suo quadrato quad = r², e il passaggio da r a r + 1 si fa senza moltiplicare grazie a 3.3: (r + 1)² = r² + (2r + 1), cioè basta sommare il prossimo dispari d, che a sua volta cresce di 2 a ogni giro. All'inizio r = 0, quad = 0, d = 1; si avanza finché <code>quad + d &lt;= n</code>. All'uscita quad = r² ≤ n &lt; (r + 1)², quindi r è la radice intera e il resto è n − quad. Con n = 0 il corpo non si esegue e si stampa <code>radice 0 resto 0</code>.</p><!--code:ex/05_F_1.c#main--></details>
+</div>
+
+<h3 class="step">Ripasso</h3>
+
+<div class="ex" data-id="05.R.1" data-g="R" data-usa="02.1.3,05.0.2" data-schemi=""><div class="et"><span>R1</span>Da Celsius a Fahrenheit</div>
+<p class="uses">Ti servono: la <a href="#programma">lezione 2</a> (tipi reali, divisione intera e reale, <code>%.2f</code>), l'<a href="#programma/ex-02.1.3">esercizio 1.3 della lezione 2</a>, la <a href="#cicli">lezione 5</a> e l'<a href="#cicli/ex-05.0.2">esercizio 0.2 della lezione 5</a> (il <code>for</code> con un passo diverso da 1).</p>
+<p>Il programma legge tre interi <code>a</code>, <code>b</code> e <code>passo</code>, con a ≤ b e passo ≥ 1. Per ogni temperatura c in gradi Celsius che parte da a e cresce di passo alla volta finché non supera b, stampa su una riga c e il valore corrispondente in gradi Fahrenheit, dato da c · 9 / 5 + 32, con due cifre decimali, nella forma <code>c f</code>. Il valore b compare solo se è raggiunto dalla sequenza. Per esempio, con 0 7 3 le temperature sono 0, 3 e 6 e si stampano <code>0 32.00</code>, <code>3 37.40</code> e <code>6 42.80</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>-40 -30 5</code> → <code>-40 -40.00↵-35 -31.00↵-30 -22.00</code></div>
+<div><code>0 7 3</code> → <code>0 32.00↵3 37.40↵6 42.80</code></div>
+<div><code>5 5 3</code> → <code>5 41.00</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Le temperature sono un <code>for</code> che parte da a e avanza di passo, con la condizione <code>c &lt;= b</code>: se la sequenza non cade su b, il ciclo si ferma al primo valore che lo supera. La formula chiede attenzione alla lezione 2: con soli interi, <code>c * 9 / 5</code> è una divisione intera e per c = 3 darebbe 5 invece di 5,4. Scrivendo <code>9.0</code> il prodotto è già reale, quindi lo è anche la divisione per 5, e il risultato va in una variabile <code>double</code>, stampata con <code>%.2f</code>. Quando a = b il ciclo gira una sola volta.</p><!--code:ex/05_R_1.c#main--></details>
+</div>
+
+<div class="ex" data-id="05.R.2" data-g="R" data-usa="02.1.3,05.2.3" data-schemi="contatore,accumulatore"><div class="et"><span>R2</span>Estinzione di un debito</div>
+<p class="uses">Ti servono: la <a href="#programma">lezione 2</a> (<code>double</code>, <code>%lf</code>, <code>%.2f</code>) e l'<a href="#programma/ex-02.1.3">esercizio 1.3 della lezione 2</a>, la <a href="#decisioni">lezione 4</a> (confronti e <code>if</code>), la <a href="#cicli">lezione 5</a> (il <code>while</code>) e l'<a href="#cicli/ex-05.2.3">esercizio 2.3 della lezione 5</a>, lo schema <a href="#schema-contatore">contatore</a> e lo schema <a href="#schema-accumulatore">accumulatore</a>.</p>
+<p>Il programma legge tre numeri reali: il debito iniziale D (D &gt; 0), la rata mensile R (R &gt; 0) e il tasso mensile t in percentuale (t ≥ 0). Ogni mese il debito cresce di t per cento e poi si paga la rata R; se il debito dopo gli interessi è minore o uguale a R, si paga soltanto quello che resta e il debito è estinto. Il programma stampa il numero di mesi necessari nella forma <code>mesi: m</code> e, su una seconda riga, l'importo dell'ultima rata con due decimali, nella forma <code>ultima rata: x</code>. Se già nel primo mese la rata non supera gli interessi (R ≤ D · t / 100), il debito non scende mai e si stampa soltanto <code>non si estingue</code>. Per esempio, con D = 1000, R = 400 e t = 10: dopo il primo mese il debito è 1100 − 400 = 700, dopo il secondo 770 − 400 = 370, dopo il terzo 407 − 400 = 7; nel quarto mese il debito diventa 7,70 e si paga tutto. Si stampano <code>mesi: 4</code> e <code>ultima rata: 7.70</code>.</p><p><b>Attenzione ai reali.</b> Con i numeri reali due importi che in teoria sono uguali possono differire di una quantità minuscola, per gli arrotondamenti dei calcoli, e un confronto come <code>&lt;=</code> o <code>==</code> fra loro può dare un esito inatteso. Per questo i casi di prova sono scelti in modo che nessun importo, dopo gli interessi, coincida esattamente con la rata.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>1000 400 10</code> → <code>mesi: 4↵ultima rata: 7.70</code></div>
+<div><code>50 100 2</code> → <code>mesi: 1↵ultima rata: 51.00</code></div>
+<div><code>100 5 5</code> → <code>non si estingue</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Va prima escluso il caso in cui il ciclo non finirebbe: se nel primo mese la rata non supera gli interessi, il debito dopo il pagamento non è minore di prima, quindi gli interessi del mese successivo non sono minori e la situazione si ripete per sempre (condizione di lezione 4, scritta prima del ciclo). Altrimenti il debito diminuisce a ogni giro e il ciclo termina. Lo stato è fatto dal debito residuo, che si aggiorna come un accumulatore (prima si aggiungono gli interessi, poi si toglie la rata), e dal numero di mesi, un contatore che cresce di uno a ogni giro. Nel giro in cui il debito con gli interessi non supera la rata, l'ultima rata è proprio quel debito e il residuo si azzera, così la condizione <code>debito &gt; 0</code> fa uscire dal ciclo; negli altri giri l'ultima rata registrata è R. Il debito si azzera con un assegnamento esplicito, senza sottrarre numeri reali che dovrebbero annullarsi, proprio per non dipendere dagli arrotondamenti. Gli importi sono <code>double</code>, letti con <code>%lf</code> e stampati con <code>%.2f</code>.</p><!--code:ex/05_R_2.c#main--></details>
+</div>

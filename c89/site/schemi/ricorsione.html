@@ -1,0 +1,9 @@
+<!--schema {"id": "ricorsione", "nome": "Caso base e passo ricorsivo", "lez": "16_ricorsione", "cosa": "Risolvere un problema riducendolo a uno più piccolo"}-->
+<div class="read">
+<div class="key"><b>QUANDO RICONOSCERLO</b>Il testo chiede una funzione ricorsiva, oppure il problema si definisce in termini di sé stesso su un dato più piccolo: n − 1, n / 10, il resto dell'array.</div>
+<table><tr><th>Stato</th><th>Inizio</th><th>Passo</th><th>Fine</th></tr>
+<tr><td>i parametri della chiamata: descrivono il sottoproblema</td><td>il caso base: il problema più piccolo, risolto senza chiamate</td><td>una chiamata sul problema ridotto, poi completare la sua risposta</td><td>ogni catena di chiamate arriva al caso base, perché il problema si riduce a ogni chiamata</td></tr></table>
+<!--code:schemi/ricorsione.c#fun|Somma di un array: primi n − 1 elementi più l'ultimo-->
+<div class="pq"><b>PERCHÉ FUNZIONA</b>Se il caso base è corretto e, supponendo corretta la risposta sul problema ridotto, il passo costruisce la risposta giusta, allora la funzione è corretta per ogni dimensione: è lo stesso ragionamento dell'induzione.</div>
+<div class="trap"><b>Errori tipici.</b> Dimenticare il caso base, o scriverne uno che la riduzione non raggiunge mai (n che scende di 2 partendo da un dispari). Ignorare il valore restituito dalla chiamata. Usare un ciclo e una chiamata insieme per fare la stessa cosa.</div>
+</div>

@@ -1,0 +1,11 @@
+<div class="ex" data-id="P.001" data-g="0" data-lez="02" data-schemi="" data-usa=""><div class="et"><span>P.001</span>Totale dello scontrino</div>
+<p>Leggi il prezzo di un articolo, un numero reale in euro, e la quantità acquistata, un intero maggiore o uguale a 0. Stampa il totale da pagare con esattamente due cifre decimali. Per esempio, con prezzo 2.50 e quantità 3 si stampa <code>7.50</code>.</p><p>Il prezzo e la quantità si leggono con una sola <code>scanf</code>, separati da uno spazio.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>2.50 3</code> → <code>7.50</code></div>
+<div><code>1.25 4</code> → <code>5.00</code></div>
+<div><code>0.75 0</code> → <code>0.00</code></div>
+</div>
+<div class="ind1"><p>Nessuno schema del catalogo serve qui: gli schemi cominciano con i cicli. Rileggi nella <a href="#programma" data-go="programma">lezione 2</a> la tabella dei tipi, che dice quale formato usare per un reale e quale per un intero, e il paragrafo su <code>%.2f</code>.</p></div>
+<div class="ind2"><p>Variabili: <code>prezzo</code> di tipo <code>float</code>, <code>q</code> di tipo <code>int</code>, <code>totale</code> di tipo <code>float</code>. Passo: leggi i due dati, poi <code>totale</code> riceve il prodotto. Si stampa <code>totale</code> con <code>%.2f</code>. Con quantità 0 il totale è 0 e va stampato <code>0.00</code>.</p></div>
+<details class="sol"><summary>Soluzione</summary><p>Il totale è il prodotto del prezzo per la quantità. Tra un <code>float</code> e un <code>int</code> il prodotto viene calcolato in reale, quindi non si perdono decimali. Il formato <code>%.2f</code> stampa il valore con due cifre dopo il punto, anche quando sono zeri: per questo il caso con quantità 0 stampa <code>0.00</code> e non <code>0</code>.</p><!--code:palestra/001.c#main--></details>
+</div>

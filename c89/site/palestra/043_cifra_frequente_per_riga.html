@@ -1,0 +1,12 @@
+<div class="ex" data-id="P.043" data-g="2" data-lez="08,11" data-schemi="matrice,contatore" data-usa=""><div class="et"><span>P.043</span>La cifra più frequente di ogni riga</div>
+<p>Leggi due interi <code>r</code> e <code>c</code> da 1 a 10, poi gli <code>r</code> · <code>c</code> elementi di una matrice, riga per riga; ogni elemento è una cifra da 0 a 9. Per ogni riga stampa, su una riga di output, la cifra che compare più volte in quella riga; se più cifre compaiono lo stesso numero di volte, stampa la più piccola. Per esempio, con le righe 1 1 2 3 e 5 5 5 0 si stampa 1 per la prima riga e 5 per la seconda.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>2 4↵1 1 2 3↵5 5 5 0</code> → <code>1↵5</code></div>
+<div><code>1 4↵7 8 8 7</code> → <code>7</code></div>
+<div><code>1 1↵0</code> → <code>0</code></div>
+<div><code>2 3↵9 9 9↵0 1 1</code> → <code>9↵1</code></div>
+</div>
+<div class="ind1"><p>Per ogni riga si contano le occorrenze di ciascuna cifra, quindi servono dieci contatori, uno per cifra, cioè <a href="#schema-contatore" data-go="schema-contatore">Contatore</a> ripetuto in un array di dieci celle, dentro la scansione di <a href="#schema-matrice" data-go="schema-matrice">Scansione di una matrice</a> per righe. Chiediti quando vanno azzerati i contatori.</p></div>
+<div class="ind2"><p>Stato per una riga: <code>C[0..9]</code> con <code>C[d]</code> = quante volte <code>d</code> compare nella riga. Per ogni riga: azzera le dieci celle di <code>C</code>; per ogni colonna <code>C[M[i][j]]++</code>; poi cerca la posizione del massimo in <code>C</code>, partendo da <code>dmax = 0</code> e aggiornando solo se <code>C[d] &gt; C[dmax]</code>. Si stampa <code>dmax</code>.</p></div>
+<details class="sol"><summary>Soluzione</summary><p>Il valore di una cella è anche l'indice del contatore da incrementare: <code>C[M[i][j]]++</code>. I contatori si azzerano a ogni riga, perché i conteggi di una riga non devono sommarsi a quelli della precedente. Il massimo si cerca sull'array <code>C</code> e si ricorda la sua posizione, non il suo valore, perché la posizione è la cifra: si parte da <code>dmax = 0</code> e si sostituisce solo con un confronto stretto <code>C[d] &gt; C[dmax]</code>, così, a parità di conteggi, resta la cifra più piccola. Nella riga 7 8 8 7 i conteggi di 7 e di 8 sono entrambi 2 e si stampa 7. Con una sola cella con il valore 0 il conteggio di 0 è 1 e si stampa 0.</p><!--code:palestra/043.c#main--></details>
+</div>

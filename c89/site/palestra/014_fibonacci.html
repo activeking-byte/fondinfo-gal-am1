@@ -1,0 +1,12 @@
+<div class="ex" data-id="P.014" data-g="2" data-lez="05" data-schemi="scambio" data-usa=""><div class="et"><span>P.014</span>Il termine n di Fibonacci</div>
+<p>La successione di Fibonacci ha i primi due termini uguali a 1, <code>F1 = 1</code> e <code>F2 = 1</code>, e da <code>F3</code> in poi ogni termine è la somma dei due che lo precedono: 1, 1, 2, 3, 5, 8, 13, … Leggi un intero <code>n</code> tra 1 e 40 e stampa <code>Fn</code>. Per esempio <code>n = 10</code> dà <code>55</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>1</code> → <code>1</code></div>
+<div><code>2</code> → <code>1</code></div>
+<div><code>10</code> → <code>55</code></div>
+<div><code>40</code> → <code>102334155</code></div>
+</div>
+<div class="ind1"><p>Ogni giro sposta i due ultimi termini in avanti di un posto: un cambio di valori tra variabili in cui l'ordine delle assegnazioni conta, come nello schema <a href="#schema-scambio" data-go="schema-scambio">Scambio con variabile ausiliaria</a>. Rileggi perché serve una variabile in più.</p></div>
+<div class="ind2"><p>Stato: <code>a</code> = Fk-1 e <code>b</code> = Fk, gli ultimi due termini calcolati. Inizio: <code>a = 1</code>, <code>b = 1</code>, cioè F1 e F2, con <code>k = 2</code>. Passo: il nuovo termine è <code>a + b</code>; poi <code>a</code> riceve il vecchio <code>b</code> e <code>b</code> il nuovo termine. Fine: dopo <code>n - 2</code> passi <code>b</code> vale <code>Fn</code>. Con <code>n = 1</code> o <code>n = 2</code> il ciclo non gira.</p></div>
+<details class="sol"><summary>Soluzione</summary><p>Conoscendo gli ultimi due termini si calcola il successivo, e per il passo dopo bastano ancora gli ultimi due: lo stato ha dunque due variabili. Si parte da F1 e F2. Un giro calcola <code>c = a + b</code> in una variabile di appoggio, poi fa scorrere <code>a = b</code> e <code>b = c</code>: scrivere prima <code>b = a + b</code> perderebbe il vecchio <code>b</code> che serve ad <code>a</code>. Il ciclo <code>for</code> con <code>i</code> da 3 a <code>n</code> calcola un termine per giro; per <code>n = 1</code> e <code>n = 2</code> non gira e <code>b</code> vale già 1. Il termine F40 vale 102334155 e sta in un <code>int</code>.</p><!--code:palestra/014.c#main--></details>
+</div>

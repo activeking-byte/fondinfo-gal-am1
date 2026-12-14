@@ -1,0 +1,13 @@
+<div class="ex" data-id="P.048" data-g="2" data-lez="07,12" data-schemi="cifre" data-usa=""><div class="et"><span>P.048</span>Radice digitale</div>
+<p>Scrivi la funzione prima del main. La funzione <code>int SommaCifre(int n)</code> restituisce la somma delle cifre decimali di <code>n</code>, con <code>n</code> non negativo. Il main legge un intero <code>n</code> da 0 a 2000000000 e lo riduce: finché ha più di una cifra lo sostituisce con la somma delle sue cifre. Stampa il valore finale, che ha una sola cifra, e quante somme ha dovuto calcolare, nella forma <code>R K</code>. Per esempio 9875 diventa 29, poi 11, poi 2: si stampa <code>2 3</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>9875</code> → <code>2 3</code></div>
+<div><code>7</code> → <code>7 0</code></div>
+<div><code>0</code> → <code>0 0</code></div>
+<div><code>999999999</code> → <code>9 2</code></div>
+<div><code>2000000000</code> → <code>2 1</code></div>
+</div>
+<div class="ind1"><p>Due livelli: la funzione estrae e somma le cifre con lo schema <a href="#schema-cifre" data-go="schema-cifre">Cifre di un numero</a>; il main ripete la funzione finché il numero ha ancora più di una cifra, cioè finché <code>n &gt;= 10</code>. Chiediti perché la condizione si controlla prima della prima somma.</p></div>
+<div class="ind2"><p><code>SommaCifre</code>: stato <code>s</code> (somma parziale, inizio 0) e <code>n</code> (le cifre ancora da esaminare); passo: <code>s = s + n % 10</code> e <code>n = n / 10</code>, finché <code>n &gt; 0</code>. Main: stato <code>n</code> e <code>passi</code> (inizio 0); finché <code>n &gt;= 10</code> si esegue <code>n = SommaCifre(n)</code> e <code>passi</code> aumenta di 1. Alla fine si stampa <code>n</code> e <code>passi</code>.</p></div>
+<details class="sol"><summary>Soluzione</summary><p>Il parametro <code>n</code> è una copia: <code>SommaCifre</code> può consumarlo con le divisioni senza toccare il <code>n</code> del main. Nel main il ciclo si ferma quando <code>n</code> ha una sola cifra, cioè <code>n &lt; 10</code>; se il numero di partenza ha già una cifra, zero compreso, il ciclo non gira mai e <code>passi</code> resta 0. La somma delle cifre di un numero con almeno due cifre è sempre minore del numero stesso, quindi a ogni giro <code>n</code> diminuisce e il ciclo termina. Con 9875: 9 + 8 + 7 + 5 = 29, poi 2 + 9 = 11, poi 1 + 1 = 2, in tutto tre somme. Con 999999999 la prima somma dà 81 e la seconda 9. Con 2000000000 la prima somma dà già 2.</p><!--code:palestra/048.c#main--></details>
+</div>

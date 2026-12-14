@@ -1,0 +1,12 @@
+<div class="ex" data-id="P.045" data-g="0" data-lez="12" data-schemi="" data-usa=""><div class="et"><span>P.045</span>Il segno del prodotto</div>
+<p>Scrivi la funzione prima del main. La funzione <code>int Segno(int x)</code> restituisce -1 se <code>x</code> è negativo, 0 se è zero e 1 se è positivo. Il main legge due interi <code>a</code> e <code>b</code>, compresi tra -2000000000 e 2000000000, e stampa <code>positivo</code>, <code>negativo</code> o <code>nullo</code> secondo il segno del prodotto <code>a * b</code>, senza calcolare il prodotto: si usa solo <code>Segno</code>. Per esempio <code>3 -4</code> dà <code>negativo</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>3 -4</code> → <code>negativo</code></div>
+<div><code>0 -7</code> → <code>nullo</code></div>
+<div><code>2000000000 2000000000</code> → <code>positivo</code></div>
+<div><code>-5 -6</code> → <code>positivo</code></div>
+</div>
+<div class="ind1"><p>Nessuno schema del catalogo serve qui: si tratta di una funzione con più <code>return</code>, come nella <a href="#funzioni" data-go="funzioni">lezione 12</a>. Chiediti quanto vale il prodotto di due numeri che possono essere solo -1, 0 o 1.</p></div>
+<div class="ind2"><p>La funzione ha tre casi: se <code>x &lt; 0</code> restituisce -1, se <code>x &gt; 0</code> restituisce 1, altrimenti 0. Ogni <code>return</code> termina subito la chiamata, quindi non servono <code>else</code>. Nel main <code>s = Segno(a) * Segno(b)</code> vale -1, 0 o 1: si stampa <code>positivo</code> se <code>s &gt; 0</code>, <code>negativo</code> se <code>s &lt; 0</code>, <code>nullo</code> se <code>s</code> è 0.</p></div>
+<details class="sol"><summary>Soluzione</summary><p>Il segno di un prodotto dipende solo dai segni dei fattori: è positivo se sono concordi, negativo se sono discordi, nullo se uno dei due è zero. Moltiplicare i due segni, che valgono -1, 0 o 1, dà proprio 1, -1 o 0, e questo prodotto è sempre rappresentabile. Calcolare <code>a * b</code> con 2000000000 e 2000000000 darebbe 4000000000000000000, molto oltre il massimo di un <code>int</code> (2147483647 con 32 bit): il risultato sarebbe sbagliato, e con esso il segno. Nella funzione il primo <code>return</code> eseguito termina la chiamata, per questo bastano due <code>if</code> senza <code>else</code> e un <code>return 0</code> finale per il caso in cui <code>x</code> vale 0.</p><!--code:palestra/045.c#main--></details>
+</div>

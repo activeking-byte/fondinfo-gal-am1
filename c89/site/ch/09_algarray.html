@@ -1,0 +1,50 @@
+<!--meta {"id":"algarray","n":"9","lv":3,"t":"Algoritmi su array: ricerca binaria, copia, fusione, ordinamento","min":50,"req":["array"],"goal":"Conoscere gli schemi su array che compaiono negli esercizi: due indici con ruoli diversi, intervalli che si dimezzano, inserimenti che spostano."}-->
+<div class="read">
+<div class="key"><b>IDEA CHIAVE</b>Gli algoritmi su array si reggono su un'affermazione che resta vera a ogni giro (l'<em>invariante</em>). Nella ricerca binaria: "se x c'è, sta tra inf e sup". Scrivila prima del codice: il codice ne discende.</div>
+
+<h2>Ricerca binaria</h2>
+<p>In un array ordinato si guarda l'elemento centrale: se è x, fatto; se è minore, x può stare solo a destra; se è maggiore, solo a sinistra. L'intervallo si dimezza a ogni giro: su un milione di elementi bastano circa 20 confronti. Il ciclo termina anche se x manca, perché prima o poi <code>inf &gt; sup</code>.</p>
+<p class="schref">Scheda dello schema: <a href="#schema-binaria" data-go="schema-binaria">Ricerca binaria</a>.</p>
+</div>
+<!--trace:t08_binaria|Ricerca binaria di 11|{"11":"L'intervallo [inf, sup] è ancora non vuoto: si guarda il centro.","17":"Il centro è minore di x: x può stare solo a destra.","19":"Il centro è maggiore di x: x può stare solo a sinistra."}-->
+<div class="read">
+<h2>Due indici con ruoli diversi: la copia selettiva</h2>
+<p>Per copiare in B i soli elementi pari di A, <code>i</code> scorre A ed avanza sempre, <code>j</code> è la prima posizione libera di B ed avanza solo quando si copia. Alla fine <code>j</code> è anche il numero di elementi copiati.</p>
+<p class="schref">Scheda dello schema: <a href="#schema-dueindici" data-go="schema-dueindici">Due indici con ruoli diversi</a>.</p>
+<!--code:pre/p_copiapari.c#main|Copia dei pari "senza buchi"-->
+<div class="note"><b>Attenzione alla condizione.</b> Un valore è pari quando il resto della divisione per 2 è 0: la condizione giusta è <code>A[i] % 2 == 0</code>, come nel codice qui sopra. Con <code>A[i] % 2 == 1</code>, che si trova per svista nel materiale del corso (tabella nella lezione 21), si copierebbero i dispari.</div>
+
+<h2>Fusione di due array ordinati</h2>
+<p>Stato: C contiene già, ordinati, i k elementi più piccoli; <code>iA</code> e <code>iB</code> indicano i primi non ancora usati. Il prossimo da inserire è il minore tra <code>A[iA]</code> e <code>B[iB]</code>; se uno dei due array è finito, si prende dall'altro.</p>
+<p class="schref">Scheda dello schema: <a href="#schema-fusione" data-go="schema-fusione">Fusione di due sequenze ordinate</a>.</p>
+<!--code:pre/p_fusione.c#main|Fusione di due array ordinati-->
+
+<h2>Inserire spostando: l'ordinamento per inserimento</h2>
+<p>Per inserire un valore in una parte ordinata si spostano a destra gli elementi maggiori, <strong>partendo dall'ultimo</strong>: partendo dal primo, ogni spostamento sovrascriverebbe il successivo. Ripetendo l'inserimento per ogni elemento si ordina l'array (ordinamento per inserimento). Lo stesso spostamento tornerà con le liste sequenziali (lezione 15).</p>
+<p class="schref">Scheda dello schema: <a href="#schema-inserimento" data-go="schema-inserimento">Inserimento con spostamento</a>.</p>
+<h2>Ordinare per selezione e per scambi adiacenti</h2>
+<p>Il frammento seguente mostra invece altri due ordinamenti, applicati a due copie dello stesso array. L'<strong>ordinamento per selezione</strong> mantiene questo stato: le prime i celle contengono già, in ordine, gli i elementi più piccoli. Il passo cerca la posizione <code>imin</code> del minimo tra <code>V[i]</code> e <code>V[N - 1]</code> e lo scambia con <code>V[i]</code>; ora lo stato vale per i + 1 celle. Ci si ferma a N − 1 perché l'ultimo elemento rimasto è per forza il più grande.</p>
+<p class="schref">Scheda dello schema: <a href="#schema-selezione" data-go="schema-selezione">Ordinamento per selezione</a>.</p>
+<p>Il <strong>bubble sort</strong> scorre le coppie adiacenti e scambia quelle fuori ordine. Dopo un passaggio il massimo della parte esaminata è arrivato in fondo, quindi il passaggio successivo può fermarsi una cella prima: è il motivo di <code>fine--</code>. Se un passaggio non scambia nulla, ogni coppia è in ordine e quindi lo è tutto l'array: la variabile <code>scambi</code> rimasta a 0 ferma il ciclo.</p>
+<!--code:pre/p_sort.c#main|Selection sort e bubble sort-->
+
+<h2>Verifica</h2>
+<div class="quiz"><p class="qq">Ricerca binaria su 8 elementi, x assente e più grande di tutti. Quando si esce dal ciclo?</p><div class="opts">
+<button>quando med vale 7</button><button data-ok>quando inf supera sup</button><button>mai</button></div>
+<p class="qe">inf continua a salire (med + 1) finché supera sup = 7: l'intervallo diventa vuoto.</p></div>
+<div class="quiz"><p class="qq">Nella copia selettiva, che cosa vale j alla fine?</p><div class="opts">
+<button>DIM</button><button data-ok>il numero di elementi copiati</button><button>l'indice dell'ultimo elemento copiato in A</button></div>
+<p class="qe">j parte da 0 e cresce di 1 per ogni copia: è contemporaneamente la prima posizione libera e il conteggio.</p></div>
+
+<h2>Esercizi</h2>
+<div class="ex"><div class="et"><span>★★</span>Massimi locali in un array</div><p>Azzera gli elementi che non sono maggiori dei loro vicini (il primo e l'ultimo hanno un solo vicino).</p>
+<details><summary>Soluzione</summary><p>Il tranello: se azzeri <code>A[i]</code>, il confronto successivo tra <code>A[i+1]</code> e il suo precedente è falsato. La lezione salva il valore originale in <code>prec</code> prima di azzerare. Più semplice ancora: scrivere il risultato in un secondo array.</p><!--code:pre/p_maxlocinloco.c#main--><!--code:pre/p_maxlocarray.c#main--></details></div>
+<div class="ex"><div class="et"><span>★★</span>Montagna</div><p>Stampa 1 se un array è strettamente crescente fino a un picco e poi strettamente decrescente (salita e discesa non vuote).</p>
+<details><summary>Soluzione</summary><!--code:pre/p_montagna.c#main--></details></div>
+<div class="ex"><div class="et"><span>★★★</span>Esercizio 2.3: sottosequenza crescente più lunga</div><p>Stampa l'indice d'inizio e la lunghezza della più lunga sequenza di elementi consecutivi strettamente crescenti.</p>
+<details><summary>Soluzione</summary><p>Stato: la migliore sequenza trovata e la sequenza "attiva", cioè quella crescente che termina nell'ultimo elemento esaminato.</p><!--code:pre/p_crescente.c#main--></details></div>
+<div class="ex"><div class="et"><span>★★★</span>Polinomi come array</div><p>P[i] è il coefficiente di x<sup>i</sup>. Calcola somma e prodotto di due polinomi.</p>
+<details><summary>Soluzione</summary><p>Nel prodotto ogni coppia (i, j) contribuisce <code>A[i]*B[j]</code> al coefficiente di x<sup>i+j</sup>: si azzera il risultato e si accumula con due cicli annidati.</p><!--code:pre/p_polinomi.c#main--></details></div>
+
+<div class="sum"><b>In sintesi.</b> Scrivi l'invariante prima del ciclo. Due indici possono avanzare a velocità diverse. Per fare spazio si sposta partendo dal fondo.</div>
+</div>

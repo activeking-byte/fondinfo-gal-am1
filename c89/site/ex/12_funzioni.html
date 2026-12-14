@@ -1,0 +1,237 @@
+<h2>Esercizi: la scala</h2>
+<p class="ladder">Il gradino 0 prende un elemento per volta (il valore restituito, l'ordine dei parametri, la procedura, la copia del parametro, la chiamata in un'espressione, la variabile <code>static</code>), spesso con il main già scritto e una sola funzione da scrivere. Il gradino 1 trasforma in funzioni piccoli programmi già scritti nelle lezioni precedenti, un aspetto alla volta: il valore restituito, la procedura void, le variabili locali, il return anticipato, la variabile static. Il secondo gradino chiama quelle funzioni dentro altre funzioni o dentro un main; il terzo progetta più funzioni che collaborano; il problema finale le mette insieme tutte. Quando un esercizio dice che il main, i tipi o altre funzioni sono «già scritti», il file che consegni li contiene tutti: copia il testo fornito, aggiungi in cima le righe <code>#include</code> che servono (<code>stdio.h</code> e, dove si usano, <code>string.h</code> o <code>stdlib.h</code>) e scrivi la parte richiesta prima del codice che la usa.</p>
+
+<h3 class="step">Gradino 0 · base base</h3>
+
+<div class="ex" data-id="12.0.1" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.1</span>Una funzione che restituisce un valore</div>
+<p>Scrivi la funzione <code>int Quadrato(int x)</code>, che restituisce il quadrato di x. Il main è già scritto: legge un intero e stampa il valore restituito dalla funzione. Per esempio, con <code>5</code> si stampa <code>25</code>. Scrivi la funzione prima del main.</p>
+<!--code:ex/12_0_1.c#dato|Il main fornito-->
+<div class="prova"><b>Prova con</b>
+<div><code>5</code> → <code>25</code></div>
+<div><code>0</code> → <code>0</code></div>
+<div><code>-3</code> → <code>9</code></div>
+</div>
+<details><summary>Soluzione</summary><p>L'intestazione dice che la funzione riceve un <code>int</code> e restituisce un <code>int</code>. L'istruzione <code>return</code> termina la funzione e consegna il valore: la chiamata <code>Quadrato(n)</code> vale quel valore, e infatti si può passare a <code>printf</code> come un'espressione. Il parametro <code>x</code> è una copia di <code>n</code>. La funzione è scritta prima del main, quindi il compilatore ne conosce già l'intestazione.</p><!--code:ex/12_0_1.c#main--></details>
+</div>
+
+<div class="ex" data-id="12.0.2" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.2</span>Due parametri: conta l'ordine</div>
+<p>Scrivi la funzione <code>int Differenza(int a, int b)</code>, che restituisce a − b. Il main è già scritto: legge due interi x e y e stampa <code>Differenza(x, y)</code>. Per esempio, con <code>7 3</code> si stampa <code>4</code>. Scrivi la funzione prima del main.</p>
+<!--code:ex/12_0_2.c#dato|Il main fornito-->
+<div class="prova"><b>Prova con</b>
+<div><code>7 3</code> → <code>4</code></div>
+<div><code>3 7</code> → <code>-4</code></div>
+<div><code>5 5</code> → <code>0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>I valori della chiamata si associano ai parametri per posizione: il primo argomento, <code>x</code>, finisce in <code>a</code>, il secondo, <code>y</code>, in <code>b</code>. I nomi non c'entrano: la funzione calcola sempre il primo meno il secondo, per questo <code>Differenza(3, 7)</code> vale −4 e <code>Differenza(7, 3)</code> vale 4. Con due valori uguali il risultato è 0.</p><!--code:ex/12_0_2.c#main--></details>
+</div>
+
+<div class="ex" data-id="12.0.3" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.3</span>Una procedura</div>
+<p>Scrivi la procedura <code>void StampaSegno(int x)</code>, che stampa <code>positivo</code>, <code>negativo</code> o <code>zero</code>, secondo il segno di x, e va a capo. Il main è già scritto: legge un intero e chiama la procedura. Per esempio, con <code>5</code> si stampa <code>positivo</code>. Scrivi la procedura prima del main.</p>
+<!--code:ex/12_0_3.c#dato|Il main fornito-->
+<div class="prova"><b>Prova con</b>
+<div><code>5</code> → <code>positivo</code></div>
+<div><code>-2</code> → <code>negativo</code></div>
+<div><code>0</code> → <code>zero</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Una funzione di tipo <code>void</code> non restituisce nulla: stampa da sé, e per questo non ha <code>return</code> con un valore. Si chiama come istruzione a sé, <code>StampaSegno(n);</code>, e non dentro un'espressione, perché non c'è un valore da usare. Con 0 non vale nessuno dei due confronti stretti e resta il ramo finale.</p><!--code:ex/12_0_3.c#main--></details>
+</div>
+
+<div class="ex" data-id="12.0.4" data-g="0" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>0.4</span>Il parametro è una copia</div>
+<p>Prima di eseguire il programma qui sotto, prevedi che cosa stampa con l'input <code>5</code>: la funzione somma 1 a <code>x</code>, ma il main stampa <code>a</code>. Poi compilalo e controlla anche gli altri casi.</p>
+<!--code:ex/12_0_4.c#dato|Il programma-->
+<div class="prova"><b>Prova con</b>
+<div><code>5</code> → <code>5</code></div>
+<div><code>0</code> → <code>0</code></div>
+<div><code>-1</code> → <code>-1</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Stampa il valore letto, invariato. Alla chiamata <code>Incrementa(a)</code> viene creato il record di attivazione della funzione, con un parametro <code>x</code> inizializzato a una copia del valore di <code>a</code>. L'istruzione <code>x = x + 1;</code> modifica soltanto quella copia, che sparisce al ritorno: <code>a</code> nel main non è mai toccata. Per far arrivare il nuovo valore al main si può far restituire il valore alla funzione, <code>int Incrementa(int x)</code> con <code>return x + 1;</code>, e scrivere nel main <code>a = Incrementa(a);</code>; per modificare direttamente <code>a</code> servono i puntatori della lezione 13.</p></details>
+</div>
+
+<div class="ex" data-id="12.0.5" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.5</span>Chiamare la funzione dentro un'espressione</div>
+<p>È già scritta la funzione <code>int Quadrato(int x)</code>. Scrivi il main, che legge due interi a e b e stampa <code>Quadrato(a) + Quadrato(b)</code>. Per esempio, con <code>3 4</code> si stampa <code>25</code>.</p>
+<!--code:ex/12_0_5.c#dato|La funzione fornita-->
+<div class="prova"><b>Prova con</b>
+<div><code>3 4</code> → <code>25</code></div>
+<div><code>0 0</code> → <code>0</code></div>
+<div><code>-3 4</code> → <code>25</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Ogni chiamata alla funzione vale il valore che restituisce, quindi si può usare dove servirebbe un intero, come qui dentro una somma, e si può chiamare più volte con argomenti diversi. Le due chiamate sono indipendenti: ognuna ha il suo record di attivazione, con il proprio <code>x</code>. Il main può essere scritto dopo la funzione senza altro, perché il compilatore l'ha già vista.</p><!--code:ex/12_0_5.c#main--></details>
+</div>
+
+<div class="ex" data-id="12.0.6" data-g="0" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>0.6</span>Una variabile static</div>
+<p>Il programma qui sotto legge un intero k (almeno 1), chiama la funzione <code>Conta</code> per k volte e stampa il valore restituito dall'ultima chiamata. Prevedi che cosa stampa con l'input <code>4</code>, poi controlla gli altri casi.</p>
+<!--code:ex/12_0_6.c#dato|Il programma-->
+<div class="prova"><b>Prova con</b>
+<div><code>4</code> → <code>4</code></div>
+<div><code>1</code> → <code>1</code></div>
+<div><code>3</code> → <code>3</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Stampa k. La variabile <code>n</code> è dichiarata <code>static</code>: viene creata e inizializzata a 0 una sola volta, prima della prima chiamata, e conserva il suo valore tra una chiamata e l'altra, invece di rinascere nel record di attivazione. Ogni chiamata la porta a 1, 2, 3, … e l'ultima restituisce k. Se la dichiarazione fosse <code>int n = 0;</code> ogni chiamata ripartirebbe da 0 e il programma stamperebbe sempre 1.</p></details>
+</div>
+
+<h3 class="step">Gradino 1 · mattoni</h3>
+<div class="ex" data-id="12.1.1" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.1</span>Massimo di due</div>
+<p>Scrivi la funzione <code>int Max2(int a, int b)</code>, che restituisce il maggiore tra a e b (se sono uguali, restituisce quel valore). Per provarla, il main legge due interi e stampa il risultato della funzione seguito da un a capo. Esempio: con <code>3 8</code> si stampa <code>8</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>3 8</code> → <code>8</code></div>
+<div><code>-2 -5</code> → <code>-2</code></div>
+<div><code>4 4</code> → <code>4</code></div>
+</div>
+<details><summary>Soluzione</summary><p>È il confronto della lezione 4 chiuso in una funzione. Il primo <code>return</code> che viene eseguito termina la funzione, quindi non serve un <code>else</code>: se a non è maggiore di b si arriva al secondo <code>return</code>, che restituisce b, ed è giusto anche quando i due valori sono uguali.</p><!--code:ex/12_1_1.c#main--></details>
+</div>
+
+<div class="ex" data-id="12.1.2" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.2</span>Una riga di asterischi</div>
+<p>Scrivi la procedura <code>void Asterischi(int n)</code>, che stampa n asterischi sulla stessa riga e poi va a capo. Il main legge n (almeno 1) e chiama la procedura. Esempio: con <code>5</code> si stampa <code>*****</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>5</code> → <code>*****</code></div>
+<div><code>1</code> → <code>*</code></div>
+<div><code>3</code> → <code>***</code></div>
+</div>
+<details><summary>Soluzione</summary><p>La procedura non deve restituire nulla, perciò ha tipo <code>void</code> e nel main si chiama come istruzione a sé, non dentro un'espressione. Il contatore i è una variabile locale: nasce a ogni chiamata nel record di attivazione di Asterischi e il main non la vede.</p><!--code:ex/12_1_2.c#main--></details>
+</div>
+
+<div class="ex" data-id="12.1.3" data-g="1" data-usa="" data-schemi="accumulatore"><div class="et"><span>1.3</span>Potenza</div>
+<p>Scrivi la funzione <code>int Potenza(int base, int n)</code>, che restituisce base elevato a n, con n ≥ 0 (per n = 0 il risultato è 1). Il main legge base e n e stampa il risultato. Esempio: con <code>2 10</code> si stampa <code>1024</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>2 10</code> → <code>1024</code></div>
+<div><code>7 0</code> → <code>1</code></div>
+<div><code>-3 3</code> → <code>-27</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Lo stato è il prodotto p dei fattori già moltiplicati. All'inizio non ne è stato moltiplicato nessuno e p vale 1, che è anche il risultato corretto per n = 0, perché in quel caso il ciclo non gira. Dopo il giro i, p vale base elevato a i; dopo l'ultimo giro vale base elevato a n, ed è il valore da restituire.</p><!--code:ex/12_1_3.c#main--></details>
+</div>
+
+<div class="ex" data-id="12.1.4" data-g="1" data-usa="" data-schemi="flag"><div class="et"><span>1.4</span>Primo</div>
+<p>Scrivi la funzione <code>int Primo(int n)</code>, che restituisce 1 se n è un numero primo e 0 altrimenti; i numeri minori di 2 non sono primi. Il main legge n e stampa <code>primo</code> oppure <code>non primo</code>. Esempio: con <code>7</code> si stampa <code>primo</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>7</code> → <code>primo</code></div>
+<div><code>1</code> → <code>non primo</code></div>
+<div><code>9</code> → <code>non primo</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Si cercano i divisori da 2 in su. Appena se ne trova uno la risposta è certa, e <code>return 0</code> interrompe sia il ciclo sia la funzione. Se il ciclo finisce senza averne trovati, n è primo. Basta provare i d con d·d ≤ n: se n avesse un divisore maggiore della radice, il quoziente corrispondente sarebbe un divisore minore della radice, già provato. Il caso n &lt; 2 va trattato a parte, perché il ciclo non girerebbe e la funzione risponderebbe 1.</p><!--code:ex/12_1_4.c#main--></details>
+</div>
+
+<div class="ex" data-id="12.1.5" data-g="1" data-usa="" data-schemi="contatore"><div class="et"><span>1.5</span>Un contatore che ricorda</div>
+<p>Scrivi la funzione senza parametri <code>int Prossimo(void)</code>, che alla prima chiamata restituisce 1, alla seconda 2, e così via. Non usare variabili globali. Il main legge n (almeno 1), chiama Prossimo n volte e stampa ogni risultato su una riga. Esempio: con <code>3</code> si stampano 1, 2 e 3, uno per riga.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>3</code> → <code>1↵2↵3</code></div>
+<div><code>1</code> → <code>1</code></div>
+<div><code>5</code> → <code>1↵2↵3↵4↵5</code></div>
+</div>
+<details><summary>Soluzione</summary><p>La funzione deve ricordare quante volte è già stata chiamata, ma una variabile locale normale rinasce a ogni chiamata e perde il valore. Una locale <code>static</code> invece viene creata e inizializzata a 0 una sola volta e sopravvive tra una chiamata e l'altra, pur restando visibile solo dentro Prossimo.</p><!--code:ex/12_1_5.c#main--></details>
+</div>
+
+<h3 class="step">Gradino 2 · combinare</h3>
+<div class="ex" data-id="12.2.1" data-g="2" data-usa="12.1.1" data-schemi=""><div class="et"><span>2.1</span>Massimo di tre</div>
+<p class="uses">Parte da: 1.1</p>
+<p>Scrivi la funzione <code>int Max3(int a, int b, int c)</code>, che restituisce il maggiore dei tre valori, senza scrivere nessun confronto: usa soltanto chiamate a <code>Max2</code> dell'esercizio 1.1. Il main legge tre interi e stampa il risultato. Esempio: con <code>4 9 2</code> si stampa <code>9</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>4 9 2</code> → <code>9</code></div>
+<div><code>5 5 1</code> → <code>5</code></div>
+<div><code>-1 -7 -3</code> → <code>-1</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Il massimo di tre valori è il massimo tra il massimo dei primi due e il terzo. Una chiamata a funzione è un'espressione che vale il risultato restituito, quindi si può usare direttamente come argomento di un'altra chiamata: prima si esegue <code>Max2(a, b)</code>, poi il suo valore viene copiato nel primo parametro della seconda chiamata.</p><!--code:ex/12_2_1.c#main--></details>
+</div>
+
+<div class="ex" data-id="12.2.2" data-g="2" data-usa="12.1.4" data-schemi="flag"><div class="et"><span>2.2</span>I primi fino a n</div>
+<p class="uses">Parte da: 1.4</p>
+<p>Scrivi un programma che legge un intero n ≥ 2 e stampa su una riga tutti i numeri primi da 2 a n, separati da uno spazio (senza spazio dopo l'ultimo). Usa la funzione <code>Primo</code> dell'esercizio 1.4. Esempio: con <code>20</code> si stampa <code>2 3 5 7 11 13 17 19</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>20</code> → <code>2 3 5 7 11 13 17 19</code></div>
+<div><code>2</code> → <code>2</code></div>
+<div><code>10</code> → <code>2 3 5 7</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Il main scorre i candidati k da 2 a n e affida a Primo la domanda "k è primo?": il main non sa come si risponde, sa solo che cosa chiedere. Per non lasciare uno spazio in fondo, lo spazio si stampa prima di ogni numero tranne il primo; il contatore <code>stampati</code> dice se un numero è già stato stampato.</p><!--code:ex/12_2_2.c#main--></details>
+</div>
+
+<div class="ex" data-id="12.2.3" data-g="2" data-usa="12.1.2" data-schemi=""><div class="et"><span>2.3</span>Triangolo</div>
+<p class="uses">Parte da: 1.2</p>
+<p>Scrivi un programma che legge n ≥ 1 e stampa un triangolo di n righe: la riga r (contando da 1) contiene r asterischi. Usa la procedura <code>Asterischi</code> dell'esercizio 1.2. Esempio: con <code>3</code> si stampano le righe <code>*</code>, <code>**</code>, <code>***</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>3</code> → <code>*↵**↵***</code></div>
+<div><code>1</code> → <code>*</code></div>
+<div><code>4</code> → <code>*↵**↵***↵****</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Nella lezione 5 il triangolo richiedeva due cicli annidati. Ora il ciclo interno è nascosto dentro Asterischi e il main contiene un solo ciclo, che chiama la procedura con r = 1, 2, …, n. Ogni chiamata riceve una copia diversa di r e crea un proprio contatore i, che non si confonde con r.</p><!--code:ex/12_2_3.c#main--></details>
+</div>
+
+<div class="ex" data-id="12.2.4" data-g="2" data-usa="12.1.3" data-schemi="accumulatore"><div class="et"><span>2.4</span>Somma di potenze</div>
+<p class="uses">Parte da: 1.3</p>
+<p>Scrivi la funzione <code>int SommaPotenze(int b, int n)</code>, che restituisce 1 + b + b² + … + bⁿ, con n ≥ 0, usando la funzione <code>Potenza</code> dell'esercizio 1.3. Il main legge b e n e stampa il risultato. Esempio: con <code>2 3</code> si stampa <code>15</code>, perché 1 + 2 + 4 + 8 = 15.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>2 3</code> → <code>15</code></div>
+<div><code>5 0</code> → <code>1</code></div>
+<div><code>10 2</code> → <code>111</code></div>
+</div>
+<details><summary>Soluzione</summary><p>È un accumulatore (lezione 6): s parte da 0 e a ogni giro riceve il termine b elevato a k, calcolato da Potenza. Per n = 0 il ciclo gira una volta sola, con k = 0, e s vale 1. Ogni chiamata a Potenza crea e distrugge il proprio record: la sua variabile i non disturba la k di SommaPotenze, anche se le due funzioni sono attive nello stesso momento.</p><!--code:ex/12_2_4.c#main--></details>
+</div>
+
+<h3 class="step">Gradino 3 · ragionare</h3>
+<div class="ex" data-id="12.3.1" data-g="3" data-usa="12.1.2,12.1.3" data-schemi=""><div class="et"><span>3.1</span>Somma di frazioni</div>
+<p class="uses">Parte da: 1.2, 1.3</p>
+<p>Scrivi un programma che legge quattro interi positivi a, b, c, d, che rappresentano le frazioni a/b e c/d, e stampa la loro somma ridotta ai minimi termini nella forma <code>num/den</code>, anche quando il denominatore è 1. Organizzalo in due funzioni: <code>int MCD(int a, int b)</code>, che trasforma in funzione l'algoritmo di Euclide della lezione 7 (come in 1.3 hai trasformato la potenza), e la procedura <code>void StampaRidotta(int num, int den)</code>, che divide numeratore e denominatore per il loro MCD e stampa il risultato (come la procedura di 1.2, non restituisce nulla). Esempio: con <code>1 2 1 3</code> si stampa <code>5/6</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>1 2 1 3</code> → <code>5/6</code></div>
+<div><code>1 4 1 4</code> → <code>1/2</code></div>
+<div><code>2 3 1 3</code> → <code>1/1</code></div>
+</div>
+<details><summary>Soluzione</summary><p>La somma si ottiene senza cercare il denominatore comune minimo: a/b + c/d = (a·d + c·b)/(b·d), e la riduzione successiva elimina i fattori in più. MCD usa la versione di Euclide con il resto: finché b non è zero, la coppia (a, b) diventa (b, a % b), e il MCD non cambia; quando b è zero, il MCD è a. La funzione modifica a e b, ma sono copie: i valori del chiamante restano intatti. StampaRidotta calcola il MCD una sola volta e lo usa per entrambe le divisioni.</p><!--code:ex/12_3_1.c#main--></details>
+</div>
+
+<div class="ex" data-id="12.3.2" data-g="3" data-usa="12.1.4,12.2.2" data-schemi="flag"><div class="et"><span>3.2</span>Goldbach</div>
+<p class="uses">Parte da: 1.4, 2.2</p>
+<p>Ogni numero pari maggiore di 2 si può scrivere come somma di due numeri primi (la congettura di Goldbach, verificata per tutti i numeri che un int può contenere). Scrivi un programma che legge un numero pari n &gt; 2 e stampa la scomposizione n = p + q con p e q primi e p il più piccolo possibile, nel formato dell'esempio. Esempio: con <code>10</code> si stampa <code>10 = 3 + 7</code> (e non 5 + 5, perché 3 è più piccolo).</p>
+<div class="prova"><b>Prova con</b>
+<div><code>10</code> → <code>10 = 3 + 7</code></div>
+<div><code>4</code> → <code>4 = 2 + 2</code></div>
+<div><code>28</code> → <code>28 = 5 + 23</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Fissato p, anche q è fissato: q = n − p. Basta quindi provare p = 2, 3, 4, … e fermarsi al primo p per cui sia p sia n − p sono primi; il primo trovato è il più piccolo. La condizione del ciclo è la negazione di "ho trovato", e la funzione Primo di 1.4 risponde alle due domande. Il ciclo termina perché la scomposizione esiste per ogni n del testo.</p><!--code:ex/12_3_2.c#main--></details>
+</div>
+
+<div class="ex" data-id="12.3.3" data-g="3" data-usa="12.1.3,12.2.4" data-schemi="cifre,accumulatore"><div class="et"><span>3.3</span>Cifre e potenze</div>
+<p class="uses">Parte da: 1.3, 2.4</p>
+<p>Scrivi due funzioni. <code>int NumCifre(int n)</code> restituisce il numero di cifre decimali di n ≥ 0 (0 ha una cifra). <code>int SommaPotenzeCifre(int n, int k)</code> restituisce la somma delle cifre di n ciascuna elevata a k, usando <code>Potenza</code> di 1.3. Il main legge n, calcola k = NumCifre(n) e stampa k e SommaPotenzeCifre(n, k) separati da uno spazio. Esempio: con <code>153</code> si stampa <code>3 153</code>, perché 1³ + 5³ + 3³ = 1 + 125 + 27 = 153.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>153</code> → <code>3 153</code></div>
+<div><code>10</code> → <code>2 1</code></div>
+<div><code>0</code> → <code>1 0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Entrambe le funzioni usano lo schema delle cifre della lezione 7: <code>n % 10</code> è l'ultima cifra, <code>n / 10</code> toglie l'ultima cifra. NumCifre parte da 1, perché ogni numero ha almeno una cifra, e aggiunge 1 per ogni divisione per 10 finché n ha più di una cifra. SommaPotenzeCifre è l'accumulatore di 2.4 applicato alle cifre; il do-while garantisce un giro anche per n = 0. Entrambe dividono n, ma n è una copia: nel main il numero letto resta intatto e si può passare alla seconda funzione.</p><!--code:ex/12_3_3.c#main--></details>
+</div>
+
+<h3 class="step">Problema finale</h3>
+<div class="ex final" data-id="12.F.1" data-g="F" data-usa="12.1.3,12.2.2,12.3.3" data-schemi="cifre,accumulatore"><div class="et"><span>F</span>Numeri di Armstrong</div>
+<p class="uses">Si costruisce con: 1.3, 2.2, 3.3</p>
+<p>Un intero positivo con k cifre è un <em>numero di Armstrong</em> se è uguale alla somma delle sue cifre, ciascuna elevata a k. Per esempio 153 lo è (vedi 3.3), mentre 154 no, perché 1³ + 5³ + 4³ = 190. Tutti i numeri di una cifra lo sono, perché una cifra elevata a 1 è se stessa.</p>
+<p>Scrivi un programma che legge due interi a e b con 1 ≤ a ≤ b e stampa su una riga, in ordine crescente e separati da uno spazio, tutti i numeri di Armstrong compresi tra a e b (estremi inclusi). Se non ce n'è nessuno stampa <code>nessuno</code>. Il programma deve essere organizzato in funzioni: oltre a quelle degli esercizi indicati, scrivi la funzione <code>int Armstrong(int n)</code>, che restituisce 1 se n è di Armstrong e 0 altrimenti. Esempio: con <code>100 500</code> si stampa <code>153 370 371 407</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>100 500</code> → <code>153 370 371 407</code></div>
+<div><code>1 9</code> → <code>1 2 3 4 5 6 7 8 9</code></div>
+<div><code>10 99</code> → <code>nessuno</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Il problema si scompone in passi già risolti. La domanda "n è di Armstrong?" è il confronto tra n e SommaPotenzeCifre(n, NumCifre(n)), cioè esattamente ciò che il main di 3.3 stampava; la funzione Armstrong restituisce il risultato di quel confronto, che in C vale già 1 o 0. SommaPotenzeCifre a sua volta usa Potenza di 1.3. Il main è lo schema di 2.2: scorre i candidati da a a b, chiede a una funzione predicato se il candidato va stampato e gestisce gli spazi con il contatore <code>stampati</code>. Lo stesso contatore, alla fine, dice se non è stato stampato nulla e quindi se va scritto <code>nessuno</code>.</p><!--code:ex/12_F_1.c#main--></details>
+</div>
+
+<h3 class="step">Ripasso</h3>
+
+<div class="ex" data-id="12.R.1" data-g="R" data-usa="07.2.4,12.1.4" data-schemi="cifre,contatore,accumulatore"><div class="et"><span>R1</span>Palindromi in un intervallo</div>
+<p class="uses">Ti servono: la <a href="#algoritmi">lezione 7</a> (cifre e numero rovesciato), la <a href="#funzioni">lezione 12</a>, gli schemi <a href="#schema-cifre">cifre di un numero</a>, <a href="#schema-contatore">contatore</a> e <a href="#schema-accumulatore">accumulatore: somma e prodotto</a> e gli esercizi <a href="#algoritmi/ex-07.2.4">2.4 della lezione 7</a> e <a href="#funzioni/ex-12.1.4">1.4 della lezione 12</a>.</p>
+<p>Scrivi le funzioni prima del main. <code>int Inverso(int n)</code> restituisce il numero che si ottiene scrivendo le cifre di n (n ≥ 0) in ordine inverso: Inverso(120) vale 21. <code>int Palindromo(int n)</code> restituisce 1 se n è uguale al suo inverso, 0 altrimenti. Il main legge a e b (1 ≤ a ≤ b ≤ 100000) e stampa, sulla prima riga, <code>quanti: k</code>, con k il numero dei palindromi fra a e b compresi, e sulla seconda <code>somma: s</code>, con s la loro somma. Per esempio con <code>1 20</code> i palindromi sono 1, 2, …, 9 e 11: sono 10, e la loro somma è 56.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>1 20</code> → <code>quanti: 10↵somma: 56</code></div>
+<div><code>100 110</code> → <code>quanti: 1↵somma: 101</code></div>
+<div><code>12 20</code> → <code>quanti: 0↵somma: 0</code></div>
+</div>
+<details><summary>Soluzione</summary><p><code>Inverso</code> è il numero rovesciato di 2.4 della lezione 7, scritto come funzione: lo schema delle cifre dice che <code>n % 10</code> è l'ultima cifra e <code>n / 10</code> la toglie, e <code>r = r * 10 + n % 10</code> la aggiunge a destra di r. Dentro la funzione n è una copia, e il ciclo può distruggerla: nel main il numero resta intatto, ed è per questo che <code>Palindromo</code> può confrontare n con <code>Inverso(n)</code> senza averlo conservato. <code>Palindromo</code> restituisce 1 o 0 come <code>Primo</code> in 1.4. Il main percorre l'intervallo con un <code>for</code> e usa due variabili che partono da 0: un contatore, che cresce per ogni palindromo, e un accumulatore, che ne somma i valori. Partendo da 0 entrambi danno il risultato giusto anche quando nell'intervallo non c'è nessun palindromo.</p><!--code:ex/12_R_1.c#main--></details>
+</div>
+
+<div class="ex" data-id="12.R.2" data-g="R" data-usa="05.3.1,06.1.4" data-schemi="terminatore,massimo,contatore"><div class="et"><span>R2</span>Primi e il più grande</div>
+<p class="uses">Ti servono: la <a href="#cicli">lezione 5</a> (i divisori), la <a href="#metodo">lezione 6</a> (lettura fino al terminatore), la <a href="#funzioni">lezione 12</a>, gli schemi <a href="#schema-terminatore">lettura fino a un terminatore</a>, <a href="#schema-massimo">massimo e minimo</a> e <a href="#schema-contatore">contatore</a> e gli esercizi <a href="#cicli/ex-05.3.1">3.1 della lezione 5</a> e <a href="#metodo/ex-06.1.4">1.4 della lezione 6</a>.</p>
+<p>Scrivi la funzione prima del main. <code>int Primo(int n)</code> restituisce 1 se n ≥ 1 è un numero primo, 0 altrimenti (1 non è primo). Il main legge interi positivi fino al terminatore 0, che non fa parte della sequenza, e stampa <code>primi: k</code>, con k quanti dei numeri letti sono primi, e sulla riga dopo <code>massimo: m</code>, con m il più grande fra i primi letti. Se nessun numero letto è primo stampa solo <code>nessun primo</code>. Per esempio con <code>7 10 13 4 0</code> si stampano <code>primi: 2</code> e <code>massimo: 13</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>7 10 13 4 0</code> → <code>primi: 2↵massimo: 13</code></div>
+<div><code>1 0</code> → <code>nessun primo</code></div>
+<div><code>2 0</code> → <code>primi: 1↵massimo: 2</code></div>
+</div>
+<details><summary>Soluzione</summary><p><code>Primo</code> è il controllo dei divisori di 3.1 della lezione 5: n ≥ 2 è primo se nessun i da 2 in poi con <code>i * i &lt;= n</code> lo divide, e 1 si esclude subito. La funzione restituisce 1 o 0 come in 1.4 di questa lezione. Il main è lo schema del terminatore, con lettura prima del ciclo e in fondo al corpo. Il contatore <code>k</code> cresce per ogni primo, e <code>m</code> è il massimo, aggiornato solo sui primi: poiché i numeri sono positivi, il valore iniziale 0 va bene e vale anche come segnale che nessun primo è stato letto. Se k vale 0, per esempio con la sola sequenza <code>1</code>, si stampa <code>nessun primo</code>.</p><!--code:ex/12_R_2.c#main--></details>
+</div>

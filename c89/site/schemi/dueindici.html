@@ -1,0 +1,9 @@
+<!--schema {"id": "dueindici", "nome": "Due indici con ruoli diversi", "lez": "09_algarray", "cosa": "Copiare o confrontare un array usando due posizioni indipendenti"}-->
+<div class="read">
+<div class="key"><b>QUANDO RICONOSCERLO</b>Il testo chiede di copiare alcuni elementi senza lasciare buchi, di compattare un array eliminandone alcuni, di confrontare un array dai due estremi (è simmetrico?), di separare elementi in due array.</div>
+<table><tr><th>Stato</th><th>Inizio</th><th>Passo</th><th>Fine</th></tr>
+<tr><td>un indice i che legge e un indice j che scrive (oppure due indici che si vengono incontro)</td><td><code>i = 0</code>, <code>j = 0</code> (oppure <code>i = 0</code>, <code>j = n - 1</code>)</td><td>i avanza sempre; j avanza solo quando si scrive</td><td>j è il numero di elementi scritti</td></tr></table>
+<!--code:schemi/dueindici.c#main|Copia selettiva dei valori ≥ s-->
+<p>Nella versione "che si vengono incontro" (array simmetrico, inversione nello stesso array) i parte da sinistra, j da destra, e il ciclo continua finché <code>i &lt; j</code>.</p>
+<div class="trap"><b>Errori tipici.</b> Usare lo stesso indice per leggere e per scrivere: nel secondo array restano buchi. Dimenticare che alla fine la lunghezza utile è j, non n.</div>
+</div>

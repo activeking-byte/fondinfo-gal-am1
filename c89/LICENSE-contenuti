@@ -1,0 +1,25 @@
+Licenza dei contenuti: Creative Commons Attribuzione - Condividi allo stesso modo 4.0 Internazionale
+(CC BY-SA 4.0)
+
+Copyright (c) 2026 Gli autori di C89 a piramide
+
+Quest'opera e' rilasciata con la licenza Creative Commons Attribution-ShareAlike 4.0 International.
+Puoi copiarla, ridistribuirla, adattarla e usarla anche a fini commerciali, a patto di:
+  - citare gli autori e indicare se hai fatto modifiche (attribuzione);
+  - distribuire le opere derivate con la stessa licenza (condividi allo stesso modo).
+
+Sintesi in linguaggio semplice: https://creativecommons.org/licenses/by-sa/4.0/deed.it
+Testo legale ufficiale (l'unico che fa fede): https://creativecommons.org/licenses/by-sa/4.0/legalcode
+
+Nota: per brevita' questo file non incorpora il testo legale completo, ma ne indica l'indirizzo ufficiale.
+
+Quali file ricadono in quale licenza
+
+  CC BY-SA 4.0 (questo file): i testi delle lezioni e degli esercizi, cioe' i contenuti di
+     site/ch/, site/ex/, site/schemi/, site/palestra/.
+
+  MIT (file LICENSE): il codice, cioe' code/, tools/, site/build.py e gli altri script di site/,
+     il Makefile, i workflow in .github/ e il codice CSS/JavaScript di site/template.html.
+
+I testi d'esame del corso di Fondamenti di Informatica del Politecnico di Milano citati nel sito
+restano di chi li ha prodotti: la licenza vale per il lavoro originale di questo progetto.

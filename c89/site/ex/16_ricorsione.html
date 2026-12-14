@@ -1,0 +1,234 @@
+<h2>Esercizi: la scala</h2>
+<p class="ladder">Il gradino 0 prende un elemento per volta (la pila delle chiamate letta su un programma che stampa entrata e uscita, il valore restituito, la stampa prima e dopo la chiamata, la formula di Hanoi), in funzioni di poche righe. Il gradino 1 applica lo schema "caso base più passo" a funzioni su un solo intero, dove la riduzione è la più semplice possibile (n diventa n − 1 oppure n / 10), e solo nell'ultimo esercizio passa a un array, riducendo il numero di elementi considerati. Il secondo gradino riusa quelle funzioni cambiando il modo di combinare il risultato della chiamata; il terzo chiede di scegliere da soli casi base e confronti, e di misurare il costo della ricorsione contando le chiamate. Il problema finale riunisce la riduzione sulle cifre e il confronto tra elementi vicini. Quando un esercizio dice che il main, i tipi o altre funzioni sono «già scritti», il file che consegni li contiene tutti: copia il testo fornito, aggiungi in cima le righe <code>#include</code> che servono (<code>stdio.h</code> e, dove si usano, <code>string.h</code> o <code>stdlib.h</code>) e scrivi la parte richiesta prima del codice che la usa.</p>
+
+<h3 class="step">Gradino 0 · base base</h3>
+
+<div class="ex" data-id="16.0.1" data-g="0" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>0.1</span>La pila di Doppio</div>
+<p>Il programma seguente legge n e stampa <code>Doppio(n)</code>; la funzione stampa una riga quando una chiamata comincia e una quando finisce. Prima di eseguirlo, prevedi che cosa stampa con <code>2</code>, disegnando la pila dei record: quante chiamate sono attive nello stesso momento, e in quale ordine finiscono? Poi controlla gli altri casi.</p>
+<!--code:ex/16_0_1.c#dato|Il programma-->
+<div class="prova"><b>Prova con</b>
+<div><code>2</code> → <code>entro 2↵entro 1↵entro 0↵esco 0 con 0↵esco 1 con 2↵esco 2 con 4↵4</code></div>
+<div><code>0</code> → <code>entro 0↵esco 0 con 0↵0</code></div>
+<div><code>1</code> → <code>entro 1↵entro 0↵esco 0 con 0↵esco 1 con 2↵2</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Con 2 la chiamata <code>Doppio(2)</code> chiama <code>Doppio(1)</code>, che chiama <code>Doppio(0)</code>: in quel momento i tre record sono vivi insieme sulla pila, e il più recente è quello con n = 0, il caso base, che risponde 0 senza altre chiamate. Le chiamate finiscono nell'ordine inverso a quello di entrata: <code>Doppio(1)</code> calcola 2 + 0 = 2 e poi <code>Doppio(2)</code> calcola 2 + 2 = 4. Il calcolo <code>2 + Doppio(n - 1)</code> si completa quindi al ritorno, non all'andata. Con n = 0 non c'è nessuna chiamata ricorsiva.</p></details>
+</div>
+
+<div class="ex" data-id="16.0.2" data-g="0" data-usa="" data-schemi="ricorsione"><div class="et"><span>0.2</span>Il fattoriale</div>
+<p>Scrivi la funzione ricorsiva <code>int Fatt(int n)</code>, che con n ≥ 0 restituisce n! = 1 · 2 · … · n, con 0! = 1. Il main è già scritto: legge n (da 0 a 12) e stampa il risultato. Per esempio, con <code>4</code> si stampa <code>24</code>. Scrivi la funzione prima del main.</p>
+<!--code:ex/16_0_2.c#dato|Il main fornito-->
+<div class="prova"><b>Prova con</b>
+<div><code>4</code> → <code>24</code></div>
+<div><code>0</code> → <code>1</code></div>
+<div><code>1</code> → <code>1</code></div>
+<div><code>10</code> → <code>3628800</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Il caso base è n = 0: il risultato è 1, senza altre chiamate. Il passo riduce n di 1 e usa la risposta della chiamata, perché n! = n · (n − 1)!: <code>return n * Fatt(n - 1);</code>. Il limite 12 evita che il risultato esca dall'intervallo di un int a 32 bit.</p><!--code:ex/16_0_2.c#main--></details>
+</div>
+
+<div class="ex" data-id="16.0.3" data-g="0" data-usa="" data-schemi="ricorsione"><div class="et"><span>0.3</span>Stampare prima della chiamata</div>
+<p>Scrivi la procedura ricorsiva <code>void Scendi(int n)</code>, che stampa i numeri da n fino a 1, ciascuno seguito da uno spazio, senza usare cicli; con n = 0 non stampa nulla. Il main è già scritto: legge n (da 0 a 20), chiama la procedura e poi stampa <code>fine</code> e va a capo. Per esempio, con <code>3</code> si stampa <code>3 2 1 fine</code>. Scrivi la procedura prima del main.</p>
+<!--code:ex/16_0_3.c#dato|Il main fornito-->
+<div class="prova"><b>Prova con</b>
+<div><code>3</code> → <code>3 2 1 fine</code></div>
+<div><code>1</code> → <code>1 fine</code></div>
+<div><code>0</code> → <code>fine</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Il caso base è n = 0: non c'è niente da stampare e non si richiama. Altrimenti la procedura stampa n e poi chiama <code>Scendi(n - 1)</code>. La stampa sta prima della chiamata, perciò il numero più grande esce per primo.</p><!--code:ex/16_0_3.c#main--></details>
+</div>
+
+<div class="ex" data-id="16.0.4" data-g="0" data-usa="" data-schemi="ricorsione"><div class="et"><span>0.4</span>Stampare dopo la chiamata</div>
+<p>Scrivi la procedura ricorsiva <code>void Sali(int n)</code>, che stampa i numeri da 1 fino a n, ciascuno seguito da uno spazio, senza usare cicli; con n = 0 non stampa nulla. Il main è già scritto: legge n (da 0 a 20), chiama la procedura e poi stampa <code>fine</code> e va a capo. Per esempio, con <code>3</code> si stampa <code>1 2 3 fine</code>. Scrivi la procedura prima del main.</p>
+<!--code:ex/16_0_4.c#dato|Il main fornito-->
+<div class="prova"><b>Prova con</b>
+<div><code>3</code> → <code>1 2 3 fine</code></div>
+<div><code>1</code> → <code>1 fine</code></div>
+<div><code>0</code> → <code>fine</code></div>
+</div>
+<details><summary>Soluzione</summary><p>La struttura è quella di una procedura che stampa e richiama, ma la stampa passa dopo la chiamata. Quando <code>Sali(n)</code> richiama <code>Sali(n - 1)</code>, questa stampa tutti i numeri da 1 a n − 1; solo al ritorno si stampa n. La chiamata più profonda, con n = 1, è la prima a stampare, perché le altre sono ancora in attesa.</p><!--code:ex/16_0_4.c#main--></details>
+</div>
+
+<div class="ex" data-id="16.0.5" data-g="0" data-usa="" data-schemi="ricorsione"><div class="et"><span>0.5</span>Le mosse di Hanoi</div>
+<p>Per spostare n dischi da un piolo a un altro servono le mosse per spostare n − 1 dischi, una mossa per il disco più grande e di nuovo le mosse per n − 1 dischi; con 0 dischi le mosse sono 0. Scrivi la funzione ricorsiva <code>int Mosse(int n)</code>, che restituisce il numero di mosse per n dischi, chiamando se stessa una volta sola. Il main è già scritto: legge n (da 0 a 20) e stampa il risultato. Per esempio, con <code>3</code> si stampa <code>7</code>. Scrivi la funzione prima del main.</p>
+<!--code:ex/16_0_5.c#dato|Il main fornito-->
+<div class="prova"><b>Prova con</b>
+<div><code>3</code> → <code>7</code></div>
+<div><code>0</code> → <code>0</code></div>
+<div><code>1</code> → <code>1</code></div>
+<div><code>5</code> → <code>31</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Le mosse per n − 1 dischi sono le stesse nelle due fasi, quindi si calcolano con una sola chiamata e si usano due volte: m(n) = 2 · m(n − 1) + 1. Il caso base è n = 0, con 0 mosse. I valori 0, 1, 3, 7, 15, 31 sono 2<sup>n</sup> − 1, come dice la lezione.</p><!--code:ex/16_0_5.c#main--></details>
+</div>
+
+<h3 class="step">Gradino 1 · mattoni</h3>
+<div class="ex" data-id="16.1.1" data-g="1" data-usa="" data-schemi="ricorsione"><div class="et"><span>1.1</span>Somma da 1 a n</div>
+<p>Scrivi la funzione ricorsiva <code>int Somma(int n)</code>, che con n ≥ 0 restituisce 1 + 2 + … + n; per n = 0 la somma è vuota e vale 0. Non usare cicli. Il main legge n e stampa il risultato seguito da un a capo. Esempio: con <code>5</code> si stampa <code>15</code>, perché 1 + 2 + 3 + 4 + 5 = 15.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>5</code> → <code>15</code></div>
+<div><code>0</code> → <code>0</code></div>
+<div><code>1</code> → <code>1</code></div>
+</div>
+<details><summary>Suggerimento</summary><p>Se conosci la somma da 1 a n − 1, quanto ti manca per avere quella da 1 a n?</p></details>
+<details><summary>Soluzione</summary><p>La somma da 1 a n è la somma da 1 a n − 1 più n: è il passo, e la chiamata riceve un problema più piccolo. Il caso base è n = 0, che si risolve senza chiamate restituendo 0. La somma con n avviene al ritorno, quando la chiamata più profonda ha già risposto. La funzione termina perché n cala di 1 a ogni chiamata e, partendo da un valore non negativo, arriva a 0.</p><!--code:ex/16_1_1.c#main--></details>
+</div>
+
+<div class="ex" data-id="16.1.2" data-g="1" data-usa="" data-schemi="ricorsione"><div class="et"><span>1.2</span>Potenza</div>
+<p>Scrivi la funzione ricorsiva <code>int Pot(int b, int e)</code>, che con e ≥ 0 restituisce b elevato a e, usando la relazione b<sup>e</sup> = b · b<sup>e−1</sup>. Il main legge b ed e e stampa il risultato. Esempio: con <code>2 10</code> si stampa <code>1024</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>2 10</code> → <code>1024</code></div>
+<div><code>7 0</code> → <code>1</code></div>
+<div><code>-3 3</code> → <code>-27</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Si riduce l'esponente di 1 e si moltiplica per b il risultato della chiamata. Il caso base è e = 0, con risultato 1 qualunque sia b; per questo il secondo caso di prova non esegue nessuna moltiplicazione. La base non cambia mai: solo l'esponente si avvicina al caso base.</p><!--code:ex/16_1_2.c#main--></details>
+</div>
+
+<div class="ex" data-id="16.1.3" data-g="1" data-usa="" data-schemi="ricorsione,cifre"><div class="et"><span>1.3</span>Numero di cifre</div>
+<p>Scrivi la funzione ricorsiva <code>int NumCifre(int n)</code>, che con n ≥ 0 restituisce il numero di cifre decimali di n. Il numero 0 ha una cifra. Il main legge n e stampa il risultato. Esempio: con <code>2019</code> si stampa <code>4</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>2019</code> → <code>4</code></div>
+<div><code>0</code> → <code>1</code></div>
+<div><code>10</code> → <code>2</code></div>
+</div>
+<details><summary>Suggerimento</summary><p>n / 10 è n senza l'ultima cifra (lezione 7).</p></details>
+<details><summary>Soluzione</summary><p>Dividendo per 10 si toglie l'ultima cifra, quindi n ha una cifra in più di n / 10. Il caso base sono i numeri da 0 a 9, che hanno una cifra: scegliere come caso base "n &lt; 10" e non "n == 0" è ciò che fa contare correttamente lo zero. Per n = 10 la chiamata riceve 1, che restituisce 1, e il risultato è 2.</p><!--code:ex/16_1_3.c#main--></details>
+</div>
+
+<div class="ex" data-id="16.1.4" data-g="1" data-usa="" data-schemi="ricorsione"><div class="et"><span>1.4</span>MCD per sottrazioni</div>
+<p>Scrivi la funzione ricorsiva <code>int MCD(int a, int b)</code>, che con a &gt; 0 e b &gt; 0 restituisce il massimo comun divisore con il metodo delle sottrazioni: se a = b il risultato è a; altrimenti si sottrae il minore dal maggiore e si cerca il MCD della nuova coppia. Il main legge a e b e stampa il risultato. Esempio: con <code>12 18</code> si stampa <code>6</code> (12, 18 → 12, 6 → 6, 6).</p>
+<div class="prova"><b>Prova con</b>
+<div><code>12 18</code> → <code>6</code></div>
+<div><code>7 7</code> → <code>7</code></div>
+<div><code>13 4</code> → <code>1</code></div>
+</div>
+<details><summary>Soluzione</summary><p>È l'algoritmo della lezione 7 scritto senza ciclo: invece di aggiornare a o b e ripetere, la funzione chiama se stessa sulla coppia aggiornata. I divisori comuni di a e b sono gli stessi di a − b e b, quindi il risultato non cambia passando alla nuova coppia. Il caso base è a = b. Termina perché la somma a + b diminuisce a ogni chiamata e i due numeri restano positivi.</p><!--code:ex/16_1_4.c#main--></details>
+</div>
+
+<div class="ex" data-id="16.1.5" data-g="1" data-usa="" data-schemi="ricorsione"><div class="et"><span>1.5</span>Somma di un array</div>
+<p>Scrivi la funzione ricorsiva <code>int SommaArr(int V[], int n)</code>, che restituisce la somma dei primi n elementi di V (n ≥ 0; con n = 0 la somma vale 0). Il main legge n (al più 100), poi n interi, e stampa la somma. Esempio: con <code>4 3 1 4 1</code> si stampa <code>9</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>4 3 1 4 1</code> → <code>9</code></div>
+<div><code>0</code> → <code>0</code></div>
+<div><code>1 -5</code> → <code>-5</code></div>
+</div>
+<details><summary>Suggerimento</summary><p>È l'esercizio 1.1 con V[n − 1] al posto di n.</p></details>
+<details><summary>Soluzione</summary><p>Il problema si riduce come in 1.1, diminuendo n: la somma dei primi n elementi è la somma dei primi n − 1 più l'ultimo, V[n − 1]. L'array passato alla chiamata è sempre lo stesso; cambia solo quanti elementi la chiamata deve considerare. Il caso base è n = 0, cioè nessun elemento, con somma 0.</p><!--code:ex/16_1_5.c#main--></details>
+</div>
+
+<h3 class="step">Gradino 2 · combinare</h3>
+<div class="ex" data-id="16.2.1" data-g="2" data-usa="16.1.1,16.1.3" data-schemi="ricorsione,cifre"><div class="et"><span>2.1</span>Somma delle cifre</div>
+<p class="uses">Parte da: 1.1, 1.3</p>
+<p>Scrivi la funzione ricorsiva <code>int SommaCifre(int n)</code>, che con n ≥ 0 restituisce la somma delle cifre decimali di n. Il main legge n e stampa il risultato. Esempio: con <code>2019</code> si stampa <code>12</code>, perché 2 + 0 + 1 + 9 = 12.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>2019</code> → <code>12</code></div>
+<div><code>0</code> → <code>0</code></div>
+<div><code>7</code> → <code>7</code></div>
+</div>
+<details><summary>Soluzione</summary><p>La riduzione è quella di 1.3 (n diventa n / 10), il completamento è quello di 1.1: al risultato della chiamata si aggiunge qualcosa, qui l'ultima cifra n % 10 invece di n. Il caso base è ancora "n &lt; 10", ma ora il risultato non è 1: un numero di una sola cifra ha come somma delle cifre se stesso.</p><!--code:ex/16_2_1.c#main--></details>
+</div>
+
+<div class="ex" data-id="16.2.2" data-g="2" data-usa="16.1.2" data-schemi="ricorsione"><div class="et"><span>2.2</span>Potenza veloce e numero di chiamate</div>
+<p class="uses">Parte da: 1.2</p>
+<p>Scrivi la funzione ricorsiva <code>int PotVeloce(int b, int e)</code>, con e ≥ 0, basata sulle relazioni b<sup>e</sup> = (b<sup>e/2</sup>)<sup>2</sup> se e è pari e b<sup>e</sup> = b · (b<sup>e/2</sup>)<sup>2</sup> se e è dispari (e/2 è la divisione intera); il caso base è e = 0. La funzione deve fare <strong>una sola</strong> chiamata ricorsiva. Per misurarne il costo, conta le chiamate con una variabile globale <code>chiamate</code>, inizializzata a 0 e incrementata all'inizio di ogni esecuzione della funzione. Il main legge b ed e e stampa il risultato e il numero di chiamate, separati da uno spazio. Esempio: con <code>2 10</code> si stampa <code>1024 5</code> (gli esponenti sono 10, 5, 2, 1, 0).</p>
+<div class="prova"><b>Prova con</b>
+<div><code>2 10</code> → <code>1024 5</code></div>
+<div><code>3 0</code> → <code>1 1</code></div>
+<div><code>2 30</code> → <code>1073741824 6</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Rispetto a 1.2 cambia la riduzione: e diventa e / 2 invece di e − 1, e le chiamate passano da e + 1 a circa log<sub>2</sub> e. Il risultato della chiamata si salva in h e si usa due volte; scrivere <code>PotVeloce(b, e/2) * PotVeloce(b, e/2)</code> darebbe lo stesso valore, ma ogni chiamata ne genererebbe due e il contatore lo mostrerebbe subito. La variabile è globale perché deve sopravvivere a tutte le chiamate ed essere letta dal main dopo l'ultima.</p><!--code:ex/16_2_2.c#main--></details>
+</div>
+
+<div class="ex" data-id="16.2.3" data-g="2" data-usa="16.1.5" data-schemi="ricorsione,massimo"><div class="et"><span>2.3</span>Massimo di un array</div>
+<p class="uses">Parte da: 1.5</p>
+<p>Scrivi la funzione ricorsiva <code>int MaxArr(int V[], int n)</code>, che con n ≥ 1 restituisce il massimo tra i primi n elementi di V. Il main legge n (da 1 a 100), poi n interi, e stampa il massimo. Esempio: con <code>5 3 9 2 9 1</code> si stampa <code>9</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>5 3 9 2 9 1</code> → <code>9</code></div>
+<div><code>1 -4</code> → <code>-4</code></div>
+<div><code>3 -2 -7 -1</code> → <code>-1</code></div>
+</div>
+<details><summary>Soluzione</summary><p>La riduzione è quella di 1.5. Il completamento confronta il massimo dei primi n − 1, restituito dalla chiamata, con l'ultimo elemento V[n − 1]. Il caso base non può essere n = 0, perché il massimo di nessun elemento non esiste: è n = 1, con risultato V[0]. Il risultato della chiamata si salva in m perché serve due volte (nel confronto e nel return); richiamare la funzione una seconda volta rifarebbe tutto il lavoro.</p><!--code:ex/16_2_3.c#main--></details>
+</div>
+
+<div class="ex" data-id="16.2.4" data-g="2" data-usa="16.1.5" data-schemi="ricorsione"><div class="et"><span>2.4</span>Occorrenze in un array</div>
+<p class="uses">Parte da: 1.5</p>
+<p>Scrivi la funzione ricorsiva <code>int Conta(int V[], int n, int x)</code>, che restituisce quante volte x compare tra i primi n elementi di V (n ≥ 0). Il main legge n (al più 100), poi n interi, poi x, e stampa il risultato. Esempio: con <code>6 1 2 1 3 1 4 1</code> (sei elementi 1 2 1 3 1 4, poi x = 1) si stampa <code>3</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>6 1 2 1 3 1 4 1</code> → <code>3</code></div>
+<div><code>3 5 6 7 8</code> → <code>0</code></div>
+<div><code>0 5</code> → <code>0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Stesso schema di 1.5: le occorrenze tra i primi n elementi sono quelle tra i primi n − 1, più una se l'ultimo vale x. Il caso base n = 0 restituisce 0. Il parametro x passa invariato da una chiamata all'altra, come la base b in 1.2.</p><!--code:ex/16_2_4.c#main--></details>
+</div>
+
+<h3 class="step">Gradino 3 · ragionare</h3>
+<div class="ex" data-id="16.3.1" data-g="3" data-usa="16.2.3" data-schemi="ricorsione"><div class="et"><span>3.1</span>Array ordinato</div>
+<p class="uses">Parte da: 2.3</p>
+<p>Scrivi la funzione ricorsiva <code>int Ordinato(int V[], int n)</code>, che restituisce 1 se i primi n elementi di V sono in ordine non decrescente (ogni elemento è minore o uguale al successivo) e 0 altrimenti. Un array con 0 o 1 elementi è ordinato. Il main legge n (da 0 a 100), poi n interi, e stampa <code>si</code> oppure <code>no</code>. Esempio: con <code>5 1 2 2 7 9</code> si stampa <code>si</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>5 1 2 2 7 9</code> → <code>si</code></div>
+<div><code>4 1 3 2 4</code> → <code>no</code></div>
+<div><code>1 5</code> → <code>si</code></div>
+<div><code>3 2 1 3</code> → <code>no</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Come in 2.3 si guarda la parte finale e si affida il resto alla chiamata, ma ora l'ultima cosa da controllare è una coppia: V[n − 2] e V[n − 1]. Ci sono quindi due casi in cui si risponde subito: con meno di due elementi non c'è nessuna coppia e la risposta è 1; se l'ultima coppia è fuori ordine la risposta è 0 senza bisogno di chiamate. Solo se l'ultima coppia è in ordine la risposta dipende dai primi n − 1 elementi. L'ultimo caso di prova ha il difetto nella prima coppia: viene trovato dalla chiamata più profonda.</p><!--code:ex/16_3_1.c#main--></details>
+</div>
+
+<div class="ex" data-id="16.3.2" data-g="3" data-usa="16.1.1" data-schemi="ricorsione"><div class="et"><span>3.2</span>Hanoi con il conto delle mosse</div>
+<p class="uses">Parte da: 1.1 e la Torre di Hanoi della lezione</p>
+<p>Modifica la funzione Hanoi della lezione in <code>int Hanoi(int n, char da, char a, char via)</code>: stampa ogni mossa su una riga nel formato <code>A-&gt;C</code> e restituisce il numero di mosse eseguite. Il main legge n (n ≥ 0), chiama <code>Hanoi(n, 'A', 'C', 'B')</code> e poi stampa <code>mosse: </code> seguito dal numero restituito. Esempio: con <code>2</code> si stampano le righe <code>A-&gt;B</code>, <code>A-&gt;C</code>, <code>B-&gt;C</code> e poi <code>mosse: 3</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>2</code> → <code>A-&gt;B↵A-&gt;C↵B-&gt;C↵mosse: 3</code></div>
+<div><code>1</code> → <code>A-&gt;C↵mosse: 1</code></div>
+<div><code>0</code> → <code>mosse: 0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Le mosse per n dischi sono quelle per spostare n − 1 dischi su via, più la mossa del disco grande, più quelle per riportare gli n − 1 dischi su a: il risultato delle due chiamate si somma al ritorno, come in 1.1. I due risultati si salvano in m1 e m2 perché le chiamate devono avvenire nell'ordine giusto rispetto alla stampa. Con n = 0 non si sposta nulla e si restituisce 0. Il conto conferma la formula 2<sup>n</sup> − 1.</p><!--code:ex/16_3_2.c#main--></details>
+</div>
+
+<div class="ex" data-id="16.3.3" data-g="3" data-usa="16.2.2" data-schemi="ricorsione"><div class="et"><span>3.3</span>Fibonacci: quanto costa la ricorsione ingenua</div>
+<p class="uses">Parte da: 2.2 e il Fibonacci della lezione</p>
+<p>Scrivi un programma che legge n (0 ≤ n ≤ 30) e calcola fib(n) con le due funzioni della lezione, la versione ingenua <code>Fib</code> e la versione con memoria <code>FibMemo</code>, contando le chiamate di ciascuna con due variabili globali, come in 2.2. L'array della memoria va inizializzato a −1 dal main prima di chiamare FibMemo. Il programma stampa fib(n), le chiamate della versione ingenua e quelle della versione con memoria, separati da spazi. Esempio: con <code>10</code> si stampa <code>55 177 19</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>10</code> → <code>55 177 19</code></div>
+<div><code>0</code> → <code>0 1 1</code></div>
+<div><code>2</code> → <code>1 3 3</code></div>
+<div><code>25</code> → <code>75025 242785 49</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Il contatore si incrementa all'inizio di ogni funzione, quindi conta anche le chiamate che rispondono subito. Nella versione ingenua le chiamate per n sono una più quelle per n − 1 e per n − 2, e crescono come i numeri di Fibonacci stessi. Nella versione con memoria ogni valore da 2 a n viene calcolato una volta sola e il suo calcolo fa due chiamate; tutte le altre trovano il valore già pronto. Le chiamate sono quindi 1 + 2(n − 1) = 2n − 1 per n ≥ 1: per n = 25, 49 contro 242785.</p><!--code:ex/16_3_3.c#main--></details>
+</div>
+
+<h3 class="step">Problema finale</h3>
+<div class="ex final" data-id="16.F.1" data-g="F" data-usa="16.1.3,16.2.1,16.3.1" data-schemi="ricorsione,cifre"><div class="et"><span>F</span>Cifre crescenti in base b</div>
+<p class="uses">Si costruisce con: 1.3, 2.1, 3.1</p>
+<p>Scrivi la funzione ricorsiva <code>int Crescenti(int n, int b)</code> che, dati n ≥ 0 e una base b con 2 ≤ b ≤ 10, restituisce 1 se le cifre di n scritto in base b, lette da sinistra a destra, sono strettamente crescenti, e 0 altrimenti. Un numero di una sola cifra (compreso 0) soddisfa la proprietà. Non si possono usare array né cicli. Il main legge n e b e stampa <code>si</code> oppure <code>no</code>. Esempi: 1358 in base 10 ha cifre 1, 3, 5, 8 e si stampa <code>si</code>; 6 in base 2 si scrive 110 e si stampa <code>no</code>; 6 in base 4 si scrive 12 e si stampa <code>si</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>1358 10</code> → <code>si</code></div>
+<div><code>1338 10</code> → <code>no</code></div>
+<div><code>6 4</code> → <code>si</code></div>
+<div><code>6 2</code> → <code>no</code></div>
+<div><code>0 10</code> → <code>si</code></div>
+</div>
+<details><summary>Soluzione</summary><p>La riduzione viene da 1.3 con la base al posto di 10: n / b è n senza l'ultima cifra. Come in 2.1, l'ultima cifra si ottiene con n % b, e la penultima è l'ultima cifra di n / b, cioè (n / b) % b. La struttura dei casi è quella di 3.1: con una sola cifra (n &lt; b) la risposta è 1; se l'ultima cifra non supera la penultima la risposta è 0 senza chiamate; altrimenti la risposta è quella sulle cifre rimanenti. Il caso di prova 1338 fallisce sulla coppia 3, 3, perché la crescita richiesta è stretta.</p><!--code:ex/16_F_1.c#main--></details>
+</div>
+
+<h3 class="step">Ripasso</h3>
+
+<div class="ex" data-id="16.R.1" data-g="R" data-usa="10.2.1,16.2.3" data-schemi="ricorsione,contatore"><div class="et"><span>R1</span>Quanto manca per essere palindroma</div>
+<p class="uses">Ti servono: la <a href="#stringhe">lezione 10</a> (i palindromi), la <a href="#ricorsione">lezione 16</a>, gli schemi <a href="#schema-ricorsione">caso base e passo ricorsivo</a> e <a href="#schema-contatore">contatore</a> e gli esercizi <a href="#stringhe/ex-10.2.1">2.1 della lezione 10</a> e <a href="#ricorsione/ex-16.2.3">2.3 della lezione 16</a>.</p>
+<p>Scrivi la funzione prima del main. <code>int Diversi(char S[], int i, int j)</code> restituisce il numero di coppie di caratteri speculari diversi nella parte di S compresa fra le posizioni i e j: le coppie <code>(S[i], S[j])</code>, <code>(S[i+1], S[j-1])</code> e così via, finché le due posizioni si incontrano o si incrociano. Deve essere ricorsiva e non contenere cicli. Il main legge una parola S di 1-99 caratteri con <code>scanf("%99s", S)</code>, stampa il valore di <code>Diversi</code> chiamata sull'intera parola e, sulla riga dopo, <code>palindroma</code> se vale 0, <code>non palindroma</code> altrimenti. Per esempio <code>abcd</code> ha le coppie (a, d) e (b, c), entrambe diverse: si stampa <code>2</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>abcd</code> → <code>2↵non palindroma</code></div>
+<div><code>radar</code> → <code>0↵palindroma</code></div>
+<div><code>a</code> → <code>0↵palindroma</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Il controllo del palindromo di 2.1 della lezione 10 confronta i caratteri a due a due dagli estremi verso il centro; qui lo stesso confronto si ripete ricorsivamente, e al posto di fermarsi alla prima differenza le coppie diverse si contano. I due indici sono i parametri: i parte dal primo carattere e j dall'ultimo, e a ogni chiamata si stringono di una posizione per lato. Il caso base è <code>i &gt;= j</code>: resta un solo carattere (i uguale a j, il centro di una parola dispari) o nessuno (i oltre j, parola pari): non ci sono più coppie, e la risposta è 0. Nel passo ci si fida della chiamata su <code>i + 1, j - 1</code>, che conta le coppie interne, e se ne salva il risultato in <code>d</code> una volta sola, come in 2.3 della lezione 16. Se la coppia esterna è diversa si restituisce <code>d + 1</code>, altrimenti <code>d</code>. Il main chiama la funzione con <code>0</code> e con la posizione dell'ultimo carattere, che è <code>strlen(S) - 1</code>; la parola ha almeno un carattere, quindi non è mai negativa.</p><!--code:ex/16_R_1.c#main--></details>
+</div>
+
+<div class="ex" data-id="16.R.2" data-g="R" data-usa="09.2.1,16.2.3" data-schemi="ricorsione,selezione,scambio,massimo"><div class="et"><span>R2</span>Selezione ricorsiva</div>
+<p class="uses">Ti servono: la <a href="#algarray">lezione 9</a> (ordinamento per selezione), la <a href="#ricorsione">lezione 16</a>, gli schemi <a href="#schema-ricorsione">caso base e passo ricorsivo</a>, <a href="#schema-selezione">ordinamento per selezione</a>, <a href="#schema-scambio">scambio con variabile ausiliaria</a> e <a href="#schema-massimo">massimo e minimo</a> e gli esercizi <a href="#algarray/ex-09.2.1">2.1 della lezione 9</a> e <a href="#ricorsione/ex-16.2.3">2.3 della lezione 16</a>.</p>
+<p>Scrivi la funzione prima del main. <code>int Ordina(int V[], int n)</code> ordina in modo crescente i primi n elementi di V con il metodo della selezione, ma senza il ciclo esterno: con un ciclo cerca la posizione m del massimo di <code>V[0..n-1]</code> (la prima, se il massimo è ripetuto), lo scambia con <code>V[n-1]</code> solo se m è diversa da n - 1, e poi si richiama sui primi n - 1 elementi. Restituisce il numero totale di scambi eseguiti. Il main legge n (0 ≤ n ≤ 50) e gli n elementi, chiama Ordina, stampa V su una riga con uno spazio fra gli elementi (<code>vuoto</code> se n vale 0) e, sulla riga dopo, <code>scambi: k</code>. Per esempio con <code>9 2 7 4</code> la funzione scambia 9 con 4, poi non fa nulla perché il massimo 7 è già in fondo, poi scambia 4 con 2: si stampa <code>2 4 7 9</code> e <code>scambi: 2</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>4↵9 2 7 4</code> → <code>2 4 7 9↵scambi: 2</code></div>
+<div><code>3↵1 2 3</code> → <code>1 2 3↵scambi: 0</code></div>
+<div><code>0</code> → <code>vuoto↵scambi: 0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Ogni giro dell'ordinamento per selezione di 2.1 della lezione 9 mette un elemento al suo posto definitivo. Se si cerca il massimo e lo si porta in fondo, in <code>V[n-1]</code> c'è già il valore giusto e resta da ordinare <code>V[0..n-2]</code>, che è lo stesso problema con un elemento in meno: il ciclo esterno diventa la ricorsione su <code>n - 1</code>. Il caso base è <code>n &lt;= 1</code>: zero o un elemento sono già ordinati e non servono scambi. Il passo ha due parti. La ricerca del massimo è lo schema della lezione 6: m parte da 0 e cambia solo se un elemento è strettamente maggiore, così resta la prima posizione. Lo scambio usa una variabile ausiliaria <code>t</code>. Il risultato è 1 se questo livello ha scambiato e 0 altrimenti, più quelli restituiti dalla chiamata su <code>n - 1</code>. Tutte le chiamate lavorano sull'array del main, perché un array arriva alla funzione come indirizzo; l'unica cosa che cambia fra una chiamata e l'altra è la lunghezza n.</p><!--code:ex/16_R_2.c#main--></details>
+</div>

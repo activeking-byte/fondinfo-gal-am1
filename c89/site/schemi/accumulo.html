@@ -1,0 +1,9 @@
+<!--schema {"id": "accumulo", "nome": "Parametro in più nella ricorsione", "lez": "17_progric", "cosa": "Passare alla ricorsione ciò che serve dalle chiamate precedenti"}-->
+<div class="read">
+<div class="key"><b>QUANDO RICONOSCERLO</b>La chiamata ricorsiva riceve solo una parte dei dati ma la risposta dipende da ciò che stava prima: una posizione, una lunghezza raggiunta, il segno del dato precedente.</div>
+<table><tr><th>Stato</th><th>Inizio</th><th>Passo</th><th>Fine</th></tr>
+<tr><td>un parametro aggiuntivo che porta l'informazione sulla parte già esaminata</td><td>la chiamata esterna passa il valore del problema vuoto (0, oppure "nessun precedente")</td><td>la chiamata sul resto riceve il parametro aggiornato</td><td>il caso base usa il parametro per rispondere</td></tr></table>
+<!--code:schemi/accumulo.c#fun|Quante posizioni con V[i] uguale a i-->
+<p>È il corrispondente ricorsivo dello stato di un ciclo: ciò che il ciclo tiene in una variabile, la ricorsione lo passa come parametro.</p>
+<div class="trap"><b>Errori tipici.</b> Passare il parametro senza aggiornarlo. Sbagliare il valore iniziale nella chiamata dal main. Mettere i casi base nell'ordine sbagliato quando uno dipende dal parametro.</div>
+</div>

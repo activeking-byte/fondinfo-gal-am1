@@ -1,0 +1,12 @@
+<div class="ex" data-id="P.018" data-g="2" data-lez="04,06" data-schemi="massimo" data-usa=""><div class="et"><span>P.018</span>Il più vicino a zero</div>
+<p>Leggi un intero <code>n</code> maggiore o uguale a 1 e poi <code>n</code> interi, anche negativi. Stampa il dato che ha il valore assoluto più piccolo; se due dati hanno lo stesso valore assoluto minimo, stampa quello letto per primo. Il valore assoluto non è una funzione già disponibile: calcolalo con un <code>if</code>. Per esempio con <code>4 -7 4 -2 9</code> si stampa <code>-2</code>; con <code>2 -3 3</code> si stampa <code>-3</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>4 -7 4 -2 9</code> → <code>-2</code></div>
+<div><code>2 -3 3</code> → <code>-3</code></div>
+<div><code>1 5</code> → <code>5</code></div>
+<div><code>3 6 -6 6</code> → <code>6</code></div>
+</div>
+<div class="ind1"><p>È un minimo, quindi lo schema <a href="#schema-massimo" data-go="schema-massimo">Massimo e minimo</a> con il confronto invertito. La novità è che il confronto non è sul dato ma sul suo valore assoluto, e il risultato è il dato, non il suo valore assoluto.</p></div>
+<div class="ind2"><p>Stato: <code>migliore</code> = il dato con valore assoluto più piccolo tra i letti finora e <code>amigliore</code> = il suo valore assoluto. Inizio: il primo dato, con il suo valore assoluto. Passo: leggi <code>x</code>, calcola <code>ax</code> (il suo valore assoluto con un <code>if</code>); se <code>ax &lt; amigliore</code>, <code>migliore</code> e <code>amigliore</code> prendono i valori di <code>x</code> e <code>ax</code>. Fine: dopo <code>n</code> dati.</p></div>
+<details class="sol"><summary>Soluzione</summary><p>Il valore assoluto di <code>x</code> si ottiene con <code>ax = x</code> e, se <code>ax &lt; 0</code>, <code>ax = -ax</code>. Lo stato conserva sia il dato migliore, che è la risposta, sia il suo valore assoluto, per non ricalcolarlo a ogni confronto. Come nello schema del minimo si parte dal primo dato, perché è l'unico candidato quando ne è stato letto uno solo. Il confronto è con <code>&lt;</code> e non con <code>&lt;=</code>: a parità di valore assoluto resta il dato che c'era già, cioè quello letto per primo. Con <code>3 6 -6 6</code> il primo dato resta 6, e i due successivi con valore assoluto 6 non lo sostituiscono.</p><!--code:palestra/018.c#main--></details>
+</div>

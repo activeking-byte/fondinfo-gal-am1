@@ -1,0 +1,14 @@
+<div class="ex" data-id="P.023" data-g="2" data-lez="04,07" data-schemi="cifre" data-usa=""><div class="et"><span>P.023</span>Numero palindromo</div>
+<p>Leggi un intero <code>n</code> da 0 a 999999999. Stampa <code>si</code> se le sue cifre lette da destra a sinistra formano lo stesso numero, cioè se <code>n</code> è palindromo; altrimenti stampa <code>no</code>. Per esempio 12321 è palindromo, mentre 1210 non lo è: rovesciato diventa 0121, cioè 121, senza lo zero iniziale. Un numero di una sola cifra è sempre palindromo.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>12321</code> → <code>si</code></div>
+<div><code>1210</code> → <code>no</code></div>
+<div><code>7</code> → <code>si</code></div>
+<div><code>0</code> → <code>si</code></div>
+<div><code>120021</code> → <code>si</code></div>
+<div><code>10</code> → <code>no</code></div>
+</div>
+<div class="ind1"><p>Il testo parla delle cifre di un numero e del loro ordine inverso: è lo schema <a href="#schema-cifre" data-go="schema-cifre">Cifre di un numero</a>, nella parte in cui si costruisce un numero dalle sue cifre con <code>v * 10 + cifra</code>. Rileggila.</p></div>
+<div class="ind2"><p>Stato: <code>m</code> = la parte di <code>n</code> ancora da esaminare e <code>rov</code> = il numero formato dalle cifre già tolte, nell'ordine in cui sono state tolte. Inizio: <code>m = n</code>, <code>rov = 0</code>. Passo: <code>rov = rov * 10 + m % 10</code>, poi <code>m = m / 10</code>. Fine: <code>m</code> vale 0 e <code>rov</code> è il numero rovesciato; si confronta con <code>n</code>.</p></div>
+<details class="sol"><summary>Soluzione</summary><p>La cifra tolta per ultima da <code>m</code> è la prima in ordine di scrittura del rovesciato: per questo <code>rov * 10 + cifra</code> aggiunge ogni cifra in coda, e la prima cifra tolta, quella delle unità di <code>n</code>, finisce al posto più significativo. Si lavora su una copia <code>m</code> perché <code>n</code> serve per il confronto finale. Un numero è palindromo se coincide con il suo rovesciato. Per 1210 il rovesciato è 121, diverso da 1210, perché lo zero finale diventa uno zero iniziale e si perde. Il limite 999999999 garantisce che anche il rovesciato resti in un <code>int</code>.</p><!--code:palestra/023.c#main--></details>
+</div>

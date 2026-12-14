@@ -1,0 +1,9 @@
+<!--schema {"id": "selezione", "nome": "Ordinamento per selezione", "lez": "09_algarray", "cosa": "Ordinare un array portando al suo posto il minimo, ripetutamente"}-->
+<div class="read">
+<div class="key"><b>QUANDO RICONOSCERLO</b>Il testo chiede di ordinare un array, o i primi k elementi più piccoli o più grandi.</div>
+<table><tr><th>Stato</th><th>Inizio</th><th>Passo</th><th>Fine</th></tr>
+<tr><td><code>V[0..i-1]</code> contiene i più piccoli, in ordine e nella posizione definitiva</td><td><code>i = 0</code>: nessun elemento sistemato</td><td>trova la posizione del minimo in <code>V[i..n-1]</code> e scambialo con <code>V[i]</code></td><td><code>i = n - 1</code>: l'ultimo elemento è per forza il più grande</td></tr></table>
+<!--code:schemi/selezione.c#main|Ordinamento per selezione-->
+<p>Lo schema è composto da due schemi già visti: la posizione del minimo e lo scambio.</p>
+<div class="trap"><b>Errori tipici.</b> Ricordare il valore del minimo invece della sua posizione: poi non si sa con chi scambiare. Far partire il ciclo interno da 0 invece che da i + 1. Scambiare dentro il ciclo interno.</div>
+</div>

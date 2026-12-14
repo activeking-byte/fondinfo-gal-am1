@@ -1,0 +1,249 @@
+<h2>Esercizi: la scala</h2>
+<p class="ladder">Il gradino 0 prende un elemento per volta (accorciare un numero, una cifra in base b, sottrarre ripetutamente, dividere ripetutamente, un passo di Euclide, aggiungere una cifra a destra) in programmi di poche righe. I classici non compaiono già fatti: nel primo gradino si scrivono i cicli elementari (staccare l'ultima cifra, sottrarre ripetutamente, dividere ripetutamente, aggiungere una cifra a destra); nel secondo, combinandoli, emergono il conteggio delle cifre, la base b al contrario, Euclide e il numero rovesciato; nel terzo la base b nell'ordine giusto, Horner e il Run-Length; il problema finale è la compressione di una sequenza di caratteri.</p>
+
+<h3 class="step">Gradino 0 · base base</h3>
+
+<div class="ex" data-id="07.0.1" data-g="0" data-usa="" data-schemi="cifre"><div class="et"><span>0.1</span>Accorciare un numero</div>
+<p>Leggi un intero n ≥ 1. Finché n è positivo stampa n su una riga e poi togli l'ultima cifra dividendo per 10. Per esempio, con n = 472 si stampano 472, 47 e 4.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>472</code> → <code>472↵47↵4</code></div>
+<div><code>7</code> → <code>7</code></div>
+<div><code>100</code> → <code>100↵10↵1</code></div>
+</div>
+<details><summary>Soluzione</summary><p>La divisione intera per 10 elimina l'ultima cifra: 472 diventa 47, poi 4, poi 0. Il ciclo stampa n prima di accorciarlo e si ferma quando n arriva a 0, perché la condizione <code>n &gt; 0</code> diventa falsa. Il numero 7 ha una sola cifra: viene stampato, poi <code>7 / 10</code> vale 0 e il ciclo finisce.</p><!--code:ex/07_0_1.c#main--></details>
+</div>
+
+<div class="ex" data-id="07.0.2" data-g="0" data-usa="" data-schemi="cifre"><div class="et"><span>0.2</span>Una cifra in base b</div>
+<p>Leggi due interi n ≥ 0 e b ≥ 2. Stampa <code>ultima cifra r, restano q</code>, dove r è l'ultima cifra di n scritto in base b e q è il numero che resta togliendola. Per esempio, 13 in base 2 si scrive 1101: l'ultima cifra è 1 e restano 110, cioè 6; si stampa <code>ultima cifra 1, restano 6</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>13 2</code> → <code>ultima cifra 1, restano 6</code></div>
+<div><code>13 8</code> → <code>ultima cifra 5, restano 1</code></div>
+<div><code>0 2</code> → <code>ultima cifra 0, restano 0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>In base b ogni numero si scrive n = (n / b) · b + r, con r compreso tra 0 e b − 1: r è l'ultima cifra e <code>n / b</code> è il numero formato dalle altre. È la scomposizione in base 10 con 10 sostituito da b. In base 8 il numero 13 si scrive 15: l'ultima cifra è 5 e resta 1.</p><!--code:ex/07_0_2.c#main--></details>
+</div>
+
+<div class="ex" data-id="07.0.3" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.3</span>Il resto per sottrazioni</div>
+<p>Leggi due interi M ≥ 0 e N &gt; 0 e stampa il resto della divisione di M per N senza usare gli operatori <code>/</code> e <code>%</code>: togli N da M finché quello che resta è almeno N. Per esempio, con M = 17 e N = 5 si toglie 5 tre volte e resta 2.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>17 5</code> → <code>2</code></div>
+<div><code>15 5</code> → <code>0</code></div>
+<div><code>4 5</code> → <code>4</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Lo stato è quanto resta da dividere, <code>r</code>, che parte da M. Finché <code>r &gt;= N</code> si può togliere ancora N, e a ogni giro r diminuisce, quindi il ciclo termina. Quando si esce, <code>r</code> è minore di N ed è il resto. Il confronto deve essere <code>&gt;=</code>: con 15 e 5 il ciclo deve togliere il terzo 5 e arrivare a 0, mentre con <code>&gt;</code> si fermerebbe a 5. Se M è minore di N il corpo non si esegue e il resto è M.</p><!--code:ex/07_0_3.c#main--></details>
+</div>
+
+<div class="ex" data-id="07.0.4" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.4</span>Dividere ripetutamente</div>
+<p>Leggi due interi N ≥ 1 e B ≥ 2. Parti da N e, finché il valore corrente è almeno B, stampalo su una riga e sostituiscilo con il suo quoziente per B; alla fine stampa anche l'ultimo valore. Per esempio, con N = 20 e B = 2 si stampano 20, 10, 5, 2 e 1.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>20 2</code> → <code>20↵10↵5↵2↵1</code></div>
+<div><code>7 10</code> → <code>7</code></div>
+<div><code>1000 10</code> → <code>1000↵100↵10↵1</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Lo stato è il valore corrente <code>r</code>, che parte da N. Finché <code>r &gt;= B</code> lo si stampa e lo si divide per B con la divisione intera, che scarta il resto. Il ciclo si ferma quando <code>r</code> è minore di B, e quel valore finale va stampato fuori dal ciclo, perché nel corpo non ci è entrato. Con N = 7 e B = 10 il corpo non si esegue e si stampa solo 7.</p><!--code:ex/07_0_4.c#main--></details>
+</div>
+
+<div class="ex" data-id="07.0.5" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.5</span>Un passo di Euclide</div>
+<p>Leggi due interi m, n &gt; 0 e stampa la coppia <code>n m%n</code>, cioè n seguito dal resto della divisione di m per n: è la coppia che nell'algoritmo di Euclide sostituisce (m, n). Per esempio, con 18 e 12 il resto è 6 e si stampa <code>12 6</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>18 12</code> → <code>12 6</code></div>
+<div><code>12 18</code> → <code>18 12</code></div>
+<div><code>10 5</code> → <code>5 0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Il massimo comun divisore di m e n è uguale a quello di n e <code>m % n</code>: un passo di Euclide sostituisce la coppia (m, n) con (n, m % n). Se m è minore di n il resto è m stesso, e il passo si limita a scambiare i due numeri: da (12, 18) si passa a (18, 12). Quando il resto è 0, come in (10, 5), n divide m ed è già il massimo comun divisore.</p><!--code:ex/07_0_5.c#main--></details>
+</div>
+
+<div class="ex" data-id="07.0.6" data-g="0" data-usa="" data-schemi="cifre"><div class="et"><span>0.6</span>Aggiungere una cifra a destra</div>
+<p>Leggi tre cifre decimali, dalla più significativa, e stampa il numero che formano. Mantieni un solo numero <code>v</code> che parte da 0 e a ogni cifra <code>c</code> letta diventa <code>v * 10 + c</code>. Per esempio, con 4 7 2 si stampa <code>472</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>4 7 2</code> → <code>472</code></div>
+<div><code>0 0 5</code> → <code>5</code></div>
+<div><code>9 9 9</code> → <code>999</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Se <code>v</code> è il numero formato dalle cifre lette finora, aggiungere una cifra a destra fa salire ogni cifra già presente di una posizione, cioè moltiplica per 10, e poi si somma la nuova cifra. Lo stato iniziale, con nessuna cifra, è 0. Per 4, 7, 2 i valori successivi sono 4, 47 e 472; per 0, 0, 5 sono 0, 0 e 5, perché gli zeri iniziali non cambiano il valore.</p><!--code:ex/07_0_6.c#main--></details>
+</div>
+
+<h3 class="step">Gradino 1 · mattoni</h3>
+
+<div class="ex" data-id="07.1.1" data-g="1" data-usa="" data-schemi="cifre"><div class="et"><span>1.1</span>Cifre dalla meno significativa</div>
+<p>Leggi un intero n ≥ 0 e stampane le cifre decimali una per riga, a partire dall'ultima (la meno significativa). Il numero 0 ha una cifra, 0. Per esempio, con n = 305 si stampano le righe 5, 0, 3.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>472</code> → <code>2↵7↵4</code></div>
+<div><code>5</code> → <code>5</code></div>
+<div><code>0</code> → <code>0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Due operazioni fanno tutto: <code>n % 10</code> è l'ultima cifra di n, e <code>n / 10</code> è n senza l'ultima cifra (472 / 10 = 47). Lo stato è "il numero formato dalle cifre non ancora stampate"; un giro stampa l'ultima e la toglie. Si finisce quando non restano cifre, cioè n = 0. Il <code>do…while</code> serve per il caso n = 0: il corpo si esegue almeno una volta e stampa la cifra 0, mentre un <code>while (n &gt; 0)</code> non stamperebbe nulla.</p><!--code:ex/07_1_1.c#main--></details>
+</div>
+
+<div class="ex" data-id="07.1.2" data-g="1" data-usa="" data-schemi="contatore"><div class="et"><span>1.2</span>Divisione per sottrazioni</div>
+<p>Leggi due interi M ≥ 0 e N &gt; 0 e calcola quoziente e resto della divisione intera di M per N usando solo sottrazioni (senza <code>/</code> e <code>%</code>). Stampa <code>quoziente Q resto R</code>. Per esempio, con M = 17 e N = 5 si toglie 5 tre volte e resta 2: si stampa <code>quoziente 3 resto 2</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>17 5</code> → <code>quoziente 3 resto 2</code></div>
+<div><code>15 5</code> → <code>quoziente 3 resto 0</code></div>
+<div><code>4 5</code> → <code>quoziente 0 resto 4</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Lo stato è R, quanto resta di M, e Q, quante volte si è già tolto N; vale sempre M = Q·N + R. All'inizio R = M e Q = 0. Si toglie N finché è possibile, cioè finché R ≥ N, e ogni sottrazione aumenta Q di 1, così l'uguaglianza resta vera. All'uscita R &lt; N, quindi R è proprio il resto e Q il quoziente. Il ciclo termina perché R cala di N &gt; 0 a ogni giro.</p><!--code:ex/07_1_2.c#main--></details>
+</div>
+
+<div class="ex" data-id="07.1.3" data-g="1" data-usa="" data-schemi="contatore"><div class="et"><span>1.3</span>Logaritmo intero</div>
+<p>Leggi due interi N ≥ 1 e B ≥ 2 e stampa <code>log intero: L</code>, dove L è il più grande intero tale che B<sup>L</sup> ≤ N, calcolato dividendo ripetutamente per B. Per esempio, con N = 1000 e B = 10 si ottiene 1000 → 100 → 10 → 1 con tre divisioni: si stampa <code>log intero: 3</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>1000 10</code> → <code>log intero: 3</code></div>
+<div><code>999 10</code> → <code>log intero: 2</code></div>
+<div><code>1 2</code> → <code>log intero: 0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Lo schema è quello di 1.2 con la divisione al posto della sottrazione: R è quanto resta di N, L conta le divisioni per B già fatte. Si divide finché R ≥ B, cioè finché si può dividere ancora ottenendo almeno 1. Il ciclo termina perché R cala a ogni giro (B ≥ 2). Si divide per la base B, non per N.</p><!--code:ex/07_1_3.c#main--></details>
+</div>
+
+<div class="ex" data-id="07.1.4" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.4</span>MCD per sottrazioni</div>
+<p>Leggi due interi m, n &gt; 0 e calcolane il massimo comun divisore con il metodo delle sottrazioni: finché i due numeri sono diversi, al maggiore si sottrae il minore; quando sono uguali, quel valore è il MCD. Stampa <code>MCD = d</code>. Per esempio, con 12 e 18 si passa a (12, 6), poi a (6, 6): si stampa <code>MCD = 6</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>12 18</code> → <code>MCD = 6</code></div>
+<div><code>9 1</code> → <code>MCD = 1</code></div>
+<div><code>7 7</code> → <code>MCD = 7</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Se d divide sia m sia n, divide anche la loro differenza; e viceversa un divisore comune di n e m − n divide anche m. Quindi sostituire il maggiore con la differenza non cambia il MCD: è la stessa idea della lezione, ridurre il problema senza cambiare la risposta. I numeri restano positivi e la loro somma cala a ogni giro, quindi prima o poi diventano uguali, e il MCD di un numero con sé stesso è il numero.</p><!--code:ex/07_1_4.c#main--></details>
+</div>
+
+<div class="ex" data-id="07.1.5" data-g="1" data-usa="" data-schemi="terminatore,accumulatore"><div class="et"><span>1.5</span>Costruire un numero cifra per cifra</div>
+<p>Leggi cifre decimali (interi da 0 a 9), dalla più significativa, finché non arriva un numero negativo (escluso). Stampa il numero che esse formano. Se non c'è alcuna cifra stampa 0. Per esempio, con 4 7 2 −1 si stampa 472.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>4 7 2 -1</code> → <code>472</code></div>
+<div><code>0 0 5 -1</code> → <code>5</code></div>
+<div><code>-1</code> → <code>0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Lo stato è il valore v del numero formato dalle cifre lette finora. Quando arriva una nuova cifra c, tutte quelle già lette si spostano di un posto a sinistra, cioè valgono dieci volte tanto, e c occupa le unità: il nuovo valore è <code>v * 10 + c</code>. Con 4, 7, 2 si ottiene 4, poi 47, poi 472. Lo stato iniziale è 0, il valore di nessuna cifra, che non altera il risultato. È l'operazione inversa di 1.1, che le cifre le staccava a destra.</p><!--code:ex/07_1_5.c#main--></details>
+</div>
+
+<h3 class="step">Gradino 2 · combinare</h3>
+
+<div class="ex" data-id="07.2.1" data-g="2" data-usa="07.1.1,07.1.3" data-schemi="cifre,contatore"><div class="et"><span>2.1</span>Quante cifre</div>
+<p class="uses">Parte da: 1.1, 1.3</p>
+<p>Leggi un intero n ≥ 0 e stampa <code>cifre: c</code>, dove c è il numero delle sue cifre decimali. Lo 0 ha una cifra. Per esempio, 472 ha 3 cifre.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>472</code> → <code>cifre: 3</code></div>
+<div><code>1000</code> → <code>cifre: 4</code></div>
+<div><code>0</code> → <code>cifre: 1</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Il ciclo è quello di 1.1, in cui al posto di stampare la cifra si conta il giro: ogni giro toglie esattamente una cifra. Il <code>do…while</code> garantisce, come in 1.1, che 0 abbia una cifra. Il confronto con 1.3 mostra che, per n ≥ 1, le cifre sono il logaritmo intero in base 10 più uno: anche lì si divide per 10, ma ci si ferma un giro prima, quando R &lt; 10.</p><!--code:ex/07_2_1.c#main--></details>
+</div>
+
+<div class="ex" data-id="07.2.2" data-g="2" data-usa="07.1.1" data-schemi="cifre"><div class="et"><span>2.2</span>Base b, al contrario</div>
+<p class="uses">Parte da: 1.1</p>
+<p>Leggi due interi n ≥ 0 e b con 2 ≤ b ≤ 10 e stampa su una riga, senza separatori, le cifre di n in base b dalla meno significativa alla più significativa (cioè la scrittura in base b letta al contrario). Per esempio, 6 in base 2 si scrive 110, quindi si stampa <code>011</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>6 2</code> → <code>011</code></div>
+<div><code>49 7</code> → <code>001</code></div>
+<div><code>0 2</code> → <code>0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>In 1.1 il numero 10 compariva solo perché si lavorava in base 10. Lo stesso ragionamento vale per ogni base: <code>n % b</code> è l'ultima cifra in base b e <code>n / b</code> toglie quella cifra. Basta quindi sostituire 10 con b e stampare le cifre sulla stessa riga. È il metodo delle divisioni successive visto per le conversioni su carta, che produce le cifre a partire dalla meno significativa.</p><!--code:ex/07_2_2.c#main--></details>
+</div>
+
+<div class="ex" data-id="07.2.3" data-g="2" data-usa="07.1.2,07.1.4" data-schemi=""><div class="et"><span>2.3</span>Euclide</div>
+<p class="uses">Parte da: 1.2, 1.4</p>
+<p>Leggi due interi m, n &gt; 0 e stampa <code>MCD = d</code> calcolato con l'algoritmo di Euclide: finché n non divide m, la coppia (m, n) diventa (n, m % n); quando il resto è 0, il MCD è n. Per esempio, (144, 54) → (54, 36) → (36, 18), e 18 divide 36: si stampa <code>MCD = 18</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>144 54</code> → <code>MCD = 18</code></div>
+<div><code>54 144</code> → <code>MCD = 18</code></div>
+<div><code>17 5</code> → <code>MCD = 1</code></div>
+<div><code>7 7</code> → <code>MCD = 7</code></div>
+</div>
+<details><summary>Soluzione</summary><p>In 1.4, quando m è molto più grande di n, si sottrae n da m molte volte di seguito; per 1.2 il risultato di tutte quelle sottrazioni è proprio il resto <code>m % n</code>. Euclide fa questo in un colpo solo e poi scambia i ruoli, perché il resto è ormai minore di n. Il MCD non cambia per lo stesso motivo di 1.4. Si calcola il resto in r prima di sovrascrivere m. Se all'inizio m &lt; n, il primo giro dà <code>m % n = m</code> e la coppia si scambia da sola, come mostra il secondo caso di prova.</p><!--code:ex/07_2_3.c#main--></details>
+</div>
+
+<div class="ex" data-id="07.2.4" data-g="2" data-usa="07.1.1,07.1.5" data-schemi="cifre,accumulatore"><div class="et"><span>2.4</span>Numero rovesciato</div>
+<p class="uses">Parte da: 1.1, 1.5</p>
+<p>Leggi un intero n ≥ 0 e stampa il numero che si ottiene leggendo le sue cifre al contrario, come numero intero (gli zeri iniziali spariscono). Per esempio, 472 diventa 274 e 1200 diventa 21.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>472</code> → <code>274</code></div>
+<div><code>1200</code> → <code>21</code></div>
+<div><code>0</code> → <code>0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>1.1 produce le cifre di n dalla meno significativa; 1.5 costruisce un numero a partire dalle cifre nell'ordine in cui arrivano. Mettendoli nello stesso ciclo, la prima cifra prodotta (l'ultima di n) diventa la prima del nuovo numero. Lo stato ha due parti: n, con le cifre ancora da trasferire, e r, il numero costruito finora. Qui basta un <code>while</code>, perché con n = 0 il risultato 0 è già lo stato iniziale.</p><!--code:ex/07_2_4.c#main--></details>
+</div>
+
+<h3 class="step">Gradino 3 · ragionare</h3>
+
+<div class="ex" data-id="07.3.1" data-g="3" data-usa="07.2.2,05.2.3" data-schemi="cifre"><div class="et"><span>3.1</span>Base b, nell'ordine giusto</div>
+<p class="uses">Parte da: 2.2, e 2.3 della lezione 5</p>
+<p>Leggi due interi n ≥ 0 e b con 2 ≤ b ≤ 10 e stampa su una riga, senza separatori, la scrittura di n in base b, dalla cifra più significativa. Non si possono usare array. Per esempio, 49 in base 7 si scrive <code>100</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>49 7</code> → <code>100</code></div>
+<div><code>6 2</code> → <code>110</code></div>
+<div><code>0 2</code> → <code>0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Con il metodo di 2.2 le cifre escono al contrario, e senza array non si possono conservare per stamparle dopo. Serve un'altra strada: la cifra più significativa di n è <code>n / p</code>, dove p è la più grande potenza di b che non supera n. Il primo ciclo trova p come nell'esercizio 2.3 della lezione 5. Il secondo ciclo, a ogni giro, stampa <code>n / p</code>, toglie da n quella parte con <code>n % p</code> e passa alla potenza inferiore. Deve continuare finché <strong>p</strong> è positivo, non finché n lo è: con 49 in base 7, dopo la prima cifra n vale già 0, ma mancano ancora due zeri. Con la condizione <code>n &gt; 0</code>, svista che si trova nel materiale del corso (tabella nella lezione 21), 49 in base 7 stamperebbe "1".</p><!--code:ex/07_3_1.c#main--></details>
+</div>
+
+<div class="ex" data-id="07.3.2" data-g="3" data-usa="07.1.5" data-schemi="accumulatore"><div class="et"><span>3.2</span>Horner: valore di un polinomio</div>
+<p class="uses">Parte da: 1.5</p>
+<p>Leggi un intero x, poi il grado g ≥ 0 di un polinomio, poi i suoi g + 1 coefficienti interi, dal grado più alto al termine noto. Stampa <code>p(x) = v</code> con il valore del polinomio in x, senza calcolare potenze. Per esempio, con x = 2, g = 2 e coefficienti 1 0 −3 il polinomio è x² − 3 e si stampa <code>p(2) = 1</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>2 2 1 0 -3</code> → <code>p(2) = 1</code></div>
+<div><code>10 2 4 7 2</code> → <code>p(10) = 472</code></div>
+<div><code>-1 3 1 1 1 1</code> → <code>p(-1) = 0</code></div>
+<div><code>3 0 5</code> → <code>p(3) = 5</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Un numero scritto in base 10 è un polinomio valutato in x = 10, con le cifre come coefficienti: 472 = 4·10² + 7·10 + 2. Il ciclo di 1.5 valuta quindi già un polinomio; basta sostituire 10 con x e le cifre con i coefficienti. Il ragionamento è lo stesso: se il valore dei coefficienti letti finora è v e arriva il coefficiente a, ogni coefficiente già letto sale di un grado, cioè viene moltiplicato per x, e il nuovo valore è <code>v * x + a</code>. Il secondo caso di prova mostra proprio il legame con 1.5. Poiché il numero di coefficienti è noto (g + 1), il ciclo è un <code>for</code>.</p><!--code:ex/07_3_2.c#main--></details>
+</div>
+
+<div class="ex" data-id="07.3.3" data-g="3" data-usa="07.1.5,06.2.3" data-schemi="terminatore,precedente,contatore"><div class="et"><span>3.3</span>Run-Length Code</div>
+<p class="uses">Parte da: 1.5 e 2.3 della lezione 6</p>
+<p>Leggi bit (interi 0 o 1) finché non arriva un intero diverso da 0 e da 1, che non fa parte dei dati. Stampa, uno per riga, le lunghezze delle corse di bit uguali, alternando corse di zeri e corse di uni; la prima corsa è sempre di zeri e, se la sequenza comincia con 1, ha lunghezza 0. Per esempio, con 1 1 0 0 0 1 2 le corse sono: nessuno zero, due uni, tre zeri, un uno; si stampano 0, 2, 3, 1.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>1 1 0 0 0 1 2</code> → <code>0↵2↵3↵1</code></div>
+<div><code>0 0 1 5</code> → <code>2↵1</code></div>
+<div><code>2</code> → <code>0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Lo stato è quello della corsa più lunga della lezione 6: il simbolo della corsa in corso e la sua lunghezza. Qui però non interessa il massimo: ogni corsa va stampata quando si chiude. Arriva un bit: se è uguale al simbolo corrente la corsa si allunga, altrimenti la corsa si chiude, si stampa la sua lunghezza e se ne apre una nuova di lunghezza 1. Lo stato iniziale è una corsa di zeri di lunghezza 0, che rende automatica la regola sulla prima corsa: se il primo bit è 1, la corsa vuota di zeri si chiude subito e si stampa 0. Il terminatore chiude l'ultima corsa, che si stampa dopo il ciclo.</p><!--code:ex/07_3_3.c#main--></details>
+</div>
+
+<h3 class="step">Problema finale</h3>
+
+<div class="ex final" data-id="07.F.1" data-g="F" data-usa="07.1.5,07.3.3" data-schemi="terminatore,accumulatore"><div class="et"><span>F</span>Decompressione di caratteri</div>
+<p class="uses">Si costruisce con: 1.5, 3.3</p>
+<p>Un testo compresso è fatto di lettere minuscole, ciascuna seguita o no da un numero decimale di una o più cifre: la lettera seguita da un numero k sta per k copie della lettera, una lettera senza numero sta per una sola copia. Scrivi un programma che legge un testo compresso, ignorando spazi e a capo, finché non arriva un carattere che non è né una lettera minuscola né una cifra, che non fa parte dei dati, e stampa su una riga il testo decompresso. Se c'è almeno una lettera, il testo comincia con una lettera; i numeri valgono almeno 2. Se non c'è alcuna lettera si stampa una riga vuota. Non si possono usare array. Per esempio, <code>a3bc2.</code> diventa <code>aaabcc</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>a3bc2.</code> → <code>aaabcc</code></div>
+<div><code>x12.</code> → <code>xxxxxxxxxxxx</code></div>
+<div><code>abc.</code> → <code>abc</code></div>
+<div><code>a2↵b.</code> → <code>aab</code></div>
+<div><code>z!</code> → <code>z</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Quando si legge una lettera non si sa ancora quante volte stamparla: il numero arriva dopo, e può avere più cifre. Come in 3.3, quindi, un gruppo si stampa solo quando si chiude, cioè quando arriva la lettera successiva o il terminatore. Lo stato è la lettera del gruppo aperto, <code>corr</code>, il numero <code>rip</code> costruito finora con le sue cifre e una variabile <code>aperta</code> che dice se un gruppo è già cominciato (all'inizio no: un gruppo vuoto, chiudendosi, stamperebbe una lettera che non c'è). Ogni cifra si aggiunge a destra del numero come in 1.5: <code>rip = rip * 10 + (c - '0')</code>. Ogni lettera chiude il gruppo precedente, stampandone la lettera rip volte (una volta se rip è rimasto 0, cioè se non c'erano cifre), e ne apre uno nuovo con rip a 0. Il terminatore lascia aperto l'ultimo gruppo, che si stampa dopo il ciclo; se non c'era alcuna lettera, aperta vale 0 e si stampa solo l'a capo. La lettura <code>scanf(" %c", …)</code> con lo spazio salta spazi e a capo, così una cifra dopo un a capo appartiene ancora al gruppo aperto.</p><!--code:ex/07_F_1.c#main--></details>
+</div>
+
+<h3 class="step">Ripasso</h3>
+
+<div class="ex" data-id="07.R.1" data-g="R" data-usa="07.1.1,04.1.1" data-schemi="cifre,contatore"><div class="et"><span>R1</span>Cifre pari e cifre dispari</div>
+<p class="uses">Ti servono: la <a href="#decisioni">lezione 4</a> (l'<code>if</code> e il resto di un numero), l'<a href="#decisioni/ex-04.1.1">esercizio 1.1 della lezione 4</a>, la <a href="#algoritmi">lezione 7</a>, lo schema <a href="#schema-cifre">cifre di un numero</a> e lo schema <a href="#schema-contatore">contatore</a>, e l'<a href="#algoritmi/ex-07.1.1">esercizio 1.1 della lezione 7</a>.</p>
+<p>Il programma legge un intero n ≥ 1 e stampa quante delle sue cifre decimali sono pari e quante sono dispari, nella forma <code>pari: p, dispari: d</code>. La cifra 0 è pari. Per esempio, 1234567 ha tre cifre pari (2, 4, 6) e quattro dispari (1, 3, 5, 7), e si stampa <code>pari: 3, dispari: 4</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>1234567</code> → <code>pari: 3, dispari: 4</code></div>
+<div><code>5</code> → <code>pari: 0, dispari: 1</code></div>
+<div><code>2000</code> → <code>pari: 4, dispari: 0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Le cifre si estraggono come nello schema delle cifre: <code>n % 10</code> è l'ultima, <code>n / 10</code> toglie l'ultima e il ciclo continua finché resta qualcosa (<code>n &gt; 0</code>), così ogni cifra viene vista una volta sola, anche gli zeri finali. Per ogni cifra la parità si decide come in 1.1 della lezione 4: il resto della divisione per 2, applicato alla cifra, vale 0 se è pari. Poiché <code>%</code> si valuta da sinistra a destra, <code>n % 10 % 2</code> è il resto per 2 di <code>n % 10</code>. Le due risposte sono due contatori, uno per ramo dell'<code>if</code>, che partono da 0 e crescono di uno per cifra.</p><!--code:ex/07_R_1.c#main--></details>
+</div>
+
+<div class="ex" data-id="07.R.2" data-g="R" data-usa="07.2.3,02.1.2" data-schemi=""><div class="et"><span>R2</span>Somma di due frazioni</div>
+<p class="uses">Ti servono: la <a href="#programma">lezione 2</a> (divisione intera e resto) e l'<a href="#programma/ex-02.1.2">esercizio 1.2 della lezione 2</a>, la <a href="#cicli">lezione 5</a> (il <code>while</code>) e l'<a href="#algoritmi/ex-07.2.3">esercizio 2.3 della lezione 7</a>.</p>
+<p>Il programma legge quattro interi a, b, c e d, tutti maggiori di 0, che rappresentano le frazioni a / b e c / d. Stampa la loro somma ridotta ai minimi termini nella forma <code>p/q</code>; se il denominatore ridotto è 1 stampa soltanto il numeratore. Per esempio, 1 2 1 3 significa 1/2 + 1/3 = 5/6 e si stampa <code>5/6</code>; 1 6 1 3 significa 1/6 + 1/3 = 6/18, che si riduce a <code>1/2</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>1 2 1 3</code> → <code>5/6</code></div>
+<div><code>1 6 1 3</code> → <code>1/2</code></div>
+<div><code>1 2 1 2</code> → <code>1</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Due frazioni si sommano portandole a un denominatore comune: il più semplice è b · d, e il numeratore diventa a · d + c · b. Il risultato non è ridotto in generale (6/18 invece di 1/2), e si riduce dividendo numeratore e denominatore per il loro massimo comun divisore, calcolato con l'algoritmo di Euclide di 2.3 della lezione 7, nella versione con il resto: si lavora su due copie <code>x</code> e <code>y</code>, perché numeratore e denominatore servono ancora dopo, e a ogni giro la coppia (x, y) diventa (y, x mod y) finché y vale 0; a quel punto il MCD è in x. Le due divisioni finali sono esatte, quindi la divisione intera non perde nulla (lezione 2). Il caso del denominatore 1 si decide dopo la riduzione, non prima: 1/2 + 1/2 ha denominatore 4 prima della riduzione e 1 dopo.</p><!--code:ex/07_R_2.c#main--></details>
+</div>
+
+<div class="ex" data-id="07.R.3" data-g="R" data-usa="07.1.5,06.1.1" data-schemi="terminatore,accumulatore"><div class="et"><span>R3</span>Un numero scritto cifra per cifra</div>
+<p class="uses">Ti servono: la <a href="#decisioni">lezione 4</a> (<code>if</code> ed <code>else</code>, resto della divisione), la <a href="#metodo">lezione 6</a>, la <a href="#algoritmi">lezione 7</a>, gli schemi <a href="#schema-terminatore">lettura fino a un terminatore</a> e <a href="#schema-accumulatore">accumulatore</a>, e gli esercizi <a href="#algoritmi/ex-07.1.5">1.5 della lezione 7</a> e <a href="#metodo/ex-06.1.1">1.1 della lezione 6</a>.</p>
+<p>Il programma legge le cifre decimali di un numero, una per volta, dalla più significativa, finché non legge −1, che non è una cifra. Le cifre sono al massimo 9. Stampa su tre righe il numero che esse formano, <code>numero: n</code>, la somma delle cifre, <code>somma cifre: s</code>, e <code>multiplo di 9</code> oppure <code>non multiplo di 9</code>, secondo che il numero sia o no divisibile per 9. Gli zeri iniziali non contano e se non si legge nessuna cifra il numero è 0, che è multiplo di 9. Per esempio, con 4 5 2 7 il numero è 4527, la somma è 18 e 4527 = 9 · 503 è multiplo di 9.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>4 5 2 7 -1</code> → <code>numero: 4527↵somma cifre: 18↵multiplo di 9</code></div>
+<div><code>1 0 0 -1</code> → <code>numero: 100↵somma cifre: 1↵non multiplo di 9</code></div>
+<div><code>-1</code> → <code>numero: 0↵somma cifre: 0↵multiplo di 9</code></div>
+</div>
+<details><summary>Soluzione</summary><p>La lettura segue lo schema del terminatore (6): prima lettura prima del ciclo, nuova lettura in fondo al corpo, così −1 non entra mai nel calcolo. Lo stato è fatto da due accumulatori. Il numero si costruisce come in 1.5 della lezione 7: a ogni cifra c il valore diventa <code>n * 10 + c</code>, cioè la cifra si aggiunge a destra; gli zeri iniziali lasciano n a 0, e senza cifre n resta 0. La somma delle cifre è un accumulatore come quello di 1.1 della lezione 6. Alla fine si usa l'<code>if</code> della lezione 4 con il resto della divisione per 9: il resto 0 vuol dire multiplo. La somma stampata mostra la regola nota, per cui un numero è multiplo di 9 se e solo se lo è la somma delle sue cifre.</p><!--code:ex/07_R_3.c#main--></details>
+</div>

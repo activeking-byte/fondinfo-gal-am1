@@ -1,0 +1,82 @@
+<!--meta {"id":"programma","n":"2","lv":1,"t":"Il primo programma: tipi, printf e scanf","min":35,"req":["macchina"],"goal":"Scrivere un programma completo che legge dati, calcola e stampa, senza cadere nelle trappole dei tipi."}-->
+<div class="read">
+<div class="key"><b>IDEA CHIAVE</b>Il tipo di un'espressione decide come viene calcolata. Tra due <code>int</code>, <code>/</code> è la divisione intera: <code>7 / 2</code> vale 3, qualunque sia il tipo della variabile che riceverà il risultato.</div>
+
+<h2>La forma di ogni programma</h2>
+<pre class="c">#include &lt;stdio.h&gt;      /* rende disponibili printf e scanf */
+#define DIM 10           /* costante con un nome: il preprocessore sostituisce DIM con 10 */
+
+int main()
+{
+   int n;                /* 1. tutte le dichiarazioni, in cima al blocco (regola C89) */
+   scanf("%d", &amp;n);      /* 2. le istruzioni, ciascuna terminata da ; */
+   printf("%d\n", n * DIM);
+   return 0;             /* il programma termina senza errori */
+}</pre>
+<p>Il corso usa lo standard <strong>C89</strong>: dichiarazioni solo all'inizio di un blocco, commenti solo <code>/* */</code>, niente <code>for (int i = 0; …)</code>, niente tipo <code>bool</code>. Le costanti del problema si chiamano per nome con <code>#define</code>, così chi legge capisce cosa significano e si cambiano in un punto solo.</p>
+<p>La prima riga, <code>#include &lt;stdio.h&gt;</code>, chiede al preprocessore di copiare nel programma il file <code>stdio.h</code> (standard input/output), che descrive le funzioni di ingresso e uscita della libreria standard, fra cui <code>printf</code> e <code>scanf</code>. Ogni programma ne ha bisogno appena legge o stampa qualcosa.</p>
+<div class="pq"><b>PERCHÉ SERVE #include</b>Il compilatore traduce un file dall'alto in basso e, quando incontra <code>printf(…)</code>, deve già sapere che cosa sia quel nome e come si chiama correttamente. Il codice di <code>printf</code> non è nel tuo file: sta nella libreria, già compilata. <code>stdio.h</code> contiene appunto le descrizioni di queste funzioni, e includerlo in cima le rende note prima del loro primo uso.</div>
+<p>L'esecuzione comincia sempre da <code>int main()</code>: è il punto da cui il sistema operativo avvia il programma, e il corpo di main è il blocco tra le graffe. L'ultima istruzione, <code>return 0;</code>, termina main e comunica al sistema operativo che il programma è finito senza errori. La parola <code>int</code> davanti a main dice appunto che main restituisce un intero; che cosa significhi restituire un valore si vedrà con le funzioni (lezione 12).</p>
+
+<h2>Tipi e conversioni</h2>
+<table><tr><th>Tipo</th><th>Contiene</th><th>printf</th><th>scanf</th></tr>
+<tr><td><code>int</code></td><td>interi con segno (di solito 32 bit)</td><td><code>%d</code></td><td><code>%d</code></td></tr>
+<tr><td><code>float</code></td><td>reali, circa 7 cifre</td><td><code>%f</code>, <code>%.2f</code></td><td><code>%f</code></td></tr>
+<tr><td><code>double</code></td><td>reali, circa 15 cifre</td><td><code>%f</code></td><td><code>%lf</code></td></tr>
+<tr><td><code>char</code></td><td>un carattere, cioè un intero piccolo (il suo codice)</td><td><code>%c</code></td><td><code>%c</code></td></tr></table>
+<div class="pq"><b>PERCHÉ 7 / 2 VALE 3</b>Il processore ha istruzioni diverse per dividere interi e per dividere reali, perché lavorano su bit organizzati in modo diverso (lezione 3). Il compilatore sceglie l'istruzione guardando <em>solo i tipi degli operandi</em>, nel punto in cui compare la divisione. Non guarda dove finirà il risultato: quando l'assegnamento a un <code>float</code> arriva, la divisione intera è già stata fatta.</div>
+<p>Quando un'operazione mescola tipi diversi, l'operando "più piccolo" viene convertito nel tipo dell'altro (<code>char &lt; int &lt; float &lt; double</code>) e il calcolo avviene lì. In un assegnamento il risultato viene poi convertito nel tipo della variabile di sinistra; se questa è intera, la parte decimale viene <strong>troncata</strong>. Per forzare una conversione si scrive il tipo tra parentesi: <code>(float) x</code>. La conversione automatica esiste perché un'operazione ha bisogno di due operandi nella stessa rappresentazione; si sceglie quella più ampia per non perdere informazione.</p>
+<p>Il troncamento non arrotonda: per avere l'intero più vicino a un x ≥ 0 si somma 0,5 prima di troncare, <code>(int) (x + 0.5)</code>. Serve anche quando x è un prodotto, perché molti decimali, come 0.29, non hanno una rappresentazione esatta in binario (lezione 3): <code>0.29 * 100</code> vale 28,999… e troncato darebbe 28 invece di 29.</p>
+<p>Accanto a <code>/</code> c'è l'operatore <code>%</code>, il resto della divisione intera: <code>17 % 5</code> vale 2, perché 17 = 3 · 5 + 2. Vale solo tra due interi. Insieme, i due operatori scompongono un numero: <code>n % 10</code> è l'ultima cifra di n, <code>n / 10</code> è n senza l'ultima cifra, e allo stesso modo <code>s % 60</code> e <code>s / 60</code> separano secondi e minuti.</p>
+<div class="pq"><b>PERCHÉ n % 10 È L'ULTIMA CIFRA</b>Un numero in base 10 si scrive n = (n / 10) · 10 + u, dove u è la cifra delle unità, compresa tra 0 e 9. Questa è esattamente la divisione con resto per 10: quoziente n / 10, resto u. Lo stesso vale per qualunque divisore: per interi positivi a è sempre uguale a (a / b) · b + a % b.</div>
+<p>Un carattere scritto tra apici singoli, come <code>'a'</code> o <code>'7'</code>, è un valore di tipo carattere: il <strong>codice</strong> di quel carattere, cioè un intero. Si può quindi usare nei calcoli. Le cifre <code>'0'</code>, <code>'1'</code>, …, <code>'9'</code> hanno codici consecutivi, e così le lettere minuscole e le maiuscole: per questo <code>c - '0'</code> è il valore numerico della cifra contenuta in c, e <code>c - 'a'</code> la posizione della minuscola c nell'alfabeto (la tabella dei codici è nella lezione 3). Non va confuso con <code>"a"</code> tra doppi apici, che è una stringa.</p>
+</div>
+
+<!--trace:t02_media|La media che "perde" mezzo punto|{"7":"(x + y) / 2 : tutti int, quindi 11 / 2 = 5. Solo dopo il 5 diventa 5.0 per entrare in m1.","8":"2.0 è un double: la somma 11 viene convertita e la divisione è reale, 5.5."}-->
+
+<div class="read">
+<h2>printf e scanf</h2>
+<p><code>printf</code> stampa il testo del formato sostituendo ogni <code>%…</code> con il valore successivo della lista. <code>scanf</code> fa il contrario: legge, converte e <strong>scrive nella variabile</strong>, quindi le serve sapere <em>dove</em> si trova: il suo indirizzo, <code>&amp;n</code>. Il motivo profondo si vedrà nella lezione 12: una funzione riceve sempre copie dei valori, e una copia del valore di n non le direbbe dove scrivere. Senza <code>&amp;</code> il programma compila e poi si comporta in modo imprevedibile.</p>
+<p><code>%d</code> e <code>%f</code> saltano spazi e a capo prima del numero. <code>%c</code> no: legge il primo carattere disponibile, che spesso è l'a capo lasciato dalla lettura precedente. Per leggere un carattere "vero" si scrive <code>scanf(" %c", &amp;c)</code>, con uno spazio prima di <code>%c</code>, che significa "salta gli spazi bianchi".</p>
+
+<div class="trap"><b>Errori tipici.</b> Calcolare una media con <code>somma / n</code> tra interi. Dimenticare <code>&amp;</code> in <code>scanf</code>. Usare <code>%d</code> per stampare un <code>float</code>: la printf interpreta i bit in modo sbagliato e stampa valori senza senso.</div>
+
+<h2>Verifica</h2>
+<div class="quiz"><p class="qq">Con <code>int a = 7, b = 2; float x;</code> quanto vale x dopo <code>x = a / b;</code>?</p><div class="opts">
+<button>3.5</button><button data-ok>3.0</button><button>4.0</button></div>
+<p class="qe">La divisione avviene tra due int e dà 3; solo dopo il 3 viene convertito in 3.0. Per avere 3.5: <code>x = (float) a / b;</code>.</p></div>
+<div class="quiz"><p class="qq">Dopo <code>int n; n = 3.99;</code> quanto vale n?</p><div class="opts">
+<button>4</button><button data-ok>3</button><button>errore di compilazione</button></div>
+<p class="qe">L'assegnamento a un int tronca la parte decimale, non arrotonda.</p></div>
+<div class="quiz"><p class="qq">L'utente scrive <code>42</code>, Invio, <code>x</code>, Invio. Il programma esegue <code>scanf("%d", &amp;n); scanf("%c", &amp;c);</code>. Che cosa c'è in c?</p><div class="opts">
+<button><code>'x'</code></button><button data-ok>l'a capo <code>'\n'</code></button><button><code>'4'</code></button></div>
+<p class="qe"><code>%d</code> si ferma dopo il 2 e lascia l'a capo nell'ingresso; <code>%c</code> lo legge. Con <code>" %c"</code> si otterrebbe 'x'.</p></div>
+
+<p>Gli esercizi che seguono si scrivono in un file e si compilano: come si fa, e come si leggono i messaggi del compilatore, è l'argomento della lezione 2b (laboratorio), da fare prima di provarli.</p>
+
+<h2>Esercizi</h2>
+<div class="ex"><div class="et"><span>★</span>Voto in trentesimi</div>
+<p>Leggi un voto intero in centesimi (0–100) e stampa l'equivalente in trentesimi con due decimali.</p>
+<details><summary>Soluzione</summary><pre class="c">#include &lt;stdio.h&gt;
+int main()
+{
+   int v;
+   scanf("%d", &amp;v);
+   printf("%.2f\n", v * 30.0 / 100);   /* 30.0 rende reale tutto il calcolo */
+   return 0;
+}</pre></details></div>
+<div class="ex"><div class="et"><span>★★</span>Da minuscolo a maiuscolo</div>
+<p>Leggi un carattere; se è una minuscola stampa la maiuscola corrispondente, altrimenti stampalo invariato. Niente funzioni di libreria.</p>
+<details><summary>Soluzione</summary><p>Le lettere hanno codici consecutivi, e la distanza tra una minuscola e la sua maiuscola è sempre <code>'a' - 'A'</code>.</p><pre class="c">#include &lt;stdio.h&gt;
+int main()
+{
+   char c;
+   scanf("%c", &amp;c);
+   if (c &gt;= 'a' &amp;&amp; c &lt;= 'z')
+      c = c - 'a' + 'A';
+   printf("%c\n", c);
+   return 0;
+}</pre><p>L'<code>if</code> arriva nella prossima lezione: qui serve solo a non trasformare i caratteri che non sono minuscole.</p></details></div>
+
+<div class="sum"><b>In sintesi.</b> Dichiarazioni in cima, istruzioni dopo. Il tipo degli operandi decide il calcolo: per una divisione reale almeno un operando deve essere reale <em>prima</em> della divisione. <code>scanf</code> vuole indirizzi (<code>&amp;</code>) e <code>%c</code> non salta gli spazi.</div>
+</div>

@@ -1,0 +1,12 @@
+<div class="ex" data-id="P.040" data-g="1" data-lez="04,11" data-schemi="matrice" data-usa=""><div class="et"><span>P.040</span>Somma del bordo</div>
+<p>Leggi due interi <code>r</code> e <code>c</code> da 1 a 10, poi gli <code>r</code> · <code>c</code> elementi di una matrice di interi, riga per riga. Stampa la somma degli elementi sul bordo, cioè quelli della prima riga, dell'ultima riga, della prima colonna e dell'ultima colonna, contando ogni elemento una sola volta. Per esempio, nella matrice 3 per 3 con le righe 1 2 3, 4 5 6, 7 8 9 il bordo contiene tutti gli elementi tranne il 5 e la somma è 40.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>3 3↵1 2 3↵4 5 6↵7 8 9</code> → <code>40</code></div>
+<div><code>1 4↵1 2 3 4</code> → <code>10</code></div>
+<div><code>2 2↵1 1↵1 1</code> → <code>4</code></div>
+<div><code>4 3↵1 1 1↵1 9 1↵1 9 1↵1 1 1</code> → <code>10</code></div>
+</div>
+<div class="ind1"><p>Si scandisce l'intera matrice con lo schema <a href="#schema-matrice" data-go="schema-matrice">Scansione di una matrice</a>; per ogni elemento un <code>if</code> decide se sta sul bordo. Rileggi nella lezione 4 come si combinano più condizioni con l'operatore «o».</p></div>
+<div class="ind2"><p>Stato: <code>s</code> = somma degli elementi di bordo già visti. Inizio: <code>s = 0</code>. Passo: per ogni coppia <code>(i, j)</code>, se <code>i == 0</code> oppure <code>i == r - 1</code> oppure <code>j == 0</code> oppure <code>j == c - 1</code>, <code>s = s + M[i][j]</code>. Un elemento che soddisfa più condizioni viene sommato una volta sola, perché è un solo <code>if</code>.</p></div>
+<details class="sol"><summary>Soluzione</summary><p>Un elemento sta sul bordo se la sua riga è la prima o l'ultima, oppure la sua colonna è la prima o l'ultima. Mettendo le quattro condizioni in un solo <code>if</code> con <code>||</code>, un angolo, che le soddisfa a due a due, viene sommato una volta sola, come chiede il testo. Con una sola riga tutti gli elementi sono sul bordo, perché <code>i == 0</code>; con 2 per 2 lo stesso. Nella matrice 4 per 3 dell'ultima prova gli elementi sono 12, quelli interni sono i due 9 e quelli di bordo sono 10, tutti uguali a 1, quindi la somma è 10.</p><!--code:palestra/040.c#main--></details>
+</div>

@@ -1,0 +1,9 @@
+<!--schema {"id": "precedente", "nome": "Confronto con il precedente", "lez": "06_metodo", "cosa": "Confrontare ogni dato con quello letto subito prima"}-->
+<div class="read">
+<div class="key"><b>QUANDO RICONOSCERLO</b>Il testo parla di salite, discese, corse di valori uguali, sequenze crescenti, valori "consecutivi" o "subito dopo".</div>
+<table><tr><th>Stato</th><th>Inizio</th><th>Passo</th><th>Fine</th></tr>
+<tr><td>il dato precedente prec, più ciò che si sta contando o verificando</td><td>il primo dato diventa prec, prima del ciclo (non ha un precedente)</td><td>confronta n con prec, poi <code>prec = n</code></td><td>lo stato contiene la risposta; con meno di due dati non c'è alcuna coppia</td></tr></table>
+<!--code:schemi/precedente.c#main|Quante salite, dati fino a 0-->
+<p>Quando conta anche il successivo (picchi, minimi locali) lo stato diventa una finestra di tre valori che scorre di una posizione a ogni giro.</p>
+<div class="trap"><b>Errori tipici.</b> Aggiornare prec prima del confronto: si confronta il dato con se stesso. Dimenticare l'aggiornamento. Contare una salita anche sul primo dato, che non ha un precedente.</div>
+</div>

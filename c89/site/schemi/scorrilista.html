@@ -1,0 +1,9 @@
+<!--schema {"id": "scorrilista", "nome": "Scorrimento di una lista", "lez": "19_liste", "cosa": "Percorrere tutti i nodi di una lista, dal primo all'ultimo"}-->
+<div class="read">
+<div class="key"><b>QUANDO RICONOSCERLO</b>Il testo chiede di contare, sommare, cercare o stampare i nodi di una lista dinamica.</div>
+<table><tr><th>Stato</th><th>Inizio</th><th>Passo</th><th>Fine</th></tr>
+<tr><td>un puntatore cur al nodo in esame, più lo stato del problema</td><td><code>cur = Lista</code></td><td>elabora <code>cur-&gt;info</code>, poi <code>cur = cur-&gt;prox</code></td><td><code>cur == NULL</code>: la lista è finita (con la lista vuota, subito)</td></tr></table>
+<!--code:schemi/scorrilista.c#fun|Somma dei valori di una lista-->
+<p>È la scansione di un array con l'indice sostituito da un puntatore: <code>i = 0</code> diventa <code>cur = Lista</code>, <code>i &lt; n</code> diventa <code>cur != NULL</code>, <code>i++</code> diventa <code>cur = cur-&gt;prox</code>.</p>
+<div class="trap"><b>Errori tipici.</b> Usare <code>cur-&gt;prox != NULL</code> come condizione quando si deve esaminare anche l'ultimo nodo. Leggere <code>cur-&gt;info</code> dopo che cur è diventato NULL. Dimenticare l'avanzamento: il ciclo non termina.</div>
+</div>

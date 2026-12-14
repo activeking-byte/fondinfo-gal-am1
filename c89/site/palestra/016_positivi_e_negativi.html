@@ -1,0 +1,11 @@
+<div class="ex" data-id="P.016" data-g="1" data-lez="06" data-schemi="terminatore,accumulatore" data-usa=""><div class="et"><span>P.016</span>Somma dei positivi e dei negativi</div>
+<p>Leggi interi fino al terminatore 0, che non fa parte dei dati. Stampa su una riga due interi separati da uno spazio: la somma dei dati positivi e la somma dei dati negativi (un numero minore o uguale a 0). Per esempio con <code>3 -2 5 -4 0</code> si stampa <code>8 -6</code>. Se il primo valore è già 0 non c'è nessun dato e si stampa <code>0 0</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>3 -2 5 -4 0</code> → <code>8 -6</code></div>
+<div><code>0</code> → <code>0 0</code></div>
+<div><code>-7 0</code> → <code>0 -7</code></div>
+</div>
+<div class="ind1"><p>Il testo dice «finché non arriva 0, che non fa parte dei dati»: è lo schema <a href="#schema-terminatore" data-go="schema-terminatore">Lettura fino a un terminatore</a>, con due somme invece di una, cioè due volte lo schema <a href="#schema-accumulatore" data-go="schema-accumulatore">Accumulatore</a>.</p></div>
+<div class="ind2"><p>Stato: <code>pos</code> = somma dei dati positivi e <code>neg</code> = somma dei dati negativi, tra quelli già letti, più il dato <code>x</code> appena letto. Inizio: <code>pos = 0</code>, <code>neg = 0</code> e una lettura prima del ciclo. Passo: se <code>x &gt; 0</code> si aggiunge a <code>pos</code>, altrimenti a <code>neg</code>; poi si legge il dato successivo. Fine: quando <code>x</code> è 0 si esce, senza elaborarlo.</p></div>
+<details class="sol"><summary>Soluzione</summary><p>Lo stato ha due somme, entrambe con elemento neutro 0. Con la lettura prima del ciclo e quella in fondo al corpo, la condizione <code>x != 0</code> controlla sempre un dato già letto e il terminatore non viene sommato. Dentro il ciclo il dato è diverso da 0, quindi è positivo oppure negativo: basta un <code>if</code> con il suo <code>else</code>. Con il terminatore subito il corpo non gira e restano i due 0 iniziali.</p><!--code:palestra/016.c#main--></details>
+</div>

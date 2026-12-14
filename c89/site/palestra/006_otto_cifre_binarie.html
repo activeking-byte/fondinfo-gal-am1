@@ -1,0 +1,12 @@
+<div class="ex" data-id="P.006" data-g="2" data-lez="03,05" data-schemi="" data-usa=""><div class="et"><span>P.006</span>Le otto cifre binarie</div>
+<p>Leggi un intero <code>n</code> tra 0 e 255. Stampa su una riga le sue otto cifre binarie, dalla più significativa alla meno significativa, senza spazi e con gli zeri iniziali. Per esempio 5 diventa <code>00000101</code>. Usa solo <code>/</code> e <code>%</code>: i veri operatori sui bit non sono stati ancora spiegati. Non servono array: ogni cifra si stampa appena calcolata.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>5</code> → <code>00000101</code></div>
+<div><code>0</code> → <code>00000000</code></div>
+<div><code>255</code> → <code>11111111</code></div>
+<div><code>128</code> → <code>10000000</code></div>
+</div>
+<div class="ind1"><p>Nessuno schema del catalogo calcola cifre in base 2; il ciclo è un <code>for</code> della <a href="#cicli" data-go="cicli">lezione 5</a> con otto giri. Per la cifra di peso <code>p</code> rileggi nella <a href="#bit" data-go="bit">lezione 3</a> che cosa significa dividere per una potenza di 2 e prendere il resto.</p></div>
+<div class="ind2"><p>Stato: <code>p</code> = il peso della cifra che si sta stampando. Inizio: <code>p = 128</code>, il peso del bit più significativo. Passo: stampa la cifra di peso <code>p</code>, poi dimezza <code>p</code>. Fine: dopo otto giri. La cifra di peso <code>p</code> è l'ultima cifra del quoziente di <code>n</code> per <code>p</code>: come si ottiene l'ultima cifra in base 2?</p></div>
+<details class="sol"><summary>Soluzione</summary><p>Dividere <code>n</code> per <code>p</code> scarta i bit di peso minore di <code>p</code>: il quoziente termina con il bit di peso <code>p</code>. Il resto della divisione per 2 di quel quoziente è proprio quel bit, 0 oppure 1. Quindi la cifra è <code>n / p % 2</code>, e <code>p</code> parte da 128 e dimezza a ogni giro: 128, 64, …, 1. Con <code>n = 5</code> le cifre sono 0, 0, 0, 0, 0, 1, 0, 1. Gli otto giri stampano sempre otto cifre, perciò gli zeri iniziali compaiono da soli.</p><!--code:palestra/006.c#main--></details>
+</div>

@@ -1,0 +1,12 @@
+<div class="ex" data-id="P.015" data-g="2" data-lez="04,05" data-schemi="accumulatore" data-usa=""><div class="et"><span>P.015</span>Numero perfetto</div>
+<p>Un intero <code>n</code> maggiore o uguale a 1 è perfetto se è uguale alla somma dei suoi divisori positivi minori di <code>n</code> (i divisori propri, cioè tutti tranne <code>n</code> stesso). Leggi <code>n</code> (da 1 a 10000) e stampa <code>si</code> se è perfetto, <code>no</code> altrimenti. Per esempio 6 ha divisori propri 1, 2, 3 e 1 + 2 + 3 = 6: si stampa <code>si</code>. Per 12 la somma è 1 + 2 + 3 + 4 + 6 = 16: si stampa <code>no</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>6</code> → <code>si</code></div>
+<div><code>28</code> → <code>si</code></div>
+<div><code>12</code> → <code>no</code></div>
+<div><code>1</code> → <code>no</code></div>
+</div>
+<div class="ind1"><p>La somma dei divisori è lo schema <a href="#schema-accumulatore" data-go="schema-accumulatore">Accumulatore</a>: a ogni numero esaminato si decide se aggiungerlo. Il confronto con <code>n</code> viene dopo il ciclo, con un <code>if</code>.</p></div>
+<div class="ind2"><p>Stato: <code>somma</code> = somma dei divisori propri trovati finora. Inizio: <code>somma = 0</code>. Passo: <code>d</code> scorre da 1 a <code>n - 1</code>; se <code>n % d == 0</code>, <code>somma</code> aumenta di <code>d</code>. Fine: dopo il ciclo si confronta <code>somma</code> con <code>n</code>. Per <code>n = 1</code> il ciclo non gira e <code>somma</code> resta 0.</p></div>
+<details class="sol"><summary>Soluzione</summary><p>I candidati divisori propri sono i numeri da 1 a <code>n - 1</code>: ciascuno è un divisore se il resto della divisione di <code>n</code> per esso è 0, e in tal caso si somma. Il confronto con <code>n</code> si fa solo dopo aver esaminato tutti i candidati. Per <code>n = 1</code> non ci sono candidati: la somma è 0, diversa da 1, quindi 1 non è perfetto. Con 28 i divisori propri sono 1, 2, 4, 7, 14, che sommati danno 28.</p><!--code:palestra/015.c#main--></details>
+</div>

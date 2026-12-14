@@ -1,0 +1,108 @@
+{
+ "06_metodo": [
+  {
+   "f": "kw:while",
+   "strength": "partial",
+   "quote": "Così la condizione del `while` controlla sempre il dato appena letto."
+  }
+ ],
+ "07_algoritmi": [
+  {
+   "f": "op:%",
+   "strength": "partial",
+   "quote": "Se d divide sia m sia n, divide anche il resto `m % n`."
+  }
+ ],
+ "08_array": [
+  {
+   "f": "op:[]",
+   "strength": "full",
+   "quote": "Un array è una fila di scatole consecutive con un nome solo: `V[0]` … `V[DIM-1]`. Il C non controlla gli indici: garantire che stiano tra 0 e DIM−1 è compito tuo."
+  },
+  {
+   "f": "op:[]",
+   "strength": "full",
+   "quote": "`int V[DIM];` con DIM costante (un numero o una `#define`, mai una variabile letta)."
+  },
+  {
+   "f": "op:&&",
+   "strength": "partial",
+   "quote": "quando `i` vale DIM, il cortocircuito impedisce di leggere `V[DIM]`, che non esiste."
+  },
+  {
+   "f": "op:==",
+   "strength": "partial",
+   "quote": "`A = B;` non compila; `A == B` compila ma confronta indirizzi (lezione 13)."
+  },
+  {
+   "f": "op:&addr",
+   "strength": "full",
+   "quote": "`scanf(\"%d\", &V[i]);` legge un intero e lo scrive nella cella i"
+  }
+ ],
+ "09_algarray": [],
+ "10_stringhe": [
+  {
+   "f": "esc:\\0",
+   "strength": "full",
+   "quote": "Una stringa è un array di `char` in cui i caratteri utili sono seguiti da `'\\0'`."
+  },
+  {
+   "f": "lit:string",
+   "strength": "full",
+   "quote": "`char S[8] = \"ciao\";` scrive c, i, a, o, `'\\0'` e azzera il resto."
+  },
+  {
+   "f": "lit:char",
+   "strength": "partial",
+   "quote": "`'a'` è un carattere, `\"a\"` è una stringa di due celle."
+  },
+  {
+   "f": "fmt:%s",
+   "strength": "full",
+   "quote": "Lettura di una parola: `scanf(\"%19s\", S)` (niente `&`: il nome dell'array è già un indirizzo; il 19 impedisce di scrivere oltre un array di 20)."
+  },
+  {
+   "f": "fmt:width",
+   "strength": "partial",
+   "quote": "il 19 impedisce di scrivere oltre un array di 20"
+  },
+  {
+   "f": "hdr:string.h",
+   "strength": "partial",
+   "quote": "Le funzioni di string.h"
+  },
+  {
+   "f": "lib:strlen",
+   "strength": "full",
+   "quote": "| `strlen(s)` | caratteri prima di `'\\0'` | il terminatore non è contato"
+  },
+  {
+   "f": "lib:strcpy",
+   "strength": "full",
+   "quote": "| `strcpy(d, s)` | copia s in d, terminatore compreso | d deve essere abbastanza grande"
+  },
+  {
+   "f": "lib:strcat",
+   "strength": "full",
+   "quote": "| `strcat(d, s)` | accoda s a d | idem"
+  },
+  {
+   "f": "lib:strcmp",
+   "strength": "full",
+   "quote": "| `strcmp(a, b)` | <0, 0, >0 in ordine di codice | uguali solo se restituisce 0"
+  },
+  {
+   "f": "op:==",
+   "strength": "partial",
+   "quote": "`s1 == s2` confronta indirizzi: si usa `strcmp(s1, s2) == 0`."
+  }
+ ],
+ "11_matrici": [
+  {
+   "f": "op:[]",
+   "strength": "full",
+   "quote": "Una matrice `int M[R][C]` è un array di R righe, ognuna array di C elementi. In memoria le righe stanno una dopo l'altra: `M[i][j]` è l'elemento numero `i*C + j`."
+  }
+ ]
+}

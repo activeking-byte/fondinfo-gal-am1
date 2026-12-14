@@ -1,0 +1,237 @@
+{
+ "17_progric": [
+  {
+   "f": "op:%",
+   "strength": "partial",
+   "quote": "io devo stampare 9 = 2019 % 10"
+  }
+ ],
+ "18_dinamica": [
+  {
+   "f": "lib:malloc",
+   "strength": "full",
+   "quote": "`p = malloc(sizeof(Tipo));` riserva nello heap lo spazio per un dato di quel tipo e ne restituisce l'indirizzo, oppure `NULL` se la memoria è finita (va controllato)."
+  },
+  {
+   "f": "lib:free",
+   "strength": "full",
+   "quote": "`free(p);` lo restituisce."
+  },
+  {
+   "f": "kw:sizeof",
+   "strength": "partial",
+   "quote": "`p = malloc(sizeof(Tipo));` riserva nello heap lo spazio per un dato di quel tipo"
+  },
+  {
+   "f": "lib:NULL",
+   "strength": "partial",
+   "quote": "oppure `NULL` se la memoria è finita (va controllato)"
+  },
+  {
+   "f": "hdr:stdlib.h",
+   "strength": "full",
+   "quote": "`malloc`, `free` e la costante `NULL` sono dichiarate in `stdlib.h` (standard library)"
+  }
+ ],
+ "19_liste": [
+  {
+   "f": "op:->",
+   "strength": "partial",
+   "quote": "Scorrere: `p = p->prox` sostituisce `i++`."
+  },
+  {
+   "f": "lib:NULL",
+   "strength": "partial",
+   "quote": "ogni nodo contiene un dato e il puntatore al successivo; l'ultimo punta a NULL."
+  },
+  {
+   "f": "op:&addr",
+   "strength": "partial",
+   "quote": "si passa l'indirizzo della variabile lista (`ListaDiElem *pLista`, chiamata `Ins(&L, x)`)"
+  },
+  {
+   "f": "op:*deref",
+   "strength": "partial",
+   "quote": "dentro, `*pLista` è la variabile del chiamante."
+  }
+ ],
+ "20_file": [
+  {
+   "f": "lib:FILE",
+   "strength": "full",
+   "quote": "`fopen` restituisce l'indirizzo di quella struct. Il programma lo conserva in una variabile di tipo `FILE *` e lo passa a ogni funzione che lavora sul file."
+  },
+  {
+   "f": "lib:fopen",
+   "strength": "full",
+   "quote": "Il secondo argomento di `fopen`, il modo, dice che cosa si intende fare:"
+  },
+  {
+   "f": "lib:NULL",
+   "strength": "full",
+   "quote": "In quel caso `fopen` restituisce `NULL`. Passare `NULL` a una funzione di lettura ha un comportamento indefinito"
+  },
+  {
+   "f": "lib:fclose",
+   "strength": "full",
+   "quote": "`fclose` svuota il buffer e libera la struct FILE: senza, le ultime scritture possono non arrivare mai nel file."
+  },
+  {
+   "f": "hdr:stdio.h",
+   "strength": "partial",
+   "quote": "Chiede alla libreria `stdio.h` di aprire il file con `fopen`"
+  },
+  {
+   "f": "kw:return",
+   "strength": "partial",
+   "quote": "Il valore restituito da `main` arriva al sistema operativo: per convenzione 0 significa \"tutto bene\""
+  },
+  {
+   "f": "lib:fprintf",
+   "strength": "full",
+   "quote": "`fprintf(f, formato, …)` funziona come `printf`, con un argomento in più all'inizio: il file in cui scrivere."
+  },
+  {
+   "f": "lib:fscanf",
+   "strength": "full",
+   "quote": "`fscanf(f, formato, …)` è la `scanf` dei file: legge dal file invece che dalla tastiera."
+  },
+  {
+   "f": "lib:EOF",
+   "strength": "full",
+   "quote": "| `EOF` (un valore negativo) | il file è finito prima di poter convertire qualunque cosa"
+  },
+  {
+   "f": "lib:feof",
+   "strength": "full",
+   "quote": "In realtà `feof` restituisce vero solo se una lettura precedente ha già tentato di andare oltre la fine."
+  },
+  {
+   "f": "lib:fgetc",
+   "strength": "full",
+   "quote": "`c = fgetc(f)` legge il prossimo carattere del file e lo restituisce, oppure restituisce `EOF` se il file è finito."
+  },
+  {
+   "f": "lib:fputc",
+   "strength": "partial",
+   "quote": "Per scrivere un carattere si usa `fputc(c, f)`."
+  },
+  {
+   "f": "lib:fgets",
+   "strength": "full",
+   "quote": "`fgets(s, n, f)` legge una riga intera e la mette nella stringa `s`. Si ferma dopo il primo `'\\n'`, che viene conservato nella stringa, oppure dopo n − 1 caratteri"
+  },
+  {
+   "f": "lib:fputs",
+   "strength": "full",
+   "quote": "`fputs(s, f)` fa l'opposto: scrive la stringa così com'è, senza aggiungere a capo."
+  },
+  {
+   "f": "fmt:%s",
+   "strength": "partial",
+   "quote": "`%s` si ferma al primo spazio: legge parole, non righe."
+  },
+  {
+   "f": "lib:fread",
+   "strength": "full",
+   "quote": "Le funzioni sono due, con gli stessi quattro argomenti: l'indirizzo dei dati, la dimensione di un blocco, quanti blocchi, il file."
+  },
+  {
+   "f": "lib:fwrite",
+   "strength": "full",
+   "quote": "Entrambe restituiscono quanti blocchi hanno davvero trasferito."
+  },
+  {
+   "f": "kw:sizeof",
+   "strength": "partial",
+   "quote": "Un `int` occupa sempre `sizeof(int)` byte (4 su quasi tutti i calcolatori attuali), una struct sempre `sizeof` della struct."
+  },
+  {
+   "f": "lib:fseek",
+   "strength": "full",
+   "quote": "`fseek(f, spostamento, origine)` porta l'indicatore a `spostamento` byte dall'origine"
+  },
+  {
+   "f": "lib:SEEK_SET",
+   "strength": "full",
+   "quote": "che può essere `SEEK_SET` (l'inizio del file), `SEEK_CUR` (la posizione attuale) o `SEEK_END` (la fine)."
+  },
+  {
+   "f": "lib:SEEK_CUR",
+   "strength": "full",
+   "quote": "che può essere `SEEK_SET` (l'inizio del file), `SEEK_CUR` (la posizione attuale) o `SEEK_END` (la fine)."
+  },
+  {
+   "f": "lib:SEEK_END",
+   "strength": "full",
+   "quote": "che può essere `SEEK_SET` (l'inizio del file), `SEEK_CUR` (la posizione attuale) o `SEEK_END` (la fine)."
+  },
+  {
+   "f": "lib:ftell",
+   "strength": "full",
+   "quote": "`ftell(f)` restituisce la posizione attuale, in byte dall'inizio, come `long`."
+  },
+  {
+   "f": "lib:rewind",
+   "strength": "full",
+   "quote": "`rewind(f)` riporta all'inizio."
+  },
+  {
+   "f": "op:cast",
+   "strength": "partial",
+   "quote": "Convertendo prima in long, `-(long) sizeof(Studente)`, il segno meno funziona come ci si aspetta."
+  },
+  {
+   "f": "kw:long",
+   "strength": "partial",
+   "quote": "Il secondo argomento di fseek è un `long`, mentre `sizeof` produce un intero senza segno."
+  },
+  {
+   "f": "lib:sscanf",
+   "strength": "full",
+   "quote": "lo fa `sscanf(argv[2], \"%d\", &n)`, che funziona come scanf ma legge da una stringa invece che dalla tastiera."
+  },
+  {
+   "f": "lib:stdin",
+   "strength": "full",
+   "quote": "Anche la tastiera e lo schermo sono file per la libreria: si chiamano `stdin` e `stdout`, sono già aperti all'avvio"
+  },
+  {
+   "f": "lib:stdout",
+   "strength": "full",
+   "quote": "e `printf(…)` equivale a `fprintf(stdout, …)`."
+  },
+  {
+   "f": "esc:\\\\",
+   "strength": "partial",
+   "quote": "nelle stringhe C la barra rovesciata va raddoppiata (`\"C:\\\\prove\\\\dati.txt\"`)"
+  },
+  {
+   "f": "kw:int",
+   "strength": "partial",
+   "quote": "Un byte può assumere 256 valori, e fgetc li restituisce tutti come numeri da 0 a 255. In più deve poter restituire EOF"
+  },
+  {
+   "f": "fmt:%ld",
+   "strength": "full",
+   "quote": "In printf e scanf il suo formato è `%ld` (la l sta per long)"
+  },
+  {
+   "f": "kw:long",
+   "strength": "full",
+   "quote": "Un `long` è un intero che può contenere valori più grandi di un `int`"
+  },
+  {
+   "f": "esc:\\\"",
+   "strength": "full",
+   "quote": "Dentro una stringa le virgolette non si possono scrivere direttamente, perché chiuderebbero la stringa"
+  }
+ ],
+ "21_esame": [
+  {
+   "f": "fmt:%s",
+   "strength": "partial",
+   "quote": "`%s` si ferma a `'\\n'` | si ferma al primo spazio bianco qualunque"
+  }
+ ]
+}

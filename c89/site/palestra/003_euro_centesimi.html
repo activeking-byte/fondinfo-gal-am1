@@ -1,0 +1,12 @@
+<div class="ex" data-id="P.003" data-g="2" data-lez="02,03" data-schemi="" data-usa=""><div class="et"><span>P.003</span>Euro e centesimi</div>
+<p>Leggi un importo in euro: un numero reale non negativo con al più due cifre decimali, per esempio <code>12.75</code>. Stampa su una riga due interi separati da uno spazio: gli euro interi e i centesimi. Per <code>12.75</code> si stampa <code>12 75</code>. I centesimi si stampano come intero, senza zero davanti: 5 centesimi diventano <code>5</code>.</p><p>Attenzione: un reale come 0.29 non è memorizzato esattamente, il suo valore è appena sotto 0.29.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>12.75</code> → <code>12 75</code></div>
+<div><code>0.05</code> → <code>0 5</code></div>
+<div><code>3.00</code> → <code>3 0</code></div>
+<div><code>0.29</code> → <code>0 29</code></div>
+</div>
+<div class="ind1"><p>Nessuno schema del catalogo: è un problema di conversioni di tipo. Rileggi nella <a href="#programma" data-go="programma">lezione 2</a> la nota sul cast: un cast da reale a intero tronca, non arrotonda. E nella <a href="#bit" data-go="bit">lezione 3</a> perché un reale come 0.29 non è memorizzato esattamente: la sua scrittura binaria è approssimata.</p></div>
+<div class="ind2"><p>Variabili: <code>x</code> di tipo <code>double</code> e <code>cent</code> di tipo <code>int</code>, l'importo totale in centesimi. Passo: porta tutto in centesimi interi con una moltiplicazione per 100, ma prima di troncare con il cast aggiungi 0.5: il cast tronca, e con +0.5 il troncamento diventa un arrotondamento al centesimo più vicino, che assorbe l'errore del reale. Poi euro e centesimi sono quoziente e resto di <code>cent</code> per 100.</p></div>
+<details class="sol"><summary>Soluzione</summary><p>Lavorare con i centesimi interi evita ogni errore successivo: il quoziente per 100 sono gli euro e il resto sono i centesimi. Il passaggio delicato è da reale a intero. Il valore memorizzato per 0.29 è circa 0.28999999999999998, e <code>x * 100</code> viene poco sotto 29: un cast diretto darebbe 28. Aggiungendo 0.5 prima del cast si arrotonda al centesimo più vicino, e l'errore minuscolo non conta più. La lettura di un <code>double</code> usa <code>%lf</code>.</p><!--code:palestra/003.c#main--></details>
+</div>

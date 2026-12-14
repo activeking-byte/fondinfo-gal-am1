@@ -1,0 +1,10 @@
+<!--schema {"id": "inserimento", "nome": "Inserimento con spostamento", "lez": "09_algarray", "cosa": "Inserire un valore in un array ordinato spostando gli altri"}-->
+<div class="read">
+<div class="key"><b>QUANDO RICONOSCERLO</b>Il testo chiede di inserire un valore in un array ordinato mantenendolo ordinato, di fare posto in una posizione, o di ordinare per inserimento.</div>
+<table><tr><th>Stato</th><th>Inizio</th><th>Passo</th><th>Fine</th></tr>
+<tr><td>la posizione i che si sta esaminando, da destra</td><td><code>i = n - 1</code></td><td>se <code>V[i] &gt; x</code>, <code>V[i+1] = V[i]</code> e <code>i--</code></td><td><code>V[i+1] = x</code> e n aumenta di 1</td></tr></table>
+<!--code:schemi/inserimento.c#main|Inserire x in un array crescente-->
+<p>La cancellazione è lo spostamento inverso: da sinistra verso destra, ogni elemento dopo quello eliminato scala di un posto e n diminuisce di 1.</p>
+<div class="pq"><b>PERCHÉ DA DESTRA</b>Copiare <code>V[i]</code> in <code>V[i+1]</code> distrugge il vecchio <code>V[i+1]</code>. Partendo da destra quella cella è già stata copiata più a destra (o è libera), quindi non si perde nulla.</div>
+<div class="trap"><b>Errori tipici.</b> Spostare da sinistra verso destra: ogni elemento copre il successivo prima che sia stato spostato. Dimenticare di aumentare n, o di controllare che ci sia posto (n &lt; DIM). Leggere <code>V[-1]</code> perché manca <code>i &gt;= 0</code> nella condizione.</div>
+</div>

@@ -1,0 +1,12 @@
+<div class="ex" data-id="P.039" data-g="0" data-lez="11" data-schemi="" data-usa=""><div class="et"><span>P.039</span>Gli angoli della matrice</div>
+<p>Leggi due interi <code>r</code> e <code>c</code> da 1 a 10, poi gli <code>r</code> · <code>c</code> elementi di una matrice di interi, riga per riga. Stampa, su una riga e separati da uno spazio, i quattro angoli, in quest'ordine: alto a sinistra, alto a destra, basso a sinistra, basso a destra. Per esempio, con <code>r</code> = 2, <code>c</code> = 3 e le righe 1 2 3 e 4 5 6 si stampa <code>1 3 4 6</code>. Con una matrice a una sola riga o a una sola colonna alcuni angoli coincidono, ma si stampano comunque tutti e quattro.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>2 3↵1 2 3↵4 5 6</code> → <code>1 3 4 6</code></div>
+<div><code>1 1↵7</code> → <code>7 7 7 7</code></div>
+<div><code>1 3↵5 6 7</code> → <code>5 7 5 7</code></div>
+<div><code>3 1↵1↵2↵3</code> → <code>1 1 3 3</code></div>
+</div>
+<div class="ind1"><p>Nessuno schema del catalogo serve qui: non si scandisce la matrice, si leggono quattro celle di posizione nota, come nella <a href="#matrici" data-go="matrici">lezione 11</a>. Rileggi quali indici ha l'ultima riga e quali l'ultima colonna.</p></div>
+<div class="ind2"><p>Con <code>r</code> righe e <code>c</code> colonne gli indici di riga vanno da 0 a <code>r - 1</code> e quelli di colonna da 0 a <code>c - 1</code>. Gli angoli sono <code>M[0][0]</code>, <code>M[0][c - 1]</code>, <code>M[r - 1][0]</code> e <code>M[r - 1][c - 1]</code>. La matrice si legge con due cicli annidati, riga per riga, e poi si stampano le quattro celle.</p></div>
+<details class="sol"><summary>Soluzione</summary><p>L'ultima riga ha indice <code>r - 1</code> e l'ultima colonna <code>c - 1</code>, perché si conta da 0. I quattro angoli si ottengono combinando le due righe estreme con le due colonne estreme, senza nessun ciclo di calcolo. Con una sola riga <code>r - 1</code> vale 0, quindi gli angoli in alto coincidono con quelli in basso; con una sola colonna coincidono quelli a sinistra e quelli a destra: la formula funziona senza trattare questi casi a parte. Con <code>r</code> = 3 e <code>c</code> = 1 e i dati 1, 2, 3 gli angoli sono 1, 1, 3, 3.</p><!--code:palestra/039.c#main--></details>
+</div>

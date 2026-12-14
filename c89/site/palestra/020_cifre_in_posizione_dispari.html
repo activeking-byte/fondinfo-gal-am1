@@ -1,0 +1,13 @@
+<div class="ex" data-id="P.020" data-g="2" data-lez="07" data-schemi="cifre" data-usa=""><div class="et"><span>P.020</span>Cifre in posizione dispari</div>
+<p>Leggi un intero <code>n</code> maggiore o uguale a 0. Numerando le cifre da destra a sinistra, a partire da 1 per la cifra delle unità, stampa la somma delle cifre che stanno in posizione dispari (la prima, la terza, la quinta, …). Per esempio 12345 ha in posizione dispari le cifre 5, 3, 1 e si stampa <code>9</code>. Per <code>n = 0</code> il risultato è 0.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>12345</code> → <code>9</code></div>
+<div><code>0</code> → <code>0</code></div>
+<div><code>7</code> → <code>7</code></div>
+<div><code>1000</code> → <code>0</code></div>
+<div><code>1999</code> → <code>18</code></div>
+</div>
+<div class="ind1"><p>Il testo parla delle cifre di un intero, dalla meno significativa: è lo schema <a href="#schema-cifre" data-go="schema-cifre">Cifre di un numero</a>. Rileggi la tabella: oltre al numero che resta e alla somma, qui lo stato deve ricordare anche in che posizione si è arrivati.</p></div>
+<div class="ind2"><p>Stato: <code>n</code> = la parte ancora da esaminare, <code>somma</code> = somma delle cifre dispari trovate, <code>pos</code> = posizione della cifra che sta per essere tolta. Inizio: <code>somma = 0</code>, <code>pos = 1</code>. Passo: se <code>pos</code> è dispari, <code>somma</code> aumenta di <code>n % 10</code>; poi <code>n = n / 10</code> e <code>pos</code> aumenta di 1. Fine: <code>n</code> vale 0.</p></div>
+<details class="sol"><summary>Soluzione</summary><p>Il ciclo toglie le cifre dalla meno significativa, che è proprio la prima posizione. Un contatore <code>pos</code>, che parte da 1 e aumenta a ogni giro, dice la posizione della cifra corrente; è dispari quando <code>pos % 2 == 1</code>. Solo allora la cifra <code>n % 10</code> entra nella somma, mentre <code>n = n / 10</code> la toglie in ogni caso. Con 12345 le cifre arrivano come 5, 4, 3, 2, 1 e si sommano 5, 3 e 1. Per <code>n = 0</code> il ciclo non gira e la somma resta 0.</p><!--code:palestra/020.c#main--></details>
+</div>

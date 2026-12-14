@@ -1,0 +1,12 @@
+<div class="ex" data-id="P.017" data-g="2" data-lez="06" data-schemi="terminatore,massimo" data-usa=""><div class="et"><span>P.017</span>Il punto più basso del conto</div>
+<p>Leggi il saldo iniziale <code>s</code> di un conto, un intero che può essere anche negativo, e poi una sequenza di movimenti interi, terminata dal valore 0 che non è un movimento: un valore positivo è un versamento, uno negativo un prelievo. Stampa il saldo più basso toccato dal conto, compreso il saldo iniziale. Per esempio con <code>100 -30 -90 50 -20 0</code> i saldi sono 100, 70, -20, 30, 10 e si stampa <code>-20</code>. Se non ci sono movimenti il risultato è il saldo iniziale.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>100 -30 -90 50 -20 0</code> → <code>-20</code></div>
+<div><code>50 0</code> → <code>50</code></div>
+<div><code>-10 5 5 0</code> → <code>-10</code></div>
+<div><code>20 30 40 0</code> → <code>20</code></div>
+</div>
+<div class="ind1"><p>Due schemi insieme: la lettura dei movimenti è lo schema <a href="#schema-terminatore" data-go="schema-terminatore">Lettura fino a un terminatore</a>, e il saldo più basso è lo schema <a href="#schema-massimo" data-go="schema-massimo">Massimo e minimo</a> applicato al minimo. Rileggi con quale valore si inizializza un massimo o un minimo, e perché non va inventato.</p></div>
+<div class="ind2"><p>Stato: <code>s</code> = saldo attuale e <code>minimo</code> = il saldo più basso visto finora, più il movimento <code>m</code> appena letto. Inizio: <code>minimo = s</code>, il saldo iniziale, che è già un saldo toccato; poi la prima lettura. Passo: <code>s = s + m</code>; se il nuovo <code>s</code> è minore di <code>minimo</code>, <code>minimo</code> prende quel valore; poi si legge il movimento successivo. Fine: movimento 0.</p></div>
+<details class="sol"><summary>Soluzione</summary><p>Il minimo va inizializzato con un valore che è davvero uno dei saldi: il saldo iniziale. Inizializzarlo a 0 darebbe un risultato sbagliato quando tutti i saldi sono positivi: con <code>20 30 40 0</code> si stamperebbe 0 invece di 20. Ogni movimento aggiorna il saldo, e dopo ogni aggiornamento il nuovo saldo è un candidato per il minimo. La lettura prima del ciclo e quella in fondo al corpo evitano di trattare il terminatore come un movimento. Senza movimenti il ciclo non gira e il minimo resta il saldo iniziale.</p><!--code:palestra/017.c#main--></details>
+</div>

@@ -1,0 +1,44 @@
+<!--meta {"id":"puntatori","n":"13","lv":4,"t":"Puntatori e indirizzi","min":45,"req":["funzioni","array"],"goal":"Capire che un puntatore è solo un numero (un indirizzo) e usarlo per raggiungere variabili che non si vedono per nome."}-->
+<div class="read">
+<div class="key"><b>IDEA CHIAVE</b><code>&amp;x</code> è l'indirizzo della scatola x. Un puntatore è una variabile che contiene un indirizzo. <code>*p</code> è "la scatola il cui indirizzo è in p": leggerla o scriverla equivale a leggere o scrivere x.</div>
+
+<h2>Lo scambio che funziona</h2>
+<p>Passando gli indirizzi, la funzione riceve ancora copie, ma copie di <em>indirizzi</em>: attraverso <code>*p</code> e <code>*q</code> arriva alle scatole a e b del main. Nella memoria, la freccia indica a quale variabile punta ciascun puntatore.</p>
+</div>
+<!--trace:t12_scambiapunt|Scambia(&a, &b)|{"14":"Si passano gli indirizzi di a e b.","6":"*p = *q scrive nella scatola puntata da p, cioè in a del main.","15":"Questa volta a e b sono scambiati."}-->
+<div class="read">
+<p>È lo stesso motivo per cui <code>scanf("%d", &amp;n)</code> vuole la <code>&amp;</code>: scanf deve scrivere in n, quindi le serve il suo indirizzo.</p>
+
+<h2>Le regole</h2>
+<table><tr><th>Scrittura</th><th>Significato</th></tr>
+<tr><td><code>int *p;</code></td><td>p può contenere l'indirizzo di un int (i puntatori hanno un tipo)</td></tr>
+<tr><td><code>p = &amp;x;</code></td><td>p punta a x</td></tr>
+<tr><td><code>*p = 23;</code></td><td>scrive 23 in x</td></tr>
+<tr><td><code>p = q;</code></td><td>copia l'<em>indirizzo</em>: ora p e q puntano alla stessa scatola</td></tr>
+<tr><td><code>*p = *q;</code></td><td>copia il <em>contenuto</em>: i puntatori non cambiano</td></tr>
+<tr><td><code>p = NULL;</code></td><td>p non punta a nulla; <code>*p</code> farebbe terminare il programma</td></tr>
+</table>
+
+<div class="pq"><b>PERCHÉ I PUNTATORI HANNO UN TIPO</b>Un indirizzo dice solo dove iniziano i dati. Per leggerli bisogna sapere quanti byte prendere e come interpretarli: gli stessi 4 byte sono un intero o un reale a seconda della regola di lettura (lezione 3). Il tipo del puntatore è quella regola, e decide anche di quanto si sposta <code>p + 1</code>: della dimensione di un elemento.</div>
+<h2>Puntatori e array</h2>
+<p>Il nome di un array vale l'indirizzo del suo primo elemento: <code>V</code> è <code>&amp;V[0]</code>. Sommare k a un puntatore lo sposta di k <em>elementi</em>, quindi <code>V + k</code> è <code>&amp;V[k]</code> e <code>*(V + k)</code> è <code>V[k]</code>. Anzi, <code>V[k]</code> è per definizione <code>*(V + k)</code>, e le parentesi quadre funzionano anche sui puntatori. È la formula a + i·d della lezione 8, scritta in C: il nome è a, l'indice è i, e d è implicito nel tipo.</p>
+</div>
+<!--trace:t12_arit|Aritmetica dei puntatori|{"6":"p = v: p punta al primo elemento.","7":"q = p + 3: tre elementi più avanti, cioè v[3].","8":"*q = *p + 1 scrive in v[3] il valore di v[0] più 1.","10":"*p è v[1]; q[1] è *(q + 1), cioè v[4]; q - p è la distanza in elementi."}-->
+<div class="read">
+<div class="trap"><b>Errori tipici.</b> Usare un puntatore non inizializzato o NULL. Confondere <code>p = q</code> con <code>*p = *q</code>. Scrivere <code>*p++</code> volendo incrementare il valore puntato: serve <code>(*p)++</code>.</div>
+
+<h2>Verifica</h2>
+<div class="quiz"><p class="qq">Con <code>int v[5] = {1,2,3,4,5}; int *q = v + 1;</code>, quanto vale <code>q[2]</code>?</p><div class="opts">
+<button>3</button><button data-ok>4</button><button>2</button></div>
+<p class="qe">q punta a v[1]; q[2] è *(q + 2), cioè v[3] = 4.</p></div>
+<div class="quiz"><p class="qq">Dopo <code>p = &amp;x; q = &amp;y; p = q; *p = 7;</code> chi vale 7?</p><div class="opts">
+<button>x</button><button data-ok>y</button><button>entrambi</button></div>
+<p class="qe"><code>p = q</code> fa puntare p a y: da quel momento <code>*p</code> è y.</p></div>
+
+<h2>Esercizi</h2>
+<div class="ex"><div class="et"><span>★★★</span>Tema d'esame: array di puntatori</div><p>Che cosa stampa la funzione? Disegna arr e parr prima di rispondere.</p>
+<!--code:c06_puntatori_funzioni.c#analisi-->
+<details><summary>Soluzione</summary><p>Il primo ciclo fa puntare <code>parr[i]</code> ad <code>arr[9 − 2i]</code>. Dopo <code>arr[i] = 20 + i</code>: <code>*(*parr − 1)</code> = <code>*(&amp;arr[9] − 1)</code> = arr[8] = <strong>28</strong>. Il terzo ciclo incrementa i anche nel corpo, quindi tocca solo gli indici dispari. <code>*(*(parr + 3) + 1)</code> = <code>*(&amp;arr[3] + 1)</code> = arr[4], indice pari mai toccato: <strong>24</strong>.</p></details></div>
+
+<div class="sum"><b>In sintesi.</b> Un puntatore contiene un indirizzo; <code>*</code> segue la freccia. Passare un indirizzo permette a una funzione di modificare una variabile del chiamante. Il nome di un array è l'indirizzo del primo elemento, e <code>V[k]</code> è <code>*(V + k)</code>.</div>
+</div>

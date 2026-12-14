@@ -1,0 +1,63 @@
+<!--meta {"id":"funzioni","n":"12","lv":4,"t":"Funzioni: chiamata, parametri, record di attivazione","min":40,"req":["metodo"],"goal":"Spezzare un programma in funzioni e sapere esattamente che cosa succede in memoria a ogni chiamata."}-->
+<div class="read">
+<div class="key"><b>IDEA CHIAVE</b>Ogni chiamata crea un nuovo "foglio" di memoria (il record di attivazione) con i propri parametri e le proprie variabili. I parametri ricevono <strong>copie</strong> dei valori passati. Al ritorno il foglio viene buttato.</div>
+
+<h2>Definire, dichiarare, chiamare</h2>
+<pre class="c">int Potenza(int base, int n);          /* prototipo: serve se la definizione viene dopo main */
+
+int main()
+{
+   printf("%d\n", Potenza(2, 10) + 1);  /* chiamata dentro un'espressione */
+   return 0;
+}
+
+int Potenza(int base, int n)           /* tipo risultato, nome, parametri formali */
+{
+   int i, p = 1;                       /* variabili locali */
+   for (i = 1; i &lt;= n; i++)
+      p = p * base;
+   return p;                           /* termina e restituisce il valore */
+}</pre>
+<p>Una funzione che non restituisce nulla ha tipo <code>void</code> (una "procedura") e si chiama come istruzione a sé. Il compilatore deve conoscere l'intestazione prima di una chiamata: altrimenti serve il prototipo, che molti temi chiedono di scrivere nella parte a).</p>
+
+<h2>Il passaggio per valore</h2>
+<p>Questa funzione <strong>vorrebbe</strong> scambiare a e b del main, ma non ci riesce, ed è proprio questo il punto dell'esempio. Segui la memoria: alla chiamata compare un secondo riquadro, quello di <code>Scambia</code>, con le sue p e q. Lo scambio avviene davvero, ma tra p e q; a e b restano 1 e 2.</p>
+</div>
+<!--trace:t11_scambiaval|Esempio volutamente sbagliato: lo scambio avviene sulle copie|{"14":"Chiamata: si crea il record di Scambia; p e q ricevono COPIE dei valori di a e b (1 e 2).","5":"p e q sono variabili nuove, nel record di Scambia: non sono a e b.","6":"Inizia lo scambio, ma tra p e q.","7":"p ora vale 2. Guarda il main: a vale ancora 1.","8":"Scambio completato: p = 2 e q = 1 nel record di Scambia, ma a e b nel main sono ancora 1 e 2.","15":"Il record di Scambia è sparito con le sue copie scambiate: a e b non sono mai stati toccati, e si stampa 1 2."}-->
+<div class="read">
+<p>La funzione non vede a e b: vede due variabili nuove inizializzate con i loro valori. Per modificare una variabile del chiamante bisogna passarle il suo <em>indirizzo</em>: è la lezione 13.</p>
+
+<div class="pq"><b>PERCHÉ UNA PILA</b>L'ultima funzione chiamata è sempre la prima a terminare: main chiama A, A chiama B, e B deve finire prima che A possa riprendere. I record si creano e si distruggono quindi sempre dalla cima, come i piatti di una pila. Avere un record per chiamata, invece di un'area fissa per funzione, è ciò che permette a una funzione di chiamare se stessa (lezione 16).</div>
+<h2>Visibilità e durata</h2>
+<p>Una variabile dichiarata in un blocco è visibile solo lì e vive solo mentre il blocco è in esecuzione. Le variabili globali, dichiarate fuori da ogni funzione, sono visibili ovunque, ma usarle per far comunicare le funzioni crea <em>effetti collaterali</em> difficili da seguire: la regola del corso è comunicare solo con parametri e valore restituito. Una locale <code>static</code> sopravvive tra una chiamata e l'altra.</p>
+<!--code:c06_puntatori_funzioni.c#statica|static: la variabile sopravvive tra le chiamate-->
+
+<div class="trap"><b>Errori tipici.</b> Chiamare una funzione e ignorare il risultato (<code>Potenza(2, 3);</code> da sola non serve a nulla). Aspettarsi che una funzione modifichi un parametro passato per valore. Usare in una funzione una variabile dichiarata nel main.</div>
+
+<h2>Verifica</h2>
+<div class="quiz"><p class="qq">Che cosa stampa? <code>void F(int x) { x = x * 2; }</code> … <code>int a = 5; F(a); printf("%d", a);</code></p><div class="opts">
+<button>10</button><button data-ok>5</button><button>indeterminato</button></div>
+<p class="qe">x è una copia di a: raddoppiarla non tocca a.</p></div>
+<div class="quiz"><p class="qq">Che cosa stampa <code>Contatore()</code> chiamata tre volte (vedi il codice sopra)?</p><div class="opts">
+<button>11 11 11</button><button data-ok>11 21 31</button><button>11 22 33</button></div>
+<p class="qe"><code>chiamate</code> è static e cresce; <code>locale</code> rinasce a 0 a ogni chiamata e vale sempre 1.</p></div>
+
+<h2>Esercizi</h2>
+<div class="ex"><div class="et"><span>★</span>Prototipi</div><p>Scrivi i prototipi di: una funzione che restituisce il massimo tra due float; una procedura che stampa una riga di n asterischi; una funzione che dice se un intero è primo.</p>
+<details><summary>Soluzione</summary><pre class="c">float Max2(float a, float b);
+void Asterischi(int n);
+int Primo(int n);          /* 1 se primo, 0 altrimenti */</pre></details></div>
+<div class="ex"><div class="et"><span>★★</span>Primo</div><p>Definisci <code>Primo</code>.</p>
+<details><summary>Soluzione</summary><pre class="c">int Primo(int n)
+{
+   int d;
+   if (n &lt; 2)
+      return 0;
+   for (d = 2; d * d &lt;= n; d++)    /* basta arrivare alla radice */
+      if (n % d == 0)
+         return 0;                  /* un return interrompe tutto */
+   return 1;
+}</pre></details></div>
+
+<div class="sum"><b>In sintesi.</b> Ogni chiamata ha il suo record con le sue copie. Al ritorno il record scompare. Una funzione comunica con l'esterno solo attraverso parametri e valore restituito.</div>
+</div>

@@ -1,0 +1,9 @@
+<!--schema {"id": "accumulatore", "nome": "Accumulatore: somma e prodotto", "lez": "05_cicli", "cosa": "Calcolare somma, prodotto o media dei dati letti"}-->
+<div class="read">
+<div class="key"><b>QUANDO RICONOSCERLO</b>Il testo chiede una somma, un prodotto, una media, un totale dei dati letti.</div>
+<table><tr><th>Stato</th><th>Inizio</th><th>Passo</th><th>Fine</th></tr>
+<tr><td>somma (o prodotto) dei dati esaminati finora</td><td>l'elemento neutro: 0 per la somma, 1 per il prodotto</td><td><code>somma += x</code> (cioè <code>somma = somma + x</code>) oppure <code>prodotto = prodotto * x</code></td><td>somma (o prodotto) è la risposta; la media si calcola dopo il ciclo, solo se il conteggio è positivo</td></tr></table>
+<!--code:schemi/accumulatore.c#main|Somma e prodotto di quanti dati letti-->
+<div class="pq"><b>PERCHÉ L'ELEMENTO NEUTRO</b>Lo stato iniziale è la soluzione del problema vuoto. La somma di nessun dato deve essere tale che aggiungendo il primo dato si ottenga il primo dato: 0 + n = n. Per il prodotto lo stesso ragionamento dà 1 · n = n.</div>
+<div class="trap"><b>Errori tipici.</b> Inizializzare il prodotto a 0. Dimenticare l'inizializzazione: una variabile non inizializzata ha un valore indeterminato. Calcolare la media con una divisione intera, o dividere per un conteggio nullo.</div>
+</div>

@@ -1,0 +1,49 @@
+<!--meta {"id":"liste","n":"19","lv":5,"t":"Liste dinamiche","min":60,"req":["dinamica","progric"],"goal":"Scrivere in versione iterativa e ricorsiva le operazioni sulle liste che compaiono in ogni tema d'esame."}-->
+<div class="read">
+<div class="key"><b>IDEA CHIAVE</b>Una lista è il puntatore al primo nodo; ogni nodo contiene un dato e il puntatore al successivo; l'ultimo punta a NULL. Ogni operazione è una manipolazione di frecce, e l'ordine in cui le sposti decide se perdi pezzi di lista.</div>
+<!--code:c08_listedinamiche.c#tipi|I tipi (con i nomi delle lezioni)-->
+<p>Scorrere: <code>p = p-&gt;prox</code> sostituisce <code>i++</code>. Fino alla fine: <code>while (p != NULL)</code>. Fermarsi <em>sull'ultimo</em> nodo: <code>while (p-&gt;prox != NULL)</code>, solo se la lista non è vuota. Ogni funzione si scrive anche in ricorsione, perché una lista è vuota oppure "un nodo + una lista".</p>
+<p class="schref">Scheda dello schema: <a href="#schema-scorrilista" data-go="schema-scorrilista">Scorrimento di una lista</a>.</p>
+
+<h2>Inserimento in ordine</h2>
+<p>Due casi. Lista vuota o elemento minore del primo: inserimento in testa, e il nuovo nodo diventa la lista. Altrimenti si scorre con <code>prec</code> e <code>curs</code> fino al primo nodo maggiore, poi <strong>prima</strong> il nuovo nodo punta a <code>curs</code>, <strong>poi</strong> <code>prec</code> punta al nuovo nodo. Invertendo i due passi si perde il resto della lista.</p>
+<p class="schref">Scheda dello schema: <a href="#schema-modlista" data-go="schema-modlista">Inserimento e cancellazione in una lista</a>.</p>
+</div>
+<!--trace:t18_insord|Inserimenti in ordine: 5, 9, 2, 7|{"13":"Lista vuota o elemento più piccolo del primo: va in testa.","20":"Si scorre finché il nodo corrente non supera Elem.","25":"1. il nuovo nodo punta al successivo…","26":"2. …poi il precedente punta al nuovo nodo."}-->
+<div class="read">
+<!--code:c08_listedinamiche.c#insordine|Iterativa e ricorsiva-->
+<p>La ricorsiva usa il <strong>riaggancio</strong>: <code>Lista-&gt;prox = InsInOrdineRic(Lista-&gt;prox, Elem);</code>. La chiamata restituisce il resto della lista, magari con un nuovo primo nodo, e il nodo corrente si aggancia a ciò che riceve. Con questa riga quasi tutte le operazioni ricorsive diventano corte.</p>
+
+<h2>Cancellazione ricorsiva</h2>
+</div>
+<!--trace:t18_cancric|Cancella 6 da 4 → 6 → 9|{"13":"Il nodo da cancellare è il primo della parte ricevuta…","15":"…si salva il successivo PRIMA della free…","17":"…e lo si restituisce: il chiamante lo riaggancerà.","19":"Riaggancio: il prox del nodo corrente diventa ciò che restituisce la chiamata."}-->
+<div class="read">
+<!--code:c08_listedinamiche.c#cancella|Cancellazione: iterativa, ricorsiva, tutte le occorrenze-->
+
+<h2>Il resto del repertorio</h2>
+<!--code:c08_listedinamiche.c#insfondo|Inserimento in fondo-->
+<!--code:c08_listedinamiche.c#dealloca|Deallocazione: prima salva il seguito-->
+<!--code:c08_listedinamiche.c#inverti|Inversione girando le frecce-->
+<p><strong>Procedura con doppio puntatore.</strong> Invece di restituire la lista, si passa l'indirizzo della variabile lista (<code>ListaDiElem *pLista</code>, chiamata <code>Ins(&amp;L, x)</code>); dentro, <code>*pLista</code> è la variabile del chiamante. Le chiamate ricorsive passano <code>&amp;((*pLista)-&gt;prox)</code>.</p>
+<!--code:c08_listedinamiche.c#doppiopuntatore|Versione con ListaDiElem *-->
+
+<div class="trap"><b>Errori tipici.</b> Non trattare lista vuota e primo nodo. Collegare nell'ordine sbagliato. Leggere <code>p-&gt;prox</code> dopo <code>free(p)</code>. Assegnare NULL alla lista senza liberare i nodi (tutto diventa spazzatura). Scrivere <code>Lis2 = InsInFondo(Lis1, x)</code> credendo di ottenere una lista nuova: è la stessa catena.</div>
+
+<h2>Verifica</h2>
+<div class="quiz"><p class="qq">Inserendo il nodo n tra prec e curs, quale ordine è corretto?</p><div class="opts">
+<button><code>prec-&gt;prox = n; n-&gt;prox = prec-&gt;prox;</code></button><button data-ok><code>n-&gt;prox = prec-&gt;prox; prec-&gt;prox = n;</code></button><button>indifferente</button></div>
+<p class="qe">Nel primo, quando si legge <code>prec-&gt;prox</code> vale già n: il nodo punterebbe a se stesso e il resto della lista andrebbe perso.</p></div>
+<div class="quiz"><p class="qq">Nella deallocazione ricorsiva, l'ordine giusto è…</p><div class="opts">
+<button data-ok>prima dealloca il resto, poi libera il nodo</button><button>prima libera il nodo, poi dealloca il resto</button><button>indifferente</button></div>
+<p class="qe">Liberando prima il nodo non si potrebbe più leggere il suo prox.</p></div>
+
+<h2>Esercizi</h2>
+<div class="ex"><div class="et"><span>★</span>Inverti una sequenza letta</div><p>Leggi interi fino a un negativo e stampali al contrario, senza limiti di quantità.</p>
+<details><summary>Soluzione</summary><p>Inserimento in testa: l'ultimo letto finisce in testa. La lista fa da pila.</p><!--code:c08_listedinamiche.c#invertiinput--></details></div>
+<div class="ex"><div class="et"><span>★★</span>Lunghezza, ordinata, fusione, duplicati</div><p>Ricorsive: lunghezza; "è ordinata?"; fusione di due liste ordinate senza allocare. Iterativa: elimina i nodi uguali al precedente.</p>
+<details><summary>Soluzione</summary><!--code:c08_listedinamiche.c#esempi--></details></div>
+<div class="ex"><div class="et"><span>★★★</span>Copia dei pari e zeri dopo i negativi</div><p>Crea una nuova lista con i soli pari (l'originale resta intatta); inserisci un nodo 0 dopo ogni negativo.</p>
+<details><summary>Soluzione</summary><!--code:c10_eserciziario.c#e10--></details></div>
+
+<div class="sum"><b>In sintesi.</b> Lista = puntatore al primo nodo. Casi da trattare sempre: lista vuota e primo nodo. Collega prima il nuovo nodo al resto, poi il precedente al nuovo. In ricorsione: <code>Lista-&gt;prox = F(Lista-&gt;prox, …); return Lista;</code>.</div>
+</div>

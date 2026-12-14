@@ -1,0 +1,13 @@
+<div class="ex" data-id="P.008" data-g="2" data-lez="04" data-schemi="" data-usa=""><div class="et"><span>P.008</span>Che triangolo è</div>
+<p>Leggi tre interi positivi <code>a</code>, <code>b</code>, <code>c</code>, da 1 a 1000: sono le lunghezze di tre segmenti. Se i tre segmenti non possono formare un triangolo, stampa <code>impossibile</code>; questo succede quando il segmento più lungo è maggiore o uguale alla somma degli altri due (con uguale il triangolo sarebbe schiacciato su una retta). Altrimenti stampa <code>equilatero</code> se i tre lati sono uguali, <code>isoscele</code> se esattamente due lo sono, <code>scaleno</code> se sono tutti diversi.</p><p>Per esempio <code>3 4 5</code> dà <code>scaleno</code> e <code>1 2 3</code> dà <code>impossibile</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>3 4 5</code> → <code>scaleno</code></div>
+<div><code>5 5 5</code> → <code>equilatero</code></div>
+<div><code>5 5 8</code> → <code>isoscele</code></div>
+<div><code>1 2 3</code> → <code>impossibile</code></div>
+<div><code>2 2 4</code> → <code>impossibile</code></div>
+</div>
+<div class="ind1"><p>Nessuno schema del catalogo serve qui: è una scelta tra più casi, la catena <code>else if</code> della <a href="#decisioni" data-go="decisioni">lezione 4</a>. Rileggi che i rami si provano in ordine e che il primo vero vince: l'ordine dei casi fa parte della soluzione.</p></div>
+<div class="ind2"><p>Variabili: <code>a</code>, <code>b</code>, <code>c</code>. Ordine dei controlli: prima si esclude il caso impossibile, perché le altre tre definizioni hanno senso solo per un triangolo vero. Poi viene il caso più specifico, i tre lati uguali, e solo dopo quello di due lati uguali: perché in questo ordine?</p></div>
+<details class="sol"><summary>Soluzione</summary><p>Un triangolo esiste quando ciascun lato è minore della somma degli altri due. Basta controllare il contrario con un <code>||</code> tra le tre disuguaglianze: se almeno una vale, il triangolo è impossibile. Nei casi restanti, tre lati uguali sono un caso particolare di due lati uguali, quindi <code>equilatero</code> va provato prima di <code>isoscele</code>; altrimenti un equilatero verrebbe stampato come isoscele. Due lati uguali si riconoscono con tre confronti uniti da <code>||</code>. L'ultimo ramo, <code>scaleno</code>, è quello in cui nessun confronto è vero.</p><!--code:palestra/008.c#main--></details>
+</div>

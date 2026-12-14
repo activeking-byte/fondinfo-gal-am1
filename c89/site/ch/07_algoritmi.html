@@ -1,0 +1,38 @@
+<!--meta {"id":"algoritmi","n":"7","lv":2,"t":"Algoritmi classici con i cicli","min":40,"req":["metodo"],"goal":"Allenare il metodo su sei algoritmi che il corso considera fondamentali, ognuno con un'idea da ricordare."}-->
+<div class="read">
+<div class="key"><b>IDEA CHIAVE</b>Molti algoritmi sostituiscono il problema con uno più piccolo che ha la stessa risposta, finché la risposta diventa ovvia. Euclide è l'esempio perfetto: MCD(m, n) = MCD(n, m % n).</div>
+
+<h2>Euclide: ridurre senza cambiare la risposta</h2>
+<p>Se d divide sia m sia n, divide anche il resto <code>m % n</code>. Quindi la coppia (m, n) si può sostituire con (n, m % n) senza cambiare il MCD, e i numeri diminuiscono a ogni giro. Quando il resto è 0, n divide m e il MCD è n.</p>
+</div>
+<!--trace:t06_euclide|MCD(144, 54)|{"6":"Finché il resto non è 0 la coppia si può ridurre.","8":"Si calcola il resto prima di perdere m.","10":"La nuova coppia è (n, resto): stesso MCD, numeri più piccoli."}-->
+<div class="read">
+<h2>Gli altri, in breve</h2>
+<table>
+<tr><th>Algoritmo</th><th>Stato</th><th>Un giro</th></tr>
+<tr><td>Divisione per sottrazioni</td><td>R = quanto resta, Q = quante sottrazioni</td><td>finché <code>R &gt;= N</code>: <code>R = R - N; Q++</code></td></tr>
+<tr><td>Logaritmo intero in base B</td><td>R, L = quante divisioni</td><td>finché <code>R &gt;= B</code>: <code>R = R / B; L++</code></td></tr>
+<tr><td>Cifre di n in base b</td><td>p = potenza di b corrente</td><td>stampa <code>n / p</code>, poi <code>n = n % p; p = p / b</code></td></tr>
+<tr><td>Polinomio (Horner)</td><td>valore del polinomio letto finora</td><td><code>v = v * x + coeff</code></td></tr>
+<tr><td>Run Length Code</td><td>bit corrente, lunghezza della corsa</td><td>uguale: allunga; diverso: stampa e riparti</td></tr>
+</table>
+<p>Le cifre si staccano con la divisione per la base: in base b l'ultima cifra di n è <code>n % b</code> e il numero formato dalle altre è <code>n / b</code>, come in base 10 con 10 al posto di b. Il procedimento inverso costruisce un numero cifra per cifra, dalla più significativa: se v è il numero formato dalle cifre già lette, aggiungere la cifra c a destra dà <code>v * 10 + c</code>, perché ogni cifra già presente sale di una posizione.</p>
+<p class="schref">Scheda dello schema: <a href="#schema-cifre" data-go="schema-cifre">Cifre di un numero</a>.</p>
+
+<h2>Esercizi</h2>
+<div class="ex"><div class="et"><span>★</span>Divisione e logaritmo</div><p>Scrivi la divisione intera per sottrazioni ripetute e il logaritmo intero in base B.</p>
+<details><summary>Soluzione</summary><!--code:pre/p_divisione.c#main--><!--code:pre/p_logaritmo.c#main-->
+<div class="note"><b>Attenzione.</b> A ogni giro si divide per la base B, non per il numero N: con <code>R / N</code>, per N = 1000 e B = 10, si otterrebbe 1 invece di 3. È una svista presente nel materiale del corso (tabella nella lezione 21).</div></details></div>
+
+<div class="ex"><div class="et"><span>★★</span>Esercizio 1.8: un numero in base b</div><p>Letto n &gt; 0, stampane le cifre in base b (costante), dalla più significativa, senza array.</p>
+<details><summary>Soluzione</summary><p>Le cifre escono facilmente dalla meno significativa (<code>n % b</code>), ma vanno stampate al contrario. Si cerca prima la massima potenza p di b che non supera n; poi a ogni giro la cifra è <code>n / p</code>. Il ciclo deve continuare finché <strong>p</strong> è positivo, non finché n lo è, altrimenti gli zeri finali spariscono.</p><!--code:pre/p_baseb.c#main-->
+<div class="note"><b>Nota sul materiale.</b> Il file dell'esercizio 1.08 usa <code>while(n &gt; 0)</code>: 49 in base 7 stampa "1" invece di "100".</div></details></div>
+
+<div class="ex"><div class="et"><span>★★</span>Esercizio 1.4: Horner</div><p>Letto x e poi i coefficienti dal grado più alto al termine noto, stampa il valore del polinomio senza calcolare potenze.</p>
+<details><summary>Soluzione</summary><p>Se finora vale p(x) e arriva il coefficiente a, ogni coefficiente già letto sale di un grado: il nuovo valore è p(x)·x + a.</p><!--code:pre/p_horner.c#main--></details></div>
+
+<div class="ex"><div class="et"><span>★★★</span>Esercizi 1.5 e 1.6: Run Length e compressione</div><p>(1.5) Leggi bit fino a un valore che non è 0 né 1 e stampa le lunghezze delle corse; la prima corsa è di zeri, anche lunga 0 (1 1 0 0 0 1 2 → 0 2 3 1). (1.6) Leggi minuscole fino a un carattere che non lo è e stampa la versione compressa (aaabcc → a3bc2).</p>
+<details><summary>Soluzione</summary><p>Stesso stato in entrambi: il simbolo della corsa in corso e la sua lunghezza. Quando arriva un simbolo diverso la corsa si chiude e si stampa. Il terminatore chiude l'ultima corsa: nel 1.5 lo si gestisce dentro il ciclo, nel 1.6 dopo il ciclo.</p><!--code:pre/p_rlc.c#main--><!--code:pre/p_compr.c#main--></details></div>
+
+<div class="sum"><b>In sintesi.</b> Prima decidi lo stato, poi il passaggio. Euclide insegna a ridurre il problema mantenendo la risposta: è la stessa idea che ritroverai nella ricorsione.</div>
+</div>

@@ -1,0 +1,11 @@
+<div class="ex" data-id="P.004" data-g="0" data-lez="02,03" data-schemi="" data-usa=""><div class="et"><span>P.004</span>Quattro bit in un numero</div>
+<p>Leggi quattro cifre binarie, ciascuna 0 o 1, scritte dalla più significativa alla meno significativa e separate da spazi. Stampa il numero naturale che rappresentano, scritto in decimale. Per esempio <code>1 0 1 1</code> rappresenta il numero 11.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>1 0 1 1</code> → <code>11</code></div>
+<div><code>0 0 0 0</code> → <code>0</code></div>
+<div><code>1 1 1 1</code> → <code>15</code></div>
+</div>
+<div class="ind1"><p>Nessuno schema serve qui. Rileggi nella <a href="#bit" data-go="bit">lezione 3</a> come si calcola il valore di un numero binario: ogni posizione ha un peso, e i pesi sono le potenze di 2.</p></div>
+<div class="ind2"><p>Variabili: <code>b3</code>, <code>b2</code>, <code>b1</code>, <code>b0</code>, le quattro cifre in ordine di lettura. Passo: ogni cifra si moltiplica per il peso della sua posizione, 8, 4, 2, 1, e si sommano i quattro prodotti. Una cifra 0 contribuisce 0, una cifra 1 contribuisce il suo peso.</p></div>
+<details class="sol"><summary>Soluzione</summary><p>La prima cifra letta è quella di peso 2³ = 8, l'ultima quella di peso 2⁰ = 1. Il valore è la somma delle cifre moltiplicate per il loro peso: <code>8 * b3 + 4 * b2 + 2 * b1 + b0</code>. Con <code>1 0 1 1</code> si ha 8 + 0 + 2 + 1 = 11. Le quattro cifre si leggono come interi, perché 0 e 1 sono numeri e non caratteri.</p><!--code:palestra/004.c#main--></details>
+</div>

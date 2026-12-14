@@ -1,0 +1,126 @@
+{
+ "12_funzioni": [
+  {
+   "f": "kw:void",
+   "strength": "full",
+   "quote": "Una funzione che non restituisce nulla ha tipo `void` (una \"procedura\") e si chiama come istruzione a sé."
+  },
+  {
+   "f": "kw:static",
+   "strength": "partial",
+   "quote": "Una locale `static` sopravvive tra una chiamata e l'altra."
+  },
+  {
+   "f": "kw:return",
+   "strength": "partial",
+   "quote": "Una funzione comunica con l'esterno solo attraverso parametri e valore restituito."
+  }
+ ],
+ "13_puntatori": [
+  {
+   "f": "op:&addr",
+   "strength": "full",
+   "quote": "`&x` è l'indirizzo della scatola x."
+  },
+  {
+   "f": "op:*deref",
+   "strength": "full",
+   "quote": "`*p` è \"la scatola il cui indirizzo è in p\": leggerla o scriverla equivale a leggere o scrivere x."
+  },
+  {
+   "f": "op:*decl",
+   "strength": "full",
+   "quote": "| `int *p;` | p può contenere l'indirizzo di un int (i puntatori hanno un tipo)"
+  },
+  {
+   "f": "lib:NULL",
+   "strength": "full",
+   "quote": "| `p = NULL;` | p non punta a nulla; `*p` farebbe terminare il programma"
+  },
+  {
+   "f": "op:[]",
+   "strength": "full",
+   "quote": "Anzi, `V[k]` è per definizione `*(V + k)`, e le parentesi quadre funzionano anche sui puntatori."
+  },
+  {
+   "f": "op:+",
+   "strength": "partial",
+   "quote": "Sommare k a un puntatore lo sposta di k elementi, quindi `V + k` è `&V[k]`"
+  },
+  {
+   "f": "lib:scanf",
+   "strength": "partial",
+   "quote": "È lo stesso motivo per cui `scanf(\"%d\", &n)` vuole la `&`: scanf deve scrivere in n, quindi le serve il suo indirizzo."
+  },
+  {
+   "f": "op:=",
+   "strength": "partial",
+   "quote": "| `p = q;` | copia l'indirizzo: ora p e q puntano alla stessa scatola"
+  }
+ ],
+ "14_parametri": [
+  {
+   "f": "op:[]",
+   "strength": "full",
+   "quote": "| array | `f(int V[], int n)` oppure `f(int *V, int n)` | sì, sempre"
+  },
+  {
+   "f": "esc:\\0",
+   "strength": "partial",
+   "quote": "| stringa | `f(char S[])` | sì; la lunghezza si trova con `'\\0'`"
+  },
+  {
+   "f": "op:&addr",
+   "strength": "partial",
+   "quote": "no (copia); per modificarlo: `f(int *px)` e chiamata `f(&x)`"
+  },
+  {
+   "f": "kw:return",
+   "strength": "partial",
+   "quote": "Un risultato esce con `return` (spesso un esito: trovato, valido), gli altri attraverso parametri puntatore che indicano variabili del chiamante."
+  },
+  {
+   "f": "kw:struct",
+   "strength": "partial",
+   "quote": "Una struct invece viene copiata tutta, come un int."
+  }
+ ],
+ "15_struct": [
+  {
+   "f": "kw:typedef",
+   "strength": "partial",
+   "quote": "`typedef` dà un nome a un tipo costruito;"
+  },
+  {
+   "f": "kw:enum",
+   "strength": "partial",
+   "quote": "`enum` elenca valori simbolici (che sono interi 0, 1, 2…);"
+  },
+  {
+   "f": "kw:struct",
+   "strength": "partial",
+   "quote": "`struct` raggruppa campi diversi che descrivono una cosa sola. Una struct si assegna con `=` (copia tutti i campi, array compresi) ma non si confronta con `==`."
+  },
+  {
+   "f": "op:.",
+   "strength": "full",
+   "quote": "Se `L` è una struct, `L.N` è il suo campo N."
+  },
+  {
+   "f": "op:->",
+   "strength": "full",
+   "quote": "il C ha un'abbreviazione: `pL->N` significa esattamente `(*pL).N`."
+  },
+  {
+   "f": "op:*deref",
+   "strength": "partial",
+   "quote": "seguire il puntatore, `*pL`, che è la struct L, e poi prendere il campo, `(*pL).N`."
+  },
+  {
+   "f": "op:&addr",
+   "strength": "partial",
+   "quote": "la chiamata è `InserisciInCoda(&L, v);` e dentro i campi si raggiungono con `pL->N` e `pL->Seq[i]`."
+  }
+ ],
+ "16_ricorsione": []
+}

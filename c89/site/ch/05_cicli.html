@@ -1,0 +1,53 @@
+<!--meta {"id":"cicli","n":"5","lv":2,"t":"Cicli: while, do…while, for","min":30,"req":["decisioni"],"goal":"Saper scrivere e soprattutto tracciare a mano un ciclo, riga per riga."}-->
+<div class="read">
+<div class="key"><b>IDEA CHIAVE</b>Ogni ciclo ha tre ingredienti sulle sue variabili di controllo: <strong>inizializzazione</strong>, <strong>condizione</strong>, <strong>aggiornamento</strong>. Se ne manca uno il ciclo è sbagliato; i tre tipi di ciclo cambiano solo dove li scrivi.</div>
+
+<div class="pq"><b>PERCHÉ UN CICLO TERMINA</b>Un ciclo si ferma solo se la condizione prima o poi diventa falsa. Per esserne sicuri si cerca una quantità che a ogni giro si avvicina strettamente al punto in cui la condizione fallisce: nel <code>for (i = 0; i &lt; n; i++)</code> (dove <code>i++</code>, cioè <code>i = i + 1</code>, è spiegato più sotto) è la distanza n − i, che cala di 1 a ogni giro e non può scendere per sempre. Se l'aggiornamento manca, o va nella direzione sbagliata, quella quantità non cala e il ciclo può non finire.</div>
+<h2>Tre forme, la stessa idea</h2>
+<table><tr><th>Ciclo</th><th>La condizione si controlla</th><th>Quando usarlo</th></tr>
+<tr><td><code>while (c) corpo</code></td><td>prima di ogni giro: il corpo può essere eseguito 0 volte</td><td>si continua finché succede qualcosa (un terminatore, un elemento trovato)</td></tr>
+<tr><td><code>do corpo while (c);</code></td><td>dopo ogni giro: almeno una esecuzione</td><td>lettura con controllo di validità</td></tr>
+<tr><td><code>for (init; c; agg) corpo</code></td><td>prima di ogni giro</td><td>numero di giri noto: contare, scorrere un array</td></tr></table>
+<p>Il <code>for</code> è solo un modo compatto di scrivere un <code>while</code>:</p>
+<pre class="c">for (i = 0; i &lt; n; i++)          i = 0;
+   corpo;                        while (i &lt; n)
+                                 {
+                                    corpo;
+                                    i++;
+                                 }</pre>
+<!--code:pre/p_dowhile.c#main|do…while: si legge almeno una volta-->
+<h2>Incrementi e decrementi</h2>
+<p>Aggiornare una variabile di controllo è così frequente che il C ha operatori appositi. <code>i++</code> aumenta i di 1 e <code>i--</code> la diminuisce di 1: equivalgono a <code>i = i + 1;</code> e <code>i = i - 1;</code>. Per passi diversi da 1 si scrive <code>i += 3</code>, che equivale a <code>i = i + 3</code>, e <code>i -= 3</code>, che equivale a <code>i = i - 3</code>. Allo stesso modo <code>somma += x</code> aggiunge x alla somma.</p>
+<p>Due usi di queste istruzioni tornano in moltissimi cicli. Un <strong>contatore</strong> parte da 0 e aumenta di 1 ogni volta che succede qualcosa: <code>c++</code> nel corpo, magari dentro un <code>if</code>. Un <strong>accumulatore</strong> parte dal valore che avrebbe senza alcun dato (0 per una somma, 1 per un prodotto) e a ogni giro incorpora un valore: <code>s += x</code>. Prima del ciclo si inizializza, nel ciclo si aggiorna, dopo il ciclo contiene il risultato.</p>
+<p class="schref">Schede degli schemi: <a href="#schema-contatore" data-go="schema-contatore">Contatore</a>, <a href="#schema-accumulatore" data-go="schema-accumulatore">Accumulatore: somma e prodotto</a>.</p>
+<div class="pq"><b>PERCHÉ i++ E ++i DANNO LO STESSO for</b>Esiste anche la forma <code>++i</code>. Le due forme cambiano i allo stesso modo; differiscono solo nel <em>valore</em> dell'espressione: <code>i++</code> vale il valore di prima, <code>++i</code> quello di dopo. Nel <code>for</code> l'aggiornamento è un'istruzione a sé, il cui valore non viene usato da nessuno: resta solo l'effetto su i, identico. La differenza conta solo se l'espressione è dentro un'altra, come <code>x = i++;</code>; per non doverci pensare, in questo corso <code>++</code> e <code>--</code> si usano sempre da soli.</div>
+
+<h2>Tracciare: l'unico modo per essere sicuri</h2>
+<p>Allo scritto compaiono esercizi "che cosa stampa?". Si risolvono solo con una traccia rigorosa: un giro per riga, con il valore delle variabili all'inizio del giro, l'esito della condizione e ciò che si stampa. Il frammento seguente viene da un tema d'esame del 2011: la variabile di controllo è modificata anche dentro il corpo. Prova a prevedere l'output prima di avviare.</p>
+</div>
+<!--trace:t04_for|Tema d'esame: una variabile di controllo che salta|{"8":"Da i = 5 in poi il corpo incrementa i una volta in più: insieme all'i++ del for si salta di due."}-->
+<div class="read">
+<div class="trap"><b>Errori tipici.</b> Un <code>;</code> dopo la parentesi: <code>while (i &lt; n);</code> non termina mai, <code>for (…);</code> esegue il blocco una sola volta. Dimenticare l'aggiornamento nel <code>while</code>. Condizioni con <code>&lt;=</code> al posto di <code>&lt;</code>, che fanno un giro di troppo.</div>
+
+<h2>Verifica</h2>
+<div class="quiz"><p class="qq">Quante volte stampa <code>for (i = 10; i &gt; 0; i -= 3) printf("*");</code>?</p><div class="opts">
+<button>3</button><button data-ok>4</button><button>infinite</button></div>
+<p class="qe">i vale 10, 7, 4, 1: quattro giri. Dopo, i vale −2 e la condizione è falsa.</p></div>
+<div class="quiz"><p class="qq">Che cosa stampa questo ciclo? <code>for (i = 12; i &gt;= 1; i--) { printf("%d ", i); if (i % 5 == 0) i = i + 1; }</code></p><div class="opts">
+<button>12 11 10 9 … 1</button><button>12 11 10 5 …</button><button data-ok>12 11 10 10 10 … senza fine</button></div>
+<p class="qe">Arrivato a 10, il corpo porta i a 11 e l'aggiornamento la riporta a 10: il ciclo non termina più. È il terzo frammento dello stesso tema d'esame.</p></div>
+
+<h2>Esercizi</h2>
+<div class="ex"><div class="et"><span>★</span>Tabellina</div><p>Leggi n e stampa i primi 10 multipli di n, uno per riga.</p>
+<details><summary>Soluzione</summary><pre class="c">for (i = 1; i &lt;= 10; i++)
+   printf("%d\n", n * i);</pre></details></div>
+<div class="ex"><div class="et"><span>★★</span>Cosa stampa?</div><p>Traccia a mano: <code>for (i = 12; i &gt;= 1; i--) { printf("%d ", i); if (i % 5 == 0 || i % 6 == 0) i--; }</code></p>
+<details><summary>Soluzione</summary><p>12 (multiplo di 6: si salta 11), 10 (multiplo di 5: si salta 9), 8, 7, 6 (si salta 5), 4, 3, 2, 1. Output: <code>12 10 8 7 6 4 3 2 1</code>.</p></details></div>
+<div class="ex"><div class="et"><span>★★</span>Massima potenza sotto un limite</div><p>Letti B &gt; 1 e L &gt; 0, stampa la massima potenza di B che non supera L (B = 3, L = 100 → 81), usando solo moltiplicazioni.</p>
+<details><summary>Soluzione</summary><pre class="c">p = 1;
+while (p * B &lt;= L)     /* controlla il valore SUCCESSIVO */
+   p = p * B;
+printf("%d\n", p);</pre><p>Guardare il valore successivo evita di dover tornare indietro di un passo dopo il ciclo.</p></details></div>
+
+<div class="sum"><b>In sintesi.</b> Inizializzazione, condizione, aggiornamento: verificali sempre tutti e tre. <code>for</code> per contare, <code>while</code> per aspettare un evento, <code>do…while</code> quando il corpo va eseguito almeno una volta. In caso di dubbio, traccia.</div>
+</div>

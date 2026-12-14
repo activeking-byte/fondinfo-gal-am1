@@ -1,0 +1,10 @@
+<!--schema {"id": "cifre", "nome": "Cifre di un numero", "lez": "07_algoritmi", "cosa": "Scomporre un intero nelle sue cifre, una alla volta"}-->
+<div class="read">
+<div class="key"><b>QUANDO RICONOSCERLO</b>Il testo chiede di contare, sommare, stampare o confrontare le cifre di un intero, di scriverlo in un'altra base o di rovesciarlo.</div>
+<table><tr><th>Stato</th><th>Inizio</th><th>Passo</th><th>Fine</th></tr>
+<tr><td>il numero n ancora da esaminare, più lo stato del problema</td><td>n letto</td><td><code>cifra = n % 10</code>, elabora, <code>n = n / 10</code></td><td>n vale 0: tutte le cifre sono state esaminate, dalla meno significativa</td></tr></table>
+<!--code:schemi/cifre.c#main|Quante cifre e loro somma-->
+<p>In base b si sostituisce 10 con b. Il procedimento inverso, costruire un numero dalle sue cifre, è l'accumulatore <code>v = v * 10 + cifra</code>.</p>
+<div class="pq"><b>PERCHÉ % E /</b>Nella scrittura decimale n = 10·q + r con 0 ≤ r &lt; 10: r è l'ultima cifra e q è il numero formato dalle altre. La divisione intera dà proprio q, e il resto dà r.</div>
+<div class="trap"><b>Errori tipici.</b> Usare un <code>while (n &gt; 0)</code> e dimenticare che 0 ha una cifra. Aspettarsi le cifre dalla più significativa: questo schema le dà al contrario; per l'ordine giusto serve partire dalla potenza di 10 più grande.</div>
+</div>

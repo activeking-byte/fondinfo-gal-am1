@@ -1,0 +1,127 @@
+<!--meta {"id":"struct","n":"15","lv":4,"t":"typedef, enum, struct e liste sequenziali","min":45,"req":["parametri"],"goal":"Progettare i tipi di un problema e gestire una lista sequenziale con le sue tre operazioni."}-->
+<div class="read">
+<div class="key"><b>IDEA CHIAVE</b>Una lista sequenziale è una struct che tiene insieme un array e il numero <code>N</code> di elementi utili, sempre nelle prime N posizioni, senza buchi. Ogni operazione deve mantenere vera questa frase.</div>
+
+<h2>I tipi su misura</h2>
+<p><code>typedef</code> dà un nome a un tipo costruito; <code>enum</code> elenca valori simbolici (che sono interi 0, 1, 2…); <code>struct</code> raggruppa campi diversi che descrivono una cosa sola. Poiché i valori di un enum sono interi, a una variabile enum si può assegnare un intero (<code>c = 2;</code>) e la si può confrontare con le costanti del suo tipo (<code>c == VERDE</code>, se VERDE è la terza costante elencata). Una struct si assegna con <code>=</code> (copia tutti i campi, array compresi) ma <strong>non</strong> si confronta con <code>==</code>.</p>
+<!--code:c00_base.c#tipi|enum, struct annidate, assegnamento tra struct-->
+
+<h2>Struct e puntatori: la freccia <code>-&gt;</code></h2>
+<p>Se <code>L</code> è una struct, <code>L.N</code> è il suo campo N. Spesso però una funzione non riceve la struct ma il suo <strong>indirizzo</strong>, per poterla modificare (lezioni 13 e 14): <code>Lista *pL = &amp;L;</code>. Per raggiungere il campo bisogna fare due passi: seguire il puntatore, <code>*pL</code>, che è la struct L, e poi prendere il campo, <code>(*pL).N</code>.</p>
+<p>Le parentesi sono obbligatorie: il punto viene applicato prima dell'asterisco, quindi <code>*pL.N</code> significherebbe <code>*(pL.N)</code>, cioè "il campo N del puntatore", che non esiste. Poiché questa combinazione si scrive continuamente, il C ha un'abbreviazione: <strong><code>pL-&gt;N</code> significa esattamente <code>(*pL).N</code></strong>. La freccia ricorda il disegno: segui la freccia del puntatore, poi entra nel campo.</p>
+<div class="fig"><svg viewBox="0 0 640 150" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono,Menlo,monospace">
+<defs><marker id="a15" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#86aef0"/></marker></defs>
+<text x="30" y="40" fill="#bda2ef" font-size="14">pL</text>
+<rect x="20" y="52" width="70" height="40" rx="6" fill="#191d26" stroke="#86aef0"/><circle cx="55" cy="72" r="4" fill="#86aef0"/>
+<path d="M60,72 L246,72" stroke="#86aef0" stroke-width="2" marker-end="url(#a15)"/>
+<text x="150" y="62" fill="#86aef0" font-size="12.5" text-anchor="middle">*pL</text>
+<rect x="250" y="30" width="360" height="86" rx="8" fill="#191d26" stroke="#6fd0a0"/><text x="264" y="50" fill="#6fd0a0" font-size="13">L (struct Lista)</text>
+<rect x="264" y="62" width="70" height="40" fill="#0c0e12" stroke="#f0b45c"/><text x="299" y="87" fill="#f0b45c" font-size="14" text-anchor="middle">N 4</text>
+<rect x="344" y="62" width="252" height="40" fill="#0c0e12" stroke="#262c39"/><text x="470" y="87" fill="#dde1e8" font-size="13" text-anchor="middle">Seq  2 5 8 9 …</text>
+<text x="299" y="138" fill="#f0b45c" font-size="13" text-anchor="middle">pL-&gt;N  =  (*pL).N  =  L.N</text>
+</svg></div>
+<h2>La lista sequenziale</h2>
+<h3>Il problema che risolve</h3>
+<p>Spesso il numero di dati non è noto in anticipo: i voti letti fino a un terminatore, le parole di una frase, i numeri primi fino a un limite. La dimensione di un array invece va fissata quando si scrive il programma. La soluzione è dichiarare un array abbastanza grande per il caso peggiore (MAXEL elementi) e tenere a parte un intero <code>N</code> che dice <strong>quanti elementi sono davvero in uso</strong>.</p>
+<p>Array e N vanno sempre insieme: un array senza il suo N non dice quali celle contano. Per questo si chiudono in una struct, così viaggiano come un dato solo, anche come parametro di una funzione.</p>
+<!--code:c05_listeseq.c#tipolista|Il tipo-->
+
+<h3>La regola che ogni operazione deve rispettare</h3>
+<p>Gli elementi utili occupano <strong>le posizioni da 0 a N−1, senza buchi</strong>. Le posizioni da N in poi esistono in memoria ma il loro contenuto non conta: possono contenere valori vecchi o mai inizializzati. Ogni operazione parte da una lista che rispetta questa regola e deve lasciarne una che la rispetta ancora. Da qui discendono tutte le scelte successive.</p>
+<div class="fig"><svg viewBox="0 0 700 120" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono,Menlo,monospace">
+<g font-size="15" text-anchor="middle">
+<g fill="#191d26" stroke="#6fd0a0"><rect x="120" y="30" width="60" height="44"/><rect x="180" y="30" width="60" height="44"/><rect x="240" y="30" width="60" height="44"/><rect x="300" y="30" width="60" height="44"/></g>
+<g fill="#0c0e12" stroke="#262c39"><rect x="360" y="30" width="60" height="44"/><rect x="420" y="30" width="60" height="44"/><rect x="480" y="30" width="60" height="44"/></g>
+<g fill="#dde1e8"><text x="150" y="58">2</text><text x="210" y="58">5</text><text x="270" y="58">8</text><text x="330" y="58">9</text></g>
+<g fill="#6e778b"><text x="390" y="58">7</text><text x="450" y="58">?</text><text x="510" y="58">?</text></g>
+<g fill="#6e778b" font-size="11"><text x="150" y="92">0</text><text x="210" y="92">1</text><text x="270" y="92">2</text><text x="330" y="92">3</text><text x="390" y="92">4</text><text x="450" y="92">5</text><text x="510" y="92">6</text></g>
+</g>
+<rect x="20" y="30" width="70" height="44" fill="#2a2216" stroke="#f0b45c"/><text x="55" y="58" fill="#f0b45c" font-size="15" text-anchor="middle">N 4</text>
+<text x="240" y="18" fill="#6fd0a0" font-size="12" text-anchor="middle" font-family="Inter,Arial,sans-serif">utili: posizioni 0 … N−1</text>
+<text x="450" y="18" fill="#6e778b" font-size="12" text-anchor="middle" font-family="Inter,Arial,sans-serif">non significative (il 7 è un resto vecchio)</text>
+<text x="350" y="114" fill="#a2aabb" font-size="12" text-anchor="middle" font-family="Inter,Arial,sans-serif">Seq[N] è sempre la prima posizione libera</text>
+</svg></div>
+
+<h3>Le operazioni, una per una</h3>
+<p><strong>Ricerca e stampa.</strong> Sono le scansioni della lezione 8, con un'unica differenza: il limite è <code>L.N</code>, non MAXEL. Scorrere fino a MAXEL vorrebbe dire leggere anche i valori non significativi, come il 7 del disegno. <strong>Svuotamento</strong>: basta <code>N = 0</code>, senza toccare l'array: per la regola, ciò che sta oltre N non conta più.</p>
+<!--code:c05_listeseq.c#ricercastampa|Ricerca, stampa, svuotamento-->
+
+<p><strong>Inserimento in coda.</strong> La prima posizione libera è <code>Seq[N]</code>: si scrive lì e si incrementa N. Prima va controllato che ci sia posto (<code>N &lt; MAXEL</code>), altrimenti si scriverebbe fuori dall'array.</p>
+
+<p><strong>Inserimento in ordine.</strong> Se la lista è ordinata e deve restarlo, il nuovo valore va messo al suo posto, e per farlo bisogna liberare una cella. Gli elementi maggiori del nuovo valore si spostano tutti di una posizione a destra. L'ordine degli spostamenti è decisivo: si parte <strong>dall'ultimo</strong>. Partendo dal primo, copiare <code>Seq[2]</code> in <code>Seq[3]</code> distruggerebbe il valore di <code>Seq[3]</code> prima che venga spostato a sua volta.</p>
+<div class="fig"><svg viewBox="0 0 700 200" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono,Menlo,monospace">
+<defs><marker id="b15" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#f0b45c"/></marker></defs>
+<text x="20" y="48" fill="#a2aabb" font-size="12" font-family="Inter,Arial,sans-serif">prima</text>
+<g font-size="15" text-anchor="middle">
+<g fill="#191d26" stroke="#6fd0a0"><rect x="120" y="26" width="60" height="40"/><rect x="180" y="26" width="60" height="40"/><rect x="240" y="26" width="60" height="40"/><rect x="300" y="26" width="60" height="40"/></g><rect x="360" y="26" width="60" height="40" fill="#0c0e12" stroke="#262c39"/>
+<g fill="#dde1e8"><text x="150" y="52">2</text><text x="210" y="52">5</text><text x="270" y="52">8</text><text x="330" y="52">9</text></g><text x="390" y="52" fill="#6e778b">?</text>
+<text x="470" y="52" fill="#f0b45c" font-size="13" font-family="Inter,Arial,sans-serif">N 4, inserisco 6</text>
+</g>
+<g stroke="#f0b45c" stroke-width="2" fill="none" marker-end="url(#b15)"><path d="M330,70 C340,95 370,95 386,112"/><path d="M270,70 C280,95 310,95 326,112"/></g>
+<text x="400" y="96" fill="#f0b45c" font-size="12" font-family="Inter,Arial,sans-serif">1° sposto il 9</text><text x="196" y="96" fill="#f0b45c" font-size="12" font-family="Inter,Arial,sans-serif">2° sposto l'8</text>
+<text x="20" y="140" fill="#a2aabb" font-size="12" font-family="Inter,Arial,sans-serif">dopo</text>
+<g font-size="15" text-anchor="middle">
+<g fill="#191d26" stroke="#6fd0a0"><rect x="120" y="118" width="60" height="40"/><rect x="180" y="118" width="60" height="40"/><rect x="300" y="118" width="60" height="40"/><rect x="360" y="118" width="60" height="40"/></g><rect x="240" y="118" width="60" height="40" fill="#2a2216" stroke="#f0b45c"/>
+<g fill="#dde1e8"><text x="150" y="144">2</text><text x="210" y="144">5</text><text x="330" y="144">8</text><text x="390" y="144">9</text></g><text x="270" y="144" fill="#f0b45c">6</text>
+<text x="470" y="144" fill="#f0b45c" font-size="13" font-family="Inter,Arial,sans-serif">N 5</text>
+</g>
+<text x="350" y="190" fill="#a2aabb" font-size="12" text-anchor="middle" font-family="Inter,Arial,sans-serif">Ci si ferma al 5, il primo elemento non maggiore di 6: il 6 va subito dopo.</text>
+</svg></div>
+<p>Il ciclo parte da <code>i = N − 1</code> e, finché <code>Seq[i]</code> è maggiore del nuovo valore, lo copia in <code>Seq[i + 1]</code> e scende. Quando si ferma, <code>i + 1</code> è la cella libera giusta. Se il nuovo valore è il più piccolo di tutti, il ciclo arriva a <code>i = −1</code> e l'inserimento avviene in <code>Seq[0]</code> senza bisogno di un caso particolare; il controllo <code>i &gt;= 0</code> nella condizione impedisce di leggere <code>Seq[-1]</code>. Infine N cresce di 1.</p>
+</div>
+<!--trace:t14_insord|Inserimento in ordine di 6 in {2, 5, 8, 9}|{"22":"La lista viene passata per indirizzo, così la procedura modifica l'originale.","10":"Si parte dall'ultimo elemento utile, in posizione N − 1.","13":"Si sposta a destra l'elemento i: la cella i resta libera per il passo successivo.","16":"Seq[i] = 5 non è maggiore di 6: il posto giusto è i + 1.","17":"N va aggiornato, altrimenti il nuovo elemento non conterebbe."}-->
+<div class="read">
+<p><strong>Cancellazione.</strong> È l'operazione opposta. Si cerca l'elemento; se non c'è, la lista resta com'è. Se c'è, in posizione k, ora c'è un buco, e la regola lo vieta: tutti gli elementi successivi si spostano di una posizione a <strong>sinistra</strong>. Questa volta si parte <strong>da k + 1 e si procede in avanti</strong>, perché ogni elemento va a occupare la cella appena liberata dal precedente. Poi N cala di 1. L'ultima cella resta con il vecchio valore, ma ora sta oltre N e non conta.</p>
+<!--code:c05_listeseq.c#operazioni|Inserimento in coda (funzione e procedura), in ordine, cancellazione-->
+
+<h3>Funzione o procedura</h3>
+<p>Ogni operazione che modifica la lista si può scrivere in due modi, ed entrambi compaiono nei temi d'esame. La <strong>funzione</strong> riceve la lista per valore, cioè una copia, la modifica e la restituisce: la chiamata è <code>L = FunzInserisciInCoda(L, v);</code>, e senza <code>L =</code> la modifica si perde. La <strong>procedura</strong> riceve l'indirizzo della lista e modifica direttamente l'originale: la chiamata è <code>InserisciInCoda(&amp;L, v);</code> e dentro i campi si raggiungono con <code>pL-&gt;N</code> e <code>pL-&gt;Seq[i]</code>. La procedura è più efficiente, perché non copia l'intero array a ogni chiamata.</p>
+
+<h2>Verifica</h2>
+<div class="quiz"><p class="qq">Con <code>Lista FunzIns(Lista L, int v)</code>, che cosa succede scrivendo solo <code>FunzIns(Lis, 5);</code>?</p><div class="opts">
+<button>Lis contiene il 5</button><button data-ok>Lis non cambia</button><button>errore di compilazione</button></div>
+<p class="qe">La funzione modifica e restituisce una copia; senza <code>Lis = …</code> il risultato si perde.</p></div>
+<div class="quiz"><p class="qq">Per cancellare l'elemento in posizione k si spostano gli elementi successivi…</p><div class="opts">
+<button>a destra, partendo dall'ultimo</button><button data-ok>a sinistra, partendo da k+1</button><button>a sinistra, partendo dall'ultimo</button></div>
+<p class="qe">Ogni elemento prende il posto del precedente, procedendo in avanti; poi N diminuisce.</p></div>
+<div class="quiz"><p class="qq">Una procedura di stampa usa <code>for (i = 0; i &lt; MAXEL; i++)</code>. Che cosa sbaglia?</p><div class="opts">
+<button>niente, stampa tutto</button><button data-ok>stampa anche le posizioni non significative, oltre N</button><button>salta l'ultimo elemento</button></div>
+<p class="qe">Il limite di ogni scansione è N: le celle successive contengono valori vecchi o casuali.</p></div>
+
+<h2>Esercizi</h2>
+<div class="ex"><div class="et"><span>★★</span>Codifica Run-Length di un array di bit</div>
+<p>Un array di bit contiene spesso lunghe sequenze di valori uguali, dette <em>corse</em>. Per occupare meno spazio lo si può descrivere con le sole lunghezze delle corse, sapendo che i bit si alternano: per convenzione la prima corsa è di zeri, e se l'array inizia con un 1 la prima corsa di zeri ha lunghezza 0. Esempio: l'array <code>1 1 0 0 0 1 0 0 1 1 1 1</code> ha una corsa di zeri lunga 0, poi due 1, tre 0, un 1, due 0, quattro 1, quindi la codifica è <code>0 2 3 1 2 4</code>.</p>
+<p>Scrivi una funzione che riceve un array di n bit e restituisce la codifica come lista sequenziale. La lista è la struttura giusta perché il numero di corse non è noto in anticipo: può andare da 1 a n + 1.</p>
+<details><summary>Soluzione</summary>
+<p>Lo stato, dopo aver esaminato i primi bit, è la lista delle corse trovate finora, in cui l'ultima corsa è quella ancora aperta, più il bit <code>corr</code> di quella corsa. Lo stato iniziale rispetta la convenzione: una corsa di zeri lunga 0, cioè <code>Seq[0] = 0</code>, <code>N = 1</code>, <code>corr = 0</code>.</p>
+<p>Per ogni bit ci sono due casi. Se è uguale a <code>corr</code>, la corsa aperta si allunga di 1. Se è diverso, la corsa aperta è finita e se ne apre una nuova: si aggiunge in coda un elemento che vale 0 e si aggiorna <code>corr</code>; poi, come nel primo caso, la nuova corsa si allunga di 1. Per questo nel codice l'incremento <code>Cod.Seq[Cod.N - 1]++</code> sta fuori dall'<code>if</code>: si esegue in entrambi i casi, sull'ultima corsa.</p>
+<!--code:c05_listeseq.c#rlcarray-->
+</details></div>
+
+<div class="ex"><div class="et"><span>★★</span>Crivello di Eratostene</div>
+<p>Raccogli in una lista sequenziale tutti i numeri primi fino a 60. Usa il crivello di Eratostene: si scrivono tutti i numeri da 2 a 60; si prende il primo numero non cancellato (2), che è primo, e si cancellano tutti i suoi multipli; si prende il successivo non cancellato (3) e si cancellano i suoi multipli; e così via. I numeri che restano sono i primi.</p>
+<details><summary>Soluzione</summary>
+<p>"Cancellato" si rappresenta con un array di indicatori: <code>Crivello[k]</code> vale 1 se k è ancora candidato, 0 se è stato cancellato. All'inizio tutti valgono 1, tranne 0 e 1, che non sono primi.</p>
+<p>Due osservazioni riducono il lavoro. Cancellando i multipli di i si può partire da i·i: i multipli più piccoli, come 2·i o 3·i, hanno un fattore minore di i e sono già stati cancellati. Per la stessa ragione basta fermarsi quando i·i supera 60: un numero composto fino a 60 ha sempre un fattore non maggiore di √60, quindi è già stato cancellato. Alla fine si scorrono gli indicatori e si inseriscono in coda nella lista i numeri rimasti.</p>
+<!--code:c05_listeseq.c#crivello-->
+</details></div>
+
+<div class="ex"><div class="et"><span>★★</span>Esercitazione 6: analisi di una frase</div>
+<p>Una frase di al massimo 10 parole, terminata da un punto, è memorizzata in un array di caratteri. Tra le parole possono esserci più spazi, e possono esserci spazi anche all'inizio e prima del punto. Costruisci una lista sequenziale <code>ElencoParole</code> i cui elementi sono struct con due campi: la parola, come stringa terminata da <code>'\0'</code>, e la sua lunghezza. Con la frase <code>"  il gatto   dorme sul divano ."</code> la lista contiene 5 elementi: (il, 2), (gatto, 5), (dorme, 5), (sul, 3), (divano, 6).</p>
+<details><summary>Soluzione</summary>
+<p>Un giro del ciclo principale corrisponde a "trova la prossima parola" e ha tre fasi. Si saltano gli spazi; farlo all'inizio di ogni giro rende la soluzione robusta rispetto agli spazi multipli, senza casi speciali. Se dopo gli spazi c'è il punto, la frase è finita. Altrimenti si copiano i caratteri, fino al prossimo spazio o al punto, nel campo <code>testo</code> dell'elemento <code>E.N</code>; si chiude la stringa con <code>'\0'</code>, si registra la lunghezza e si incrementa N. Il controllo <code>k &lt; MAXLUNG - 1</code> evita di scrivere oltre l'array della parola se una parola è troppo lunga.</p>
+<!--code:c05_listeseq.c#parole-->
+</details></div>
+
+<div class="ex"><div class="et"><span>★★★</span>Tema d'esame: compressione con riferimenti</div>
+<p>Un elenco di interi non negativi è rappresentato da una lista sequenziale (<code>TipoElenco</code>, con un array di 1000 elementi). Va prodotto un secondo elenco, compresso, esaminando l'originale un elemento alla volta. Sia E l'elemento in esame. Se E e i tre elementi che lo seguono formano un gruppo di 4 interi che compare già, uguale e nello stesso ordine, nell'elenco compresso costruito fin qui, al posto dei 4 elementi si scrive un solo numero negativo, detto riferimento, e si passa all'elemento che sta 4 posizioni dopo E. Il riferimento vale −d, dove d è la distanza tra la posizione in cui inizia quel gruppo nell'elenco compresso e la posizione in cui si sta scrivendo il riferimento. Altrimenti E viene copiato così com'è e si passa all'elemento successivo.</p>
+<p>Esempio. L'originale <code>4 3 2 1 0 2 4 6 8 1 2 4 2 4 6 8 5 1 2</code> diventa <code>4 3 2 1 0 2 4 6 8 1 2 4 −7 5 1 2</code>. I primi 12 elementi vengono copiati. Quando E è il secondo 2 (posizione 12 dell'originale), i quattro elementi <code>2 4 6 8</code> compaiono già nell'elenco compresso a partire dalla posizione 5; il riferimento viene scritto in posizione 12 dell'elenco compresso, quindi vale −(12 − 5) = −7.</p>
+<details><summary>Soluzione</summary>
+<p>Gli indici sono due, con ruoli diversi: <code>e</code> scorre l'originale e avanza di 1 o di 4; <code>Comp.N</code> è la prima posizione libera del compresso, cioè il punto in cui si scrive.</p>
+<p>Per ogni E si cerca un gruppo base nel compresso: si prova ogni posizione di partenza b da cui partono 4 elementi già scritti (<code>b + 4 &lt;= Comp.N</code>) e si confrontano i quattro elementi, fermandosi alla prima differenza. Si cerca solo se dopo E ci sono almeno altri 3 elementi (<code>e + 4 &lt;= Orig.N</code>). Non serve escludere i gruppi che contengono riferimenti: un riferimento è negativo e i dati sono non negativi, quindi il confronto fallisce da solo.</p>
+<p>Se il gruppo viene trovato si scrive <code>-(Comp.N - b)</code> e <code>e</code> avanza di 4; altrimenti si copia E e <code>e</code> avanza di 1. In entrambi i casi <code>Comp.N</code> cresce di 1.</p>
+<!--code:c05_listeseq.c#comprimi-->
+</details></div>
+
+<div class="sum"><b>In sintesi.</b> Una lista sequenziale è un array più N, chiusi in una struct. La regola è "elementi utili da 0 a N−1, senza buchi". Ogni scansione si ferma a N. Inserire in ordine sposta a destra partendo dall'ultimo; cancellare sposta a sinistra partendo dalla cella dopo il buco. N si aggiorna sempre.</div>
+</div>

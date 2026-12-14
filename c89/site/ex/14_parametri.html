@@ -1,0 +1,252 @@
+<h2>Esercizi: la scala</h2>
+<p class="ladder">Il gradino 0 prende un elemento per volta (un array, il parametro n, una stringa, una matrice, un risultato e due risultati con i puntatori) con il main già scritto e una sola funzione da scrivere. Il gradino 1 passa a una funzione, uno alla volta, un array da riempire, un array da leggere, una stringa, una matrice, e restituisce due risultati con i puntatori. Il secondo gradino combina quelle funzioni; il terzo progetta funzioni che modificano un array, ne riempiono uno di risultati o esaminano una matrice per righe e colonne. Il problema finale è il correttore ortografico di un tema d'esame. Quando un esercizio dice che il main, i tipi o altre funzioni sono «già scritti», il file che consegni li contiene tutti: copia il testo fornito, aggiungi in cima le righe <code>#include</code> che servono (<code>stdio.h</code> e, dove si usano, <code>string.h</code> o <code>stdlib.h</code>) e scrivi la parte richiesta prima del codice che la usa.</p>
+
+<h3 class="step">Gradino 0 · base base</h3>
+
+<div class="ex" data-id="14.0.1" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.1</span>Un array modificato dalla funzione</div>
+<p>Scrivi la procedura <code>void Azzera(int V[])</code>, che scrive 0 nel primo elemento dell'array. Il main è già scritto: legge tre interi in un array, chiama <code>Azzera(A)</code> e stampa i tre elementi, separati da uno spazio. Per esempio, con <code>5 6 7</code> si stampa <code>0 6 7</code>. Scrivi la procedura prima del main.</p>
+<!--code:ex/14_0_1.c#dato|Il main fornito-->
+<div class="prova"><b>Prova con</b>
+<div><code>5 6 7</code> → <code>0 6 7</code></div>
+<div><code>0 0 0</code> → <code>0 0 0</code></div>
+<div><code>-1 -2 -3</code> → <code>0 -2 -3</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Un array non viene copiato nel passaggio: alla funzione arriva l'indirizzo del suo primo elemento, e <code>V[0]</code> nella funzione è la stessa cella di <code>A[0]</code> nel main. Per questo la modifica è visibile al ritorno, a differenza di quella di un parametro <code>int</code> (lezione 12). Il parametro si scrive con le parentesi quadre vuote, perché la funzione non ha bisogno di conoscere la dimensione per usare il primo elemento.</p><!--code:ex/14_0_1.c#main--></details>
+</div>
+
+<div class="ex" data-id="14.0.2" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.2</span>Quanti elementi: il parametro n</div>
+<p>Scrivi la funzione <code>int Ultimo(int V[], int n)</code>, che restituisce l'ultimo dei primi n elementi di V, cioè <code>V[n-1]</code> (n almeno 1). Il main è già scritto: legge n (da 1 a 100) e n interi, e stampa il risultato. Per esempio, con <code>3 4 5 6</code> (n = 3 e poi i tre valori) si stampa <code>6</code>. Scrivi la funzione prima del main.</p>
+<!--code:ex/14_0_2.c#dato|Il main fornito-->
+<div class="prova"><b>Prova con</b>
+<div><code>3 4 5 6</code> → <code>6</code></div>
+<div><code>1 9</code> → <code>9</code></div>
+<div><code>2 8 8</code> → <code>8</code></div>
+</div>
+<details><summary>Soluzione</summary><p>La funzione non può sapere quanti elementi dell'array contengono dati: l'array ha sempre le sue 100 celle, e <code>n</code> dice quante usare. Per questo l'ultimo dato è <code>V[n - 1]</code> e non l'ultima cella dell'array. Con n = 1 l'ultimo dato è anche il primo, <code>V[0]</code>.</p><!--code:ex/14_0_2.c#main--></details>
+</div>
+
+<div class="ex" data-id="14.0.3" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.3</span>Una stringa come parametro</div>
+<p>Scrivi la funzione <code>int Iniziale(char S[])</code>, che restituisce 1 se il primo carattere di S è una lettera maiuscola (da <code>'A'</code> a <code>'Z'</code>) e 0 altrimenti. Il main è già scritto: legge una parola di al massimo 49 caratteri e stampa il risultato. Per esempio, con <code>Ciao</code> si stampa <code>1</code>. Scrivi la funzione prima del main.</p>
+<!--code:ex/14_0_3.c#dato|Il main fornito-->
+<div class="prova"><b>Prova con</b>
+<div><code>Ciao</code> → <code>1</code></div>
+<div><code>ciao</code> → <code>0</code></div>
+<div><code>Z</code> → <code>1</code></div>
+<div><code>@</code> → <code>0</code></div>
+<div><code>[</code> → <code>0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Una stringa si passa come un array di <code>char</code>, senza parametro con la lunghezza: la fine del testo è data dal terminatore, e qui basta comunque il primo carattere, che esiste sempre perché la parola letta con <code>%s</code> ha almeno un carattere. Nel codice ASCII le maiuscole sono consecutive, quindi <code>'A' &lt;= S[0] &amp;&amp; S[0] &lt;= 'Z'</code> le riconosce tutte; le due condizioni vanno unite con <code>&amp;&amp;</code>.</p><!--code:ex/14_0_3.c#main--></details>
+</div>
+
+<div class="ex" data-id="14.0.4" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.4</span>Una matrice come parametro</div>
+<p>Con <code>#define C 3</code>, scrivi la funzione <code>int UltimoElemento(int M[][C], int righe)</code>, che restituisce l'elemento dell'ultima delle prime <code>righe</code> righe, nell'ultima colonna (righe almeno 1). Il main è già scritto: legge il numero di righe r (da 1 a 10) e poi r·3 interi, riga per riga, e stampa il risultato. Per esempio, con <code>2 1 2 3 4 5 6</code> (due righe: 1 2 3 e 4 5 6) si stampa <code>6</code>. Scrivi la funzione prima del main.</p>
+<!--code:ex/14_0_4.c#dato|Il main fornito-->
+<div class="prova"><b>Prova con</b>
+<div><code>2 1 2 3 4 5 6</code> → <code>6</code></div>
+<div><code>1 7 8 9</code> → <code>9</code></div>
+<div><code>3 1 1 1 1 1 1 1 1 0</code> → <code>0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Nell'intestazione il numero di colonne va scritto: <code>M[][C]</code>. Per calcolare dove sta <code>M[i][j]</code> il compilatore usa la formula <code>i*C + j</code>, che richiede C; il numero di righe non serve, e per questo si passa a parte, come <code>righe</code>. L'ultima riga da considerare è <code>righe - 1</code> e l'ultima colonna è <code>C - 1</code>. Con una sola riga si legge <code>M[0][C-1]</code>.</p><!--code:ex/14_0_4.c#main--></details>
+</div>
+
+<div class="ex" data-id="14.0.5" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.5</span>Un risultato attraverso un puntatore</div>
+<p>Scrivi la procedura <code>void Quadrato(int x, int *ris)</code>, che scrive in <code>*ris</code> il quadrato di x. Il main è già scritto: legge n, dichiara una variabile intera q, chiama <code>Quadrato(n, &amp;q)</code> e stampa q. Per esempio, con <code>5</code> si stampa <code>25</code>. Scrivi la procedura prima del main.</p>
+<!--code:ex/14_0_5.c#dato|Il main fornito-->
+<div class="prova"><b>Prova con</b>
+<div><code>5</code> → <code>25</code></div>
+<div><code>0</code> → <code>0</code></div>
+<div><code>-4</code> → <code>16</code></div>
+</div>
+<details><summary>Soluzione</summary><p>La procedura non ha valore restituito: il risultato esce scrivendolo nella variabile del chiamante, il cui indirizzo arriva nel parametro <code>ris</code>. Nel main si passa <code>&amp;q</code>, l'indirizzo della variabile q; nella procedura <code>*ris</code> è q stessa. Il primo parametro, <code>x</code>, resta un normale passaggio per valore, perché serve solo in lettura.</p><!--code:ex/14_0_5.c#main--></details>
+</div>
+
+<div class="ex" data-id="14.0.6" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.6</span>Due risultati</div>
+<p>Scrivi la procedura <code>void MinMax(int a, int b, int *pmin, int *pmax)</code>, che scrive in <code>*pmin</code> il minore tra a e b e in <code>*pmax</code> il maggiore (se sono uguali, entrambi valgono quel numero). Il main è già scritto: legge a e b, chiama la procedura e stampa il minimo e il massimo separati da uno spazio. Per esempio, con <code>8 3</code> si stampa <code>3 8</code>. Scrivi la procedura prima del main.</p>
+<!--code:ex/14_0_6.c#dato|Il main fornito-->
+<div class="prova"><b>Prova con</b>
+<div><code>3 8</code> → <code>3 8</code></div>
+<div><code>8 3</code> → <code>3 8</code></div>
+<div><code>4 4</code> → <code>4 4</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Con <code>return</code> si restituisce un solo valore; quando i risultati sono due si usano due parametri puntatore, uno per ciascuno, e il chiamante passa gli indirizzi di due sue variabili. La procedura confronta i due valori e scrive in <code>*pmin</code> e <code>*pmax</code> nel ramo giusto. Se a e b sono uguali vale il ramo <code>else</code>, e i due risultati coincidono.</p><!--code:ex/14_0_6.c#main--></details>
+</div>
+
+<h3 class="step">Gradino 1 · mattoni</h3>
+<div class="ex" data-id="14.1.1" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.1</span>Leggere e stampare un array</div>
+<p>Scrivi due procedure: <code>void Leggi(int V[], int n)</code>, che legge n interi e li mette in V[0], …, V[n−1], e <code>void Stampa(int V[], int n)</code>, che stampa i primi n elementi di V su una riga, separati da uno spazio, e va a capo. Il main legge n (da 1 a 100), poi chiama Leggi e Stampa sullo stesso array. Esempio: con <code>3 4 5 6</code> (n = 3 e poi i tre valori) si stampa <code>4 5 6</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>3 4 5 6</code> → <code>4 5 6</code></div>
+<div><code>1 9</code> → <code>9</code></div>
+<div><code>5 -1 0 -1 0 2</code> → <code>-1 0 -1 0 2</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Il punto dell'esercizio è che Leggi riesce a riempire l'array del main senza alcun puntatore esplicito. Passando A si passa l'indirizzo del suo primo elemento, quindi V nella procedura indica le stesse celle di A: l'array non viene copiato. Il parametro n dice quanti elementi usare, perché la funzione non conosce la dimensione dell'array. In Stampa lo spazio precede ogni elemento tranne il primo.</p><!--code:ex/14_1_1.c#main--></details>
+</div>
+
+<div class="ex" data-id="14.1.2" data-g="1" data-usa="" data-schemi="accumulatore"><div class="et"><span>1.2</span>Somma degli elementi</div>
+<p>Scrivi la funzione <code>int Somma(int V[], int n)</code>, che restituisce la somma dei primi n elementi di V (0 se n vale 0). Il main legge n (da 0 a 100) e n interi con Leggi di 1.1 e stampa la somma. Esempio: con <code>4 1 2 3 4</code> si stampa <code>10</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>4 1 2 3 4</code> → <code>10</code></div>
+<div><code>1 -5</code> → <code>-5</code></div>
+<div><code>0</code> → <code>0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>È l'accumulatore della lezione 8, che ora riceve l'array dall'esterno invece di vederlo nel main. Con n = 0 il ciclo non gira e si restituisce il valore iniziale 0, che è proprio la somma di zero elementi: il caso limite non richiede codice a parte.</p><!--code:ex/14_1_2.c#main--></details>
+</div>
+
+<div class="ex" data-id="14.1.3" data-g="1" data-usa="" data-schemi="terminatore,contatore"><div class="et"><span>1.3</span>Lunghezza di una stringa</div>
+<p>Scrivi la funzione <code>int Lunghezza(char S[])</code>, che restituisce il numero di caratteri della stringa S senza usare string.h. Il main legge una parola di al massimo 49 caratteri e stampa la sua lunghezza. Esempio: con <code>ciao</code> si stampa <code>4</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>ciao</code> → <code>4</code></div>
+<div><code>a</code> → <code>1</code></div>
+<div><code>precipitevolissimevolmente</code> → <code>26</code></div>
+</div>
+<details><summary>Soluzione</summary><p>A differenza di un array di interi, una stringa non ha bisogno del parametro n: la sua fine è segnata da <code>'\0'</code>. La funzione conta i caratteri fino al terminatore escluso, come nella lezione 10, e quando il ciclo si ferma i è proprio la posizione del terminatore, cioè il numero di caratteri.</p><!--code:ex/14_1_3.c#main--></details>
+</div>
+
+<div class="ex" data-id="14.1.4" data-g="1" data-usa="" data-schemi="matrice,accumulatore"><div class="et"><span>1.4</span>Somma di una matrice</div>
+<p>Con <code>#define C 3</code>, scrivi la funzione <code>int SommaMatrice(int M[][C], int righe)</code>, che restituisce la somma di tutti gli elementi delle prime <code>righe</code> righe di M. Il main legge il numero di righe r (da 1 a 10) e poi r·3 interi, riga per riga, e stampa la somma. Esempio: con <code>2 1 2 3 4 5 6</code> (due righe: 1 2 3 e 4 5 6) si stampa <code>21</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>2 1 2 3 4 5 6</code> → <code>21</code></div>
+<div><code>1 0 0 -1</code> → <code>-1</code></div>
+<div><code>3 1 1 1 1 1 1 1 1 1</code> → <code>9</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Nell'intestazione si può omettere il numero di righe ma non quello delle colonne: per trovare M[i][j] in memoria, dove le righe sono una dopo l'altra (lezione 11), bisogna sapere quanti elementi saltare per ogni riga, e quel numero è C. Il numero di righe da elaborare arriva come parametro, come n per gli array. Il corpo è la doppia scansione della lezione 11.</p><!--code:ex/14_1_4.c#main--></details>
+</div>
+
+<div class="ex" data-id="14.1.5" data-g="1" data-usa="" data-schemi="contatore"><div class="et"><span>1.5</span>Positivi e negativi</div>
+<p>Scrivi la procedura <code>void ContaSegni(int V[], int n, int *ppos, int *pneg)</code>, che scrive in <code>*ppos</code> quanti dei primi n elementi di V sono positivi e in <code>*pneg</code> quanti sono negativi (gli zeri non contano in nessuno dei due). Il main legge n (da 0 a 100) e n interi e stampa i due conteggi. Esempio: con <code>5 3 -1 0 7 -2</code> si stampa <code>2 2</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>5 3 -1 0 7 -2</code> → <code>2 2</code></div>
+<div><code>3 0 0 0</code> → <code>0 0</code></div>
+<div><code>0</code> → <code>0 0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>I risultati sono due, quindi escono attraverso due puntatori alle variabili del main, come nella lezione 13. I contatori vanno azzerati dentro la procedura, prima del ciclo: così il risultato è corretto qualunque cosa contengano le variabili del chiamante, e con n = 0 si ottiene 0 0. Le parentesi in <code>(*ppos)++</code> sono necessarie.</p><!--code:ex/14_1_5.c#main--></details>
+</div>
+
+<h3 class="step">Gradino 2 · combinare</h3>
+<div class="ex" data-id="14.2.1" data-g="2" data-usa="14.1.1,14.1.2" data-schemi="accumulatore,contatore"><div class="et"><span>2.1</span>Media e valori sopra la media</div>
+<p class="uses">Parte da: 1.1, 1.2</p>
+<p>Scrivi due funzioni: <code>float Media(int V[], int n)</code>, che restituisce la media dei primi n elementi (n ≥ 1) usando <code>Somma</code> di 1.2, e <code>int ContaMaggiori(int V[], int n, float soglia)</code>, che restituisce quanti elementi sono strettamente maggiori di soglia. Il main legge n (da 1 a 100) e n interi con Leggi di 1.1 e stampa la media con due decimali e il numero di elementi sopra la media. Esempio: con <code>4 1 2 3 4</code> si stampa <code>2.50 2</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>4 1 2 3 4</code> → <code>2.50 2</code></div>
+<div><code>1 7</code> → <code>7.00 0</code></div>
+<div><code>3 5 5 5</code> → <code>5.00 0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Media delega la somma a Somma e si occupa solo della divisione. Il cast a float del risultato di Somma è indispensabile: tra due int la divisione sarebbe intera e 10 / 4 darebbe 2. Il main calcola la media una volta sola, la conserva in m e la passa come soglia a ContaMaggiori; le due funzioni lavorano sullo stesso array del main, che non viene mai copiato.</p><!--code:ex/14_2_1.c#main--></details>
+</div>
+
+<div class="ex" data-id="14.2.2" data-g="2" data-usa="14.1.3,13.1.4,13.3.3" data-schemi="dueindici,scambio"><div class="et"><span>2.2</span>Invertire una stringa</div>
+<p class="uses">Parte da: 1.3 e l'esercizio 1.4 della lezione 13</p>
+<p>Scrivi la procedura <code>void Inverti(char S[])</code>, che inverte l'ordine dei caratteri di S nella stringa stessa, usando <code>Lunghezza</code> di 1.3. Il main legge una parola di al massimo 49 caratteri, la inverte e la stampa. Esempio: con <code>roma</code> si stampa <code>amor</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>roma</code> → <code>amor</code></div>
+<div><code>a</code> → <code>a</code></div>
+<div><code>abc</code> → <code>cba</code></div>
+</div>
+<details><summary>Soluzione</summary><p>È l'inversione con due indici dell'esercizio 3.3 della lezione 13: i parte dal primo carattere, j dall'ultimo, cioè da Lunghezza(S) − 1, e si scambiano i caratteri finché i &lt; j. Il terminatore non va spostato, altrimenti la stringa diventerebbe vuota. La procedura modifica la stringa del main perché, come ogni array, la riceve per indirizzo.</p><!--code:ex/14_2_2.c#main--></details>
+</div>
+
+<div class="ex" data-id="14.2.3" data-g="2" data-usa="14.1.1,14.1.2,14.1.4" data-schemi="matrice,accumulatore"><div class="et"><span>2.3</span>Somme per riga</div>
+<p class="uses">Parte da: 1.1, 1.2, 1.4</p>
+<p>Con <code>#define C 3</code>, scrivi la procedura <code>void SommeRighe(int M[][C], int righe, int S[])</code>, che scrive in S[i] la somma della riga i di M, per ogni riga. Per sommare una riga usa <code>Somma</code> di 1.2, senza scrivere un altro ciclo di somma. Il main legge la matrice come in 1.4 e stampa le somme con <code>Stampa</code> di 1.1. Esempio: con <code>2 1 2 3 4 5 6</code> si stampa <code>6 15</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>2 1 2 3 4 5 6</code> → <code>6 15</code></div>
+<div><code>1 0 0 0</code> → <code>0</code></div>
+<div><code>3 1 1 1 2 2 2 3 3 3</code> → <code>3 6 9</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Una matrice è un array di righe, e <code>M[i]</code> è la riga i: un array di C interi, il cui nome vale l'indirizzo del suo primo elemento. Si può quindi passarlo a Somma insieme a C, e Somma lo tratta come qualsiasi altro array. Il risultato è un intero array di valori; la procedura lo scrive nell'array S che le passa il chiamante, che deve averlo dichiarato abbastanza grande.</p><!--code:ex/14_2_3.c#main--></details>
+</div>
+
+<div class="ex" data-id="14.2.4" data-g="2" data-usa="14.1.1,14.1.5" data-schemi="ricerca"><div class="et"><span>2.4</span>Prima e ultima occorrenza</div>
+<p class="uses">Parte da: 1.1, 1.5</p>
+<p>Scrivi la funzione <code>int Cerca(int V[], int n, int x, int *pprima, int *pultima)</code>, che restituisce 1 se x compare tra i primi n elementi di V e 0 altrimenti; se compare, scrive in <code>*pprima</code> e <code>*pultima</code> le posizioni della prima e dell'ultima occorrenza. Il main legge n (da 1 a 100), n interi e poi x; stampa le due posizioni separate da uno spazio, oppure <code>assente</code>. Esempio: con <code>6 4 7 1 7 3 7 7</code> (sei elementi e poi x = 7) si stampa <code>1 5</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>6 4 7 1 7 3 7 7</code> → <code>1 5</code></div>
+<div><code>3 1 2 3 9</code> → <code>assente</code></div>
+<div><code>1 5 5</code> → <code>0 0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>È lo schema "un esito con return, gli altri risultati con puntatori". Una sola scansione basta: a ogni occorrenza si aggiorna l'ultima posizione, che alla fine sarà quella dell'ultima occorrenza; la prima posizione invece si scrive solo la prima volta, e la variabile trovato distingue la prima occorrenza dalle successive e fa anche da esito. Se x è assente <code>*pprima</code> e <code>*pultima</code> non vengono toccati, e il chiamante non deve usarli: è per questo che la funzione restituisce l'esito.</p><!--code:ex/14_2_4.c#main--></details>
+</div>
+
+<h3 class="step">Gradino 3 · ragionare</h3>
+<div class="ex" data-id="14.3.1" data-g="3" data-usa="14.1.1,14.2.4" data-schemi="precedente,dueindici"><div class="et"><span>3.1</span>Eliminare i doppioni consecutivi</div>
+<p class="uses">Parte da: 1.1, 2.4</p>
+<p>Scrivi la funzione <code>int Compatta(int V[], int n)</code>, che elimina da V gli elementi uguali al precedente, lasciando una sola copia di ogni gruppo di valori consecutivi uguali, e restituisce il nuovo numero di elementi. L'operazione si fa nell'array stesso, senza un secondo array, e gli elementi restano nell'ordine originale. Il main legge n (da 0 a 100) e n interi, compatta l'array e lo stampa con Stampa di 1.1. Esempio: con <code>8 1 1 2 2 2 3 1 1</code> si stampa <code>1 2 3 1</code> (l'ultimo 1 resta, perché non è consecutivo al primo).</p>
+<div class="prova"><b>Prova con</b>
+<div><code>8 1 1 2 2 2 3 1 1</code> → <code>1 2 3 1</code></div>
+<div><code>1 5</code> → <code>5</code></div>
+<div><code>4 7 7 7 7</code> → <code>7</code></div>
+</div>
+<details><summary>Soluzione</summary><p>È la copia selettiva con due indici della lezione 9, fatta nello stesso array. L'indice i legge, l'indice k indica la prima cella libera della parte già compattata, che occupa V[0], …, V[k−1]. Il primo elemento si tiene sempre, quindi k parte da 1; un elemento si copia in V[k] solo se è diverso dall'ultimo tenuto, V[k−1]. Poiché k ≤ i, la scrittura non distrugge mai un elemento ancora da leggere. La funzione ha due risultati, come in 2.4: l'array modificato, che il chiamante vede perché è passato per indirizzo, e la nuova lunghezza, che esce con return e il main assegna a n.</p><!--code:ex/14_3_1.c#main--></details>
+</div>
+
+<div class="ex" data-id="14.3.2" data-g="3" data-usa="14.1.3,14.2.3" data-schemi="contatore"><div class="et"><span>3.2</span>Anagrammi</div>
+<p class="uses">Parte da: 1.3, 2.3</p>
+<p>Due parole sono anagrammi se contengono le stesse lettere lo stesso numero di volte, in un ordine qualsiasi. Scrivi la procedura <code>void ContaLettere(char S[], int C[])</code>, che scrive in C[0] quante 'a' contiene S, in C[1] quante 'b', e così via fino a C[25], e la funzione <code>int Anagrammi(char A[], char B[])</code>, che restituisce 1 se A e B sono anagrammi e 0 altrimenti. Le parole contengono solo lettere minuscole. Il main legge due parole di al massimo 49 caratteri e stampa <code>si</code> o <code>no</code>. Esempio: con <code>roma amor</code> si stampa <code>si</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>roma amor</code> → <code>si</code></div>
+<div><code>aab abb</code> → <code>no</code></div>
+<div><code>a a</code> → <code>si</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Confrontare le lettere posizione per posizione non funziona, perché l'ordine non conta. Conta invece quante volte compare ogni lettera: due parole sono anagrammi se e solo se hanno gli stessi 26 conteggi. ContaLettere riempie un array di risultati passato dal chiamante, come SommeRighe in 2.3; l'indice di una lettera è <code>S[i] - 'a'</code>, perché le minuscole hanno codici ASCII consecutivi. Anagrammi chiama ContaLettere sulle due parole e confronta i conteggi con un return anticipato alla prima differenza. Non serve confrontare le lunghezze: se i conteggi coincidono, coincidono anche le lunghezze.</p><!--code:ex/14_3_2.c#main--></details>
+</div>
+
+<div class="ex" data-id="14.3.3" data-g="3" data-usa="14.1.4,14.2.3" data-schemi="matrice,flag"><div class="et"><span>3.3</span>Punti di sella</div>
+<p class="uses">Parte da: 1.4, 2.3</p>
+<p>In una matrice, un elemento è un <em>punto di sella</em> se è il minimo della sua riga e il massimo della sua colonna. Con <code>#define C 3</code>, scrivi le funzioni <code>int MinRiga(int M[][C], int i)</code>, che restituisce il minimo della riga i, e <code>int MaxColonna(int M[][C], int righe, int j)</code>, che restituisce il massimo della colonna j. Il main legge la matrice come in 1.4 e stampa, una per riga e in ordine di riga e poi di colonna, le posizioni <code>i j</code> di tutti i punti di sella, oppure <code>nessuno</code>. Esempio: con <code>3 1 2 3 4 5 6 7 8 9</code> si stampa <code>2 0</code>: il 7 è il minimo della riga 7 8 9 e il massimo della colonna 1 4 7.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>3 1 2 3 4 5 6 7 8 9</code> → <code>2 0</code></div>
+<div><code>2 1 5 3 4 2 6</code> → <code>nessuno</code></div>
+<div><code>1 4 2 9</code> → <code>0 1</code></div>
+</div>
+<details><summary>Soluzione</summary><p>La definizione si traduce direttamente in una condizione su ogni elemento: M[i][j] è un punto di sella se è uguale a MinRiga(M, i) e a MaxColonna(M, r, j). Le due funzioni sono la ricerca del minimo e del massimo della lezione 6, una lungo una riga e l'altra lungo una colonna; MaxColonna ha bisogno del numero di righe, MinRiga no, perché ogni riga ha C elementi. Confrontare con l'uguaglianza invece di cercare la posizione del minimo gestisce senza fatica anche i valori ripetuti. Un contatore dei punti trovati, come in 2.2 della lezione 12, decide se stampare <code>nessuno</code>. Con una riga sola, ogni colonna ha un solo elemento, che è anche il suo massimo: il punto di sella è il minimo della riga.</p><!--code:ex/14_3_3.c#main--></details>
+</div>
+
+<h3 class="step">Problema finale</h3>
+<div class="ex final" data-id="14.F.1" data-g="F" data-usa="14.1.3,14.2.4,14.3.2" data-schemi="ricerca,accumulatore,massimo"><div class="et"><span>F</span>Tema d'esame: correttore ortografico</div>
+<p class="uses">Si costruisce con: 1.3, 2.4, 3.2</p>
+<p>Un correttore ortografico usa un dizionario di al più 100.000 parole, ciascuna di al più 35 lettere minuscole, memorizzato in una matrice di caratteri <code>char D[ND][LP]</code>, con <code>LP</code> = 36 (35 lettere più il terminatore): la riga D[i] è la parola i. La <em>distanza</em> tra due parole è la somma delle distanze alfabetiche tra le lettere nella stessa posizione (la distanza tra due lettere è la differenza dei loro codici senza segno: se è negativa si cambia segno, <code>if (d &lt; 0) d = -d;</code>), più 26 per ogni lettera in più della parola più lunga. Per esempio la distanza tra "casa" e "cane" è 0 + 0 + 5 + 4 = 9 (la distanza alfabetica tra s e n è 5, quella tra a ed e è 4), e quella tra "test" e "tasto" è 0 + 4 + 0 + 0 + 26 = 30.</p>
+<p>(a) Scrivi i prototipi delle tre funzioni seguenti. (b) Scrivi le loro definizioni. <code>Esiste</code> riceve una parola P, il dizionario D e il numero n di parole del dizionario, e restituisce 1 se P è nel dizionario, 0 altrimenti. <code>Distanza</code> riceve due parole e restituisce la loro distanza. <code>Suggerimento</code> riceve P, D e n ≥ 1 e restituisce la posizione nel dizionario della parola più vicina a P (la prima, in caso di parità).</p>
+<p>Per provarle usa <code>ND</code> = 100 (nel testo d'esame era 100000) e dizionari di al più 100 parole. Il main legge n e le n parole del dizionario, poi legge parole da controllare fino alla parola <code>.</code> (un punto). Per ogni parola stampa una riga: la parola, due punti, uno spazio e poi <code>ok</code> se la parola è nel dizionario, altrimenti il suggerimento. Esempio: con il dizionario casa, cane, gatto, test e la parola <code>tasto</code> si stampa <code>tasto: gatto</code>, perché la distanza da gatto è 13 + 0 + 1 + 0 + 0 = 14, minore della distanza 30 da test. Con il dizionario ab, ba e la parola bb le due distanze valgono entrambe 1, e si suggerisce ab, la prima.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>4 casa cane gatto test↵casa tasto cana .</code> → <code>casa: ok↵tasto: gatto↵cana: cane</code></div>
+<div><code>3 mare sole vento↵mari venti sale .</code> → <code>mari: mare↵venti: vento↵sale: mare</code></div>
+<div><code>2 ab ba↵bb .</code> → <code>bb: ab</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Nell'intestazione il dizionario è una matrice di caratteri, quindi si scrive <code>char D[][LP]</code>: come in 1.4, la seconda dimensione è obbligatoria. Ogni riga <code>D[i]</code> è una stringa, e si passa alle funzioni sulle stringhe come in 2.3 si passava una riga a Somma. I prototipi sono quindi <code>int Esiste(char P[], char D[][LP], int n);</code>, <code>int Distanza(char P1[], char P2[]);</code> e <code>int Suggerimento(char P[], char D[][LP], int n);</code>.</p>
+<p>Esiste è una ricerca lineare con return anticipato, come Cerca di 2.4, in cui il confronto tra parole è <code>strcmp</code>. Distanza scorre le due parole con lo stesso indice, come Lunghezza di 1.3 scorreva una stringa fino al terminatore: finché nessuna delle due è finita somma la differenza assoluta tra i codici delle lettere, che è la distanza alfabetica; poi aggiunge 26 per ogni carattere residuo. All'uscita dal primo ciclo almeno una parola è finita, quindi un if sceglie su quale continuare. Due cicli uno dopo l'altro sarebbero un errore: il primo porterebbe i oltre il terminatore della parola più corta, e il secondo leggerebbe lì caratteri che non le appartengono. Come in 3.2, è un confronto carattere per carattere che produce un numero invece di un sì o un no. Suggerimento è la ricerca del minimo con posizione: la distanza di ogni parola viene calcolata una sola volta e conservata in dcorr, e la disuguaglianza stretta conserva la prima parola in caso di parità.</p><!--code:ex/14_F_1.c#main--></details>
+</div>
+
+<h3 class="step">Ripasso</h3>
+
+<div class="ex" data-id="14.R.1" data-g="R" data-usa="09.3.2,14.1.1" data-schemi="fusione,dueindici"><div class="et"><span>R1</span>Unione di due insiemi ordinati</div>
+<p class="uses">Ti servono: la <a href="#algarray">lezione 9</a> (la fusione), la <a href="#parametri">lezione 14</a>, gli schemi <a href="#schema-fusione">fusione di due sequenze ordinate</a> e <a href="#schema-dueindici">due indici con ruoli diversi</a> e gli esercizi <a href="#algarray/ex-09.3.2">3.2 della lezione 9</a> e <a href="#parametri/ex-14.1.1">1.1 della lezione 14</a>.</p>
+<p>Scrivi le funzioni prima del main. <code>void Leggi(int V[], int n)</code> legge n interi in V, come in 1.1. <code>int Unione(int A[], int na, int B[], int nb, int C[])</code> scrive in C, in ordine crescente, tutti i valori che compaiono in A, in B o in entrambi, ciascuno una volta sola, e restituisce quanti ne ha scritti. A e B sono in ordine strettamente crescente. Il main legge na e gli na elementi di A, poi nb e gli nb elementi di B (0 ≤ na, nb ≤ 100), e stampa C su una riga, con gli elementi separati da uno spazio. Per esempio con A = <code>1 4 6</code> e B = <code>4 5 6</code> si stampa <code>1 4 5 6</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>3↵1 4 6↵3↵4 5 6</code> → <code>1 4 5 6</code></div>
+<div><code>0↵2↵3 7</code> → <code>3 7</code></div>
+<div><code>2↵1 2↵2↵1 2</code> → <code>1 2</code></div>
+</div>
+<details><summary>Soluzione</summary><p>È la fusione di 3.2 della lezione 9: due indici <code>i</code> e <code>j</code> scorrono A e B, un terzo indice <code>k</code> scrive in C, e a ogni passo si copia il minore dei due elementi correnti, avanzando solo nella sequenza da cui è stato preso. Qui c'è un terzo caso: se <code>A[i] == B[j]</code> il valore è comune, si copia una volta sola e avanzano entrambi gli indici. Quando una delle due sequenze finisce, si copia il resto dell'altra, e al più uno dei due cicli finali gira. Gli array arrivano alle funzioni come indirizzo del primo elemento, per cui <code>Leggi</code> e <code>Unione</code> scrivono direttamente in quelli del main; poiché un array non porta con sé la lunghezza, na e nb sono parametri a parte. <code>Unione</code> restituisce k, che al main serve per sapere quanti elementi stampare. C ha 200 elementi, perché l'unione non supera na + nb. Con na = 0 il primo ciclo non gira e C è una copia di B.</p><!--code:ex/14_R_1.c#main--></details>
+</div>
+
+<div class="ex" data-id="14.R.2" data-g="R" data-usa="07.3.3,14.1.3" data-schemi="contatore,dueindici"><div class="et"><span>R2</span>Compressione di una parola</div>
+<p class="uses">Ti servono: la <a href="#algoritmi">lezione 7</a> (il Run-Length Code), la <a href="#stringhe">lezione 10</a> (<code>strlen</code>), la <a href="#parametri">lezione 14</a>, gli schemi <a href="#schema-contatore">contatore</a> e <a href="#schema-dueindici">due indici con ruoli diversi</a> e gli esercizi <a href="#algoritmi/ex-07.3.3">3.3 della lezione 7</a> e <a href="#parametri/ex-14.1.3">1.3 della lezione 14</a>.</p>
+<p>Scrivi le funzioni prima del main. <code>int Comprimi(char S[], char R[])</code> scrive in R la compressione a corse di S: per ogni gruppo di caratteri uguali consecutivi scrive il carattere e, subito dopo, il numero dei suoi esemplari come cifra. Restituisce la lunghezza di R. S è una parola di lettere minuscole, di 1-99 caratteri, e nessun carattere si ripete più di 9 volte di fila. Il main legge S con <code>scanf("%99s", S)</code>, stampa R e, sulla riga dopo, <code>risparmio: d</code>, dove d è la lunghezza di S meno quella di R (può essere negativo). Per esempio <code>aaabcc</code> diventa <code>a3b1c2</code>, con risparmio 0.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>aaabcc</code> → <code>a3b1c2↵risparmio: 0</code></div>
+<div><code>a</code> → <code>a1↵risparmio: -1</code></div>
+<div><code>zzzzzzzz</code> → <code>z8↵risparmio: 6</code></div>
+</div>
+<details><summary>Soluzione</summary><p>È il Run-Length Code di 3.3 della lezione 7, applicato a una stringa che è già tutta in memoria. Si può quindi contare la corsa guardando avanti: a partire da <code>i</code>, il contatore <code>n</code> cresce finché <code>S[i + n] == S[i]</code>, e il terminatore ferma il ciclo da solo, perché <code>'\0'</code> non è uguale a nessuna lettera. Si scrivono in R il carattere e la cifra, e <code>i</code> salta di n posizioni. Gli indici sono due con ruoli diversi: <code>i</code> legge in S e <code>k</code> scrive in R, avanzando di 2 a ogni corsa. La cifra del numero n è il carattere <code>'0' + n</code>, perché i codici delle cifre sono consecutivi. R deve finire con <code>'\0'</code>, scritto a mano: senza il terminatore <code>%s</code> non saprebbe dove fermarsi. R ha 200 caratteri perché ogni carattere di S può diventarne due. La funzione modifica un array del main, e per un array non serve altro che il suo nome come argomento. Il risparmio usa <code>strlen</code> con il cast a <code>int</code>, come nella lezione 10.</p><!--code:ex/14_R_2.c#main--></details>
+</div>
+
+<div class="ex" data-id="14.R.3" data-g="R" data-usa="09.2.1,08.1.5" data-schemi="selezione,flag,matrice,contatore"><div class="et"><span>R3</span>Righe uguali a meno dell'ordine</div>
+<p class="uses">Ti servono: la <a href="#array">lezione 8</a> (il confronto fra array), la <a href="#algarray">lezione 9</a> (ordinamento per selezione), la <a href="#matrici">lezione 11</a>, la <a href="#parametri">lezione 14</a>, gli schemi <a href="#schema-selezione">ordinamento per selezione</a>, <a href="#schema-flag">verifica "per ogni" ed "esiste"</a>, <a href="#schema-matrice">scansione di una matrice</a> e <a href="#schema-contatore">contatore</a> e gli esercizi <a href="#algarray/ex-09.2.1">2.1 della lezione 9</a> e <a href="#array/ex-08.1.5">1.5 della lezione 8</a>.</p>
+<p>Scrivi le funzioni prima del main, e dopo <code>#define DIM 10</code>. <code>void OrdinaRiga(int M[][DIM], int i, int c)</code> ordina in modo crescente i primi c elementi della riga i della matrice M. <code>int Uguali(int M[][DIM], int i, int j, int c)</code> restituisce 1 se le righe i e j hanno uguali, posizione per posizione, i primi c elementi, 0 altrimenti. Il main legge r e c (1 ≤ r, c ≤ 10) e una matrice di r righe e c colonne di interi, ordina ogni riga, e per ogni coppia di righe i &lt; j uguali dopo l'ordinamento stampa <code>righe i j</code>, in ordine crescente di i e, a parità di i, di j. Alla fine stampa <code>coppie: k</code>, con k il numero delle coppie. Per esempio con le righe <code>1 2 3</code>, <code>3 1 2</code> e <code>2 2 2</code> si stampano <code>righe 0 1</code> e <code>coppie: 1</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>3 3↵1 2 3↵3 1 2↵2 2 2</code> → <code>righe 0 1↵coppie: 1</code></div>
+<div><code>2 2↵1 2↵1 3</code> → <code>coppie: 0</code></div>
+<div><code>3 1↵4↵4↵4</code> → <code>righe 0 1↵righe 0 2↵righe 1 2↵coppie: 3</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Due righe che hanno gli stessi elementi con le stesse ripetizioni diventano identiche quando vengono ordinate, e il problema si riduce a due passi già noti. Primo, ordinare ogni riga: è l'ordinamento per selezione di 2.1 della lezione 9, applicato agli elementi <code>M[i][...]</code> di una sola riga. Secondo, confrontare due righe posizione per posizione, come in 1.5 della lezione 8: la funzione esce con 0 al primo elemento diverso, e con 1 se il ciclo arriva alla fine. Nell'intestazione di una matrice il numero di colonne va scritto, <code>M[][DIM]</code>, perché serve a calcolare dove comincia ogni riga; il numero di righe no. Le funzioni ricevono l'indirizzo della matrice del main: <code>OrdinaRiga</code> la modifica, e dopo il ciclo di ordinamento tutte le righe sono ordinate nel main. Le coppie si scorrono con <code>j</code> che parte da <code>i + 1</code>, per non confrontare una riga con se stessa né contare la stessa coppia due volte, e il contatore <code>coppie</code> parte da 0.</p><!--code:ex/14_R_3.c#main--></details>
+</div>

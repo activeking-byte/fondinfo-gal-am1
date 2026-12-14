@@ -1,0 +1,12 @@
+<div class="ex" data-id="P.009" data-g="1" data-lez="04" data-schemi="" data-usa=""><div class="et"><span>P.009</span>Vocale o consonante</div>
+<p>Leggi una lettera minuscola dell'alfabeto inglese. Stampa <code>vocale</code> se è una delle cinque lettere <code>a</code>, <code>e</code>, <code>i</code>, <code>o</code>, <code>u</code>, altrimenti stampa <code>consonante</code>. Per esempio <code>e</code> dà <code>vocale</code> e <code>z</code> dà <code>consonante</code>. Usa uno <code>switch</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>a</code> → <code>vocale</code></div>
+<div><code>b</code> → <code>consonante</code></div>
+<div><code>u</code> → <code>vocale</code></div>
+<div><code>z</code> → <code>consonante</code></div>
+</div>
+<div class="ind1"><p>Nessuno schema del catalogo serve qui: è lo <code>switch</code> della <a href="#decisioni" data-go="decisioni">lezione 4</a>. Rileggi che cosa succede quando un <code>case</code> non termina con <code>break</code>: qui la «caduta» nel caso successivo è utile.</p></div>
+<div class="ind2"><p>Variabili: <code>c</code> di tipo <code>char</code>, letto con uno spazio prima di <code>%c</code>. Cinque lettere hanno la stessa azione, quindi cinque etichette <code>case</code> di seguito senza istruzioni in mezzo, e un solo <code>break</code> dopo l'ultima azione. Tutte le altre lettere finiscono nel <code>default</code>.</p></div>
+<details class="sol"><summary>Soluzione</summary><p>Nello <code>switch</code> l'esecuzione parte dal <code>case</code> che corrisponde e prosegue fino al primo <code>break</code>. Scrivendo le etichette <code>a</code>, <code>e</code>, <code>i</code>, <code>o</code>, <code>u</code> una sotto l'altra, ciascuna cade nella successiva e tutte arrivano allo stesso <code>printf</code>, seguito dal <code>break</code>. Il <code>default</code> raccoglie le lettere restanti. Nella <code>scanf</code> lo spazio davanti a <code>%c</code> fa saltare gli a capo e gli spazi, in modo che <code>c</code> contenga la lettera.</p><!--code:palestra/009.c#main--></details>
+</div>

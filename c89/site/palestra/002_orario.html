@@ -1,0 +1,12 @@
+<div class="ex" data-id="P.002" data-g="1" data-lez="02" data-schemi="" data-usa=""><div class="et"><span>P.002</span>Che ora sarà</div>
+<p>Leggi l'ora <code>h</code> (da 0 a 23), i minuti <code>m</code> (da 0 a 59) e una durata <code>d</code> in minuti (da 0 a 10000). Stampa l'orario che segna l'orologio dopo <code>d</code> minuti, come due interi separati da uno spazio: prima l'ora (da 0 a 23), poi i minuti (da 0 a 59). Per esempio con <code>22 50 30</code> si stampa <code>23 20</code>. Dopo le 23:59 si riparte da 0:00.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>22 50 30</code> → <code>23 20</code></div>
+<div><code>23 59 1</code> → <code>0 0</code></div>
+<div><code>8 15 0</code> → <code>8 15</code></div>
+<div><code>10 0 10000</code> → <code>8 40</code></div>
+</div>
+<div class="ind1"><p>Non c'è nessuno schema da applicare: serve l'aritmetica intera della <a href="#programma" data-go="programma">lezione 2</a>. Rileggi cosa fanno <code>/</code> e <code>%</code> tra interi e pensa a quale dei due serve per «ricominciare da capo» dopo un certo numero.</p></div>
+<div class="ind2"><p>Variabili: <code>t</code> = i minuti trascorsi dalla mezzanotte, <code>h</code>, <code>m</code>, <code>d</code>. Passo: <code>t = h * 60 + m + d</code>. Poi da <code>t</code> si ricavano le ore intere con <code>/ 60</code> e i minuti rimasti con <code>% 60</code>. Le ore intere possono superare 23: quale operazione le riporta tra 0 e 23?</p></div>
+<details class="sol"><summary>Soluzione</summary><p>Conviene contare tutto in minuti dalla mezzanotte: <code>t = h * 60 + m + d</code>. I minuti dell'orologio sono il resto della divisione di <code>t</code> per 60. Le ore intere trascorse sono <code>t / 60</code>, ma l'orologio ne segna soltanto 24 prima di ricominciare, quindi si prende il resto per 24 di quel quoziente. Con <code>10 0 10000</code> si ha <code>t = 10600</code>, 176 ore intere e 40 minuti; 176 % 24 vale 8, quindi si stampa <code>8 40</code>.</p><!--code:palestra/002.c#main--></details>
+</div>

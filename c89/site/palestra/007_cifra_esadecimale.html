@@ -1,0 +1,14 @@
+<div class="ex" data-id="P.007" data-g="1" data-lez="03,04" data-schemi="" data-usa=""><div class="et"><span>P.007</span>Una cifra esadecimale</div>
+<p>Leggi un intero <code>n</code> tra 0 e 15 e stampa la cifra esadecimale corrispondente come carattere: da <code>0</code> a <code>9</code> per i valori fino a 9, poi <code>A</code>, <code>B</code>, <code>C</code>, <code>D</code>, <code>E</code>, <code>F</code> per 10, 11, 12, 13, 14, 15. Per esempio 12 diventa <code>C</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>7</code> → <code>7</code></div>
+<div><code>12</code> → <code>C</code></div>
+<div><code>0</code> → <code>0</code></div>
+<div><code>9</code> → <code>9</code></div>
+<div><code>10</code> → <code>A</code></div>
+<div><code>15</code> → <code>F</code></div>
+</div>
+<div class="ind1"><p>Nessuno schema del catalogo serve qui. Rileggi nella <a href="#bit" data-go="bit">lezione 3</a> che i caratteri sono numeri e che le cifre sono in codici consecutivi, e nella <a href="#decisioni" data-go="decisioni">lezione 4</a> come scegliere tra due calcoli.</p></div>
+<div class="ind2"><p>Variabili: <code>n</code> di tipo <code>int</code>, <code>c</code> di tipo <code>char</code>. Il carattere cercato è un codice: da quale codice si parte nei due casi, <code>n</code> minore di 10 oppure no, e quanto si somma? Per i valori da 10 in poi conta la distanza da 10.</p></div>
+<details class="sol"><summary>Soluzione</summary><p>I codici dei caratteri da <code>0</code> a <code>9</code> sono consecutivi, e lo stesso vale per le lettere da <code>A</code> a <code>F</code>. Per <code>n</code> minore di 10 il carattere è <code>0</code> più <code>n</code>. Da 10 in poi la lettera <code>A</code> corrisponde a 10, la <code>B</code> a 11 e così via, quindi il carattere è <code>A</code> più <code>n - 10</code>. Con <code>n = 12</code> si ottiene <code>A</code> più 2, cioè <code>C</code>. Il carattere si stampa con <code>%c</code>.</p><!--code:palestra/007.c#main--></details>
+</div>

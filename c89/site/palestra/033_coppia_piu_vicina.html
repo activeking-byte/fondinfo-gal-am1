@@ -1,0 +1,12 @@
+<div class="ex" data-id="P.033" data-g="3" data-lez="06,09" data-schemi="selezione,precedente" data-usa=""><div class="et"><span>P.033</span>La coppia più vicina</div>
+<p>Leggi un intero <code>n</code> da 2 a 100, poi <code>n</code> interi compresi tra -1000 e 1000 (possono ripetersi). Stampa la minima distanza tra due elementi in posizioni diverse, cioè il minimo di <code>|V[i] - V[j]|</code> per <code>i</code> diverso da <code>j</code>. Per esempio, con 20 3 11 8 30 le coppie più vicine sono 8 e 11, a distanza 3, e si stampa 3. Non si provano tutte le coppie: si ordina l'array con l'ordinamento per selezione, poi si guardano soltanto gli elementi vicini.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>5↵20 3 11 8 30</code> → <code>3</code></div>
+<div><code>2↵7 7</code> → <code>0</code></div>
+<div><code>2↵-5 4</code> → <code>9</code></div>
+<div><code>6↵100 1 50 99 2 70</code> → <code>1</code></div>
+</div>
+<div class="ind1"><p>Due schemi in sequenza: prima <a href="#schema-selezione" data-go="schema-selezione">Ordinamento per selezione</a> per ordinare l'array, poi <a href="#schema-precedente" data-go="schema-precedente">Confronto con il precedente</a> per confrontare ogni elemento con il precedente e tenere la differenza minima. Chiediti perché, dopo l'ordinamento, basta guardare gli elementi adiacenti.</p></div>
+<div class="ind2"><p>Dopo l'ordinamento <code>V[0] &lt;= V[1] &lt;= ... &lt;= V[n-1]</code>. Stato del secondo ciclo: <code>min</code> = la minima differenza tra elementi adiacenti già esaminati. Inizio: <code>min = V[1] - V[0]</code>, la prima differenza (esiste, perché <code>n &gt;= 2</code>). Passo: per <code>i</code> da 2 a <code>n - 1</code>, <code>d = V[i] - V[i - 1]</code>; se <code>d &lt; min</code>, <code>min = d</code>. Le differenze sono già non negative.</p></div>
+<details class="sol"><summary>Soluzione</summary><p>Se tre elementi ordinati sono a, b, c con a ≤ b ≤ c, la distanza tra a e c è la somma delle distanze tra a e b e tra b e c, quindi non è minore di nessuna delle due: la coppia più vicina è sempre formata da due elementi adiacenti nell'ordine. Per questo si ordina con la selezione e poi si confrontano solo <code>n - 1</code> coppie. Nell'array ordinato la differenza <code>V[i] - V[i - 1]</code> non è mai negativa, quindi non serve il valore assoluto. Con 100 1 50 99 2 70 l'array ordinato è 1 2 50 70 99 100: le differenze sono 1, 48, 20, 29, 1 e la minima è 1. Con due elementi uguali la differenza è 0.</p><!--code:palestra/033.c#main--></details>
+</div>

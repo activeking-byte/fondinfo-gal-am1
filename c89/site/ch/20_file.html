@@ -1,0 +1,523 @@
+<!--meta {"id":"file","n":"20","lv":6,"t":"File e argomenti da riga di comando","min":80,"req":["struct","stringhe"],"goal":"Scrivere e leggere file di testo e binari con il ciclo di lettura corretto, accedere direttamente a un record e ricevere nomi di file dalla riga di comando."}-->
+<div class="read">
+<div class="key"><b>IDEA CHIAVE</b>Un file è una sequenza di byte che resta sul disco quando il programma finisce. Il programma lo raggiunge attraverso un <code>FILE *</code> ottenuto con <code>fopen</code>, e ogni funzione che legge <strong>restituisce un valore che dice se la lettura è riuscita</strong>: il ciclo di lettura si regge su quel valore, mai su <code>feof</code>.</div>
+
+<h2>1. Che cos'è un file e perché serve</h2>
+<p>Tutte le variabili viste finora vivono nella memoria centrale e spariscono quando il programma termina. I dati letti con <code>scanf</code> vanno digitati ogni volta, e ciò che si stampa con <code>printf</code> resta solo sullo schermo. Un <strong>file</strong> risolve entrambi i problemi: è una sequenza di byte, con un nome, conservata sul disco. Un programma può scriverci i propri risultati, e un altro programma, o lo stesso il giorno dopo, può rileggerli.</p>
+<p>Il programma non accede al disco direttamente. Chiede alla libreria <code>stdio.h</code> di <strong>aprire</strong> il file con <code>fopen</code>, e la libreria prepara una struct di tipo <code>FILE</code> in cui annota tutto ciò che serve: quale file è, a che punto si è arrivati a leggere o scrivere (l'<em>indicatore di posizione</em>), un'area di memoria di appoggio (il <em>buffer</em>) e due indicatori, uno di fine file e uno di errore. <code>fopen</code> restituisce l'indirizzo di quella struct. Il programma lo conserva in una variabile di tipo <code>FILE *</code> e lo passa a ogni funzione che lavora sul file. Non si usano mai i campi della struct direttamente: il puntatore serve solo da "segnalibro" da consegnare alla libreria.</p>
+<div class="fig"><svg viewBox="0 0 700 170" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono,Menlo,monospace">
+<defs><marker id="a20" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#86aef0"/></marker></defs>
+<text x="20" y="28" fill="#a2aabb" font-size="12" font-family="Inter,Arial,sans-serif">il tuo programma</text>
+<text x="30" y="62" fill="#bda2ef" font-size="14">f</text>
+<rect x="20" y="70" width="70" height="40" rx="6" fill="#191d26" stroke="#86aef0"/><circle cx="55" cy="90" r="4" fill="#86aef0"/>
+<path d="M60,90 L196,90" stroke="#86aef0" stroke-width="2" marker-end="url(#a20)"/>
+<text x="128" y="80" fill="#86aef0" font-size="12" text-anchor="middle">FILE *</text>
+<text x="200" y="28" fill="#a2aabb" font-size="12" font-family="Inter,Arial,sans-serif">struct FILE (gestita da stdio.h)</text>
+<rect x="200" y="40" width="230" height="100" rx="8" fill="#191d26" stroke="#6fd0a0"/>
+<text x="214" y="64" fill="#dde1e8" font-size="12.5">quale file: dati.txt</text>
+<text x="214" y="86" fill="#f0b45c" font-size="12.5">posizione: 7</text>
+<text x="214" y="108" fill="#dde1e8" font-size="12.5">buffer: [ … ]</text>
+<text x="214" y="130" fill="#dde1e8" font-size="12.5">fine file? errore?</text>
+<path d="M432,90 L506,90" stroke="#6fd0a0" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="520" y="28" fill="#a2aabb" font-size="12" font-family="Inter,Arial,sans-serif">sul disco: dati.txt</text>
+<g font-size="12.5" text-anchor="middle">
+<g fill="#0c0e12" stroke="#262c39"><rect x="510" y="70" width="26" height="40"/><rect x="536" y="70" width="26" height="40"/><rect x="562" y="70" width="26" height="40"/><rect x="588" y="70" width="26" height="40"/><rect x="614" y="70" width="26" height="40"/><rect x="640" y="70" width="26" height="40"/></g>
+<g fill="#dde1e8"><text x="523" y="95">4</text><text x="549" y="95">2</text><text x="575" y="95">↵</text><text x="601" y="95">1</text><text x="627" y="95">7</text><text x="653" y="95">↵</text></g>
+</g>
+<text x="590" y="132" fill="#a2aabb" font-size="11.5" text-anchor="middle" font-family="Inter,Arial,sans-serif">una sequenza di byte</text>
+</svg></div>
+<p>L'apertura può fallire: il file da leggere non esiste, si trova in un'altra cartella, oppure non si hanno i permessi. In quel caso <code>fopen</code> restituisce <code>NULL</code>. Passare <code>NULL</code> a una funzione di lettura ha un comportamento indefinito, di solito il crollo del programma, quindi <strong>ogni fopen è seguita da un controllo</strong>. Alla fine si chiude il file con <code>fclose(f)</code>.</p>
+<p>Il secondo argomento di <code>fopen</code>, il <em>modo</em>, dice che cosa si intende fare:</p>
+<table><tr><th>Modo</th><th>Per</th><th>Se il file esiste già</th><th>Se non esiste</th></tr>
+<tr><td><code>"r"</code></td><td>leggere</td><td>resta intatto</td><td>fopen restituisce NULL</td></tr>
+<tr><td><code>"w"</code></td><td>scrivere</td><td><strong>viene svuotato</strong></td><td>viene creato</td></tr>
+<tr><td><code>"a"</code></td><td>scrivere in coda</td><td>si aggiunge in fondo</td><td>viene creato</td></tr>
+<tr><td><code>"r+"</code></td><td>leggere e riscrivere</td><td>resta intatto</td><td>fopen restituisce NULL</td></tr></table>
+<!--code:ex/20_apri.c#main|Primo passo: aprire, controllare, chiudere-->
+<figure class="code"><figcaption><span>Terminale: prima senza dati.txt, poi dopo averlo creato</span></figcaption><pre>$ ./apri
+impossibile aprire dati.txt
+$ ./apri
+dati.txt aperto</pre></figure>
+<div class="pq"><b>PERCHÉ fclose È NECESSARIA</b>Scrivere sul disco un byte alla volta sarebbe lentissimo. La libreria accumula ciò che scrivi nel buffer e lo trasferisce sul disco in un colpo solo quando il buffer è pieno. <code>fclose</code> svuota il buffer e libera la struct FILE: senza, le ultime scritture possono non arrivare mai nel file. Anche il numero di file aperti contemporaneamente è limitato, quindi un file che non serve più va chiuso.</div>
+<div class="pq"><b>PERCHÉ return 1</b>Il valore restituito da <code>main</code> arriva al sistema operativo: per convenzione 0 significa "tutto bene" e un valore diverso da 0 "qualcosa è andato storto". Se il file non si apre non ha senso proseguire, e il programma termina segnalando l'errore.</div>
+
+<div class="note"><b>COME FARE LE PROVE CON I FILE</b>
+<p><strong>Creare un file di prova.</strong> Si usa un editor di testo semplice: Blocco note su Windows, TextEdit su macOS (dopo aver scelto Formato → Converti in formato Solo testo), oppure l'editor in cui scrivi i programmi. Word e simili non vanno bene, perché salvano anche la formattazione. Scrivi il contenuto e salva con il nome esatto usato nel programma, per esempio <code>dati.txt</code>. Su Windows le estensioni sono spesso nascoste e il Blocco note può aggiungere <code>.txt</code> da solo: se salvi "dati.txt" con il tipo "Documenti di testo" il file può diventare <code>dati.txt.txt</code>, e fopen non lo trova.</p>
+<p><strong>Dove deve stare.</strong> Un nome come <code>"dati.txt"</code> è un <em>percorso relativo</em>: il file viene cercato, o creato, nella <strong>cartella corrente</strong> del programma, cioè la cartella da cui il programma è stato lanciato. Non è necessariamente la cartella del file <code>.c</code> né quella dell'eseguibile. Dal terminale la cartella corrente è quella in cui ti trovi (la cambi con <code>cd</code> e ne vedi il contenuto con <code>ls</code>, o <code>dir</code> su Windows). In un ambiente di sviluppo dipende dalle impostazioni del progetto. Il modo più sicuro per scoprirla è eseguire una volta il programma del passo 2, che crea <code>quadrati.txt</code>: la cartella in cui compare quel file è la cartella corrente, e lì vanno messi i file da leggere. Si può anche scrivere un percorso completo, come <code>"C:/prove/dati.txt"</code>; nelle stringhe C la barra rovesciata va raddoppiata (<code>"C:\\prove\\dati.txt"</code>), per questo è più comodo usare <code>/</code>, che funziona anche su Windows.</p>
+<p><strong>Controllare il risultato.</strong> Un file di testo prodotto dal programma si apre con lo stesso editor, oppure si stampa nel terminale con <code>cat quadrati.txt</code> (<code>type quadrati.txt</code> su Windows). Se l'editor era già aperto sul file, ricaricalo: potrebbe mostrare la versione precedente. Un file binario invece non si legge con un editor: per controllarlo si scrive un piccolo programma che lo rilegge, come si fa nel passo 6.</p></div>
+
+<h2>2. Scrivere un file di testo: fprintf</h2>
+<p><code>fprintf(f, formato, …)</code> funziona come <code>printf</code>, con un argomento in più all'inizio: il file in cui scrivere. Il programma seguente crea <code>quadrati.txt</code> e ci scrive, una per riga, i numeri da 1 a 5 seguiti dal loro quadrato.</p>
+<!--code:ex/20_scrivi.c#main|Scrivere un file di testo-->
+<figure class="code"><figcaption><span>Terminale</span></figcaption><pre>$ ./scrivi
+scritto quadrati.txt
+$ cat quadrati.txt
+1 1
+2 4
+3 9
+4 16
+5 25</pre></figure>
+<p>Sullo schermo compare solo la conferma: i numeri sono andati nel file. Apri <code>quadrati.txt</code> con l'editor e troverai esattamente quello che <code>printf</code> avrebbe stampato con lo stesso formato. Un file di testo contiene <strong>caratteri</strong>: il numero 16 è registrato come il carattere <code>'1'</code> seguito dal carattere <code>'6'</code>, e ogni <code>\n</code> del formato diventa un carattere "a capo". La terza riga, per esempio, occupa 4 byte:</p>
+<table><tr><th>byte</th><td><code>'3'</code></td><td><code>' '</code></td><td><code>'9'</code></td><td><code>'\n'</code></td></tr>
+<tr><th>codice ASCII</th><td>51</td><td>32</td><td>57</td><td>10</td></tr></table>
+<p>Due prove utili. Esegui il programma due volte: il file contiene ancora 5 righe, perché il modo <code>"w"</code> lo svuota a ogni apertura. Poi cambia il modo in <code>"a"</code> ed esegui di nuovo: le righe diventano 10, perché ora si scrive in coda a ciò che c'era.</p>
+
+<h2>3. Leggere con fscanf, e il ciclo corretto</h2>
+<p><code>fscanf(f, formato, …)</code> è la <code>scanf</code> dei file: legge dal file invece che dalla tastiera. Come <code>scanf</code>, restituisce un intero che finora abbiamo ignorato e che qui diventa essenziale:</p>
+<table><tr><th>fscanf(f, "%d %d", &amp;n, &amp;q) restituisce</th><th>significa</th></tr>
+<tr><td>2</td><td>ha letto e convertito entrambi i numeri</td></tr>
+<tr><td>0 o 1</td><td>ha trovato qualcosa che non è un numero dopo averne convertiti 0 o 1</td></tr>
+<tr><td><code>EOF</code> (un valore negativo)</td><td>il file è finito prima di poter convertire qualunque cosa</td></tr></table>
+<p>Ogni lettura riprende dal punto in cui si era fermata la precedente, perché la libreria fa avanzare l'indicatore di posizione. Il ciclo di lettura è quindi lo schema "lettura fino a terminatore" della lezione 6, in cui il terminatore è la fine del file e la lettura sta dentro la condizione: si <strong>prova a leggere</strong>, e si elaborano i dati <strong>solo se</strong> la lettura è riuscita.</p>
+<p class="schref">Scheda dello schema: <a href="#schema-eof" data-go="schema-eof">Lettura di un file fino alla fine</a>.</p>
+<!--code:ex/20_leggi.c#main|Leggere quadrati.txt con il ciclo corretto-->
+<figure class="code"><figcaption><span>Terminale (quadrati.txt creato al passo 2)</span></figcaption><pre>$ ./leggi
+righe lette: 5, somma dei quadrati: 55</pre></figure>
+<p>Il confronto è <code>== 2</code> e non <code>!= EOF</code>: se il file contenesse una parola al posto di un numero, fscanf restituirebbe 0 a ogni giro senza mai avanzare, e con <code>!= EOF</code> il ciclo non finirebbe più.</p>
+
+<h3>Perché non <code>while (!feof(f))</code></h3>
+<p>Molti scrivono il ciclo così, pensando che <code>feof(f)</code> risponda alla domanda "il file è finito?". In realtà <code>feof</code> restituisce vero solo se <strong>una lettura precedente</strong> ha già tentato di andare oltre la fine. Guarda il passato, non il futuro. Ecco lo stesso programma scritto in quel modo:</p>
+<!--code:ex/20_feof.c#main|Il ciclo sbagliato-->
+<figure class="code"><figcaption><span>Terminale (stesso quadrati.txt)</span></figcaption><pre>$ ./feof
+righe lette: 6, somma dei quadrati: 80</pre></figure>
+<p>Il risultato è sbagliato: 6 righe e 80 = 55 + 25. Seguiamo gli ultimi giri.</p>
+<table><tr><th>giro</th><th>feof prima del giro</th><th>che cosa fa fscanf</th><th>q</th><th>somma</th></tr>
+<tr><td>5</td><td>falso</td><td>legge <code>5 25</code> e si ferma prima del <code>'\n'</code> finale, che non appartiene al numero</td><td>25</td><td>55</td></tr>
+<tr><td>6</td><td><strong>falso</strong>: nessuna lettura ha ancora toccato la fine</td><td>salta il <code>'\n'</code>, trova la fine del file, restituisce EOF e solo ora accende l'indicatore di fine</td><td>25 (vecchio)</td><td>80</td></tr>
+<tr><td>—</td><td>vero</td><td>il ciclo termina</td><td></td><td></td></tr></table>
+<p>Il sesto giro elabora un dato che non è stato letto: <code>q</code> contiene ancora il 25 del giro prima. C'è di peggio: se il file non terminasse con un a capo, la lettura di 25 toccherebbe già la fine e il ciclo si fermerebbe al momento giusto. L'errore quindi compare o scompare secondo un dettaglio invisibile nell'editor. Con il ciclo che controlla il valore restituito il problema non si pone.</p>
+
+<h2>4. Carattere per carattere: fgetc</h2>
+<p><code>c = fgetc(f)</code> legge il prossimo carattere del file e lo restituisce, oppure restituisce <code>EOF</code> se il file è finito. Il ciclo ha la stessa forma di prima, con la lettura dentro la condizione:</p>
+<pre class="c">while ((c = fgetc(f)) != EOF)
+   … elabora c …</pre>
+<p>Le parentesi intorno all'assegnamento sono obbligatorie: <code>!=</code> ha precedenza più alta di <code>=</code>, quindi <code>c = fgetc(f) != EOF</code> assegnerebbe a c il risultato del confronto, cioè 0 o 1.</p>
+<div class="pq"><b>PERCHÉ c È UN int E NON UN char</b>Un byte può assumere 256 valori, e fgetc li restituisce tutti come numeri da 0 a 255. In più deve poter restituire EOF, che è negativo (di solito −1). Sono 257 risultati diversi, e un <code>char</code> ne distingue solo 256: uno dei due si confonderebbe con l'altro. Se il char è con segno, il byte 255 diventa −1 e il ciclo si ferma prima della fine; se è senza segno, EOF diventa 255, il confronto con −1 non è mai vero e il ciclo non termina. In un <code>int</code> c'è posto per tutti.</div>
+<p>Il programma seguente conta i caratteri e le righe di <code>testo.txt</code>. L'a capo è un carattere come gli altri: viene contato tra i caratteri, e contare gli a capo significa contare le righe.</p>
+<!--code:ex/20_fgetc.c#main|Contare caratteri e righe-->
+<figure class="code"><figcaption><span>Terminale (testo.txt contiene due righe: ciao, mondo)</span></figcaption><pre>$ ./fgetc
+caratteri: 11, righe: 2</pre></figure>
+<p>I caratteri sono 4 + 1 + 5 + 1 = 11: le lettere più due a capo. Per scrivere un carattere si usa <code>fputc(c, f)</code>.</p>
+
+<h2>5. Riga per riga: fgets</h2><!--tappa:2-->
+<p><code>fgets(s, n, f)</code> legge una riga intera e la mette nella stringa <code>s</code>. Si ferma dopo il primo <code>'\n'</code>, che <strong>viene conservato</strong> nella stringa, oppure dopo n − 1 caratteri, e in ogni caso aggiunge <code>'\0'</code>. Restituisce <code>NULL</code> quando il file è finito. Per righe lunghe al più 100 caratteri serve quindi un array di 102: 100 caratteri, l'a capo e il terminatore. Una riga più lunga verrebbe letta in più pezzi, uno per chiamata.</p>
+<!--code:ex/20_fgets.c#main|Numerare le righe di un file-->
+<figure class="code"><figcaption><span>Terminale (stesso testo.txt)</span></figcaption><pre>$ ./fgets
+1: ciao (4 caratteri)
+2: mondo (5 caratteri)</pre></figure>
+<p>Senza le due righe che tolgono l'a capo, la stampa andrebbe a capo dopo ogni parola e le lunghezze sarebbero 5 e 6. Il controllo <code>len &gt; 0</code> non è superfluo: protegge l'accesso <code>riga[len - 1]</code>. Se l'ultima riga del file non termina con un a capo, fgets la legge lo stesso, senza <code>'\n'</code>. <code>fputs(s, f)</code> fa l'opposto: scrive la stringa così com'è, senza aggiungere a capo.</p>
+<div class="pq"><b>PERCHÉ NON fscanf CON %s</b><code>%s</code> si ferma al primo spazio: legge parole, non righe. Per elaborare un file riga per riga, conservando gli spazi, serve fgets.</div>
+
+<h2>6. File binari: fwrite e fread</h2><!--tappa:2-->
+<p>In un file di testo ogni numero è scritto in cifre, e questo ha tre conseguenze. Per scriverlo e rileggerlo bisogna convertirlo da e verso la rappresentazione interna. Numeri diversi occupano un numero diverso di caratteri, quindi non si sa dove inizi il decimo numero senza leggere i nove precedenti. Un <code>float</code> scritto con due decimali perde le cifre successive. Un <strong>file binario</strong> evita tutto questo: contiene i byte della variabile <strong>così come sono in memoria</strong>. Un <code>int</code> occupa sempre <code>sizeof(int)</code> byte (4 su quasi tutti i calcolatori attuali), una struct sempre <code>sizeof</code> della struct.</p>
+<div class="fig"><svg viewBox="0 0 700 150" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono,Menlo,monospace">
+<text x="20" y="26" fill="#a2aabb" font-size="12" font-family="Inter,Arial,sans-serif">il numero 1000000 in un file di testo: 8 byte (sette cifre e l'a capo)</text>
+<g font-size="13" text-anchor="middle">
+<g fill="#191d26" stroke="#6fd0a0"><rect x="20" y="36" width="40" height="36"/><rect x="60" y="36" width="40" height="36"/><rect x="100" y="36" width="40" height="36"/><rect x="140" y="36" width="40" height="36"/><rect x="180" y="36" width="40" height="36"/><rect x="220" y="36" width="40" height="36"/><rect x="260" y="36" width="40" height="36"/><rect x="300" y="36" width="40" height="36"/></g>
+<g fill="#dde1e8"><text x="40" y="59">'1'</text><text x="80" y="59">'0'</text><text x="120" y="59">'0'</text><text x="160" y="59">'0'</text><text x="200" y="59">'0'</text><text x="240" y="59">'0'</text><text x="280" y="59">'0'</text><text x="320" y="59">↵</text></g>
+</g>
+<text x="20" y="102" fill="#a2aabb" font-size="12" font-family="Inter,Arial,sans-serif">lo stesso int in un file binario: i suoi 4 byte di memoria (1000000 = 000F4240 in esadecimale)</text>
+<g font-size="13" text-anchor="middle">
+<g fill="#2a2216" stroke="#f0b45c"><rect x="20" y="110" width="40" height="36"/><rect x="60" y="110" width="40" height="36"/><rect x="100" y="110" width="40" height="36"/><rect x="140" y="110" width="40" height="36"/></g>
+<g fill="#f0b45c"><text x="40" y="133">40</text><text x="80" y="133">42</text><text x="120" y="133">0F</text><text x="160" y="133">00</text></g>
+</g>
+<text x="200" y="133" fill="#6e778b" font-size="11.5" font-family="Inter,Arial,sans-serif">(su un PC i byte stanno dal meno significativo; l'ordine dipende dalla macchina)</text>
+</svg></div>
+<p>Il prezzo è che un file binario non si legge con un editor, che mostrerebbe simboli senza senso, e dipende dalla macchina: un altro calcolatore potrebbe usare int di dimensione diversa o un altro ordine dei byte. Il testo è fatto per le persone e per lo scambio; il binario per i dati che un programma salva e rilegge da sé.</p>
+<p>Le funzioni sono due, con gli stessi quattro argomenti: l'indirizzo dei dati, la dimensione di un blocco, quanti blocchi, il file.</p>
+<pre class="c">fwrite(&amp;x, sizeof(int), 1, f);    /* scrive i byte di x */
+fread(&amp;x, sizeof(int), 1, f);     /* li rilegge dentro x */</pre>
+<p>Entrambe restituiscono quanti blocchi hanno davvero trasferito. Per fread il valore è minore del numero richiesto quando il file finisce, e così si scrive il ciclo: <code>while (fread(&amp;x, sizeof(int), 1, f) == 1)</code>. Nel modo di apertura si aggiunge <code>b</code>: <code>"wb"</code>, <code>"rb"</code>, <code>"rb+"</code>. Su Linux e macOS non cambia nulla, ma su Windows un file aperto in modo testo trasforma ogni byte 10 (l'a capo) in due byte, 13 e 10, e i dati binari risulterebbero alterati.</p>
+<!--code:ex/20_binint.c#main|Scrivere un array in binario e rileggerlo un int alla volta-->
+<figure class="code"><figcaption><span>Terminale</span></figcaption><pre>$ ./binint
+letto 3
+letto 1000000
+letto -7
+letto 42</pre></figure>
+<p>Una sola fwrite scrive l'intero array, perché i suoi elementi sono consecutivi in memoria; la lettura procede invece un int alla volta. Il file <code>numeri.bin</code> occupa 16 byte, 4 per ciascun numero, qualunque sia il numero. Prova ad aprirlo con l'editor per vedere che cosa succede a un file binario letto come testo.</p>
+<p>Il vantaggio maggiore si vede con le struct: una struct intera, con la stringa, l'int e il float, si scrive e si rilegge con una sola chiamata.</p>
+<!--code:ex/20_binstruct.c#main|Un file di record: un record è una struct-->
+<figure class="code"><figcaption><span>Terminale</span></figcaption><pre>$ ./binstruct
+Anna 1001 27.50
+Bruno 1002 24.00
+Carla 1003 29.25</pre></figure>
+<p><code>sizeof(Studente)</code> può essere un po' più grande della somma dei campi, perché il compilatore può lasciare byte vuoti tra un campo e l'altro. Non importa: basta scrivere e leggere sempre con lo stesso tipo.</p>
+
+<h2>7. Accesso diretto: fseek e ftell</h2><!--tappa:2-->
+<p>Finora i file sono stati letti in sequenza, dall'inizio. In un file binario di struct tutte uguali, però, il record numero k (contando da 0) inizia esattamente al byte <code>k * sizeof(Studente)</code>: si può andarci direttamente spostando l'indicatore di posizione, senza leggere i precedenti.</p>
+<div class="fig"><svg viewBox="0 0 700 120" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono,Menlo,monospace">
+<defs><marker id="b20" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#f0b45c"/></marker></defs>
+<g font-size="13" text-anchor="middle">
+<g fill="#191d26" stroke="#6fd0a0"><rect x="40" y="40" width="180" height="40"/><rect x="220" y="40" width="180" height="40"/><rect x="400" y="40" width="180" height="40"/></g>
+<g fill="#dde1e8"><text x="130" y="65">record 0: Anna</text><text x="310" y="65">record 1: Bruno</text><text x="490" y="65">record 2: Carla</text></g>
+<g fill="#6e778b" font-size="11.5"><text x="40" y="98">0</text><text x="220" y="98">1·S</text><text x="400" y="98">2·S</text><text x="580" y="98">3·S = fine</text></g>
+</g>
+<path d="M310,14 L222,36" stroke="#f0b45c" stroke-width="2" marker-end="url(#b20)"/>
+<text x="318" y="18" fill="#f0b45c" font-size="12.5">fseek(f, 1 * S, SEEK_SET)</text>
+<text x="350" y="116" fill="#a2aabb" font-size="12" text-anchor="middle" font-family="Inter,Arial,sans-serif">S = sizeof(Studente); il record k occupa i byte da k·S a (k+1)·S − 1</text>
+</svg></div>
+<p><code>fseek(f, spostamento, origine)</code> porta l'indicatore a <code>spostamento</code> byte dall'origine, che può essere <code>SEEK_SET</code> (l'inizio del file), <code>SEEK_CUR</code> (la posizione attuale) o <code>SEEK_END</code> (la fine). <code>ftell(f)</code> restituisce la posizione attuale, in byte dall'inizio, come <code>long</code>. <code>rewind(f)</code> riporta all'inizio. Combinandole si conta anche quanti record contiene un file: ci si porta alla fine e si divide la posizione per la dimensione di un record.</p>
+<p>Un <code>long</code> è un intero che può contenere valori più grandi di un <code>int</code>, utile per posizioni in file molto lunghi. In printf e scanf il suo formato è <code>%ld</code> (la l sta per long): usare <code>%d</code> per un long fa leggere alla printf un numero di byte sbagliato, con lo stesso effetto visto nella lezione 2 per i float.</p>
+<!--code:ex/20_seek.c#main|Contare i record e leggere direttamente il record k-->
+<figure class="code"><figcaption><span>Terminale (studenti.bin creato al passo 6; il numero dopo la prima riga è digitato)</span></figcaption><pre>$ ./seek
+record nel file: 3
+1
+record 1: Bruno 1002 24.00
+$ ./seek
+record nel file: 3
+3
+il record 3 non esiste</pre></figure>
+<div class="pq"><b>PERCHÉ IL CAST A long</b>Il secondo argomento di fseek è un <code>long</code>, mentre <code>sizeof</code> produce un intero <em>senza segno</em>. Il prodotto <code>k * sizeof(Studente)</code> va bene, ma per tornare indietro di un record serve uno spostamento negativo, e <code>-sizeof(Studente)</code> calcolato senza segno è un numero positivo enorme. Convertendo prima in long, <code>-(long) sizeof(Studente)</code>, il segno meno funziona come ci si aspetta.</div>
+<p><strong>Modificare un record sul posto.</strong> Si apre il file con <code>"rb+"</code>, che permette di leggere e scrivere senza svuotarlo. Si legge il record, lo si modifica in memoria, si torna indietro di un record (la lettura ha spostato l'indicatore alla fine del record) e lo si riscrive:</p>
+<pre class="c">fread(&amp;s, sizeof(Studente), 1, f);
+s.media = 30.0f;
+fseek(f, -(long) sizeof(Studente), SEEK_CUR);
+fwrite(&amp;s, sizeof(Studente), 1, f);</pre>
+<p>Nei file aperti in lettura e scrittura il C impone una regola: tra una scrittura e una lettura successiva, e tra una lettura e una scrittura successiva, ci deve essere una chiamata a <code>fseek</code> o <code>rewind</code>. Qui la regola è rispettata dalla fseek che torna indietro; se dopo la fwrite si volesse leggere ancora, servirebbe un'altra fseek o una rewind.</p>
+
+<h2>8. argc e argv: i dati scritti dopo il nome del programma</h2><!--tappa:2-->
+<p>Tutti i programmi visti finora usano nomi di file fissi, scritti nel codice. Per usare <code>contarighe</code> su un altro file bisognerebbe cambiare il sorgente e ricompilare. Gli strumenti che usi ogni giorno funzionano diversamente: quando scrivi <code>gcc -o prova prova.c</code>, gcc è un programma e <code>-o</code>, <code>prova</code>, <code>prova.c</code> sono informazioni che gli passi al momento del lancio. Anche i nostri programmi possono riceverle.</p>
+<h3>Che cosa succede quando si lancia un programma</h3>
+<p>Quando nel terminale scrivi una riga e premi Invio, il terminale la divide in parole, separandole agli spazi. La prima parola è il programma da eseguire; il sistema operativo lo avvia e gli consegna <strong>tutte</strong> le parole, compresa la prima. Le parole arrivano come parametri di <code>main</code>: <code>main</code> è una funzione come le altre (lezione 12), la chiama il sistema all'avvio, e per ricevere le parole va dichiarata con due parametri:</p>
+<pre class="c">int main(int argc, char *argv[])</pre>
+<p><code>argc</code> (<em>argument count</em>) è il numero di parole. <code>argv</code> (<em>argument vector</em>) è un array di puntatori a char: <code>argv[i]</code> è l'indirizzo dell'i-esima parola, memorizzata come una stringa terminata da <code>'\0'</code> (lezioni 10 e 14). <code>argv[0]</code> è il nome con cui il programma è stato lanciato, <code>argv[1]</code> la prima parola scritta dopo, e così via fino ad <code>argv[argc - 1]</code>. Dopo l'ultima c'è sempre <code>argv[argc]</code>, che vale <code>NULL</code>. I nomi argc e argv sono una convenzione: conta solo il tipo dei parametri. Lanciando <code>./args ciao 42 dati.txt</code>:</p>
+<div class="fig"><svg viewBox="0 0 700 250" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono,Menlo,monospace">
+<defs><marker id="c20" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#86aef0"/></marker></defs>
+<text x="20" y="24" fill="#a2aabb" font-size="12.5">$ ./args ciao 42 dati.txt</text>
+<text x="20" y="62" fill="#bda2ef" font-size="14">argc</text>
+<rect x="70" y="44" width="50" height="28" fill="#2a2216" stroke="#f0b45c"/><text x="95" y="63" fill="#f0b45c" font-size="14" text-anchor="middle">4</text>
+<text x="20" y="100" fill="#bda2ef" font-size="14">argv</text>
+<g font-size="12" fill="#6e778b"><text x="66" y="128" text-anchor="end">[0]</text><text x="66" y="156" text-anchor="end">[1]</text><text x="66" y="184" text-anchor="end">[2]</text><text x="66" y="212" text-anchor="end">[3]</text><text x="66" y="240" text-anchor="end">[4]</text></g>
+<g fill="#191d26" stroke="#86aef0"><rect x="70" y="110" width="50" height="28"/><rect x="70" y="138" width="50" height="28"/><rect x="70" y="166" width="50" height="28"/><rect x="70" y="194" width="50" height="28"/></g>
+<rect x="70" y="222" width="50" height="28" fill="#0c0e12" stroke="#262c39"/><text x="95" y="241" fill="#6e778b" font-size="11" text-anchor="middle">NULL</text>
+<g fill="#86aef0"><circle cx="95" cy="124" r="3.5"/><circle cx="95" cy="152" r="3.5"/><circle cx="95" cy="180" r="3.5"/><circle cx="95" cy="208" r="3.5"/></g>
+<g stroke="#86aef0" stroke-width="1.6" marker-end="url(#c20)"><path d="M99,124 L196,124"/><path d="M99,152 L196,152"/><path d="M99,180 L196,180"/><path d="M99,208 L196,208"/></g>
+<g font-size="12.5" text-anchor="middle">
+<g fill="#0c0e12" stroke="#6fd0a0">
+<rect x="200" y="112" width="24" height="24"/><rect x="224" y="112" width="24" height="24"/><rect x="248" y="112" width="24" height="24"/><rect x="272" y="112" width="24" height="24"/><rect x="296" y="112" width="24" height="24"/><rect x="320" y="112" width="24" height="24"/><rect x="344" y="112" width="30" height="24"/>
+<rect x="200" y="140" width="24" height="24"/><rect x="224" y="140" width="24" height="24"/><rect x="248" y="140" width="24" height="24"/><rect x="272" y="140" width="24" height="24"/><rect x="296" y="140" width="30" height="24"/>
+<rect x="200" y="168" width="24" height="24"/><rect x="224" y="168" width="24" height="24"/><rect x="248" y="168" width="30" height="24"/>
+<rect x="200" y="196" width="24" height="24"/><rect x="224" y="196" width="24" height="24"/><rect x="248" y="196" width="24" height="24"/><rect x="272" y="196" width="24" height="24"/><rect x="296" y="196" width="24" height="24"/><rect x="320" y="196" width="24" height="24"/><rect x="344" y="196" width="24" height="24"/><rect x="368" y="196" width="24" height="24"/><rect x="392" y="196" width="30" height="24"/>
+</g>
+<g fill="#dde1e8">
+<text x="212" y="129">.</text><text x="236" y="129">/</text><text x="260" y="129">a</text><text x="284" y="129">r</text><text x="308" y="129">g</text><text x="332" y="129">s</text>
+<text x="212" y="157">c</text><text x="236" y="157">i</text><text x="260" y="157">a</text><text x="284" y="157">o</text>
+<text x="212" y="185">4</text><text x="236" y="185">2</text>
+<text x="212" y="213">d</text><text x="236" y="213">a</text><text x="260" y="213">t</text><text x="284" y="213">i</text><text x="308" y="213">.</text><text x="332" y="213">t</text><text x="356" y="213">x</text><text x="380" y="213">t</text>
+</g>
+<g fill="#6e778b" font-size="10.5"><text x="359" y="128">\0</text><text x="311" y="156">\0</text><text x="263" y="184">\0</text><text x="407" y="212">\0</text></g>
+</g>
+<text x="450" y="184" fill="#a2aabb" font-size="12" font-family="Inter,Arial,sans-serif">"42" è una stringa di due</text>
+<text x="450" y="200" fill="#a2aabb" font-size="12" font-family="Inter,Arial,sans-serif">caratteri, non il numero 42</text>
+</svg></div>
+<p>Ogni argomento è una stringa, anche se è fatto di cifre. Per ottenere un numero bisogna convertirlo; lo fa <code>sscanf(argv[2], "%d", &amp;n)</code>, che funziona come scanf ma legge da una stringa invece che dalla tastiera. Il primo programma da provare non fa altro che stampare ciò che riceve, ciascun argomento tra virgolette per vederne esattamente l'inizio e la fine. Dentro una stringa le virgolette non si possono scrivere direttamente, perché chiuderebbero la stringa: si scrivono <code>\"</code>, così come l'a capo si scrive <code>\n</code>.</p>
+<!--code:ex/20_args.c#main|Stampare i propri argomenti-->
+<figure class="code"><figcaption><span>Terminale</span></figcaption><pre>$ ./args ciao 42 dati.txt
+argc = 4
+argv[0] = "./args"
+argv[1] = "ciao"
+argv[2] = "42"
+argv[3] = "dati.txt"
+$ ./args
+argc = 1
+argv[0] = "./args"
+$ ./args "due parole" uno
+argc = 3
+argv[0] = "./args"
+argv[1] = "due parole"
+argv[2] = "uno"</pre></figure>
+<p>Senza parole aggiuntive argc vale 1, perché c'è sempre almeno il nome del programma. Le virgolette tengono insieme una parola che contiene spazi; il terminale le toglie prima di consegnarla. Il contenuto preciso di <code>argv[0]</code> dipende da come si è lanciato il programma (può essere il percorso completo), quindi non conviene farci affidamento.</p>
+<div class="note"><b>COME PROVARE argc E argv</b>
+<p><strong>Dal terminale.</strong> Compila, poi scrivi gli argomenti dopo il nome dell'eseguibile: <code>gcc -std=c89 -pedantic -Wall -o args args.c</code>, poi <code>./args ciao 42 dati.txt</code>. Su Windows l'eseguibile si chiama <code>args.exe</code> e si lancia con <code>args ciao 42 dati.txt</code> nel Prompt dei comandi, o con <code>.\args ciao 42 dati.txt</code> in PowerShell.</p>
+<p><strong>In un ambiente di sviluppo.</strong> Premendo il pulsante di esecuzione il programma parte senza argomenti, con argc uguale a 1. Gli argomenti si impostano a parte, una volta per tutte: in Code::Blocks dal menu Project → Set programs' arguments; in Dev-C++ da Esegui → Parametri; in CLion in Run → Edit Configurations, campo Program arguments; in Visual Studio Code nel file <code>launch.json</code>, alla voce <code>"args"</code>, scritti come elenco di stringhe: <code>["ciao", "42", "dati.txt"]</code>. Negli stessi pannelli si trova di solito anche la cartella di lavoro, cioè la cartella corrente in cui verranno cercati i file. Nel dubbio, il terminale resta il modo più diretto: si vede esattamente che cosa riceve il programma e da quale cartella parte.</p></div>
+<h3>Un nome di file dalla riga di comando</h3>
+<p>Ora possiamo scrivere un programma che conta le righe di un file qualsiasi, scelto al momento del lancio. <code>argv[1]</code> è una stringa, ed è proprio ciò che fopen vuole come nome del file.</p>
+<!--code:ex/20_contarighe.c#main|Contare le righe del file indicato da argv[1]-->
+<figure class="code"><figcaption><span>Terminale (testo.txt del passo 4)</span></figcaption><pre>$ ./contarighe testo.txt
+testo.txt: 2 righe
+$ ./contarighe
+uso: contarighe nomefile
+$ ./contarighe manca.txt
+impossibile aprire manca.txt</pre></figure>
+<div class="pq"><b>PERCHÉ CONTROLLARE argc PRIMA DI USARE argv[1]</b>Se il programma è lanciato senza argomenti, argc vale 1 e <code>argv[1]</code> è <code>NULL</code>: passarlo a fopen avrebbe un comportamento indefinito. Il controllo su argc garantisce che le parole attese esistano, e il messaggio "uso: …" spiega a chi lancia il programma come va chiamato.</div>
+
+<h2>Riepilogo delle funzioni</h2><!--tappa:2-->
+<table><tr><th>Livello</th><th>Leggere / scrivere</th><th>Il ciclo di lettura si ferma quando</th></tr>
+<tr><td>formattato</td><td><code>fscanf(f, "%d", &amp;x)</code> / <code>fprintf(f, …)</code></td><td>il valore restituito è diverso dal numero di campi attesi</td></tr>
+<tr><td>carattere</td><td><code>c = fgetc(f)</code> / <code>fputc(c, f)</code></td><td><code>c == EOF</code> (c è int)</td></tr>
+<tr><td>riga</td><td><code>fgets(s, n, f)</code> / <code>fputs(s, f)</code></td><td>restituisce <code>NULL</code>; la riga conserva <code>'\n'</code></td></tr>
+<tr><td>blocchi binari</td><td><code>fread(&amp;x, sizeof(T), 1, f)</code> / <code>fwrite</code></td><td>restituisce meno blocchi di quelli richiesti</td></tr>
+<tr><td>posizione</td><td><code>fseek(f, off, SEEK_SET)</code>, <code>ftell(f)</code>, <code>rewind(f)</code></td><td>il record k inizia al byte <code>k * sizeof(T)</code></td></tr></table>
+<p>Anche la tastiera e lo schermo sono file per la libreria: si chiamano <code>stdin</code> e <code>stdout</code>, sono già aperti all'avvio, e <code>printf(…)</code> equivale a <code>fprintf(stdout, …)</code>. Per questo le funzioni dei file sono quelle che conosci con una f davanti.</p>
+
+<h2>Verifica</h2>
+<div class="quiz"><p class="qq">Un programma apre <code>"risultati.txt"</code> con il modo <code>"w"</code>, ma il file non compare nella cartella del sorgente. Che cosa è più probabile?</p><div class="opts">
+<button>fopen con "w" non crea file nuovi</button><button data-ok>il file è stato creato nella cartella corrente, da cui il programma è stato lanciato</button><button>serve fclose per creare il file</button></div>
+<p class="qe">Un nome senza percorso è relativo alla cartella corrente del programma, che può essere diversa da quella del sorgente. "w" crea il file se non esiste.</p></div>
+<div class="quiz"><p class="qq">Il file contiene <code>3↵8↵</code>. Con <code>while (!feof(f)) { fscanf(f, "%d", &amp;x); s = s + x; }</code> e s inizialmente 0, quanto vale s alla fine?</p><div class="opts">
+<button>11</button><button data-ok>19</button><button>3</button></div>
+<p class="qe">Dopo la lettura di 8 la fine non è ancora stata toccata, perché resta l'a capo. Il terzo giro fallisce, x vale ancora 8 e viene sommato una seconda volta: 3 + 8 + 8 = 19.</p></div>
+<div class="quiz"><p class="qq">Perché <code>c</code> va dichiarata <code>int</code> in <code>while ((c = fgetc(f)) != EOF)</code>?</p><div class="opts">
+<button>per velocità</button><button data-ok>perché deve poter contenere tutti i 256 valori di un byte e in più EOF</button><button>è indifferente</button></div>
+<p class="qe">I risultati possibili sono 257: in un char EOF si confonderebbe con uno dei caratteri.</p></div>
+<div class="quiz"><p class="qq">Per aggiornare un record di un file binario senza perdere gli altri, quale modo si usa?</p><div class="opts">
+<button><code>"wb"</code></button><button><code>"ab"</code></button><button data-ok><code>"rb+"</code></button></div>
+<p class="qe">"wb" svuota il file e "ab" scrive sempre in coda. "rb+" legge e scrive dalla posizione corrente, che si sposta con fseek.</p></div>
+<div class="quiz"><p class="qq">Il programma è lanciato con <code>./copia a.txt b.txt</code>. Quanto vale argc e che cos'è <code>argv[2]</code>?</p><div class="opts">
+<button>2 e la stringa "b.txt"</button><button data-ok>3 e la stringa "b.txt"</button><button>3 e il file b.txt già aperto</button></div>
+<p class="qe">Le parole sono tre, compreso il nome del programma. argv contiene solo stringhe: il file b.txt va ancora aperto con fopen(argv[2], …).</p></div>
+
+<h2>Esercizi: la scala</h2>
+<p class="ladder">Il gradino 0 prende una funzione dei file per volta (fprintf, fscanf, il ciclo di lettura con il valore restituito da fscanf, fgetc, fgets, fwrite, fread) con programmi di poche righe che lavorano su un solo file. Il gradino 1 esercita una funzione alla volta, nell'ordine della lezione: fprintf, fscanf, fgetc, fgets, fwrite e fread. Il secondo aggiunge una sola novità a quegli esercizi (due file insieme, argv, fseek, il massimo su righe); il terzo porta a file di struct e alla fusione; il problema finale è un tema d'esame che usa tutti i pezzi.</p>
+
+<h3 class="step">Gradino 0 · base base</h3>
+
+<div class="ex" data-id="20.0.1" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.1</span>Scrivere un numero in un file</div>
+<p>Scrivi un programma che legge da tastiera un intero e lo scrive, seguito da un a capo, nel file di testo <code>numero.txt</code>, poi stampa sullo schermo <code>scritto numero.txt</code>. Se il file esiste già, il contenuto precedente va perso. Se il file non si può creare stampa <code>impossibile creare numero.txt</code>. Esempio: con <code>42</code> il file contiene la riga 42 e sullo schermo compare <code>scritto numero.txt</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>42</code> → <code>scritto numero.txt; numero.txt: 42↵</code></div>
+<div><code>0</code> → <code>scritto numero.txt; numero.txt: 0↵</code></div>
+<div><code>-7</code> → <code>scritto numero.txt; numero.txt: -7↵</code></div>
+<div><code>7</code> (numero.txt contiene già <code>123456↵</code>) → <code>scritto numero.txt; numero.txt: 7↵</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Il modo <code>"w"</code> crea il file, o lo svuota se esiste già, e fopen restituisce NULL soltanto se non riesce a crearlo: il controllo viene subito dopo. <code>fprintf</code> funziona come printf con il file come primo argomento: il formato <code>"%d\n"</code> scrive il numero e l'a capo. <code>fclose</code> svuota il buffer e chiude il file; senza di essa il numero potrebbe non arrivare nel file.</p><!--code:ex/20_0_1.c#main--></details>
+</div>
+
+<div class="ex" data-id="20.0.2" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.2</span>Leggere un numero da un file</div>
+<p>Il file di testo <code>numero.txt</code> contiene un intero seguito da un a capo. Scrivi un programma che lo legge con <code>fscanf</code> e stampa il suo doppio. Se il file non si apre stampa <code>impossibile aprire numero.txt</code>. Esempio: con il file <code>42↵</code> si stampa <code>84</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>numero.txt: 42↵</code> → <code>84</code></div>
+<div><code>numero.txt: 0↵</code> → <code>0</code></div>
+<div><code>numero.txt: -5↵</code> → <code>-10</code></div>
+<div><code>numero.txt assente</code> → <code>impossibile aprire numero.txt</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Si apre il file in lettura con <code>"r"</code>: se non esiste fopen restituisce NULL, e passarlo a fscanf farebbe crollare il programma, perciò si controlla. <code>fscanf(f, "%d", &amp;n)</code> è la scanf del file: parte dall'inizio e legge un numero. Qui il file contiene sempre il numero, quindi il valore restituito da fscanf non serve; diventa essenziale quando si leggono più numeri (paragrafo 3).</p><!--code:ex/20_0_2.c#main--></details>
+</div>
+
+<div class="ex" data-id="20.0.3" data-g="0" data-usa="" data-schemi="eof"><div class="et"><span>0.3</span>Quanti numeri contiene il file</div>
+<p>Il file di testo <code>numeri.txt</code> contiene interi separati da spazi o a capo, anche nessuno. Scrivi un programma che conta quanti sono e stampa il conteggio. Se il file non si apre stampa <code>impossibile aprire numeri.txt</code>. Esempio: con il file <code>4↵7↵2↵</code> si stampa <code>3</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>numeri.txt: 4↵7↵2↵</code> → <code>3</code></div>
+<div><code>numeri.txt vuoto</code> → <code>0</code></div>
+<div><code>numeri.txt assente</code> → <code>impossibile aprire numeri.txt</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Si prova a leggere un numero alla volta con fscanf, nella condizione del ciclo, e si conta solo se la lettura è riuscita: <code>while (fscanf(f, "%d", &amp;x) == 1) n++;</code>. Il valore restituito è 1 quando il numero è stato convertito, ed è diverso da 1 alla fine del file. Con il file vuoto la prima lettura fallisce e il contatore resta 0. Non si usa feof: guarda soltanto una lettura già fatta.</p><!--code:ex/20_0_3.c#main--></details>
+</div>
+
+<div class="ex" data-id="20.0.4" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.4</span>Il primo carattere</div>
+<p>Scrivi un programma che legge con <code>fgetc</code> il primo carattere del file di testo <code>testo.txt</code> e lo stampa su una riga. Se il file è vuoto stampa <code>file vuoto</code>; se non si apre stampa <code>impossibile aprire testo.txt</code>. Esempio: con il file <code>Ciao↵</code> si stampa <code>C</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>testo.txt: Ciao↵</code> → <code>C</code></div>
+<div><code>testo.txt vuoto</code> → <code>file vuoto</code></div>
+<div><code>testo.txt assente</code> → <code>impossibile aprire testo.txt</code></div>
+</div>
+<details><summary>Soluzione</summary><p><code>fgetc</code> restituisce il prossimo carattere come intero, oppure EOF se il file è finito. La variabile che riceve il risultato è un <code>int</code> e non un <code>char</code>, perché deve poter contenere anche EOF. Prima di stampare si confronta con EOF: con il file vuoto la prima lettura lo restituisce subito.</p><!--code:ex/20_0_4.c#main--></details>
+</div>
+
+<div class="ex" data-id="20.0.5" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.5</span>La prima riga, con l'a capo</div>
+<p>Scrivi un programma che legge con <code>fgets</code> la prima riga del file di testo <code>testo.txt</code>, lunga al più 100 caratteri, e la stampa racchiusa tra parentesi quadre, così come è stata letta, seguita da un a capo. Se il file è vuoto stampa <code>file vuoto</code>; se non si apre stampa <code>impossibile aprire testo.txt</code>. Esempio: con il file <code>ciao↵mondo↵</code> si stampa <code>[ciao</code> e, sulla riga successiva, <code>]</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>testo.txt: ciao↵mondo↵</code> → <code>[ciao↵]</code></div>
+<div><code>testo.txt: x (senza a capo finale)</code> → <code>[x]</code></div>
+<div><code>testo.txt vuoto</code> → <code>file vuoto</code></div>
+</div>
+<details><summary>Soluzione</summary><p><code>fgets(riga, 102, f)</code> legge fino al primo <code>'\n'</code> compreso e lo conserva nella stringa: per questo la parentesi chiusa compare sulla riga dopo. L'array è di 102 caratteri, cioè 100 più l'a capo e il terminatore. Se l'ultima riga del file non finisce con un a capo, fgets la legge lo stesso senza <code>'\n'</code>. Restituisce NULL quando non c'è più nulla da leggere, ed è il controllo per il file vuoto.</p><!--code:ex/20_0_5.c#main--></details>
+</div>
+
+<div class="ex" data-id="20.0.6" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.6</span>Scrivere un intero in un file binario</div>
+<p>Scrivi un programma che legge da tastiera un intero n, lo scrive con <code>fwrite</code> nel file binario <code>valore.bin</code> e stampa <code>scritto valore.bin</code>. Se il file non si può creare stampa <code>impossibile creare valore.bin</code>. Esempio: con <code>42</code> si stampa <code>scritto valore.bin</code>, e il file occupa <code>sizeof(int)</code> byte (4 su quasi tutti i calcolatori), qualunque sia il numero.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>42</code> → <code>scritto valore.bin; valore.bin: 4 byte</code></div>
+<div><code>0</code> → <code>scritto valore.bin; valore.bin: 4 byte</code></div>
+<div><code>-7</code> → <code>scritto valore.bin; valore.bin: 4 byte</code></div>
+</div>
+<details><summary>Soluzione</summary><p><code>fwrite(&amp;n, sizeof(int), 1, f)</code> scrive i byte di n così come stanno in memoria: un blocco di <code>sizeof(int)</code> byte, senza convertire il numero in cifre. Per questo il file ha sempre la stessa dimensione, anche per 0 o per un numero negativo, e non si legge con un editor. Il modo di apertura porta la lettera b, <code>"wb"</code>. <code>fclose</code> trasferisce il buffer sul disco.</p><!--code:ex/20_0_6.c#main--></details>
+</div>
+
+<div class="ex" data-id="20.0.7" data-bin="1" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.7</span>Leggere un intero da un file binario</div>
+<p>Il file binario <code>valore.bin</code> contiene un solo intero, scritto con <code>fwrite</code>. Scrivi un programma che lo rilegge con <code>fread</code> e lo stampa. Se il file non si apre stampa <code>impossibile aprire valore.bin</code>. Esempio: se il file contiene l'int 42, si stampa <code>42</code>. Per provarlo crea prima <code>valore.bin</code> con il programma di 0.6, eseguito con il numero che vuoi rileggere.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>valore.bin contiene l'int 42</code> → <code>42</code></div>
+<div><code>valore.bin contiene l'int 0</code> → <code>0</code></div>
+<div><code>valore.bin contiene l'int -7</code> → <code>-7</code></div>
+<div><code>valore.bin assente</code> → <code>impossibile aprire valore.bin</code></div>
+</div>
+<details><summary>Soluzione</summary><p><code>fread(&amp;m, sizeof(int), 1, f)</code> copia i byte letti dentro m, senza alcuna conversione: è l'operazione inversa di fwrite, con gli stessi quattro argomenti. Il modo è <code>"rb"</code>; se il file non esiste fopen restituisce NULL e il controllo va fatto prima della lettura.</p><!--code:ex/20_0_7.c#main--></details>
+</div>
+
+<h3 class="step">Gradino 1 · mattoni</h3>
+<div class="ex" data-id="20.1.1" data-g="1" data-usa="" data-schemi="terminatore"><div class="et"><span>1.1</span>Scrivere numeri in un file</div>
+<p>Scrivi un programma che legge da tastiera numeri interi fino allo 0, che non fa parte dei dati, e li scrive nel file di testo <code>numeri.txt</code>, uno per riga. Se il file esiste già, il contenuto precedente va perso. Alla fine stampa sullo schermo <code>scritti N</code>, dove N è il numero di valori scritti. Esempio: con <code>4 7 2 0</code> il file contiene le tre righe <code>4</code>, <code>7</code>, <code>2</code> e sullo schermo compare <code>scritti 3</code>. Se il file non si può creare stampa <code>impossibile creare numeri.txt</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>4 7 2 0</code> → <code>scritti 3</code>; numeri.txt: <code>4↵7↵2↵</code></div>
+<div><code>0</code> → <code>scritti 0</code>; numeri.txt vuoto</div>
+<div><code>-5 0</code> → <code>scritti 1</code>; numeri.txt: <code>-5↵</code></div>
+</div>
+<details><summary>Soluzione</summary><p>È la lettura fino a terminatore della lezione 6: si legge prima del ciclo e in fondo al corpo, e ogni valore diverso da 0 viene scritto e contato. L'unica differenza rispetto a una stampa a video è che si usa <code>fprintf(f, …)</code> al posto di <code>printf</code>. Il modo <code>"w"</code> svuota il file, come chiesto. Il file va chiuso prima di terminare, altrimenti le ultime righe potrebbero restare nel buffer.</p><!--code:ex/20_1_1.c#main--></details>
+</div>
+
+<div class="ex" data-id="20.1.2" data-g="1" data-usa="" data-schemi="eof,accumulatore"><div class="et"><span>1.2</span>Somma dei numeri di un file</div>
+<p>Il file di testo <code>numeri.txt</code> contiene numeri interi separati da spazi o a capo, per esempio quello prodotto da 1.1. Scrivi un programma che li legge tutti e stampa <code>N numeri, somma S</code>. Con il file <code>4↵7↵2↵</code> stampa <code>3 numeri, somma 13</code>. Se il file non esiste stampa <code>impossibile aprire numeri.txt</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div>numeri.txt: <code>4↵7↵2↵</code> → <code>3 numeri, somma 13</code></div>
+<div>numeri.txt vuoto → <code>0 numeri, somma 0</code></div>
+<div>numeri.txt assente → <code>impossibile aprire numeri.txt</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Lo stato dopo aver letto alcuni numeri è il loro conteggio e la loro somma, entrambi 0 all'inizio. Il ciclo prova a leggere un numero e lo elabora solo se fscanf restituisce 1, cioè se la lettura è riuscita; alla fine del file restituisce EOF e il ciclo termina. Con il file vuoto la prima lettura fallisce subito e il programma stampa i valori iniziali.</p><!--code:ex/20_1_2.c#main--></details>
+</div>
+
+<div class="ex" data-id="20.1.3" data-g="1" data-usa="" data-schemi="eof,contatore"><div class="et"><span>1.3</span>Quante volte compare un carattere</div>
+<p>Scrivi un programma che legge da tastiera un carattere e stampa quante volte compare nel file di testo <code>testo.txt</code>. Se il file contiene <code>banana↵ananas↵</code> e il carattere è <code>a</code>, stampa <code>6</code>. Se il file non esiste stampa <code>impossibile aprire testo.txt</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div>testo.txt: <code>banana↵ananas↵</code>, input <code>a</code> → <code>6</code></div>
+<div>testo.txt: <code>banana↵ananas↵</code>, input <code>n</code> → <code>4</code></div>
+<div>testo.txt vuoto, input <code>a</code> → <code>0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Si legge il file un carattere alla volta con fgetc e si incrementa un contatore ogni volta che il carattere letto è quello cercato. La variabile che riceve il risultato di fgetc è un <code>int</code>, perché deve poter contenere EOF; il carattere cercato, letto con scanf, può restare un char. Con il file vuoto la prima fgetc restituisce EOF e il contatore resta 0.</p><!--code:ex/20_1_3.c#main--></details>
+</div>
+
+<div class="ex" data-id="20.1.4" data-g="1" data-usa="" data-schemi="eof"><div class="et"><span>1.4</span>Le righe che iniziano con un carattere</div>
+<p>Scrivi un programma che legge da tastiera un carattere e stampa, nell'ordine e così come sono, le righe del file <code>testo.txt</code> che iniziano con quel carattere. Ogni riga ha al più 100 caratteri. Se il file contiene <code># titolo↵corpo↵#fine↵</code> e il carattere è <code>#</code>, stampa <code># titolo</code> e <code>#fine</code> su due righe. Se nessuna riga inizia con quel carattere non stampa nulla.</p>
+<div class="prova"><b>Prova con</b>
+<div>testo.txt: <code># titolo↵corpo↵#fine↵</code>, input <code>#</code> → <code># titolo↵#fine↵</code></div>
+<div>stesso file, input <code>c</code> → <code>corpo↵</code></div>
+<div>stesso file, input <code>x</code> → nessuna uscita</div>
+</div>
+<details><summary>Soluzione</summary><p>Si legge il file riga per riga con fgets in un array di 102 caratteri (100 più l'a capo e il terminatore) e si controlla il primo carattere della riga, <code>riga[0]</code>. Poiché fgets conserva l'a capo, per stampare la riga così com'è basta <code>printf("%s", riga)</code>, senza aggiungere <code>\n</code>.</p><!--code:ex/20_1_4.c#main--></details>
+</div>
+
+<div class="ex" data-id="20.1.5" data-g="1" data-usa="" data-schemi="terminatore,eof"><div class="et"><span>1.5</span>Interi in un file binario</div>
+<p>Scrivi un programma che legge da tastiera interi fino allo 0 escluso e li scrive, uno alla volta con fwrite, nel file binario <code>numeri.bin</code>. Poi chiude il file, lo riapre in lettura e, per controllo, stampa su una riga <code>letti:</code> seguito dai valori letti con fread, ciascuno preceduto da uno spazio. Con <code>4 7 2 0</code> stampa <code>letti: 4 7 2</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>4 7 2 0</code> → <code>letti: 4 7 2</code></div>
+<div><code>0</code> → <code>letti:</code></div>
+<div><code>1000000 -3 0</code> → <code>letti: 1000000 -3</code></div>
+</div>
+<details><summary>Soluzione</summary><p>La prima parte è 1.1 con fwrite al posto di fprintf: ogni intero letto viene scritto come blocco di <code>sizeof(int)</code> byte. Il file va chiuso prima di riaprirlo, perché solo allora il buffer è stato trasferito sul disco. La seconda parte è il ciclo di lettura dei file binari: fread restituisce 1 finché c'è un intero da leggere. Lo spazio stampato prima di ogni valore fa sì che non serva un caso particolare per il primo.</p><!--code:ex/20_1_5.c#main--></details>
+</div>
+
+<h3 class="step">Gradino 2 · combinare</h3>
+<div class="ex" data-id="20.2.1" data-g="2" data-usa="20.1.1,20.1.2" data-schemi="eof"><div class="et"><span>2.1</span>Copiare i numeri pari in un altro file</div>
+<p class="uses">Parte da: 1.1, 1.2</p>
+<p>Scrivi un programma che legge i numeri interi di <code>numeri.txt</code> e scrive in <code>pari.txt</code>, uno per riga e nello stesso ordine, quelli pari. Alla fine stampa <code>copiati K su N</code>, dove N è il numero di valori letti e K quello dei valori copiati. Con <code>4↵7↵2↵</code> il file pari.txt contiene <code>4↵2↵</code> e il programma stampa <code>copiati 2 su 3</code>. Se numeri.txt non si apre stampa <code>impossibile aprire numeri.txt</code>; se pari.txt non si può creare stampa <code>impossibile creare pari.txt</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div>numeri.txt: <code>4↵7↵2↵</code> → <code>copiati 2 su 3</code>; pari.txt: <code>4↵2↵</code></div>
+<div>numeri.txt: <code>7↵</code> → <code>copiati 0 su 1</code>; pari.txt vuoto</div>
+<div>numeri.txt: <code>-4↵0↵</code> → <code>copiati 2 su 2</code>; pari.txt: <code>-4↵0↵</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Il ciclo è quello di 1.2; dentro, al posto della somma, c'è la scrittura di 1.1, eseguita solo se <code>x % 2 == 0</code>, condizione vera anche per i pari negativi e per lo 0. La novità è avere due file aperti contemporaneamente, ciascuno con il proprio FILE *. Se la seconda apertura fallisce, il primo file è già aperto e va chiuso prima di terminare.</p><!--code:ex/20_2_1.c#main--></details>
+</div>
+
+<div class="ex" data-id="20.2.2" data-g="2" data-usa="20.1.3" data-schemi="eof,contatore"><div class="et"><span>2.2</span>Il carattere e il file dalla riga di comando</div>
+<p class="uses">Parte da: 1.3</p>
+<p>Riscrivi 1.3 in modo che il carattere e il nome del file arrivino dalla riga di comando: il programma, compilato con il nome <code>conta</code>, si lancia come <code>./conta a testo.txt</code> e stampa quante volte il primo carattere della prima parola compare nel file indicato dalla seconda. Se le parole dopo il nome non sono esattamente due stampa <code>uso: conta carattere file</code>; se il file non si apre stampa <code>impossibile aprire</code> seguito dal nome del file.</p>
+<div class="prova"><b>Prova con</b> (testo.txt contiene <code>banana↵ananas↵</code>)
+<div><code>./conta a testo.txt</code> → <code>6</code></div>
+<div><code>./conta a</code> → <code>uso: conta carattere file</code></div>
+<div><code>./conta a manca.txt</code> → <code>impossibile aprire manca.txt</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Il conteggio è identico a 1.3; cambia solo da dove arrivano i dati. Per prima cosa si controlla che argc valga 3 (il nome del programma più due parole), altrimenti <code>argv[1]</code> o <code>argv[2]</code> potrebbero non esistere. Il carattere cercato è il primo carattere della stringa <code>argv[1]</code>, cioè <code>argv[1][0]</code>; <code>argv[2]</code> si passa direttamente a fopen come nome del file.</p><!--code:ex/20_2_2.c#main--></details>
+</div>
+
+<div class="ex" data-id="20.2.3" data-bin="1" data-g="2" data-usa="20.1.5" data-schemi=""><div class="et"><span>2.3</span>Leggere direttamente l'elemento k</div>
+<p class="uses">Parte da: 1.5</p>
+<p>Il file <code>numeri.bin</code> è stato prodotto da 1.5. Scrivi un programma che stampa <code>elementi: N</code>, dove N è il numero di interi nel file, calcolato senza leggerli; poi legge da tastiera una posizione k (contando da 0) e stampa <code>posizione k: v</code> leggendo solo l'intero in quella posizione, oppure <code>posizione k inesistente</code> se k non è tra 0 e N − 1.</p>
+<div class="prova"><b>Prova con</b> (numeri.bin prodotto da 1.5 con <code>4 7 2 0</code>)
+<div><code>0</code> → <code>elementi: 3↵posizione 0: 4</code></div>
+<div><code>2</code> → <code>elementi: 3↵posizione 2: 2</code></div>
+<div><code>3</code> → <code>elementi: 3↵posizione 3 inesistente</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Il numero di elementi si ottiene portando l'indicatore alla fine con <code>fseek(f, 0, SEEK_END)</code> e dividendo la posizione restituita da ftell per <code>sizeof(int)</code>. Se k è valido, l'elemento k inizia al byte <code>k * sizeof(int)</code>: una fseek da SEEK_SET porta lì e una sola fread legge il valore. Il controllo su k va fatto prima: una fseek oltre la fine non dà errore, ma la fread successiva non leggerebbe nulla.</p><!--code:ex/20_2_3.c#main--></details>
+</div>
+
+<div class="ex" data-id="20.2.4" data-g="2" data-usa="20.1.4" data-schemi="eof,massimo,contatore"><div class="et"><span>2.4</span>La riga più lunga</div>
+<p class="uses">Parte da: 1.4</p>
+<p>Scrivi un programma che legge <code>testo.txt</code> (righe di al più 100 caratteri) e stampa <code>righe: N</code> e, su una seconda riga, <code>piu' lunga: </code> seguito dalla riga più lunga, senza l'a capo. A parità di lunghezza vale la prima. Se il file è vuoto stampa solo <code>righe: 0</code>. Con <code>ciao↵arrivederci↵ok↵</code> stampa <code>righe: 3</code> e <code>piu' lunga: arrivederci</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div>testo.txt: <code>ciao↵arrivederci↵ok↵</code> → <code>righe: 3↵piu' lunga: arrivederci</code></div>
+<div>testo.txt: <code>banana↵ananas↵</code> → <code>righe: 2↵piu' lunga: banana</code></div>
+<div>testo.txt vuoto → <code>righe: 0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>La lettura è quella di 1.4; lo stato è il massimo della lezione 6, con due variabili: la lunghezza massima trovata finora e una copia della riga corrispondente. A ogni riga si toglie l'a capo, come nel passo 5, così la lunghezza conta solo i caratteri visibili; se è maggiore del massimo si aggiornano entrambe, copiando la riga con strcpy, perché l'array <code>riga</code> verrà sovrascritto dalla prossima fgets. Il confronto stretto <code>&gt;</code> fa vincere la prima riga a parità di lunghezza. Partendo da −1 anche una prima riga vuota diventa il massimo.</p><!--code:ex/20_2_4.c#main--></details>
+</div>
+
+<h3 class="step">Gradino 3 · ragionare</h3>
+<div class="ex" data-id="20.3.1" data-g="3" data-usa="20.1.2,20.1.5" data-schemi="eof"><div class="et"><span>3.1</span>Da file di testo a file di struct</div>
+<p class="uses">Parte da: 1.2, 1.5</p>
+<p>Il file di testo <code>magazzino.txt</code> contiene un articolo per riga: il nome (una parola di al più 19 caratteri) e la quantità disponibile, per esempio <code>vite 120</code>. Definisci il tipo <code>Articolo</code>, una struct con i campi <code>nome</code> (char[20]) e <code>qta</code> (int). Scrivi un programma che trasferisce gli articoli nel file binario <code>magazzino.bin</code>, una struct per articolo, e stampa <code>registrati N</code>. Poi, per controllo, rilegge magazzino.bin e stampa ogni articolo come <code>nome qta</code>, uno per riga.</p>
+<div class="prova"><b>Prova con</b>
+<div>magazzino.txt: <code>vite 120↵dado 75↵rondella 300↵</code> → <code>registrati 3↵vite 120↵dado 75↵rondella 300</code></div>
+<div>magazzino.txt: <code>bullone 1↵</code> → <code>registrati 1↵bullone 1</code></div>
+<div>magazzino.txt vuoto → <code>registrati 0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Il ciclo è quello di 1.2, ma fscanf riempie direttamente i due campi di una struct: <code>a.nome</code> è già un indirizzo (è un array) e non vuole &amp;, <code>&amp;a.qta</code> sì. Il limite <code>%19s</code> impedisce di scrivere oltre i 20 caratteri del campo. Il ciclo prosegue finché fscanf restituisce 2; ogni struct letta viene scritta con una sola fwrite, come in 1.5. La parte di controllo è la rilettura di 1.5 con <code>sizeof(Articolo)</code> al posto di <code>sizeof(int)</code>.</p><!--code:ex/20_3_1.c#main--></details>
+</div>
+
+<div class="ex" data-id="20.3.2" data-bin="1" data-g="3" data-usa="20.3.1,20.2.3" data-schemi="ricerca"><div class="et"><span>3.2</span>Aggiornare un articolo sul posto</div>
+<p class="uses">Parte da: 3.1, 2.3</p>
+<p>Il file <code>magazzino.bin</code> è stato prodotto da 3.1. Scrivi un programma che legge da tastiera un nome e una variazione intera, per esempio <code>dado -5</code>, cerca l'articolo con quel nome e aggiunge la variazione alla sua quantità, <strong>modificando il file senza riscriverlo tutto</strong>. Stampa <code>nome: nuovaqta</code>, oppure <code>nome non trovato</code> se l'articolo non c'è (in quel caso il file non cambia). Poi, per controllo, stampa tutto il magazzino come in 3.1. Se più articoli hanno lo stesso nome si modifica solo il primo.</p>
+<div class="prova"><b>Prova con</b> (magazzino.bin prodotto da 3.1 con <code>vite 120↵dado 75↵rondella 300↵</code>)
+<div><code>dado -5</code> → <code>dado: 70↵vite 120↵dado 70↵rondella 300</code> (eseguito di nuovo con lo stesso input: <code>dado: 65↵vite 120↵dado 65↵rondella 300</code>)</div>
+<div><code>rondella 10</code> → <code>rondella: 310↵vite 120↵dado 75↵rondella 310</code></div>
+<div><code>chiodo 4</code> → <code>chiodo non trovato↵vite 120↵dado 75↵rondella 300</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Il file si apre con <code>"rb+"</code>, che permette di leggere e scrivere senza svuotarlo. Si leggono i record in sequenza finché si trova il nome cercato (confronto con strcmp) oppure il file finisce; la variabile <code>trovato</code> ferma il ciclo al primo record giusto. A quel punto la fread ha già portato l'indicatore alla fine del record: con <code>fseek(f, -(long) sizeof(Articolo), SEEK_CUR)</code> si torna al suo inizio e la fwrite lo sovrascrive con la versione modificata. L'ultimo record modificato è anche l'ultimo, ed è il caso limite da provare: funziona perché si torna indietro di un record, non in avanti. Per la stampa di controllo si torna all'inizio con rewind, che soddisfa anche la regola della fseek obbligatoria tra una scrittura e una lettura.</p><!--code:ex/20_3_2.c#main--></details>
+</div>
+
+<div class="ex" data-id="20.3.3" data-g="3" data-usa="20.2.1" data-schemi="eof,fusione"><div class="et"><span>3.3</span>Fondere due file ordinati</div>
+<p class="uses">Parte da: 2.1 (e dalla fusione della lezione 9)</p>
+<p>I file di testo <code>a.txt</code> e <code>b.txt</code> contengono ciascuno numeri interi in ordine crescente, uno per riga; uno dei due, o entrambi, possono essere vuoti. Scrivi un programma che crea <code>fusione.txt</code> con tutti i numeri dei due file in ordine crescente, uno per riga, e stampa <code>scritti N</code>. I numeri non si possono caricare in un array: il file potrebbe essere più grande di qualunque array. Se uno dei tre file non si apre stampa <code>impossibile aprire i file</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div>a.txt: <code>1↵4↵9↵</code>, b.txt: <code>2↵3↵10↵12↵</code> → <code>scritti 7</code>; fusione.txt: <code>1↵2↵3↵4↵9↵10↵12↵</code></div>
+<div>a.txt vuoto, b.txt: <code>5↵</code> → <code>scritti 1</code>; fusione.txt: <code>5↵</code></div>
+<div>a.txt: <code>2↵</code>, b.txt: <code>2↵</code> → <code>scritti 2</code>; fusione.txt: <code>2↵2↵</code></div>
+</div>
+<details><summary>Soluzione</summary><p>È la fusione della lezione 9, in cui l'indice in ciascun array è sostituito dall'indicatore di posizione di ciascun file. Lo stato è, per ogni file, il primo valore non ancora scritto (<code>va</code>, <code>vb</code>) e un indicatore che dice se esiste (<code>oka</code>, <code>okb</code>, cioè l'esito dell'ultima fscanf). All'inizio si legge un valore da ciascun file. Finché entrambi esistono si scrive il minore e si legge il successivo <strong>dallo stesso file</strong>; a parità si sceglie a.txt, ed è indifferente. Quando uno dei due file è finito, i valori rimasti nell'altro sono tutti maggiori o uguali a quelli scritti e si copiano così come sono: dei due cicli finali al più uno esegue qualcosa. Con un file vuoto il primo ciclo non parte nemmeno.</p><!--code:ex/20_3_3.c#main--></details>
+</div>
+
+<h3 class="step">Problema finale</h3>
+<div class="ex final" data-id="20.F.1" data-g="F" data-usa="20.1.5,20.2.1,20.2.3,20.3.1" data-schemi="eof,contatore"><div class="et"><span>F</span>Tema d'esame: classificazione degli imballi</div>
+<p class="uses">Si costruisce con: 1.5, 2.1, 2.3, 3.1</p>
+<p>Un magazzino registra gli imballi nel file binario <code>Input</code>, che contiene struct di tipo</p>
+<pre class="c">typedef struct {
+   char Descrizione[20];
+   float Peso;
+} Imballo;</pre>
+<p>Scrivi la funzione <code>int ClassificaImballi(float Soglia)</code> che legge tutti gli imballi di <code>Input</code> e copia ciascuno, sempre come struct, nel file binario <code>Pesanti</code> (i nomi <code>Input</code>, <code>Pesanti</code> e <code>Leggeri</code> sono esattamente questi, senza estensione) se il suo peso supera la soglia, nel file binario <code>Leggeri</code> altrimenti (un peso uguale alla soglia è leggero). Per ogni imballo scrive inoltre una riga nel file di testo <code>Rapporto.txt</code>, nella forma <code>[ Descrizione, Peso ]</code> con il peso a due decimali, per esempio <code>[ vaso, 2.50 ]</code>. La funzione restituisce il numero di imballi letti, oppure <code>EOF</code> se <code>Input</code> (o uno dei file da creare) non si può aprire.</p>
+<p>Per provarla scrivi anche un <code>main</code> che: crea <code>Input</code> a partire dal file di testo <code>imballi.txt</code>, con un imballo per riga nella forma <code>descrizione peso</code> (la descrizione è una parola di al più 19 caratteri e il peso un reale, per esempio <code>vaso 2.5</code>; la lettura è come in 3.1), stampando <code>impossibile aprire imballi.txt</code> e terminando se manca; legge la soglia da tastiera; chiama la funzione e stampa <code>letti N</code>; infine stampa <code>pesanti P, leggeri L</code>, dove P e L sono i numeri di record dei due file, calcolati con fseek e ftell come in 2.3. Il file da consegnare è uno solo: il tipo <code>Imballo</code>, la funzione e il main.</p>
+<div class="prova"><b>Prova con</b>
+<div>imballi.txt: <code>vaso 2.5↵libri 12↵cuscino 0.8↵</code>, input <code>2.5</code> → <code>letti 3↵pesanti 1, leggeri 2</code>; Rapporto.txt: <code>[ vaso, 2.50 ]↵[ libri, 12.00 ]↵[ cuscino, 0.80 ]↵</code></div>
+<div>imballi.txt vuoto, input <code>1</code> → <code>letti 0↵pesanti 0, leggeri 0</code>; Rapporto.txt vuoto</div>
+<div>imballi.txt assente, input <code>1</code> → <code>impossibile aprire imballi.txt</code></div>
+</div>
+<details><summary>Soluzione</summary><p>La funzione richiesta è il ciclo di lettura binaria di 1.5 applicato a struct, con dentro una scelta: la stessa struct letta viene scritta con fwrite in uno dei due file di uscita, come in 2.1 si sceglieva se copiare un numero, e in ogni caso viene descritta con fprintf in Rapporto.txt. Sono aperti quattro file insieme; se uno dei tre file di uscita non si apre si chiudono quelli già aperti e si restituisce EOF. Il contatore dei letti cresce a ogni fread riuscita.</p><p>Il main si scompone negli esercizi già fatti: <code>CreaInput</code> è 3.1 con <code>Imballo</code> al posto di <code>Articolo</code> e <code>%f</code> per il peso; <code>NumRecord</code> è il calcolo del numero di elementi di 2.3, diviso per <code>sizeof(Imballo)</code>. Nel primo caso di prova il vaso pesa esattamente quanto la soglia e finisce tra i leggeri.</p><!--code:ex/20_F_1.c#main--></details>
+</div>
+
+<h3 class="step">Ripasso</h3>
+
+<div class="ex" data-id="20.R.1" data-g="R" data-usa="06.2.2,20.1.2,20.3.1" data-schemi="eof,accumulatore,massimo"><div class="et"><span>R1</span>Voti da un file</div>
+<p class="uses">Ti servono: la <a href="#metodo">lezione 6</a> (massimo con posizione), la <a href="#struct">lezione 15</a> (struct), la <a href="#file">lezione 20</a>, gli schemi <a href="#schema-eof">lettura di un file fino alla fine</a>, <a href="#schema-accumulatore">accumulatore: somma e prodotto</a> e <a href="#schema-massimo">massimo e minimo</a> e gli esercizi <a href="#metodo/ex-06.2.2">2.2 della lezione 6</a>, <a href="#file/ex-20.1.2">1.2</a> e <a href="#file/ex-20.3.1">3.1 della lezione 20</a>.</p>
+<p>Il file di testo <code>voti.txt</code> contiene uno studente per riga: il nome (una parola di al più 19 caratteri) e il voto (un intero), per esempio <code>anna 27</code>. Definisci il tipo <code>Studente</code>, una struct con i campi <code>nome</code> (char[20]) e <code>voto</code> (int). Scrivi un programma che legge tutto il file e stampa, su tre righe, <code>studenti: N</code>, <code>media: M</code> con la media a due decimali, e <code>migliore: nome (voto)</code>, con lo studente di voto massimo (il primo, se più studenti hanno quel voto). Se il file non contiene studenti stampa solo <code>nessuno studente</code>; se non si apre stampa <code>impossibile aprire voti.txt</code>. Per esempio con <code>anna 27↵bruno 30↵carla 24↵</code> stampa <code>studenti: 3</code>, <code>media: 27.00</code> e <code>migliore: bruno (30)</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div>voti.txt: <code>anna 27↵bruno 30↵carla 24↵</code> → <code>studenti: 3↵media: 27.00↵migliore: bruno (30)</code></div>
+<div>voti.txt: <code>luca 25↵gina 25↵</code> → <code>studenti: 2↵media: 25.00↵migliore: luca (25)</code></div>
+<div>voti.txt vuoto → <code>nessuno studente</code></div>
+<div>voti.txt assente → <code>impossibile aprire voti.txt</code></div>
+</div>
+<details><summary>Soluzione</summary><p>La lettura è quella di 1.2: il ciclo prova a leggere una riga e la elabora solo se fscanf restituisce 2, cioè se ha riempito entrambi i campi; alla fine del file il ciclo termina da solo. Come in 3.1, <code>s.nome</code> è già un indirizzo e non vuole &amp;, <code>&amp;s.voto</code> sì, e il limite <code>%19s</code> protegge i 20 caratteri del campo. Lo stato è quello della lezione 6: il contatore <code>n</code>, la somma dei voti e lo studente migliore trovato finora. Poiché l'assegnamento fra struct copia tutti i campi, <code>migliore = s</code> salva nome e voto insieme, senza strcpy. Il primo studente è il massimo iniziale (<code>n == 0</code>), poi si sostituisce solo se il voto è strettamente maggiore, e a parità resta il primo. La media è un numero reale: <code>(float) somma / n</code> evita la divisione intera, e si stampa con <code>%.2f</code>. Si calcola solo se n è maggiore di 0, perché con il file vuoto sarebbe una divisione per zero; con il file vuoto il ciclo non gira e si stampa solo <code>nessuno studente</code>. Il file si chiude subito dopo il ciclo.</p><!--code:ex/20_R_1.c#main--></details>
+</div>
+
+<div class="ex" data-id="20.R.2" data-g="R" data-usa="10.2.1,20.1.4" data-schemi="eof,contatore,dueindici"><div class="et"><span>R2</span>Le righe palindrome</div>
+<p class="uses">Ti servono: la <a href="#stringhe">lezione 10</a> (i palindromi), la <a href="#file">lezione 20</a>, gli schemi <a href="#schema-eof">lettura di un file fino alla fine</a>, <a href="#schema-contatore">contatore</a> e <a href="#schema-dueindici">due indici con ruoli diversi</a> e gli esercizi <a href="#stringhe/ex-10.2.1">2.1 della lezione 10</a> e <a href="#file/ex-20.1.4">1.4 della lezione 20</a>.</p>
+<p>Il file di testo <code>testo.txt</code> contiene righe di al più 100 caratteri. Una riga è palindroma se è uguale a se stessa letta al contrario, spazi compresi; la riga vuota è palindroma. Scrivi un programma che copia nel file <code>palindrome.txt</code>, nello stesso ordine e una per riga, le righe palindrome di testo.txt, e stampa <code>palindrome K su N</code>, con N il numero di righe del file e K quello delle righe copiate. Se testo.txt non si apre stampa <code>impossibile aprire testo.txt</code>; se palindrome.txt non si può creare stampa <code>impossibile creare palindrome.txt</code>. Per esempio con le righe <code>anna</code>, <code>ciao</code> e <code>ossesso</code> in palindrome.txt finiscono la prima e la terza e si stampa <code>palindrome 2 su 3</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div>testo.txt: <code>anna↵ciao↵ossesso↵</code> → <code>palindrome 2 su 3</code>; palindrome.txt: <code>anna↵ossesso↵</code></div>
+<div>testo.txt: <code>a b↵↵xy↵</code> → <code>palindrome 1 su 3</code>; palindrome.txt: <code>↵</code></div>
+<div>testo.txt vuoto → <code>palindrome 0 su 0</code>; palindrome.txt vuoto</div>
+<div>testo.txt assente → <code>impossibile aprire testo.txt</code></div>
+</div>
+<details><summary>Soluzione</summary><p>La lettura è quella di 1.4: fgets legge una riga alla volta in un array di 102 caratteri, e il ciclo termina quando restituisce NULL. fgets conserva l'a capo, e va tolto prima del controllo: altrimenti <code>anna</code> verrebbe confrontata come <code>anna\n</code> e non sarebbe palindroma, perché il primo carattere e l'ultimo sarebbero diversi. Il controllo è quello di 2.1 della lezione 10: due indici, <code>i</code> dall'inizio e <code>j</code> dalla fine, si avvicinano finché <code>i &lt; j</code>, e al primo confronto fra caratteri diversi la risposta è 0; se si incontrano, è 1. Con la riga vuota <code>j</code> vale -1, il ciclo non gira e la riga risulta palindroma, come richiesto, e nella copia diventa una riga vuota, cioè il solo carattere a capo. Per questo il valore di <code>j</code> si calcola con il cast, <code>(int) strlen(S) - 1</code>: senza il cast la differenza sarebbe fra interi senza segno. Ogni riga letta incrementa il contatore delle righe, e ogni riga palindroma, oltre a essere scritta con <code>fprintf(g, "%s\n", riga)</code>, incrementa quello delle copiate. Entrambi i file si chiudono prima di stampare, e se la creazione di palindrome.txt fallisce si chiude testo.txt, già aperto.</p><!--code:ex/20_R_2.c#main--></details>
+</div>
+
+<div class="sum"><b>In sintesi.</b> Ogni fopen è seguita dal controllo di NULL, e ogni file aperto si chiude con fclose. Il ciclo di lettura prova a leggere e controlla il valore restituito dalla funzione che legge: 1 o il numero di campi per fscanf e fread, EOF per fgetc, NULL per fgets; mai feof prima di leggere. I file di testo contengono caratteri e si controllano con un editor; i file binari contengono i byte della memoria, hanno record di dimensione fissa e permettono di andare al record k con <code>fseek(f, k * sizeof(T), SEEK_SET)</code>. Un nome di file relativo si cerca nella cartella corrente. argc e argv sono i parametri con cui il sistema chiama main: argv[1] … argv[argc − 1] sono le parole scritte dopo il nome del programma, sempre come stringhe, e vanno usate solo dopo aver controllato argc.</div>
+</div>

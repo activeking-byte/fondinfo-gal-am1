@@ -1,0 +1,11 @@
+<div class="ex" data-id="P.034" data-g="0" data-lez="10" data-schemi="" data-usa=""><div class="et"><span>P.034</span>Prima e ultima lettera</div>
+<p>Leggi una parola <code>S</code> di al più 99 caratteri, senza spazi. Stampa su una riga la sua prima lettera e la sua ultima lettera, una di seguito all'altra. Per esempio <code>ciao</code> dà <code>co</code>. Una parola di una sola lettera dà quella lettera due volte.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>ciao</code> → <code>co</code></div>
+<div><code>a</code> → <code>aa</code></div>
+<div><code>xy</code> → <code>xy</code></div>
+</div>
+<div class="ind1"><p>Nessuno schema del catalogo serve qui: si tratta di leggere due celle della stringa, come nella <a href="#stringhe" data-go="stringhe">lezione 10</a>. Rileggi che cosa restituisce <code>strlen</code> e in quale cella si trova l'ultimo carattere.</p></div>
+<div class="ind2"><p>La prima lettera è <code>S[0]</code>. Se la parola ha <code>strlen(S)</code> caratteri, le celle da 0 a <code>strlen(S) - 1</code> contengono le lettere e la cella <code>strlen(S)</code> contiene il terminatore: l'ultima lettera è quindi in <code>S[strlen(S) - 1]</code>. Si stampano le due celle con <code>%c%c</code>.</p></div>
+<details class="sol"><summary>Soluzione</summary><p>Una stringa lunga <code>L</code> occupa le celle da 0 a <code>L - 1</code>, e la cella <code>L</code> contiene <code>'\0'</code>: l'ultimo carattere è perciò <code>S[L - 1]</code>, non <code>S[L]</code>. Dopo <code>scanf</code> con <code>%s</code> la parola ha almeno una lettera, quindi <code>L</code> è almeno 1 e <code>L - 1</code> non è mai negativo. Con una parola di una lettera, <code>S[0]</code> e <code>S[L - 1]</code> sono la stessa cella e la stessa lettera compare due volte. <code>strlen</code> restituisce un numero senza segno, ma qui il valore serve solo come indice, e non occorre nessuna conversione.</p><!--code:palestra/034.c#main--></details>
+</div>

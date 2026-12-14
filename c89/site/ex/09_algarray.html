@@ -1,0 +1,233 @@
+<h2>Esercizi: la scala</h2>
+<p class="ladder">Il gradino 0 prende un elemento per volta (il punto di mezzo, un passo della ricerca binaria, lo spostamento dal primo elemento, un passaggio di scambi adiacenti, il confronto con i due vicini, i primi due passi di una fusione) su array di pochi elementi con i dati scritti nel testo. Dal gradino 1 in poi, salvo diversa indicazione, ogni programma legge prima il numero n di elementi e poi gli n interi; nel gradino 0 i dati sono quelli del testo o l'input è descritto nell'esercizio. La scala segue tre linee che si incontrano nel problema finale: posizione del minimo e scambio portano all'ordinamento per selezione; lo spostamento a destra porta all'inserimento in ordine e poi all'ordinamento per inserimento; la copia selettiva con due indici porta alla separazione in due array e poi alla fusione.</p>
+
+<h3 class="step">Gradino 0 · base base</h3>
+
+<div class="ex" data-id="09.0.1" data-g="0" data-usa="" data-schemi="binaria"><div class="et"><span>0.1</span>Il punto di mezzo</div>
+<p>Leggi due interi inf ≤ sup e stampa la posizione centrale <code>(inf + sup) / 2</code> dell'intervallo, con la divisione intera. Per esempio, con inf = 0 e sup = 9 si stampa <code>4</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>0 9</code> → <code>4</code></div>
+<div><code>5 5</code> → <code>5</code></div>
+<div><code>3 4</code> → <code>3</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Nella ricerca binaria <code>med</code> è la posizione centrale dell'intervallo [inf, sup]. La divisione intera scarta la parte decimale: tra 0 e 9 la media è 4,5 e il risultato è 4; tra 3 e 4 è 3,5 e il risultato è 3, la prima delle due posizioni centrali. Se l'intervallo ha un solo elemento, inf e sup coincidono e il punto di mezzo è quell'elemento.</p><!--code:ex/09_0_1.c#main--></details>
+</div>
+
+<div class="ex" data-id="09.0.2" data-g="0" data-usa="" data-schemi="binaria"><div class="et"><span>0.2</span>Un passo della ricerca binaria</div>
+<p>Dichiara l'array <code>int V[7] = {2, 5, 8, 11, 14, 17, 20};</code>, in ordine crescente, e poni <code>inf = 0</code> e <code>sup = 6</code>. Leggi un intero x e calcola <code>med = (inf + sup) / 2</code>. Se <code>V[med]</code> è uguale a x stampa <code>trovato in posizione med</code>. Altrimenti scarta la metà che non può contenere x e stampa i nuovi estremi nella forma <code>inf I sup S</code>. Per esempio, con x = 20 si stampa <code>inf 4 sup 6</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>20</code> → <code>inf 4 sup 6</code></div>
+<div><code>2</code> → <code>inf 0 sup 2</code></div>
+<div><code>11</code> → <code>trovato in posizione 3</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Il punto di mezzo è 3 e <code>V[3]</code> vale 11. Se x è maggiore di 11, l'array è crescente e x può stare solo dopo la posizione 3: <code>inf</code> diventa <code>med + 1</code> e <code>sup</code> non cambia. Se x è minore, può stare solo prima: <code>sup</code> diventa <code>med - 1</code>. In entrambi i casi la posizione <code>med</code> è già stata esaminata e viene esclusa, quindi l'intervallo si restringe sempre.</p><!--code:ex/09_0_2.c#main--></details>
+</div>
+
+<div class="ex" data-id="09.0.3" data-g="0" data-usa="" data-schemi="inserimento"><div class="et"><span>0.3</span>Spostare dal primo elemento</div>
+<p>Leggi cinque interi in un array <code>V</code> di cinque celle. Poi esegui il ciclo <code>for (i = 0; i &lt; 4; i++) V[i + 1] = V[i];</code>, che cerca di spostare ogni elemento di una posizione a destra partendo dal primo, e stampa l'array su una riga, con gli elementi separati da uno spazio. Prima di eseguire, prevedi che cosa stampa. Per esempio, letti 1 2 3 4 5, <code>V[0]</code> vale ancora 1 alla fine.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>1 2 3 4 5</code> → <code>1 1 1 1 1</code></div>
+<div><code>7 0 0 0 0</code> → <code>7 7 7 7 7</code></div>
+<div><code>5 4 3 2 1</code> → <code>5 5 5 5 5</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Al primo giro <code>V[1]</code> riceve <code>V[0]</code> e il vecchio contenuto di <code>V[1]</code> è perso. Al giro dopo <code>V[2]</code> riceve <code>V[1]</code>, che ormai contiene lo stesso valore di <code>V[0]</code>: il primo valore si propaga a tutte le celle. Per spostare a destra senza perdere dati si parte dall'ultima cella, come dice la lezione, così ogni cella viene copiata prima di essere sovrascritta.</p><!--code:ex/09_0_3.c#main--></details>
+</div>
+
+<div class="ex" data-id="09.0.4" data-g="0" data-usa="" data-schemi="scambio"><div class="et"><span>0.4</span>Un passaggio di scambi adiacenti</div>
+<p>Leggi cinque interi in un array. Scorri le coppie adiacenti con <code>i</code> da 0 a 3: se <code>V[i]</code> è maggiore di <code>V[i + 1]</code> scambiali. Dopo un solo passaggio stampa l'array su una riga, con gli elementi separati da uno spazio. Per esempio, letti 5 1 4 2 8, stampa <code>1 4 2 5 8</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>5 1 4 2 8</code> → <code>1 4 2 5 8</code></div>
+<div><code>1 2 3 4 5</code> → <code>1 2 3 4 5</code></div>
+<div><code>5 4 3 2 1</code> → <code>4 3 2 1 5</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Lo scambio di due celle usa una variabile ausiliaria. Nel passaggio il 5 viene confrontato con ogni elemento che lo segue e, essendo maggiore, si sposta avanti finché incontra l'8, che è maggiore di lui: alla fine del passaggio il massimo dell'array è nell'ultima cella. Un solo passaggio non ordina tutto: 1 4 2 5 8 ha ancora il 4 prima del 2. Con l'array già ordinato non avviene nessuno scambio.</p><!--code:ex/09_0_4.c#main--></details>
+</div>
+
+<div class="ex" data-id="09.0.5" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.5</span>Un picco</div>
+<p>Leggi tre interi in un array <code>V</code> di tre celle. Stampa <code>picco</code> se <code>V[1]</code> è strettamente maggiore sia di <code>V[0]</code> sia di <code>V[2]</code>, altrimenti stampa <code>no</code>. Per esempio, letti 1 5 2, stampa <code>picco</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>1 5 2</code> → <code>picco</code></div>
+<div><code>1 5 5</code> → <code>no</code></div>
+<div><code>3 2 1</code> → <code>no</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Un elemento è un picco quando supera entrambi i vicini, quindi le due condizioni si uniscono con <code>&amp;&amp;</code>: basta che una sia falsa perché non lo sia. Il confronto è stretto, quindi nel caso 1 5 5 il 5 centrale non supera il vicino a destra, che è uguale, e la risposta è <code>no</code>. In 3 2 1 il centrale è minore del vicino a sinistra.</p><!--code:ex/09_0_5.c#main--></details>
+</div>
+
+<div class="ex" data-id="09.0.6" data-g="0" data-usa="" data-schemi="fusione"><div class="et"><span>0.6</span>I primi due passi di una fusione</div>
+<p>Leggi tre interi in ordine crescente in un array A e altri tre, anch'essi in ordine crescente, in un array B. Stampa su una riga, separati da uno spazio, i primi due elementi dell'array che si otterrebbe fondendo A e B in ordine, cioè i due più piccoli. Se i primi elementi sono uguali, prendi quello di A. Per esempio, con A = 1 5 9 e B = 2 6 7 si stampa <code>1 2</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>1 2 9 3 6 7</code> → <code>1 2</code></div>
+<div><code>3 4 5 1 6 7</code> → <code>1 3</code></div>
+<div><code>2 3 4 2 3 4</code> → <code>2 2</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Due indici, <code>iA</code> e <code>iB</code>, indicano il primo elemento non ancora usato di ciascun array; all'inizio valgono 0. A ogni passo si prende il minore tra <code>A[iA]</code> e <code>B[iB]</code> e si fa avanzare soltanto l'indice dell'array da cui è stato preso. Con <code>&lt;=</code> a parità si prende da A. Nell'ultimo caso A[0] e B[0] valgono entrambi 2: il primo passo prende A[0] e sposta iA a 1, il secondo confronta A[1] = 3 con B[0] = 2 e prende B[0].</p><!--code:ex/09_0_6.c#main--></details>
+</div>
+
+<h3 class="step">Gradino 1 · mattoni</h3>
+<div class="ex" data-id="09.1.1" data-g="1" data-usa="08.1.3" data-schemi="massimo"><div class="et"><span>1.1</span>Posizione del minimo da k in poi</div>
+<p>Il programma legge n (1 ≤ n ≤ 100), poi n interi, poi un indice k (0 ≤ k &lt; n). Stampa la posizione del minimo tra <code>V[k]</code>, <code>V[k+1]</code>, …, <code>V[n-1]</code>; in caso di parità, la prima. La posizione si riferisce all'intero array. Per esempio, in 5 1 8 3 2 3 con k = 2 il minimo tra 8 3 2 3 è il 2, che sta in posizione 4.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>6↵5 1 8 3 2 3↵2</code> → <code>4</code></div>
+<div><code>6↵5 1 8 3 2 3↵0</code> → <code>1</code></div>
+<div><code>3↵4 5 6↵2</code> → <code>2</code></div>
+</div>
+<details><summary>Soluzione</summary><p>È la ricerca della posizione del massimo della lezione 8 (esercizio 8.1.3), rovesciata nel confronto e spostata all'inizio: lo stato iniziale è <code>imin = k</code>, e si esaminano gli elementi da k+1 a n−1. Con k = n−1 il ciclo non esegue nessun giro e il risultato è k stesso. Questo mattone diventerà il primo passo dell'ordinamento per selezione.</p><!--code:ex/09_1_1.c#main--></details>
+</div>
+
+<div class="ex" data-id="09.1.2" data-g="1" data-usa="" data-schemi="scambio"><div class="et"><span>1.2</span>Scambia due elementi</div>
+<p>Il programma legge n (1 ≤ n ≤ 100), poi n interi, poi due indici p e q (validi, anche uguali). Scambia <code>V[p]</code> e <code>V[q]</code> e stampa l'array su una riga, con gli elementi separati da uno spazio. Per esempio, con 1 2 3 4 5 e gli indici 0 e 3 si stampa <code>4 2 3 1 5</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>5↵1 2 3 4 5↵0 3</code> → <code>4 2 3 1 5</code></div>
+<div><code>3↵7 8 9↵1 1</code> → <code>7 8 9</code></div>
+<div><code>2↵1 2↵1 0</code> → <code>2 1</code></div>
+</div>
+<details><summary>Soluzione</summary><p>È lo scambio con variabile ausiliaria della lezione 1, applicato a due celle dell'array. Senza la variabile ausiliaria, l'assegnamento <code>V[p] = V[q]</code> cancellerebbe il vecchio valore di <code>V[p]</code> prima di averlo copiato. Con p = q le tre istruzioni rimettono il valore dove stava. La stampa usa la regola dello spazio della lezione 8: spazio prima di ogni elemento tranne il primo.</p><!--code:ex/09_1_2.c#main--></details>
+</div>
+
+<div class="ex" data-id="09.1.3" data-g="1" data-usa="" data-schemi="inserimento"><div class="et"><span>1.3</span>Fare posto in testa</div>
+<p>Il programma legge n (0 ≤ n ≤ 99), poi n interi, poi un intero x. Sposta tutti gli elementi a destra di una posizione, scrive x in <code>V[0]</code> e stampa gli n+1 elementi su una riga. Per esempio, con 3 5 7 9 e x = 1 si stampa <code>1 3 5 7 9</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>4↵3 5 7 9↵1</code> → <code>1 3 5 7 9</code></div>
+<div><code>0↵6</code> → <code>6</code></div>
+<div><code>1↵2↵2</code> → <code>2 2</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Lo spostamento va fatto <strong>partendo dall'ultimo</strong>: <code>V[n] = V[n-1]</code>, poi <code>V[n-1] = V[n-2]</code>, e così via fino a <code>V[1] = V[0]</code>. Partendo dal primo, <code>V[1] = V[0]</code> cancellerebbe <code>V[1]</code> prima di averlo spostato, e alla fine l'array conterrebbe solo copie di <code>V[0]</code>. Dopo lo spostamento <code>V[0]</code> è libero (contiene ancora il vecchio valore, che è già stato copiato in <code>V[1]</code>) e vi si scrive x. La cella <code>V[n]</code> deve esistere, per questo n ≤ 99.</p><!--code:ex/09_1_3.c#main--></details>
+</div>
+
+<div class="ex" data-id="09.1.4" data-g="1" data-usa="" data-schemi="dueindici"><div class="et"><span>1.4</span>Copia selettiva</div>
+<p>Il programma legge n (0 ≤ n ≤ 100), poi gli n interi di un array A, poi una soglia s. Copia in un secondo array B, nell'ordine e senza lasciare buchi, gli elementi di A strettamente maggiori di s, poi stampa <code>copiati k:</code> seguito dagli elementi di B, ciascuno preceduto da uno spazio. Per esempio, con 4 9 1 7 3 8 e s = 5 si stampa <code>copiati 3: 9 7 8</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>6↵4 9 1 7 3 8↵5</code> → <code>copiati 3: 9 7 8</code></div>
+<div><code>3↵1 2 3↵10</code> → <code>copiati 0:</code></div>
+<div><code>2↵6 7↵5</code> → <code>copiati 2: 6 7</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Servono due indici con ruoli diversi: <code>i</code> scorre A e avanza sempre, <code>j</code> è la prima posizione libera di B e avanza solo quando si copia. L'invariante è "B[0..j−1] contiene, in ordine, gli elementi di A[0..i−1] maggiori di s". Alla fine j è anche il numero di elementi copiati. Stampando ogni elemento preceduto da uno spazio, dopo l'etichetta, non resta mai uno spazio finale, nemmeno quando non si copia nulla.</p><!--code:ex/09_1_4.c#main--></details>
+</div>
+
+<div class="ex" data-id="09.1.5" data-g="1" data-usa="" data-schemi="binaria"><div class="et"><span>1.5</span>Ricerca binaria</div>
+<p>Il programma legge n (0 ≤ n ≤ 100), poi n interi tutti diversi e in ordine crescente, poi un intero x. Con la ricerca binaria stampa <code>trovato in posizione p</code> se x c'è, altrimenti <code>assente</code>. Per esempio, cercando 11 in 2 5 8 11 14 17 20 si stampa <code>trovato in posizione 3</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>7↵2 5 8 11 14 17 20↵11</code> → <code>trovato in posizione 3</code></div>
+<div><code>7↵2 5 8 11 14 17 20↵21</code> → <code>assente</code></div>
+<div><code>1↵4↵4</code> → <code>trovato in posizione 0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>L'invariante è "se x c'è, sta tra <code>inf</code> e <code>sup</code>", vero all'inizio con inf = 0 e sup = n−1. A ogni giro si guarda <code>V[med]</code>: se è x si è finito; se è minore, x può stare solo a destra di med e inf diventa med+1; se è maggiore, sup diventa med−1. In entrambi i casi l'intervallo si accorcia almeno di uno, quindi prima o poi o x viene trovato o <code>inf &gt; sup</code>, cioè l'intervallo è vuoto e x è assente. Con n = 0 si ha subito inf = 0 &gt; sup = −1.</p><!--code:ex/09_1_5.c#main--></details>
+</div>
+
+<h3 class="step">Gradino 2 · combinare</h3>
+<div class="ex" data-id="09.2.1" data-g="2" data-usa="09.1.1,09.1.2" data-schemi="selezione,massimo,scambio"><div class="et"><span>2.1</span>Ordinamento per selezione</div>
+<p class="uses">Parte da: 1.1, 1.2</p>
+<p>Il programma legge n (1 ≤ n ≤ 100) e poi n interi, li ordina in ordine crescente con l'ordinamento per selezione e stampa l'array ordinato su una riga. L'ordinamento per selezione funziona così: per i = 0, 1, …, n−2 si trova la posizione del minimo tra <code>V[i]</code> … <code>V[n-1]</code> e si scambia quell'elemento con <code>V[i]</code>. Per esempio, 5 -1 9 3 0 diventa <code>-1 0 3 5 9</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>5↵5 -1 9 3 0</code> → <code>-1 0 3 5 9</code></div>
+<div><code>1↵4</code> → <code>4</code></div>
+<div><code>4↵2 2 1 1</code> → <code>1 1 2 2</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Il corpo del ciclo esterno è 1.1 con k = i, seguito da 1.2 con p = i e q = imin. L'invariante è "<code>V[0..i-1]</code> contiene, in ordine, gli i elementi più piccoli": il minimo del resto è il più piccolo tra quelli non ancora sistemati, quindi il suo posto giusto è proprio i. Ci si ferma a n−2 perché, quando resta un solo elemento, questo è necessariamente il più grande ed è già in fondo.</p><!--code:ex/09_2_1.c#main--></details>
+</div>
+
+<div class="ex" data-id="09.2.2" data-g="2" data-usa="09.1.3" data-schemi="inserimento"><div class="et"><span>2.2</span>Inserire in ordine in un array ordinato</div>
+<p class="uses">Parte da: 1.3</p>
+<p>Il programma legge n (0 ≤ n ≤ 99), poi n interi in ordine crescente (sono ammessi valori uguali), poi un intero x. Inserisce x nell'array in modo che resti ordinato e stampa gli n+1 elementi su una riga. Per esempio, inserendo 6 in 1 3 5 7 9 si stampa <code>1 3 5 6 7 9</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>5↵1 3 5 7 9↵6</code> → <code>1 3 5 6 7 9</code></div>
+<div><code>3↵2 4 6↵1</code> → <code>1 2 4 6</code></div>
+<div><code>3↵2 4 6↵8</code> → <code>2 4 6 8</code></div>
+</div>
+<details><summary>Soluzione</summary><p>In 1.3 si spostavano a destra tutti gli elementi; qui solo quelli maggiori di x, che sono gli ultimi dell'array perché è ordinato. Si parte dall'ultimo e lo si sposta finché è maggiore di x; ci si ferma al primo elemento ≤ x oppure quando non ci sono più elementi (i = −1). In entrambi i casi la posizione giusta per x è i+1, che è già stata liberata. Come nella lezione 8, il controllo <code>i &gt;= 0</code> sta a sinistra del <code>&amp;&amp;</code>, così non si legge mai <code>V[-1]</code>. Se x è il più grande non si sposta nulla e x finisce in fondo.</p><!--code:ex/09_2_2.c#main--></details>
+</div>
+
+<div class="ex" data-id="09.2.3" data-g="2" data-usa="09.1.4" data-schemi="dueindici"><div class="et"><span>2.3</span>Separare pari e dispari</div>
+<p class="uses">Parte da: 1.4</p>
+<p>Il programma legge n (0 ≤ n ≤ 100) e poi n interi. Copia i pari in un array P e i dispari in un array D, mantenendo l'ordine, e stampa due righe: <code>pari:</code> e <code>dispari:</code>, ciascuna seguita dai suoi elementi preceduti da uno spazio. Per esempio, con 4 7 2 9 10 3 si stampa <code>pari: 4 2 10</code> e <code>dispari: 7 9 3</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>6↵4 7 2 9 10 3</code> → <code>pari: 4 2 10↵dispari: 7 9 3</code></div>
+<div><code>3↵1 3 5</code> → <code>pari:↵dispari: 1 3 5</code></div>
+<div><code>1↵0</code> → <code>pari: 0↵dispari:</code></div>
+</div>
+<details><summary>Soluzione</summary><p>È la copia selettiva di 1.4 con due destinazioni: un indice di lettura <code>i</code> che avanza sempre, e due indici di scrittura, <code>np</code> per P e <code>nd</code> per D, ognuno dei quali avanza solo quando si scrive nel suo array. Ogni elemento va in uno e uno solo dei due array, quindi alla fine np + nd = n. Il test di parità è <code>V[i] % 2 == 0</code>: il resto zero è affidabile anche per i negativi, mentre il segno del resto di un negativo dispari non è garantito in C89.</p><!--code:ex/09_2_3.c#main--></details>
+</div>
+
+<div class="ex" data-id="09.2.4" data-g="2" data-usa="09.1.4" data-schemi="dueindici"><div class="et"><span>2.4</span>Eliminare un valore senza secondo array</div>
+<p class="uses">Parte da: 1.4</p>
+<p>Il programma legge n (0 ≤ n ≤ 100), poi n interi, poi un intero x. Elimina dall'array tutti gli elementi uguali a x, compattando gli altri all'inizio dello <em>stesso</em> array senza usarne un secondo, e stampa <code>restano k:</code> seguito dagli elementi rimasti, ciascuno preceduto da uno spazio. Per esempio, togliendo 3 da 3 1 3 3 5 1 3 si stampa <code>restano 3: 1 5 1</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>7↵3 1 3 3 5 1 3↵3</code> → <code>restano 3: 1 5 1</code></div>
+<div><code>3↵2 2 2↵2</code> → <code>restano 0:</code></div>
+<div><code>2↵4 5↵9</code> → <code>restano 2: 4 5</code></div>
+</div>
+<details><summary>Soluzione</summary><p>È la copia selettiva di 1.4 in cui la destinazione B coincide con la sorgente A. Funziona perché l'indice di scrittura j non supera mai quello di lettura i (j avanza solo quando avanza anche i): scrivendo in <code>V[j]</code> si sovrascrive un elemento già letto, mai uno ancora da esaminare. Alla fine j è il nuovo numero di elementi; quello che resta dopo la posizione j−1 non conta più.</p><!--code:ex/09_2_4.c#main--></details>
+</div>
+
+<h3 class="step">Gradino 3 · ragionare</h3>
+<div class="ex" data-id="09.3.1" data-g="3" data-usa="09.2.2" data-schemi="inserimento"><div class="et"><span>3.1</span>Ordinamento per inserimento</div>
+<p class="uses">Parte da: 2.2</p>
+<p>Il programma legge n (1 ≤ n ≤ 100) e poi n interi, li ordina in ordine crescente con l'ordinamento per inserimento e stampa l'array ordinato su una riga. L'idea: la parte iniziale <code>V[0..i-1]</code> è già ordinata; si prende <code>V[i]</code> e lo si inserisce al suo posto in quella parte, che diventa lunga i+1. Si parte con i = 1 (un solo elemento è già ordinato). Per esempio, 5 2 4 6 1 3 diventa <code>1 2 3 4 5 6</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>6↵5 2 4 6 1 3</code> → <code>1 2 3 4 5 6</code></div>
+<div><code>1↵7</code> → <code>7</code></div>
+<div><code>4↵4 3 2 1</code> → <code>1 2 3 4</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Il corpo del ciclo esterno è esattamente 2.2, con l'array ordinato <code>V[0..i-1]</code> (lungo i) e il valore da inserire <code>x = V[i]</code>. Una differenza va notata: in 2.2 x stava in una variabile a parte, qui sta nella cella <code>V[i]</code>, che è proprio la prima a essere sovrascritta dallo spostamento (<code>V[i] = V[i-1]</code>). Per questo x va salvato prima di spostare. L'invariante "V[0..i−1] è ordinato" vale con i = 1 e ogni giro la estende di un elemento; quando i = n tutto l'array è ordinato. Con l'array già ordinato ogni ciclo interno si ferma subito.</p><!--code:ex/09_3_1.c#main--></details>
+</div>
+
+<div class="ex" data-id="09.3.2" data-g="3" data-usa="09.1.4,09.2.3" data-schemi="fusione"><div class="et"><span>3.2</span>Fusione di due array ordinati</div>
+<p class="uses">Parte da: 1.4, 2.3</p>
+<p>Il programma legge n e poi n interi in ordine crescente (array A), poi m e m interi in ordine crescente (array B), con 0 ≤ n, m ≤ 100 e n + m ≥ 1. Costruisce un array C, ordinato, che contiene tutti gli n + m elementi (i valori ripetuti restano ripetuti) e lo stampa su una riga. Per esempio, con A = 2 4 5 8 e B = 1 6 8 si stampa <code>1 2 4 5 6 8 8</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>4↵2 4 5 8↵3↵1 6 8</code> → <code>1 2 4 5 6 8 8</code></div>
+<div><code>0↵2↵3 7</code> → <code>3 7</code></div>
+<div><code>2↵1 2↵2↵3 4</code> → <code>1 2 3 4</code></div>
+</div>
+<details><summary>Suggerimento</summary><p>In 2.3 c'era un indice di lettura e due di scrittura; qui sono due di lettura (uno per A, uno per B) e uno di scrittura. A ogni passo, quale elemento deve andare in C?</p></details>
+<details><summary>Soluzione</summary><p>È il rovescio di 2.3: due indici di lettura, <code>iA</code> e <code>iB</code>, che indicano i primi elementi non ancora usati, e un indice di scrittura k come in 1.4. L'invariante è "C[0..k−1] contiene, ordinati, i k elementi più piccoli". Il prossimo elemento è quindi il minore tra <code>A[iA]</code> e <code>B[iB]</code>; ma se uno dei due array è esaurito si prende dall'altro. La condizione <code>iB &gt;= m || (iA &lt; n &amp;&amp; A[iA] &lt;= B[iB])</code> dice "si prende da A" e, grazie al cortocircuito, non legge mai oltre la fine di un array. Il ciclo continua finché resta almeno un elemento, cioè per n + m giri; C deve avere spazio per 2·DIM elementi.</p><!--code:ex/09_3_2.c#main--></details>
+</div>
+
+<div class="ex" data-id="09.3.3" data-g="3" data-usa="09.1.4" data-schemi="precedente"><div class="et"><span>3.3</span>Massimi locali</div>
+<p class="uses">Parte da: 1.4 e il cortocircuito della lezione 8</p>
+<p>Il programma legge n (1 ≤ n ≤ 100) e poi gli n interi di un array A. Costruisce un array B, lungo n, in cui <code>B[i] = A[i]</code> se A[i] è strettamente maggiore dei suoi vicini, altrimenti <code>B[i] = 0</code>, e stampa B su una riga. I vicini di A[i] sono A[i−1] e A[i+1]; il primo e l'ultimo elemento hanno un solo vicino, e con n = 1 l'unico elemento non ne ha e quindi è massimo locale. Per esempio, 1 5 2 2 8 3 9 dà <code>0 5 0 0 8 0 9</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>7↵1 5 2 2 8 3 9</code> → <code>0 5 0 0 8 0 9</code></div>
+<div><code>1↵4</code> → <code>4</code></div>
+<div><code>3↵3 3 1</code> → <code>0 0 0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Il risultato si scrive in un secondo array, come in 1.4 ma con lo stesso indice per lettura e scrittura. Azzerare direttamente in A sarebbe un errore: il confronto successivo di A[i+1] con il suo vicino sinistro troverebbe 0 invece del valore originale. Per ogni i servono due esiti: "nessun vicino sinistro oppure maggiore di esso" e "nessun vicino destro oppure maggiore di esso". Scritti come <code>i == 0 || A[i] &gt; A[i-1]</code>, il cortocircuito garantisce che <code>A[-1]</code> non venga mai letto; lo stesso vale a destra per <code>A[n]</code>.</p><!--code:ex/09_3_3.c#main--></details>
+</div>
+
+<h3 class="step">Problema finale</h3>
+<div class="ex final" data-id="09.F.1" data-g="F" data-usa="09.2.1,09.2.4,09.3.2" data-schemi="selezione,fusione"><div class="et"><span>F</span>Valori comuni a due elenchi</div>
+<p class="uses">Si costruisce con: 2.1, 2.4, 3.2</p>
+<p>Il programma legge n e poi n interi (elenco A), poi m e poi m interi (elenco B), con 1 ≤ n, m ≤ 100. Gli elenchi non sono ordinati e possono contenere ripetizioni. Il programma stampa su una riga, in ordine crescente e una sola volta ciascuno, i valori presenti in <em>entrambi</em> gli elenchi, separati da uno spazio; se non ce ne sono stampa <code>nessuno</code>. Per esempio, con A = 7 3 7 1 5 e B = 5 3 9 3 si stampa <code>3 5</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>5↵7 3 7 1 5↵4↵5 3 9 3</code> → <code>3 5</code></div>
+<div><code>2↵1 2↵2↵3 4</code> → <code>nessuno</code></div>
+<div><code>3↵4 4 4↵1↵4</code> → <code>4</code></div>
+</div>
+<details><summary>Suggerimento</summary><p>Ordina prima i due elenchi. Poi scorrili insieme con due indici, come nella fusione: che cosa si può concludere se A[iA] &lt; B[iB]?</p></details>
+<details><summary>Soluzione</summary><p>Il problema si scompone in tre passi già fatti. Primo, si ordinano A e B con l'ordinamento per selezione di 2.1; senza funzioni (lezione 12) il codice si scrive due volte, uno per array. Secondo, si scorrono i due array ordinati insieme con due indici, come nella fusione di 3.2: se <code>A[iA] &lt; B[iB]</code>, A[iA] non può comparire in B (tutti i successivi di B sono ancora più grandi) e si avanza in A; simmetricamente se è minore B[iB]; se sono uguali il valore è comune e si avanza in entrambi. A differenza della fusione, appena uno dei due array finisce ci si ferma: i valori rimasti nell'altro non hanno più un compagno. Terzo, i ripetuti: dopo l'ordinamento le copie di un valore sono consecutive, quindi, come nella compattazione di 2.4, basta confrontare ogni valore comune con l'ultimo stampato (<code>ult</code>) e stamparlo solo se è diverso. Il contatore <code>k</code> dei valori stampati serve sia per gli spazi sia per decidere se scrivere <code>nessuno</code>.</p><!--code:ex/09_F_1.c#main--></details>
+</div>
+
+<h3 class="step">Ripasso</h3>
+
+<div class="ex" data-id="09.R.1" data-g="R" data-usa="09.2.1,04.1.1" data-schemi="selezione,scambio"><div class="et"><span>R1</span>Mediana</div>
+<p class="uses">Ti servono: la <a href="#decisioni">lezione 4</a> (parità con <code>%</code>, <code>if</code>) e l'<a href="#decisioni/ex-04.1.1">esercizio 1.1 della lezione 4</a>, la <a href="#programma">lezione 2</a> (divisione reale e <code>%.2f</code>), la <a href="#algarray">lezione 9</a>, gli schemi <a href="#schema-selezione">ordinamento per selezione</a> e <a href="#schema-scambio">scambio con variabile ausiliaria</a>, e l'<a href="#algarray/ex-09.2.1">esercizio 2.1 della lezione 9</a>.</p>
+<p>Il programma legge n (1 ≤ n ≤ 100) e poi n interi, e stampa la loro mediana: il valore centrale quando i numeri sono messi in ordine crescente. Se n è dispari è l'elemento di mezzo e si stampa come intero, nella forma <code>mediana: m</code>. Se n è pari è la media dei due elementi di mezzo e si stampa con due cifre decimali, nella stessa forma. Per esempio, 9 1 5 3 7 in ordine diventa 1 3 5 7 9 e la mediana è 5; 4 1 3 2 diventa 1 2 3 4 e la mediana è 2,50.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>5↵9 1 5 3 7</code> → <code>mediana: 5</code></div>
+<div><code>4↵4 1 3 2</code> → <code>mediana: 2.50</code></div>
+<div><code>2↵2 4</code> → <code>mediana: 3.00</code></div>
+<div><code>1↵-6</code> → <code>mediana: -6</code></div>
+</div>
+<details><summary>Soluzione</summary><p>La mediana si legge in una posizione fissa dell'array ordinato, quindi il lavoro vero è l'ordinamento, e si riusa 2.1 senza cambiarlo (selezione del minimo da i in poi e scambio con la posizione i). Poi si decide la parità di n con il resto della divisione per 2, come in 1.1 della lezione 4. Con n dispari, ad esempio 5, l'elemento di mezzo è in posizione <code>n / 2</code>, cioè 2: gli indici partono da 0 e la divisione intera scarta il mezzo. Con n pari, ad esempio 4, i due elementi di mezzo sono nelle posizioni <code>n / 2 - 1</code> e <code>n / 2</code>, cioè 1 e 2. La loro media deve essere reale (lezione 2): dividendo per <code>2.0</code> la somma, calcolata fra interi, diventa reale prima della divisione, e <code>%.2f</code> stampa 2.50 o 3.00. Con un solo elemento il ciclo di ordinamento non gira e la mediana è quell'elemento.</p><!--code:ex/09_R_1.c#main--></details>
+</div>
+
+<div class="ex" data-id="09.R.2" data-g="R" data-usa="08.3.3,09.2.1,06.2.3" data-schemi="selezione,scambio,precedente,contatore"><div class="et"><span>R2</span>Duplicati in ordine</div>
+<p class="uses">Ti servono: la <a href="#cicli">lezione 5</a>, la <a href="#metodo">lezione 6</a> (il contatore con azzeramento), la <a href="#array">lezione 8</a>, la <a href="#algarray">lezione 9</a>, gli schemi <a href="#schema-selezione">ordinamento per selezione</a>, <a href="#schema-precedente">confronto con il precedente</a> e <a href="#schema-contatore">contatore</a>, e gli esercizi <a href="#algarray/ex-09.2.1">2.1 della lezione 9</a>, <a href="#metodo/ex-06.2.3">esercizio 2.3 della lezione 6</a> e <a href="#array/ex-08.3.3">3.3 della lezione 8</a>.</p>
+<p>Il programma legge n (1 ≤ n ≤ 100) e poi n interi. Stampa, in ordine crescente di valore, ogni valore che compare almeno due volte, con il numero delle sue occorrenze, una riga per valore, nella forma <code>v: k</code>. Se nessun valore si ripete, stampa <code>nessun duplicato</code>. Per esempio, in 4 2 4 5 2 4 9 il 2 compare due volte e il 4 tre volte: si stampano <code>2: 2</code> e <code>4: 3</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>7↵4 2 4 5 2 4 9</code> → <code>2: 2↵4: 3</code></div>
+<div><code>1↵5</code> → <code>nessun duplicato</code></div>
+<div><code>4↵3 3 3 3</code> → <code>3: 4</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Dopo l'ordinamento (2.1, invariato) i valori uguali sono vicini, e questo cambia il problema: invece di cercare ogni valore in tutto l'array, come in 3.3 della lezione 8, basta confrontare ogni elemento con il precedente, come nelle corse di 2.3 della lezione 6. Il contatore <code>k</code> è la lunghezza del gruppo di uguali che termina in posizione i − 1: cresce se <code>V[i] == V[i - 1]</code>; altrimenti il gruppo è chiuso, lo si stampa se è lungo almeno 2 e il contatore torna a 1. L'ultimo gruppo non è seguito da un elemento diverso, e per chiuderlo il ciclo arriva fino a <code>i == n</code>, dove la condizione <code>i &lt; n</code> evita di leggere <code>V[n]</code>, che non esiste: il corpo prende il ramo di chiusura. La variabile <code>trovato</code> vale 1 appena si stampa una riga e permette di scrivere <code>nessun duplicato</code> solo se non ne è uscita nessuna.</p><!--code:ex/09_R_2.c#main--></details>
+</div>

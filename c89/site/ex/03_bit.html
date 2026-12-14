@@ -1,0 +1,227 @@
+<h2>Esercizi: la scala</h2>
+<p class="ladder">Tutti gli esercizi si fanno su carta, mostrando i passaggi. Il gradino 0 prende un elemento per volta (potenze di 2, pesi dei bit, contare, raddoppiare, cifra esadecimale, codice di un carattere) con numeri piccoli. Il primo gradino esercita una sola lettura dei bit alla volta (naturali, esadecimale, complemento a 2, codici dei caratteri); il secondo le combina con le conversioni e la somma; il terzo chiede di ragionare su overflow, frazioni periodiche e limiti della rappresentazione; il problema finale rappresenta un reale come <code>float</code> e usa tutti i passi precedenti. Nei blocchi "Prova con" ci sono casi già risolti, spesso casi limite, per controllare il proprio metodo prima di affrontare i valori richiesti.</p>
+
+<h3 class="step">Gradino 0 · base base</h3>
+
+<div class="ex" data-id="03.0.1" data-g="0" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>0.1</span>Le potenze di 2</div>
+<p>Compila la tabella delle potenze di 2, da 2<sup>0</sup> a 2<sup>8</sup>, partendo da 2<sup>0</sup> = 1 e raddoppiando a ogni passo. Per esempio, 2<sup>3</sup> = 8.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>2<sup>5</sup></code> → <code>32</code></div>
+<div><code>2<sup>0</sup></code> → <code>1</code></div>
+<div><code>2<sup>8</sup></code> → <code>256</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Ogni potenza è il doppio della precedente, perché 2<sup>k+1</sup> = 2 · 2<sup>k</sup>. </p><table><tr><th>k</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr><tr><td>2<sup>k</sup></td><td>1</td><td>2</td><td>4</td><td>8</td><td>16</td><td>32</td><td>64</td><td>128</td><td>256</td></tr></table><p>Sono i pesi delle posizioni in base 2, e 2<sup>8</sup> = 256 è il numero di configurazioni di 8 bit.</p></details>
+</div>
+
+<div class="ex" data-id="03.0.2" data-g="0" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>0.2</span>Un solo bit a 1</div>
+<p>Scrivi il valore decimale dei numeri a 4 bit che hanno un solo bit uguale a 1: <code>0001</code>, <code>0010</code>, <code>0100</code>, <code>1000</code>. Per esempio, in <code>0100</code> l'1 sta nella posizione che pesa 4, quindi il numero vale 4.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>0001</code> → <code>1</code></div>
+<div><code>0100</code> → <code>4</code></div>
+<div><code>1000</code> → <code>8</code></div>
+<div><code>0000</code> → <code>0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Le posizioni, da destra a sinistra, pesano 1, 2, 4, 8. Un numero con un solo bit a 1 vale il peso di quella posizione: <code>0001</code> = 1, <code>0010</code> = 2, <code>0100</code> = 4, <code>1000</code> = 8. Con tutti i bit a 0 il numero vale 0.</p></details>
+</div>
+
+<div class="ex" data-id="03.0.3" data-g="0" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>0.3</span>Contare in binario</div>
+<p>Scrivi in binario, su 4 bit, i numeri da 0 a 8, contando come sul contachilometri: quando una posizione ha usato i suoi due simboli, torna a 0 e si aggiunge 1 a sinistra. Per esempio, dopo <code>0011</code> viene <code>0100</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>5</code> → <code>0101</code></div>
+<div><code>0</code> → <code>0000</code></div>
+<div><code>8</code> → <code>1000</code></div>
+</div>
+<details><summary>Soluzione</summary><p>0 = <code>0000</code>, 1 = <code>0001</code>, 2 = <code>0010</code>, 3 = <code>0011</code>, 4 = <code>0100</code>, 5 = <code>0101</code>, 6 = <code>0110</code>, 7 = <code>0111</code>, 8 = <code>1000</code>. Da 3 a 4 le due posizioni più a destra erano piene (1 e 1): tornano a 0 e il riporto accende la posizione che pesa 4. Da 7 a 8 il riporto attraversa tre posizioni.</p></details>
+</div>
+
+<div class="ex" data-id="03.0.4" data-g="0" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>0.4</span>Raddoppiare spostando i bit</div>
+<p>Scrivi in binario il doppio dei numeri <code>101</code>, <code>1</code> e <code>0</code>, senza passare dal decimale: aggiungi uno <code>0</code> a destra. Per esempio, il doppio di <code>11</code> (che vale 3) è <code>110</code> (che vale 6).</p>
+<div class="prova"><b>Prova con</b>
+<div><code>101</code> → <code>1010</code></div>
+<div><code>1</code> → <code>10</code></div>
+<div><code>0</code> → <code>00</code> (oppure <code>0</code>)</div>
+</div>
+<details><summary>Soluzione</summary><p>In base 2 ogni posizione pesa il doppio di quella alla sua destra, quindi spostare tutte le cifre di un posto a sinistra raddoppia il numero, proprio come aggiungere uno zero in decimale moltiplica per 10. <code>101</code> vale 5 e <code>1010</code> vale 10. Il doppio di 0 è 0, anche se scritto con uno zero in più: <code>00</code>.</p></details>
+</div>
+
+<div class="ex" data-id="03.0.5" data-g="0" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>0.5</span>Una cifra esadecimale</div>
+<p>Scrivi su 4 bit le cifre esadecimali <code>5</code>, <code>A</code>, <code>F</code> e <code>0</code>. Per esempio, <code>3</code> è <code>0011</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>5</code> → <code>0101</code></div>
+<div><code>A</code> → <code>1010</code></div>
+<div><code>F</code> → <code>1111</code></div>
+<div><code>0</code> → <code>0000</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Una cifra esadecimale corrisponde esattamente a 4 bit. <code>5</code> = 4 + 1 = <code>0101</code>. <code>A</code> vale 10 = 8 + 2 = <code>1010</code>. <code>F</code> vale 15 = 8 + 4 + 2 + 1 = <code>1111</code>, il massimo con 4 bit. <code>0</code> è <code>0000</code>.</p></details>
+</div>
+
+<div class="ex" data-id="03.0.6" data-g="0" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>0.6</span>Il codice di un carattere</div>
+<p>Sapendo che <code>'0'</code> ha codice 48, <code>'A'</code> ha codice 65 e <code>'a'</code> ha codice 97, e che cifre e lettere hanno codici consecutivi, scrivi il codice di <code>'7'</code>, <code>'C'</code> e <code>'b'</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>'0'</code> → <code>48</code></div>
+<div><code>'7'</code> → <code>55</code></div>
+<div><code>'C'</code> → <code>67</code></div>
+<div><code>'b'</code> → <code>98</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Poiché i codici sono consecutivi, il codice di un carattere si ottiene sommando la sua posizione nel blocco al codice del primo: <code>'7'</code> è 7 posizioni dopo <code>'0'</code>, quindi 48 + 7 = 55. <code>'C'</code> è la terza lettera: 65 + 2 = 67. <code>'b'</code> è la seconda minuscola: 97 + 1 = 98. Il primo caso di prova è il dato stesso.</p></details>
+</div>
+
+<h3 class="step">Gradino 1 · mattoni</h3>
+
+<div class="ex" data-id="03.1.1" data-g="1" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>1.1</span>Da binario a decimale</div>
+<p>Converti in decimale i numeri naturali scritti in binario <code>1011</code>, <code>110010</code> e <code>10101010</code>. Per esempio, <code>1101</code> vale 8 + 4 + 1 = 13.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>1</code> → <code>1</code></div>
+<div><code>10000000</code> → <code>128</code></div>
+<div><code>11111111</code> → <code>255</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Partendo da destra le posizioni valgono 1, 2, 4, 8, 16, 32, 64, 128, e il numero è la somma dei pesi delle posizioni che contengono 1. <code>1011</code> = 8 + 2 + 1 = 11. <code>110010</code> = 32 + 16 + 2 = 50. <code>10101010</code> = 128 + 32 + 8 + 2 = 170. Il terzo caso di prova è il massimo su 8 bit: 128 + 64 + … + 1 = 255 = 2<sup>8</sup> − 1.</p></details>
+</div>
+
+<div class="ex" data-id="03.1.2" data-g="1" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>1.2</span>Da decimale a binario</div>
+<p>Con il metodo delle divisioni successive per 2, scrivi su 8 bit i naturali 45, 100 e 200. Per esempio, 13 dà i resti 1, 0, 1, 1, che letti al contrario formano <code>1101</code>, su 8 bit <code>00001101</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>0</code> → <code>00000000</code></div>
+<div><code>1</code> → <code>00000001</code></div>
+<div><code>255</code> → <code>11111111</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Ogni divisione n = 2q + r fornisce in r l'ultimo bit di n e in q il numero formato dagli altri bit; si prosegue con q fino a 0 e si leggono i resti dall'ultimo al primo, poi si aggiungono zeri a sinistra fino a 8 bit.</p>
+<table><tr><th>n</th><th>45</th><th>22</th><th>11</th><th>5</th><th>2</th><th>1</th></tr>
+<tr><td>n % 2</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr></table>
+<p>45 = <code>00101101</code>. Allo stesso modo 100 dà i resti 0, 0, 1, 0, 0, 1, 1, cioè <code>01100100</code>, e 200 dà 0, 0, 0, 1, 0, 0, 1, 1, cioè <code>11001000</code>. Si osservi che 200 = 2 · 100: il suo codice è quello di 100 spostato di un posto a sinistra. Per controllo, 32 + 8 + 4 + 1 = 45, 64 + 32 + 4 = 100, 128 + 64 + 8 = 200.</p></details>
+</div>
+
+<div class="ex" data-id="03.1.3" data-g="1" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>1.3</span>Binario ed esadecimale</div>
+<p>Scrivi in esadecimale <code>10011100</code> e <code>11110000</code>; scrivi in binario su 8 bit gli esadecimali <code>2D</code> e <code>A7</code>. Ricorda che le cifre esadecimali da 10 a 15 sono A, B, C, D, E, F.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>00000000</code> → <code>00</code></div>
+<div><code>11111111</code> → <code>FF</code></div>
+<div><code>00001010</code> → <code>0A</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Poiché 16 = 2<sup>4</sup>, ogni cifra esadecimale corrisponde a un gruppo di 4 bit, e si traduce un gruppo alla volta partendo da destra. <code>1001 1100</code>: 1001 = 9, 1100 = 12 = C, quindi <code>9C</code>. <code>1111 0000</code> = <code>F0</code>. Nel verso opposto, 2 = <code>0010</code> e D = 13 = <code>1101</code>, quindi <code>2D</code> = <code>00101101</code> (è il 45 di 1.2); A = 10 = <code>1010</code> e 7 = <code>0111</code>, quindi <code>A7</code> = <code>10100111</code>.</p></details>
+</div>
+
+<div class="ex" data-id="03.1.4" data-g="1" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>1.4</span>Leggere il complemento a 2</div>
+<p>Le seguenti configurazioni di 8 bit rappresentano interi in complemento a 2. Scrivi il valore di <code>11110000</code>, <code>10000001</code>, <code>00010010</code>, <code>11001110</code>. Per esempio, <code>11011011</code> vale −128 + 64 + 16 + 8 + 2 + 1 = −37.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>11111111</code> → <code>-1</code></div>
+<div><code>10000000</code> → <code>-128</code></div>
+<div><code>01111111</code> → <code>127</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Se il primo bit è 0 il numero si legge come un naturale. Se è 1, il primo bit pesa −128 e gli altri il loro peso normale, che equivale a leggere la configurazione come naturale e sottrarre 256. <code>11110000</code> = −128 + 64 + 32 + 16 = −16 (oppure 240 − 256). <code>10000001</code> = −128 + 1 = −127. <code>00010010</code> = 16 + 2 = 18, positivo. <code>11001110</code> = −128 + 64 + 8 + 4 + 2 = −50 (oppure 206 − 256).</p></details>
+</div>
+
+<div class="ex" data-id="03.1.5" data-g="1" data-carta="1" data-usa="" data-schemi=""><div class="et"><span>1.5</span>I codici dei caratteri</div>
+<p>Sapendo che in ASCII <code>'0'</code> vale 48, <code>'A'</code> vale 65 e <code>'a'</code> vale 97, e che cifre, maiuscole e minuscole hanno codici consecutivi, scrivi i codici di <code>'7'</code>, <code>'G'</code> e <code>'z'</code>, e il carattere di codice 100.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>'9'</code> → <code>57</code></div>
+<div><code>'Z'</code> → <code>90</code></div>
+<div><code>'b'</code> → <code>98</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Il codice di un carattere è il codice del primo del suo blocco più la sua distanza da esso. <code>'7'</code> dista 7 da <code>'0'</code>: 48 + 7 = 55. <code>'G'</code> è la settima lettera, a distanza 6 da <code>'A'</code>: 65 + 6 = 71. <code>'z'</code> è l'ultima delle 26 lettere, a distanza 25: 97 + 25 = 122. Il codice 100 dista 3 da 97, quindi è <code>'d'</code>. È la stessa aritmetica che in C si scrive <code>c - '0'</code> o <code>'a' + 3</code>.</p></details>
+</div>
+
+<h3 class="step">Gradino 2 · combinare</h3>
+
+<div class="ex" data-id="03.2.1" data-g="2" data-carta="1" data-usa="03.1.2,03.1.4" data-schemi=""><div class="et"><span>2.1</span>Scrivere i negativi</div>
+<p class="uses">Parte da: 1.2, 1.4</p>
+<p>Scrivi in complemento a 2 su 8 bit i numeri −5, −64, −100 e −128, e verifica ciascun risultato rileggendolo come in 1.4. Per esempio, −37 si scrive <code>11011011</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>-1</code> → <code>11111111</code></div>
+<div><code>-37</code> → <code>11011011</code></div>
+<div><code>0</code> → <code>00000000</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Per un negativo −x si scrive in binario il naturale 256 − x con il metodo di 1.2; in alternativa si scrive x, si invertono tutti i bit e si somma 1, ed è lo stesso numero perché l'inverso di x vale 255 − x. Per −5: 5 = <code>00000101</code>, inverso <code>11111010</code>, più 1: <code>11111011</code> (= 251 = 256 − 5). Per −64: 256 − 64 = 192 = <code>11000000</code>. Per −100: 256 − 100 = 156 = <code>10011100</code>. Per −128: 256 − 128 = 128 = <code>10000000</code>. Rileggendo con il peso −128 del primo bit: −128 + 64 + 32 + 16 + 8 + 2 + 1 = −5, −128 + 64 = −64, −128 + 16 + 8 + 4 = −100, −128.</p></details>
+</div>
+
+<div class="ex" data-id="03.2.2" data-g="2" data-carta="1" data-usa="03.1.1,03.1.2" data-schemi=""><div class="et"><span>2.2</span>Somma di naturali e riporto perso</div>
+<p class="uses">Parte da: 1.1, 1.2</p>
+<p>Su 8 bit senza segno, somma colonna per colonna 45 + 100 e 200 + 100, usando le codifiche trovate in 1.2. Per ciascuna somma scrivi gli 8 bit del risultato, il loro valore e se il risultato è corretto.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>1 + 1</code> → <code>00000010 = 2</code></div>
+<div><code>255 + 1</code> → <code>00000000 = 0 (riporto perso)</code></div>
+<div><code>128 + 128</code> → <code>00000000 = 0 (riporto perso)</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Si somma come in decimale, da destra: 1 + 1 fa 0 con riporto 1, e 1 + 1 + 1 fa 1 con riporto 1. <code>00101101 + 01100100</code> = <code>10010001</code> = 128 + 16 + 1 = 145, corretto perché 145 ≤ 255. <code>11001000 + 01100100</code> darebbe <code>1 00101100</code>, nove bit: il riporto finale non ha posto e si perde, e restano <code>00101100</code> = 44. Il risultato vero, 300, supera 255, e infatti 44 = 300 − 256. È l'overflow del contachilometri: senza segno si verifica esattamente quando c'è un riporto oltre l'ottavo bit.</p></details>
+</div>
+
+<div class="ex" data-id="03.2.3" data-g="2" data-carta="1" data-usa="03.1.1" data-schemi=""><div class="et"><span>2.3</span>Bit dopo la virgola</div>
+<p class="uses">Parte da: 1.1</p>
+<p>Converti in decimale i numeri binari <code>0,101</code>, <code>101,11</code> e <code>0,0011</code>. Dopo la virgola le posizioni valgono 1/2, 1/4, 1/8, 1/16.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>0,1</code> → <code>0,5</code></div>
+<div><code>0,01</code> → <code>0,25</code></div>
+<div><code>1,001</code> → <code>1,125</code></div>
+</div>
+<details><summary>Soluzione</summary><p>È la lettura di 1.1 proseguita verso destra: ogni posizione vale la metà di quella alla sua sinistra. <code>0,101</code> = 1/2 + 1/8 = 0,625. <code>101,11</code> = 4 + 1 + 1/2 + 1/4 = 5,75. <code>0,0011</code> = 1/8 + 1/16 = 0,1875. Un controllo indipendente: <code>101,11</code> è <code>10111</code> = 23 con la virgola spostata di due posti, cioè 23 / 4 = 5,75.</p></details>
+</div>
+
+<div class="ex" data-id="03.2.4" data-g="2" data-carta="1" data-usa="03.1.2,03.1.5" data-schemi=""><div class="et"><span>2.4</span>Lettere e cifre in binario</div>
+<p class="uses">Parte da: 1.2, 1.5</p>
+<p>Scrivi su 8 bit i codici di <code>'M'</code>, <code>'m'</code> e <code>'7'</code>. Confronta i codici di <code>'M'</code> e <code>'m'</code>: quale bit cambia, e quanto pesa? Che cosa rappresentano gli ultimi 4 bit del codice di <code>'7'</code>?</p>
+<div class="prova"><b>Prova con</b>
+<div><code>'B'</code> → <code>01000010</code></div>
+<div><code>'b'</code> → <code>01100010</code></div>
+<div><code>'0'</code> → <code>00110000</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Con 1.5, <code>'M'</code> = 65 + 12 = 77 e <code>'m'</code> = 97 + 12 = 109; con 1.2, 77 = <code>01001101</code> e 109 = <code>01101101</code>. Le due configurazioni differiscono solo nel terzo bit da sinistra, che pesa 32 = 97 − 65: maiuscola e minuscola della stessa lettera differiscono sempre di quel bit, ed è la ragione per cui <code>c - 'a' + 'A'</code> funziona per ogni lettera. <code>'7'</code> = 55 = <code>00110111</code>: i primi 4 bit <code>0011</code> sono gli stessi per tutte le cifre (sono quelli di <code>'0'</code> = 48 = <code>00110000</code>) e gli ultimi 4, <code>0111</code>, sono il valore 7 della cifra. Sottrarre <code>'0'</code> equivale ad azzerare i primi 4 bit.</p></details>
+</div>
+
+<h3 class="step">Gradino 3 · ragionare</h3>
+
+<div class="ex" data-id="03.3.1" data-g="3" data-carta="1" data-usa="03.2.1,03.2.2" data-schemi=""><div class="et"><span>3.1</span>Riporto e overflow non sono la stessa cosa</div>
+<p class="uses">Parte da: 2.1, 2.2</p>
+<p>Su 8 bit in complemento a 2, calcola colonna per colonna 100 + 50, (−100) + (−50) e (−100) + 50. Per ciascuna somma scrivi gli 8 bit del risultato, il valore che rappresentano, se c'è stato un riporto perso oltre l'ottavo bit e se c'è stato overflow, cioè se il risultato è sbagliato.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>1 + (-1)</code> → <code>00000000 = 0, riporto perso, nessun overflow</code></div>
+<div><code>127 + 1</code> → <code>10000000 = -128, nessun riporto, overflow</code></div>
+<div><code>(-1) + (-1)</code> → <code>11111110 = -2, riporto perso, nessun overflow</code></div>
+</div>
+<details><summary>Suggerimento</summary><p>Nei casi di prova il riporto perso e l'overflow compaiono in tutte le combinazioni. Per decidere se c'è overflow guarda soltanto i segni degli addendi e del risultato.</p></details>
+<details><summary>Soluzione</summary><p>Le codifiche vengono da 2.1 (−100 = <code>10011100</code>, −50 = 256 − 50 = 206 = <code>11001110</code>) e da 1.2 (100 = <code>01100100</code>, 50 = <code>00110010</code>); la somma si fa come in 2.2, con lo stesso circuito dei naturali.</p>
+<p><code>01100100 + 00110010</code> = <code>10010110</code>, nessun riporto perso; letto in complemento a 2 vale −128 + 16 + 4 + 2 = −106. Due positivi hanno dato un negativo: overflow, perché 150 supera 127.</p>
+<p><code>10011100 + 11001110</code> = <code>1 01101010</code>; il riporto si perde e resta <code>01101010</code> = 106. Due negativi hanno dato un positivo: overflow, perché −150 è minore di −128.</p>
+<p><code>10011100 + 00110010</code> = <code>11001110</code> = −50, nessun riporto, risultato corretto. Addendi di segno opposto non possono mai dare overflow, perché la somma è compresa tra i due.</p>
+<p>La regola corretta è quindi quella sui segni: c'è overflow se e solo se gli addendi hanno lo stesso segno e il risultato ha segno opposto. Il riporto perso, che per i naturali di 2.2 segnalava l'errore, in complemento a 2 non dice nulla: in <code>1 + (-1)</code> c'è riporto e il risultato è giusto, in <code>127 + 1</code> non c'è e il risultato è sbagliato.</p></details>
+</div>
+
+<div class="ex" data-id="03.3.2" data-g="3" data-carta="1" data-usa="03.2.3" data-schemi=""><div class="et"><span>3.2</span>Da frazione decimale a binario</div>
+<p class="uses">Parte da: 2.3</p>
+<p>Con il metodo delle moltiplicazioni successive per 2, converti in binario 0,8125, 6,375 e 0,1. Per 0,1 fermati quando ti accorgi che i bit si ripetono e spiega perché il procedimento non termina. Poi stabilisci, senza fare conversioni, quale tra 0,2, 0,375 e 0,6 si scrive in binario con un numero finito di bit.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>0,5</code> → <code>0,1</code></div>
+<div><code>0,75</code> → <code>0,11</code></div>
+<div><code>0,3125</code> → <code>0,0101</code></div>
+</div>
+<details><summary>Suggerimento</summary><p>Moltiplicare per 2 sposta la virgola di un posto a destra, quindi il primo bit dopo la virgola diventa la parte intera. Per la parte intera di 6,375 usa 1.2.</p></details>
+<details><summary>Soluzione</summary><p>È la lettura di 2.3 fatta al contrario: moltiplicando per 2 il primo bit dopo la virgola passa nella parte intera, si annota e si prosegue con la sola parte frazionaria. 0,8125 → 1,625 (1) → 1,25 (1) → 0,5 (0) → 1,0 (1): <code>0,1101</code>, e infatti 1/2 + 1/4 + 1/16 = 0,8125. Per 6,375 la parte intera si converte con 1.2, 6 = <code>110</code>, e la parte frazionaria con le moltiplicazioni, 0,375 → 0,75 (0) → 1,5 (1) → 1,0 (1): <code>110,011</code>. Per 0,1: 0,2 (0), 0,4 (0), 0,8 (0), 1,6 (1), 1,2 (1), poi di nuovo 0,4 (0), 0,8 (0), 1,6 (1), 1,2 (1)… La parte frazionaria 0,2 è già comparsa, quindi da lì i bit si ripetono per sempre: <code>0,0001100110011…</code>, con il gruppo <code>0011</code> periodico.</p>
+<p>Il procedimento termina quando una moltiplicazione dà parte frazionaria zero, e questo accade se e solo se la frazione, ridotta ai minimi termini, ha per denominatore una potenza di 2. 0,375 = 3/8 è finito (<code>0,011</code>); 0,2 = 1/5 e 0,6 = 3/5 hanno il fattore 5 al denominatore e sono periodici, quindi in un <code>float</code> vengono arrotondati.</p></details>
+</div>
+
+<div class="ex" data-id="03.3.3" data-g="3" data-carta="1" data-usa="03.1.4,03.2.1" data-schemi=""><div class="et"><span>3.3</span>L'intervallo non è simmetrico</div>
+<p class="uses">Parte da: 1.4, 2.1</p>
+<p>Con 4 bit in complemento a 2, scrivi il numero più grande e quello più piccolo rappresentabili. Applica "inverti e somma 1" alla configurazione del più piccolo e spiega il risultato. Infine generalizza: quali sono gli estremi con n bit, e perché l'intervallo non può essere simmetrico?</p>
+<div class="prova"><b>Prova con</b>
+<div><code>0111</code> → <code>7</code></div>
+<div><code>1111</code> → <code>-1</code></div>
+<div><code>1000</code> → <code>-8</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Con 4 bit il primo bit pesa −8 e gli altri 4, 2, 1, come in 1.4 con 8 bit. Il massimo ha primo bit 0 e gli altri a 1: <code>0111</code> = 7. Il minimo ha primo bit 1 e gli altri a 0: <code>1000</code> = −8. Invertendo <code>1000</code> si ottiene <code>0111</code>, e sommando 1 si torna a <code>1000</code>: l'opposto di −8 sarebbe 8, che non è rappresentabile, e il calcolo va in overflow ricadendo su −8 stesso. In generale con n bit gli estremi sono −2<sup>n−1</sup> e 2<sup>n−1</sup> − 1 (con 8 bit −128 e 127, con 32 bit quelli degli <code>int</code>). Il motivo è un conteggio: le configurazioni sono 2<sup>n</sup>, un numero pari; tolto lo zero ne resta un numero dispari, che non si può dividere in parti uguali tra positivi e negativi. Il complemento a 2 dà la configurazione in più ai negativi, perché tutte quelle con primo bit 1 lo sono.</p></details>
+</div>
+
+<h3 class="step">Problema finale</h3>
+
+<div class="ex final" data-id="03.F.1" data-g="F" data-carta="1" data-usa="03.1.2,03.1.3,03.2.3,03.3.2" data-schemi=""><div class="et"><span>F</span>Un reale dentro un float</div>
+<p class="uses">Si costruisce con: 1.2, 1.3, 2.3, 3.2</p>
+<p>Un <code>float</code> rappresenta un reale non nullo come ±1,<em>mantissa</em> × 2<sup><em>e</em></sup>, con 1 bit di segno (0 positivo, 1 negativo), 8 bit per l'esponente memorizzato come e + 127 e 23 bit per la mantissa, cioè per i bit dopo la virgola (l'1 iniziale è sottinteso). Scrivi i 32 bit del <code>float</code> che rappresenta −13,375 e riportali in esadecimale. Per esempio, −6,25 = −110,01<sub>2</sub> = −1,1001 × 2<sup>2</sup> dà segno 1, esponente <code>10000001</code>, mantissa <code>1001</code> seguita da zeri, cioè <code>C0C80000</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>1,0</code> → <code>3F800000</code></div>
+<div><code>-2,0</code> → <code>C0000000</code></div>
+<div><code>0,5</code> → <code>3F000000</code></div>
+</div>
+<details><summary>Suggerimento</summary><p>Procedi in quattro passi: converti 13,375 in binario, sposta la virgola fino a ottenere la forma 1,… contando gli spostamenti, codifica l'esponente su 8 bit, poi raggruppa i 32 bit a quattro a quattro.</p></details>
+<details><summary>Soluzione</summary><p>Primo passo, la conversione in binario del valore assoluto, come in 3.2: 13 = <code>1101</code> con le divisioni di 1.2, e 0,375 → 0,75 (0) → 1,5 (1) → 1,0 (1) dà <code>0,011</code>; quindi 13,375 = <code>1101,011</code>. Il controllo con 2.3 dà 8 + 4 + 1 + 1/4 + 1/8 = 13,375.</p>
+<p>Secondo passo, la forma normalizzata. Spostando la virgola di tre posti a sinistra si ottiene <code>1,101011</code>, e per compensare si moltiplica per 2<sup>3</sup>: 13,375 = 1,101011 × 2<sup>3</sup>. La mantissa è ciò che segue la virgola, <code>101011</code>, completata con zeri fino a 23 bit.</p>
+<p>Terzo passo, i campi. Il segno è 1 perché il numero è negativo. L'esponente memorizzato è 3 + 127 = 130, che con 1.2 dà <code>10000010</code>. Mettendo in fila segno, esponente e mantissa si ottiene <code>1 10000010 10101100000000000000000</code>.</p>
+<p>Quarto passo, l'esadecimale con i gruppi di 4 bit di 1.3, ignorando i confini tra i campi: <code>1100 0001 0101 0110 0000 0000 0000 0000</code> = <code>C1560000</code>. I casi di prova si ottengono allo stesso modo: 1,0 = 1,0 × 2<sup>0</sup> ha esponente 127 = <code>01111111</code> e mantissa nulla, quindi <code>0 01111111 000…</code> = <code>3F800000</code>; 0,5 = 1,0 × 2<sup>−1</sup> ha esponente 126 e dà <code>3F000000</code>. Lo zero non ha la forma 1,… e il formato lo rappresenta con una configurazione riservata, tutti i bit di esponente e mantissa a 0.</p></details>
+</div>

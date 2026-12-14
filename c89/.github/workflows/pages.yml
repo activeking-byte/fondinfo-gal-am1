@@ -1,0 +1,60 @@
+name: Pubblica il sito
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # gcc e python3 sono gia' presenti; valgrind serve ai test delle lezioni 18 e 19
+      - name: Installa gli strumenti
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc python3 valgrind
+
+      - name: Test, controlli e build
+        run: make all
+
+      # La prova nel browser e' facoltativa: un problema con Playwright non blocca la pubblicazione.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Prova dell'interfaccia (facoltativa)
+        continue-on-error: true
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+          make test-ui
+
+      - name: Prepara il sito
+        run: |
+          mkdir -p _site
+          cp dist/C89_piramide.html _site/index.html
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

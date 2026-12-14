@@ -1,0 +1,10 @@
+<!--schema {"id": "massimo", "nome": "Massimo e minimo", "lez": "06_metodo", "cosa": "Trovare il valore massimo o minimo e la sua posizione"}-->
+<div class="read">
+<div class="key"><b>QUANDO RICONOSCERLO</b>Il testo chiede il più grande, il più piccolo, il migliore, la posizione del massimo, o un valore "record" rispetto a quelli visti prima.</div>
+<table><tr><th>Stato</th><th>Inizio</th><th>Passo</th><th>Fine</th></tr>
+<tr><td>max = il più grande dei dati esaminati finora (con la sua posizione, se serve)</td><td>il primo dato: <code>max = n</code></td><td>se <code>n &gt; max</code>, <code>max = n</code></td><td>max è la risposta; se non c'è alcun dato, il massimo non esiste e va detto</td></tr></table>
+<!--code:schemi/massimo.c#main|Massimo e minimo, dati fino a 0-->
+<p>Con due valori nello stato (primo e secondo massimo) il passo ha tre casi: il dato supera il primo, sta tra secondo e primo, o non cambia nulla.</p>
+<div class="pq"><b>PERCHÉ IL PRIMO DATO E NON 0</b>Il massimo di un solo dato è quel dato. Un valore inventato come 0 è giusto solo se si sa che i dati sono positivi: con -3 -7 -1 il massimo resterebbe 0, che non è tra i dati.</div>
+<div class="trap"><b>Errori tipici.</b> Inizializzare il massimo a 0 quando i dati possono essere negativi. Usare <code>&gt;=</code> quando si vuole la prima occorrenza: con <code>&gt;=</code> si ottiene l'ultima. Dimenticare il caso senza dati: max non riceve mai un valore e stamparlo dà un numero indeterminato.</div>
+</div>

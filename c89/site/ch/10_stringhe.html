@@ -1,0 +1,57 @@
+<!--meta {"id":"stringhe","n":"10","lv":3,"t":"Stringhe","min":45,"req":["array"],"goal":"Trattare il testo come array di caratteri chiuso da un terminatore, e risolvere ricerche e confronti su di esso."}-->
+<div class="read">
+<div class="key"><b>IDEA CHIAVE</b>Una stringa è un array di <code>char</code> in cui i caratteri utili sono seguiti da <code>'\0'</code>. Tutto si ferma lì: per questo ogni ciclo su una stringa ha la forma <code>while (S[i] != '\0')</code>, e un array di DIM caratteri contiene al massimo DIM−1 caratteri utili.</div>
+
+<div class="pq"><b>PERCHÉ SERVE IL TERMINATORE</b>Un array non porta con sé la propria lunghezza: in memoria ci sono solo le celle. Quando una stringa viene passata a <code>printf</code> o a una funzione, arriva soltanto l'indirizzo del primo carattere (lezione 14). L'unico modo per sapere dove finisce il testo è scriverlo nei dati stessi, con un valore che non può essere un carattere stampabile: lo 0.</div>
+<h2>Le basi</h2>
+<p><code>char S[8] = "ciao";</code> scrive c, i, a, o, <code>'\0'</code> e azzera il resto. <code>'a'</code> è un carattere, <code>"a"</code> è una stringa di due celle. Lettura di una parola: <code>scanf("%19s", S)</code> (niente <code>&amp;</code>: il nome dell'array è già un indirizzo; il 19 impedisce di scrivere oltre un array di 20). Stampa: <code>printf("%s", S)</code>.</p>
+
+<h2>Due indici che si incontrano</h2>
+<p>Per verificare se una parola è palindroma si trova l'ultimo carattere utile (si scorre fino al terminatore e si torna indietro di uno), poi si confrontano gli estremi avvicinandoli finché coincidono. Se gli indici si incontrano senza differenze, la parola è palindroma. Con lo stesso schema, scambiando invece di confrontare, si inverte una stringa.</p>
+</div>
+<!--trace:t09_palin|"radar" è palindroma?|{"7":"Si cerca il terminatore…","9":"…e si torna sull'ultimo carattere utile.","11":"Confronta gli estremi finché coincidono e gli indici non si incontrano."}-->
+<div class="read">
+<h2>Cercare una parola: da dove ripartire</h2>
+<p>Stato: <code>cont</code> = quanti caratteri della parola coincidono con gli ultimi esaminati del testo. Se il carattere successivo coincide, <code>cont</code> cresce; se no, il tentativo fallisce. La domanda chiave è da dove ripartire. Cercando "cccp" in "ccccp", il primo tentativo fallisce in posizione 3; ripartire da 4 farebbe perdere l'occorrenza che inizia in 1. Si riparte <strong>dal carattere dopo l'inizio del tentativo fallito</strong>, che va quindi memorizzato.</p>
+<!--code:pre/p_cercaparola.c#main|Ricerca con la variabile inizio-->
+
+<h2>Le funzioni di string.h</h2>
+<table><tr><th>Funzione</th><th>Fa</th><th>Attenzione</th></tr>
+<tr><td><code>strlen(s)</code></td><td>caratteri prima di <code>'\0'</code></td><td>il terminatore non è contato</td></tr>
+<tr><td><code>strcpy(d, s)</code></td><td>copia s in d, terminatore compreso</td><td>d deve essere abbastanza grande</td></tr>
+<tr><td><code>strcat(d, s)</code></td><td>accoda s a d</td><td>idem</td></tr>
+<tr><td><code>strcmp(a, b)</code></td><td>&lt;0, 0, &gt;0 in ordine di codice</td><td>uguali solo se restituisce 0</td></tr></table>
+<p><code>strlen</code> restituisce un numero senza segno, di un tipo diverso da <code>int</code>: per stamparlo con <code>%d</code> senza avvisi del compilatore lo si converte con il cast della lezione 2, <code>(int) strlen(s)</code>.</p>
+<p>Per usarle il programma comincia con <code>#include &lt;string.h&gt;</code>, accanto a <code>#include &lt;stdio.h&gt;</code>. Un argomento può essere anche una stringa scritta tra doppi apici, come <code>"fine"</code>:</p>
+<pre class="c">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+int main()
+{
+   char W[21];
+
+   scanf("%20s", W);
+   if (strcmp(W, "fine") == 0)
+      printf("finito\n");
+   return 0;
+}</pre>
+<!--code:pre/p_strlib.c#main|Rifatte a mano, per capirle davvero-->
+<div class="trap"><b>Errori tipici.</b> <code>s1 == s2</code> confronta indirizzi: si usa <code>strcmp(s1, s2) == 0</code>. Dimenticare di scrivere <code>'\0'</code> alla fine di una stringa costruita a mano. Leggere con <code>%s</code> senza limite di lunghezza.</div>
+
+<h2>Verifica</h2>
+<div class="quiz"><p class="qq">Quanti caratteri utili può contenere <code>char P[20]</code>?</p><div class="opts">
+<button>20</button><button data-ok>19</button><button>21</button></div>
+<p class="qe">Una cella va al terminatore.</p></div>
+<div class="quiz"><p class="qq"><code>if (strcmp(a, b))</code> è vero quando…</p><div class="opts">
+<button>le stringhe sono uguali</button><button data-ok>le stringhe sono diverse</button><button>a precede b</button></div>
+<p class="qe">strcmp restituisce 0 per stringhe uguali, e 0 è falso.</p></div>
+
+<h2>Esercizi</h2>
+<div class="ex"><div class="et"><span>★★</span>Esercizio 2.7: parola anche non consecutiva</div><p>Conta quante volte i caratteri di una parola compaiono nel testo nello stesso ordine, anche separati: "treno" in "tratreorenonpartiresenonintreno" compare 3 volte.</p>
+<details><summary>Soluzione</summary><p>Stato: n = quanti caratteri iniziali della parola sono già stati trovati in ordine. Se il carattere corrente è il prossimo atteso, n cresce; a parola completa si conta e si riparte da 0. Se non coincide, n resta com'è: non c'è vincolo di consecutività.</p><!--code:pre/p_frammentata.c#main--></details></div>
+<div class="ex"><div class="et"><span>★★</span>Parole palindrome in una frase</div><p>Conta le parole palindrome di una frase di minuscole separate da uno o più spazi.</p>
+<details><summary>Soluzione</summary><p>Salta gli spazi, delimita la parola [inizio, fine], applica il confronto a due indici su quell'intervallo.</p><!--code:pre/p_palparole.c#main--></details></div>
+<div class="ex"><div class="et"><span>★★★</span>Tema d'esame: la più lunga sequenza comune</div><p>Trova la più lunga sequenza di caratteri consecutivi presente in due testi ("alternativamente", "eternita" → "tern").</p>
+<details><summary>Soluzione</summary><p>Per ogni coppia di partenze (i nel primo testo, j nel secondo) si misura quanto dura la coincidenza; si conserva la più lunga. Alla fine si copia e si aggiunge <code>'\0'</code>.</p><!--code:pre/p_comune.c#main--></details></div>
+
+<div class="sum"><b>In sintesi.</b> Stringa = array + <code>'\0'</code>. Cicli fino al terminatore, due indici per confronti simmetrici, e nelle ricerche ricordare dove è cominciato il tentativo.</div>
+</div>

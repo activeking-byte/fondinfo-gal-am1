@@ -1,0 +1,253 @@
+<h2>Esercizi: la scala</h2>
+<p class="ladder">Il gradino 0 prende un elemento per volta (i campi di una struct, la copia con l'assegnamento, un enum, la freccia, l'ultimo elemento di una lista, una procedura che la modifica), in programmi di poche righe. Il gradino 1 introduce un tipo alla volta: una struct con l'assegnamento, un enum, la freccia <code>-&gt;</code>, poi il tipo Lista con la sua stampa e l'inserimento in coda. Il secondo gradino aggiunge alla lista un'operazione per esercizio (ricerca, inserimento in ordine, cancellazione, versione funzione), riusando le precedenti; il terzo costruisce operazioni nuove sopra quelle già scritte. I due problemi finali sono l'analisi di una frase e un tema d'esame sulla compressione. Quando un esercizio dice che il main, i tipi o altre funzioni sono «già scritti», il file che consegni li contiene tutti: copia il testo fornito, aggiungi in cima le righe <code>#include</code> che servono (<code>stdio.h</code> e, dove si usano, <code>string.h</code> o <code>stdlib.h</code>) e scrivi la parte richiesta prima del codice che la usa.</p>
+
+<h3 class="step">Gradino 0 · base base</h3>
+
+<div class="ex" data-id="15.0.1" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.1</span>I campi di una struct</div>
+<p>Definisci con <code>typedef</code> il tipo <code>Punto</code>, una struct con i campi interi <code>x</code> e <code>y</code>. Scrivi un programma che legge le due coordinate di un punto, le scrive nei campi di una variabile di tipo Punto e stampa il punto nel formato <code>(x, y)</code>. Per esempio, con <code>3 4</code> si stampa <code>(3, 4)</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>3 4</code> → <code>(3, 4)</code></div>
+<div><code>0 0</code> → <code>(0, 0)</code></div>
+<div><code>-1 5</code> → <code>(-1, 5)</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Ogni campo si raggiunge con il punto: <code>p.x</code> è una variabile intera come le altre, e come tale si può passare a scanf con <code>&amp;p.x</code> e a printf. La struct non si legge né si stampa in blocco: scanf e printf lavorano su un campo alla volta.</p><!--code:ex/15_0_1.c#main--></details>
+</div>
+
+<div class="ex" data-id="15.0.2" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.2</span>Copiare una struct con =</div>
+<p>Definisci il tipo <code>Punto</code> come struct con i campi interi <code>x</code> e <code>y</code>. Scrivi un programma che legge le coordinate di un punto p, dichiara un secondo punto q, copia p in q con un solo assegnamento, poi pone a 0 il campo <code>x</code> di q e stampa i due punti nel formato <code>p=(x, y) q=(x, y)</code>. Per esempio, con <code>3 4</code> si stampa <code>p=(3, 4) q=(0, 4)</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>3 4</code> → <code>p=(3, 4) q=(0, 4)</code></div>
+<div><code>0 0</code> → <code>p=(0, 0) q=(0, 0)</code></div>
+<div><code>-1 5</code> → <code>p=(-1, 5) q=(0, 5)</code></div>
+</div>
+<details><summary>Soluzione</summary><p>L'assegnamento <code>q = p</code> copia tutti i campi in un colpo solo. Da quel momento q è una struct a sé: modificarne il campo x non tocca p, come succede tra due variabili int. Con p già uguale a (0, 0) la copia e la modifica non cambiano nulla.</p><!--code:ex/15_0_2.c#main--></details>
+</div>
+
+<div class="ex" data-id="15.0.3" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.3</span>Un enum</div>
+<p>Con <code>typedef enum { ROSSO, GIALLO, VERDE } Colore;</code>, scrivi un programma che legge un intero k tra 0 e 2, lo assegna a una variabile <code>c</code> di tipo Colore e stampa <code>via</code> se c vale VERDE, altrimenti <code>stop</code>. Per esempio, con <code>2</code> si stampa <code>via</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>2</code> → <code>via</code></div>
+<div><code>0</code> → <code>stop</code></div>
+<div><code>1</code> → <code>stop</code></div>
+</div>
+<details><summary>Soluzione</summary><p>I valori di un enum sono interi numerati da 0, nell'ordine in cui sono elencati: ROSSO vale 0, GIALLO 1, VERDE 2. Per questo l'intero 2 e la costante VERDE sono lo stesso valore, e il confronto <code>c == VERDE</code> è vero. Il vantaggio dell'enum sta nella lettura del programma: <code>c == VERDE</code> dice più di <code>c == 2</code>.</p><!--code:ex/15_0_3.c#main--></details>
+</div>
+
+<div class="ex" data-id="15.0.4" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.4</span>La freccia</div>
+<p>Definisci il tipo <code>Punto</code> come struct con i campi interi <code>x</code> e <code>y</code>. Scrivi un programma che dichiara un Punto p e un puntatore <code>pp</code> a Punto, lo fa puntare a p con <code>pp = &amp;p;</code>, legge le due coordinate scrivendole nei campi di p e stampa la loro somma calcolata attraverso il puntatore, con <code>pp-&gt;x + pp-&gt;y</code>. Per esempio, con <code>3 4</code> si stampa <code>7</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>3 4</code> → <code>7</code></div>
+<div><code>0 0</code> → <code>0</code></div>
+<div><code>-2 2</code> → <code>0</code></div>
+</div>
+<details><summary>Soluzione</summary><p><code>pp-&gt;x</code> è l'abbreviazione di <code>(*pp).x</code>: si segue il puntatore, che porta alla struct p, e si entra nel campo x. Il valore letto in <code>p.x</code> e quello letto attraverso <code>pp-&gt;x</code> sono quindi la stessa variabile, e la somma lo mostra.</p><!--code:ex/15_0_4.c#main--></details>
+</div>
+
+<div class="ex" data-id="15.0.5" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.5</span>L'ultimo elemento utile di una lista</div>
+<p>Il tipo <code>Lista</code> (con <code>MAXEL</code> uguale a 100, il numero di elementi utili <code>N</code> e l'array <code>Seq</code>) e il main sono già scritti: il main legge n (da 1 a 100) e n interi, li mette in <code>L.Seq</code> con <code>L.N = n</code> e stampa il valore restituito da <code>Ultimo(L)</code>. Scrivi la funzione <code>int Ultimo(Lista L)</code>, che restituisce l'ultimo elemento utile della lista. Per esempio, con <code>3 4 5 6</code> (n = 3 e poi i tre valori) si stampa <code>6</code>. Scrivi la funzione dopo il tipo e prima del main.</p>
+<!--code:ex/15_0_5.c#tipo|Il tipo fornito-->
+<!--code:ex/15_0_5.c#dato|Il main fornito-->
+<div class="prova"><b>Prova con</b>
+<div><code>3 4 5 6</code> → <code>6</code></div>
+<div><code>1 9</code> → <code>9</code></div>
+<div><code>2 8 8</code> → <code>8</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Gli elementi utili sono quelli nelle posizioni da 0 a N − 1, quindi l'ultimo è <code>L.Seq[L.N - 1]</code>. L'ultima cella dell'array, <code>L.Seq[MAXEL - 1]</code>, con n = 3 non contiene un dato. La lista arriva per valore, come copia: la funzione la legge soltanto.</p><!--code:ex/15_0_5.c#main--></details>
+</div>
+
+<div class="ex" data-id="15.0.6" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.6</span>Una procedura che modifica la lista</div>
+<p>Il tipo <code>Lista</code> (con <code>MAXEL</code> uguale a 100, il numero di elementi utili <code>N</code> e l'array <code>Seq</code>) e il main sono già scritti: il main legge n (da 0 a 100) e n interi, li mette nella lista, chiama <code>TogliUltimo(&amp;L)</code> e stampa <code>N=</code> seguito dal numero di elementi utili. Scrivi la procedura <code>void TogliUltimo(Lista *pL)</code>, che toglie l'ultimo elemento; se la lista è vuota non fa nulla. Per esempio, con <code>3 1 2 3</code> si stampa <code>N=2</code>. Scrivi la procedura dopo il tipo e prima del main.</p>
+<!--code:ex/15_0_6.c#tipo|Il tipo fornito-->
+<!--code:ex/15_0_6.c#dato|Il main fornito-->
+<div class="prova"><b>Prova con</b>
+<div><code>3 1 2 3</code> → <code>N=2</code></div>
+<div><code>0</code> → <code>N=0</code></div>
+<div><code>1 5</code> → <code>N=0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Per togliere l'ultimo elemento basta ridurre N di 1: la cella resta nell'array con il suo vecchio valore, ma sta oltre N e non conta più. La procedura riceve l'indirizzo della lista, perché deve modificare l'originale, e raggiunge il campo con la freccia, <code>pL-&gt;N</code>. Con la lista vuota N vale 0 e diminuirlo darebbe −1: per questo il controllo <code>pL-&gt;N &gt; 0</code>.</p><!--code:ex/15_0_6.c#main--></details>
+</div>
+
+<h3 class="step">Gradino 1 · mattoni</h3>
+<div class="ex" data-id="15.1.1" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.1</span>Una data e la sua copia</div>
+<p>Definisci con <code>typedef</code> il tipo <code>Data</code>, una struct con i campi interi <code>giorno</code>, <code>mese</code> e <code>anno</code>. Scrivi un programma che legge una data d1 (tre interi), la copia in una seconda variabile d2 con un solo assegnamento, aumenta di 1 l'anno di d2 e stampa le due date nel formato <code>g/m/a</code>, separate da uno spazio. Esempio: con <code>5 3 2024</code> si stampa <code>5/3/2024 5/3/2025</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>5 3 2024</code> → <code>5/3/2024 5/3/2025</code></div>
+<div><code>31 12 1999</code> → <code>31/12/1999 31/12/2000</code></div>
+<div><code>1 1 0</code> → <code>1/1/0 1/1/1</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Ogni campo si raggiunge con il punto, e <code>&amp;d1.giorno</code> è l'indirizzo del campo giorno di d1, perché il punto si applica prima della &amp;. L'assegnamento <code>d2 = d1</code> copia tutti i campi in un colpo solo: da quel momento d2 è una struct a sé, e modificarne l'anno non tocca d1, come succede tra due int.</p><!--code:ex/15_1_1.c#main--></details>
+</div>
+
+<div class="ex" data-id="15.1.2" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.2</span>Giorni della settimana</div>
+<p>Definisci con <code>typedef enum</code> il tipo <code>Giorno</code>, con i valori <code>lun, mar, mer, gio, ven, sab, dom</code> in quest'ordine. Il programma legge un intero da 0 a 6, lo assegna a una variabile di tipo Giorno e stampa <code>fine settimana</code> se il giorno è sab o dom, altrimenti <code>feriale</code>. Nel confronto usa i nomi dei valori, non i numeri. Esempio: con <code>5</code> si stampa <code>fine settimana</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>5</code> → <code>fine settimana</code></div>
+<div><code>0</code> → <code>feriale</code></div>
+<div><code>6</code> → <code>fine settimana</code></div>
+</div>
+<details><summary>Soluzione</summary><p>I valori di un enum sono interi assegnati in ordine a partire da 0: lun vale 0 e dom vale 6, quindi l'intero letto si può assegnare direttamente a g. Scrivere <code>g == sab</code> invece di <code>g == 5</code> non cambia il programma compilato, ma rende la condizione leggibile senza dover ricordare la numerazione.</p><!--code:ex/15_1_2.c#main--></details>
+</div>
+
+<div class="ex" data-id="15.1.3" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.3</span>Spostare un punto con la freccia</div>
+<p>Definisci il tipo <code>Punto</code>, una struct con i campi interi <code>x</code> e <code>y</code>, e scrivi la procedura <code>void Trasla(Punto *pp, int dx, int dy)</code>, che sposta il punto puntato aggiungendo dx alla sua x e dy alla sua y. Dentro la procedura usa la freccia. Il main legge le coordinate di un punto e poi dx e dy, chiama Trasla e stampa le nuove coordinate. Esempio: con <code>1 2 3 -5</code> si stampa <code>4 -3</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>1 2 3 -5</code> → <code>4 -3</code></div>
+<div><code>0 0 0 0</code> → <code>0 0</code></div>
+<div><code>-7 4 7 -4</code> → <code>0 0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>La procedura deve modificare il punto del chiamante, quindi riceve il suo indirizzo, come Scambia nella lezione 13. Per arrivare al campo x bisogna seguire il puntatore e poi entrare nel campo, cioè <code>(*pp).x</code>, che si abbrevia in <code>pp-&gt;x</code>. Scrivere <code>*pp.x</code> sarebbe un errore, perché il punto verrebbe applicato al puntatore prima dell'asterisco.</p><!--code:ex/15_1_3.c#main--></details>
+</div>
+
+<div class="ex" data-id="15.1.4" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.4</span>Il tipo Lista e la stampa</div>
+<p>Con <code>#define MAXEL 100</code>, definisci il tipo <code>Lista</code> della lezione, una struct con il campo <code>N</code> e l'array <code>Seq</code> di MAXEL interi, e scrivi la procedura <code>void Stampa(Lista L)</code>, che stampa gli N elementi utili, ciascuno seguito da uno spazio, e poi <code>(N=</code>, il valore di N, <code>)</code> e un a capo. Il main legge interi diversi da 0 fino allo 0 finale (al più 100) e li mette in fila nella lista scrivendo direttamente nei campi, poi chiama Stampa. Esempio: con <code>5 9 0</code> si stampa <code>5 9 (N=2)</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>5 9 0</code> → <code>5 9 (N=2)</code></div>
+<div><code>-4 0</code> → <code>-4 (N=1)</code></div>
+<div><code>0</code> → <code>(N=0)</code></div>
+</div>
+<details><summary>Soluzione</summary><p>La lista è vuota quando N vale 0: è l'unica inizializzazione necessaria, perché le celle oltre N non contano. Ogni valore letto va in <code>L.Seq[L.N]</code>, la prima cella libera, e poi N cresce: così gli elementi utili restano sempre nelle posizioni da 0 a N − 1. Stampa scorre fino a <code>L.N</code> e non fino a MAXEL, altrimenti stamperebbe anche le celle non significative. Riceve la lista per valore, perché deve solo leggerla.</p><!--code:ex/15_1_4.c#main--></details>
+</div>
+
+<div class="ex" data-id="15.1.5" data-g="1" data-usa="15.1.4" data-schemi=""><div class="et"><span>1.5</span>Inserimento in coda</div>
+<p class="uses">Parte da: 1.4</p>
+<p>Scrivi la procedura <code>void InserisciInCoda(Lista *pL, int v)</code>, che aggiunge v in fondo alla lista puntata se c'è ancora posto, e altrimenti non fa nulla. Per poter provare il caso della lista piena, in questo esercizio usa <code>#define MAXEL 5</code>. Il main legge interi fino allo 0 finale, li inserisce uno alla volta con InserisciInCoda (quelli in più vengono ignorati) e stampa la lista con Stampa di 1.4. Esempio: con <code>1 2 3 0</code> si stampa <code>1 2 3 (N=3)</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>1 2 3 0</code> → <code>1 2 3 (N=3)</code></div>
+<div><code>1 2 3 4 5 6 7 0</code> → <code>1 2 3 4 5 (N=5)</code></div>
+<div><code>0</code> → <code>(N=0)</code></div>
+</div>
+<details><summary>Soluzione</summary><p>È ciò che il main di 1.4 faceva a mano, chiuso in una procedura. La procedura deve modificare la lista del main, quindi riceve il suo indirizzo e raggiunge i campi con <code>pL-&gt;N</code> e <code>pL-&gt;Seq</code>, come in 1.3. Il controllo <code>pL-&gt;N &lt; MAXEL</code> viene prima della scrittura: con la lista piena <code>Seq[N]</code> sarebbe fuori dall'array.</p><!--code:ex/15_1_5.c#main--></details>
+</div>
+
+<h3 class="step">Gradino 2 · combinare</h3>
+<div class="ex" data-id="15.2.1" data-g="2" data-usa="15.1.4,15.1.5" data-schemi="ricerca"><div class="et"><span>2.1</span>Ricerca</div>
+<p class="uses">Parte da: 1.4, 1.5</p>
+<p>Scrivi la funzione <code>int Ricerca(Lista L, int v)</code>, che restituisce la posizione della prima occorrenza di v nella lista, oppure −1 se v non c'è. Il main, con MAXEL = 100, costruisce la lista come in 1.5 (interi fino allo 0), poi legge il valore da cercare e stampa il risultato. Esempio: con <code>4 8 15 16 0 15</code> si stampa <code>2</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>4 8 15 16 0 15</code> → <code>2</code></div>
+<div><code>4 8 0 5</code> → <code>-1</code></div>
+<div><code>0 3</code> → <code>-1</code></div>
+</div>
+<details><summary>Soluzione</summary><p>È la ricerca lineare con cortocircuito della lezione 8, con limite <code>L.N</code>. Nella condizione <code>i &lt; L.N</code> viene prima, così quando i arriva a N non si legge <code>L.Seq[N]</code>, che potrebbe contenere per caso proprio v. All'uscita, se i &lt; N il ciclo si è fermato su v; altrimenti la lista è finita senza trovarlo. Con la lista vuota il ciclo non gira e si restituisce −1.</p><!--code:ex/15_2_1.c#main--></details>
+</div>
+
+<div class="ex" data-id="15.2.2" data-g="2" data-usa="15.1.4,15.1.5" data-schemi="inserimento"><div class="et"><span>2.2</span>Inserimento in ordine</div>
+<p class="uses">Parte da: 1.4, 1.5</p>
+<p>Scrivi la procedura <code>void InserisciInOrdine(Lista *pL, int v)</code>, che inserisce v in una lista ordinata in senso crescente in modo che resti ordinata (se la lista è piena non fa nulla). Il main legge interi fino allo 0, li inserisce uno alla volta con InserisciInOrdine partendo dalla lista vuota e stampa la lista. Esempio: con <code>5 2 9 1 0</code> si stampa <code>1 2 5 9 (N=4)</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>5 2 9 1 0</code> → <code>1 2 5 9 (N=4)</code></div>
+<div><code>3 0</code> → <code>3 (N=1)</code></div>
+<div><code>4 4 1 0</code> → <code>1 4 4 (N=3)</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Come in 1.5 la procedura riceve l'indirizzo della lista, ma ora la cella da usare non è sempre <code>Seq[N]</code>. Si parte dall'ultimo elemento e, finché è maggiore di v, lo si sposta di una cella a destra; si procede dall'ultimo perché ogni spostamento scrive in una cella già liberata. Quando il ciclo si ferma, <code>i + 1</code> è la posizione di v. Se v è il minimo il ciclo arriva a i = −1 e v va in <code>Seq[0]</code>; la condizione <code>i &gt;= 0</code>, scritta per prima, impedisce di leggere <code>Seq[-1]</code>. Un valore uguale a uno già presente si ferma dopo di esso, perché il confronto è stretto. Infine N cresce di 1.</p><!--code:ex/15_2_2.c#main--></details>
+</div>
+
+<div class="ex" data-id="15.2.3" data-g="2" data-usa="15.1.5,15.2.1" data-schemi="ricerca,inserimento"><div class="et"><span>2.3</span>Cancellazione</div>
+<p class="uses">Parte da: 1.5, 2.1</p>
+<p>Scrivi la procedura <code>void Cancella(Lista *pL, int v)</code>, che elimina dalla lista la prima occorrenza di v, se c'è, mantenendo l'ordine degli altri elementi; se v non c'è la lista non cambia. Per trovare v usa <code>Ricerca</code> di 2.1. Il main costruisce la lista come in 1.5, legge v, chiama Cancella e stampa la lista. Esempio: con <code>3 7 1 7 0 7</code> si stampa <code>3 1 7 (N=3)</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>3 7 1 7 0 7</code> → <code>3 1 7 (N=3)</code></div>
+<div><code>3 7 0 5</code> → <code>3 7 (N=2)</code></div>
+<div><code>9 0 9</code> → <code>(N=0)</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Ricerca riceve una Lista, non un puntatore: la si chiama con <code>*pL</code>, che è la lista del main (ne riceve una copia, che le basta per leggere). Se v è in posizione k, togliendolo resta un buco, che la regola della lista vieta: ogni elemento successivo si sposta di una cella a sinistra. Questa volta si procede da k verso destra, perché ogni elemento va nella cella appena liberata dal precedente. Poi N cala di 1; l'ultima cella conserva il vecchio valore, ma ora sta oltre N e non conta.</p><!--code:ex/15_2_3.c#main--></details>
+</div>
+
+<div class="ex" data-id="15.2.4" data-g="2" data-usa="15.2.1,15.2.3" data-schemi="ricerca,inserimento"><div class="et"><span>2.4</span>Da procedura a funzione</div>
+<p class="uses">Parte da: 2.1, 2.3</p>
+<p>Riscrivi la cancellazione di 2.3 come funzione: <code>Lista FunzCancella(Lista L, int v)</code> riceve la lista per valore e restituisce la lista modificata. Il main fa le stesse cose di 2.3, ma chiama <code>L = FunzCancella(L, v);</code>. Esempio: con <code>1 2 3 0 2</code> si stampa <code>1 3 (N=2)</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>1 2 3 0 2</code> → <code>1 3 (N=2)</code></div>
+<div><code>5 0 5</code> → <code>(N=0)</code></div>
+<div><code>1 2 0 9</code> → <code>1 2 (N=2)</code></div>
+</div>
+<details><summary>Soluzione</summary><p>L'algoritmo è lo stesso di 2.3; cambia solo il modo in cui la lista entra ed esce. Il parametro L è una copia della lista del main: i campi si raggiungono con il punto, perché L non è un puntatore, e le modifiche riguardano la copia. Per questo la funzione deve restituire L, e il main deve assegnarla con <code>L = …</code>: senza l'assegnamento la lista del main resterebbe com'era. La versione procedura è più efficiente, perché non copia due volte l'intero array di MAXEL elementi.</p><!--code:ex/15_2_4.c#main--></details>
+</div>
+
+<h3 class="step">Gradino 3 · ragionare</h3>
+<div class="ex" data-id="15.3.1" data-g="3" data-usa="15.1.5,15.2.3" data-schemi="dueindici"><div class="et"><span>3.1</span>Cancellare tutte le occorrenze</div>
+<p class="uses">Parte da: 1.5, 2.3</p>
+<p>Scrivi la procedura <code>void CancellaTutti(Lista *pL, int v)</code>, che elimina dalla lista tutte le occorrenze di v mantenendo l'ordine degli altri elementi, con una sola scansione della lista. Il main è quello di 2.3. Esempio: con <code>1 7 2 7 7 3 0 7</code> si stampa <code>1 2 3 (N=3)</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>1 7 2 7 7 3 0 7</code> → <code>1 2 3 (N=3)</code></div>
+<div><code>7 7 0 7</code> → <code>(N=0)</code></div>
+<div><code>1 2 0 5</code> → <code>1 2 (N=2)</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Chiamare Cancella di 2.3 finché v è presente funzionerebbe, ma ogni chiamata ricomincia la ricerca da capo e sposta tutta la coda della lista: con molte occorrenze il lavoro cresce con il quadrato di N. Conviene invece la copia selettiva con due indici della lezione 9, fatta nella lista stessa: i legge tutti gli elementi, k indica la prima cella libera della parte da tenere, e ogni elemento diverso da v viene copiato in <code>Seq[k]</code>. Poiché k ≤ i, non si sovrascrive mai un elemento ancora da leggere. Alla fine k è il numero di elementi tenuti e diventa il nuovo N.</p><!--code:ex/15_3_1.c#main--></details>
+</div>
+
+<div class="ex" data-id="15.3.2" data-g="3" data-usa="15.1.5,15.2.1" data-schemi="ricerca"><div class="et"><span>3.2</span>Intersezione</div>
+<p class="uses">Parte da: 1.5, 2.1</p>
+<p>Scrivi la funzione <code>Lista Intersezione(Lista A, Lista B)</code>, che restituisce una nuova lista con i valori presenti sia in A sia in B, ciascuno una sola volta, nell'ordine in cui compaiono per la prima volta in A. Usa <code>Ricerca</code> di 2.1 e <code>InserisciInCoda</code> di 1.5. Il main legge due liste, ciascuna come sequenza di interi terminata da 0, e stampa l'intersezione. Esempio: con <code>1 2 3 4 0 4 2 9 0</code> si stampa <code>2 4 (N=2)</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>1 2 3 4 0 4 2 9 0</code> → <code>2 4 (N=2)</code></div>
+<div><code>1 1 2 0 1 0</code> → <code>1 (N=1)</code></div>
+<div><code>5 0 6 0</code> → <code>(N=0)</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Si scorre A, e per ogni elemento le domande sono due: è anche in B? è già nel risultato? Entrambe sono una chiamata a Ricerca, la prima su B e la seconda su R, la lista che si sta costruendo; se la risposta è sì alla prima e no alla seconda, l'elemento va in coda a R. Il secondo controllo serve per i valori ripetuti in A, come l'1 del secondo caso. R è una variabile locale della funzione: la si inizializza vuota e la si restituisce per valore, cioè se ne restituisce una copia, quindi non c'è il problema di un indirizzo locale che scompare.</p><!--code:ex/15_3_2.c#main--></details>
+</div>
+
+<div class="ex" data-id="15.3.3" data-g="3" data-usa="15.1.5" data-schemi="precedente,contatore"><div class="et"><span>3.3</span>Codifica Run-Length di un array di bit</div>
+<p class="uses">Parte da: 1.5</p>
+<p>Un array di bit contiene spesso lunghe sequenze di valori uguali, dette <em>corse</em>. Lo si può descrivere con le sole lunghezze delle corse, sapendo che i bit si alternano: per convenzione la prima corsa è di zeri, e se l'array inizia con un 1 la prima corsa di zeri ha lunghezza 0. Per esempio l'array <code>1 1 0 0 0 1 0 0 1 1 1 1</code> ha una corsa di zeri lunga 0, poi due 1, tre 0, un 1, due 0, quattro 1, quindi la codifica è <code>0 2 3 1 2 4</code>.</p>
+<p>Scrivi la funzione <code>Lista CodificaRLC(int A[], int n)</code>, che riceve un array di n bit (da 0 a 99, così le corse, al più n + 1, stanno nella lista) e restituisce la codifica come lista sequenziale, che è la struttura giusta perché il numero di corse non è noto in anticipo. Il main legge n e gli n bit e stampa la lista con Stampa di 1.4.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>12 1 1 0 0 0 1 0 0 1 1 1 1</code> → <code>0 2 3 1 2 4 (N=6)</code></div>
+<div><code>3 0 0 0</code> → <code>3 (N=1)</code></div>
+<div><code>0</code> → <code>0 (N=1)</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Lo stato, dopo aver esaminato i primi bit, è la lista delle corse trovate finora, in cui l'ultima è la corsa ancora aperta, più il bit <code>corr</code> di quella corsa. Lo stato iniziale rispetta la convenzione: una corsa di zeri lunga 0, inserita in coda alla lista vuota, e corr = 0. Per ogni bit ci sono due casi. Se è uguale a corr, la corsa aperta si allunga di 1. Se è diverso, se ne apre una nuova: si inserisce in coda un elemento che vale 0 e si aggiorna corr; poi, come nel primo caso, la corsa aperta si allunga di 1. Per questo l'incremento di <code>Cod.Seq[Cod.N - 1]</code> sta fuori dall'if. Con n = 0 resta la sola corsa iniziale, lunga 0.</p><!--code:ex/15_3_3.c#main--></details>
+</div>
+
+<h3 class="step">Problema finale</h3>
+<div class="ex final" data-id="15.F.1" data-g="F" data-usa="15.1.1,15.1.4,15.1.5" data-schemi="terminatore,contatore"><div class="et"><span>F1</span>Esercitazione: analisi di una frase</div>
+<p class="uses">Si costruisce con: 1.1, 1.4, 1.5</p>
+<p>Una frase di parole minuscole, terminata da un punto, è memorizzata in un array di caratteri, a sua volta terminato da <code>'\0'</code> subito dopo il punto. Tra le parole possono esserci più spazi, e possono esserci spazi anche all'inizio e prima del punto. Definisci il tipo <code>Parola</code>, una struct con due campi: <code>testo</code>, la parola come stringa di al più 15 caratteri più il terminatore, e <code>lung</code>, la sua lunghezza. Definisci il tipo <code>ElencoParole</code>, una lista sequenziale di al più 10 elementi di tipo Parola. Scrivi la funzione <code>ElencoParole Analizza(char Frase[])</code>, che restituisce l'elenco delle parole della frase nell'ordine in cui compaiono; le parole oltre la decima si ignorano, e di una parola più lunga di 15 caratteri si tengono i primi 15.</p>
+<p>Per provarla, il main legge la frase carattere per carattere fino al punto, chiama Analizza e stampa <code>N=</code> seguito dal numero di parole, poi una riga per parola con il testo e la lunghezza separati da uno spazio. Esempio: con la frase <code>"  il gatto   dorme sul divano ."</code> si ottengono 5 parole: (il, 2), (gatto, 5), (dorme, 5), (sul, 3), (divano, 6).</p>
+<div class="prova"><b>Prova con</b>
+<div><code>  il gatto   dorme sul divano .</code> → <code>N=5↵il 2↵gatto 5↵dorme 5↵sul 3↵divano 6</code></div>
+<div><code>ciao.</code> → <code>N=1↵ciao 4</code></div>
+<div><code> .</code> → <code>N=0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>I tipi si costruiscono come in 1.1 e 1.4: Parola è una struct che contiene un array di caratteri, ed ElencoParole è una lista sequenziale il cui array contiene struct invece di interi. L'elemento j è <code>E.P[j]</code>, e il suo testo è <code>E.P[j].testo</code>.</p>
+<p>Un giro del ciclo principale corrisponde a "trova la prossima parola" e ha tre fasi. Si saltano gli spazi; farlo all'inizio di ogni giro gestisce senza casi speciali gli spazi multipli, quelli iniziali e quelli prima del punto. Se dopo gli spazi c'è il punto, la frase è finita. Altrimenti si copiano i caratteri, fino al prossimo spazio o al punto, nel campo testo dell'elemento <code>E.N</code>, cioè nella prima cella libera, come nell'inserimento in coda di 1.5; si chiude la stringa con <code>'\0'</code>, si registra la lunghezza e si incrementa N. Il controllo <code>k &lt; MAXLUNG - 1</code> evita di scrivere oltre l'array della parola, e il controllo <code>E.N &lt; MAXPAROLE</code> evita di scrivere oltre la lista: se la lista è piena si salta direttamente al punto.</p><!--code:ex/15_F_1.c#main--></details>
+</div>
+
+<div class="ex final" data-id="15.F.2" data-g="F" data-usa="15.1.5,15.2.1,15.3.1" data-schemi="ricerca"><div class="et"><span>F2</span>Tema d'esame: compressione con riferimenti</div>
+<p class="uses">Si costruisce con: 1.5, 2.1, 3.1</p>
+<p>Un elenco di interi non negativi è rappresentato da una lista sequenziale di tipo <code>TipoElenco</code>, con il campo N e un array Seq di 1000 elementi. Scrivi la funzione <code>TipoElenco Comprimi(TipoElenco Orig)</code>, che produce un secondo elenco, compresso, esaminando l'originale un elemento alla volta. Sia E l'elemento in esame. Se E e i tre elementi che lo seguono formano un gruppo di 4 interi che compare già, uguale e nello stesso ordine, nell'elenco compresso costruito fin qui, al posto dei 4 elementi si scrive un solo numero negativo, detto riferimento, e si passa all'elemento che sta 4 posizioni dopo E. Il riferimento vale −d, dove d è la distanza tra la posizione in cui inizia quel gruppo nell'elenco compresso e la posizione in cui si sta scrivendo il riferimento; se il gruppo compare più volte si usa la prima. Altrimenti E viene copiato così com'è e si passa all'elemento successivo.</p>
+<p>Esempio. L'originale <code>4 3 2 1 0 2 4 6 8 1 2 4 2 4 6 8 5 1 2</code> diventa <code>4 3 2 1 0 2 4 6 8 1 2 4 −7 5 1 2</code>. I primi 12 elementi vengono copiati. Quando E è il secondo 2 (posizione 12 dell'originale), i quattro elementi <code>2 4 6 8</code> compaiono già nell'elenco compresso a partire dalla posizione 5; il riferimento viene scritto in posizione 12 dell'elenco compresso, quindi vale −(12 − 5) = −7.</p>
+<p>Per provarla, il main legge n (da 0 a 1000) e gli n elementi dell'originale e stampa l'elenco compresso nel formato di Stampa di 1.4.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>19 4 3 2 1 0 2 4 6 8 1 2 4 2 4 6 8 5 1 2</code> → <code>4 3 2 1 0 2 4 6 8 1 2 4 -7 5 1 2 (N=16)</code></div>
+<div><code>8 1 2 3 4 1 2 3 4</code> → <code>1 2 3 4 -4 (N=5)</code></div>
+<div><code>3 1 2 3</code> → <code>1 2 3 (N=3)</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Gli indici sono due, con ruoli diversi, come nella copia selettiva di 3.1: <code>e</code> scorre l'originale e avanza di 1 o di 4; <code>Comp.N</code> è la prima posizione libera del compresso, cioè il punto in cui si scrive, e ogni scrittura è un inserimento in coda come in 1.5.</p>
+<p>Per ogni E si cerca un gruppo base nel compresso: è una ricerca lineare con cortocircuito, come in 2.1, ma il candidato non è un elemento bensì una posizione di partenza b da cui partono 4 elementi già scritti (<code>b + 4 &lt;= Comp.N</code>). Per ogni b si confrontano i quattro elementi, fermandosi alla prima differenza. Si cerca solo se dopo E ci sono almeno altri 3 elementi (<code>e + 4 &lt;= Orig.N</code>). Non serve escludere i gruppi che contengono riferimenti: un riferimento è negativo e i dati sono non negativi, quindi il confronto fallisce da solo.</p>
+<p>Se il gruppo viene trovato si scrive <code>-(Comp.N - b)</code> ed <code>e</code> avanza di 4; altrimenti si copia E ed <code>e</code> avanza di 1. In entrambi i casi <code>Comp.N</code> cresce di 1. Nel secondo caso di prova il gruppo 1 2 3 4 inizia in posizione 0 e il riferimento si scrive in posizione 4: vale −4.</p><!--code:ex/15_F_2.c#main--></details>
+</div>
+
+<h3 class="step">Ripasso</h3>
+
+<div class="ex" data-id="15.R.1" data-g="R" data-usa="09.1.5,15.2.2" data-schemi="inserimento,binaria"><div class="et"><span>R1</span>Insieme ordinato e interrogazioni</div>
+<p class="uses">Ti servono: la <a href="#algarray">lezione 9</a> (ricerca binaria), la <a href="#struct">lezione 15</a>, gli schemi <a href="#schema-inserimento">inserimento con spostamento</a> e <a href="#schema-binaria">ricerca binaria</a> e gli esercizi <a href="#algarray/ex-09.1.5">1.5 della lezione 9</a> e <a href="#struct/ex-15.2.2">2.2 della lezione 15</a>.</p>
+<p>Usa il tipo <code>Lista</code> di questa lezione, con <code>#define MAXEL 100</code>. Scrivi le funzioni prima del main. <code>void InserisciInOrdine(Lista *pL, int v)</code> è quella di 2.2. <code>int RicercaBinaria(Lista L, int v)</code> restituisce la posizione di v in <code>L.Seq</code>, che è in ordine crescente, oppure -1 se v non c'è; usa la ricerca binaria della lezione 9 e non scorre la lista elemento per elemento. Il main legge interi, tutti diversi fra loro, fino a uno 0 che non fa parte dei dati (al più 100) e li inserisce uno alla volta in una lista inizialmente vuota. Poi legge altri interi fino a un secondo 0 e, per ciascuno x, stampa <code>x: posizione p</code> se x è nella lista in posizione p, <code>x: assente</code> altrimenti. Per esempio dopo <code>5 2 8 1 0</code> la lista contiene <code>1 2 5 8</code> e per x = 8 si stampa <code>8: posizione 3</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>5 2 8 1 0 8 3 1 0</code> → <code>8: posizione 3↵3: assente↵1: posizione 0</code></div>
+<div><code>0 7 0</code> → <code>7: assente</code></div>
+<div><code>4 0 4 0</code> → <code>4: posizione 0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>La ricerca binaria della lezione 9 funziona solo su una sequenza ordinata, e qui l'ordine è garantito da InserisciInOrdine: dopo ogni inserimento <code>Seq[0..N-1]</code> è crescente, perché l'inserimento sposta a destra gli elementi maggiori di v prima di scrivere v. Due indici, <code>inf</code> e <code>sup</code>, delimitano la parte in cui v può ancora stare. Si guarda l'elemento centrale: se è v la ricerca è finita, se è minore di v si scarta la metà sinistra con <code>inf = med + 1</code>, altrimenti la metà destra con <code>sup = med - 1</code>. Il ciclo termina quando la parte è vuota, cioè quando <code>inf &gt; sup</code>, e allora v non c'è. Con la lista vuota <code>sup</code> vale -1 fin dall'inizio, il ciclo non gira e la risposta è -1 senza leggere nessun elemento. Poiché i valori sono tutti diversi, la posizione trovata è l'unica possibile. <code>RicercaBinaria</code> riceve la lista per valore, cioè una copia, perché la legge soltanto; <code>InserisciInOrdine</code> la modifica e riceve il suo indirizzo.</p><!--code:ex/15_R_1.c#main--></details>
+</div>
+
+<div class="ex" data-id="15.R.2" data-g="R" data-usa="07.2.3,15.1.1" data-schemi="accumulatore"><div class="et"><span>R2</span>Somma di frazioni</div>
+<p class="uses">Ti servono: la <a href="#cicli">lezione 5</a> (l'accumulatore), la <a href="#algoritmi">lezione 7</a> (Euclide), la <a href="#struct">lezione 15</a>, lo schema <a href="#schema-accumulatore">accumulatore: somma e prodotto</a> e gli esercizi <a href="#algoritmi/ex-07.2.3">2.3 della lezione 7</a> e <a href="#struct/ex-15.1.1">1.1 della lezione 15</a>.</p>
+<p>Una frazione è una struct: <code>typedef struct { int num; int den; } Frazione;</code>, con num ≥ 0 e den ≥ 1. Scrivi le funzioni prima del main. <code>int Mcd(int a, int b)</code> restituisce il massimo comun divisore con l'algoritmo di Euclide, come in 2.3 della lezione 7. <code>Frazione Somma(Frazione f, Frazione g)</code> restituisce la somma di f e g ridotta ai minimi termini. Il main legge n (0 ≤ n ≤ 20) e poi n frazioni, ciascuna scritta come due interi num e den (0 ≤ num ≤ 100, 1 ≤ den ≤ 12, così nessun calcolo esce dall'int), e stampa la loro somma nella forma <code>num/den</code>, ridotta ai minimi termini. La somma di zero frazioni è <code>0/1</code>. Per esempio con le frazioni <code>1 2</code>, <code>1 3</code> e <code>1 6</code> si stampa <code>1/1</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>3↵1 2↵1 3↵1 6</code> → <code>1/1</code></div>
+<div><code>0</code> → <code>0/1</code></div>
+<div><code>2↵1 4↵1 4</code> → <code>1/2</code></div>
+</div>
+<details><summary>Soluzione</summary><p>È l'accumulatore della lezione 5, con una struct al posto dell'int: la somma parziale <code>tot</code> parte dall'elemento neutro, che per le frazioni è 0/1, e a ogni frazione letta diventa <code>tot = Somma(tot, f)</code>. L'assegnamento fra struct copia tutti i campi, come in 1.1 della lezione 15, e una funzione può restituire una struct; con n = 0 il ciclo non gira e resta 0/1. Dentro Somma i due numeratori si portano a denominatore comune con il prodotto dei denominatori: <code>f.num * g.den + g.num * f.den</code> su <code>f.den * g.den</code>. Per ridurre si divide numeratore e denominatore per il loro massimo comun divisore, calcolato con Euclide, che sostituisce la coppia (a, b) con (b, a % b) finché b non vale 0. Il denominatore è sempre almeno 1, quindi il divisore è almeno 1; se il numeratore è 0 il divisore è il denominatore stesso, e 0/d diventa 0/1. Ridurre a ogni passo, e non solo alla fine, tiene piccoli i numeri.</p><!--code:ex/15_R_2.c#main--></details>
+</div>

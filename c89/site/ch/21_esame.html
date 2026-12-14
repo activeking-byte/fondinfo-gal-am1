@@ -1,0 +1,44 @@
+<!--meta {"id":"esame","n":"21","lv":6,"t":"Verso lo scritto: simulazione, trappole, errata","min":90,"req":["liste","file"],"goal":"Mettere insieme tutto: una simulazione d'esame, la lista di controllo prima di consegnare e le sviste del materiale del corso."}-->
+<div class="read">
+<div class="key"><b>IDEA CHIAVE</b>Allo scritto non c'è il compilatore. Un programma è giusto perché il ragionamento è giusto: stato, passaggio, inizio, fine. E perché lo hai eseguito a mano sui casi limite.</div>
+
+<h2>Simulazione</h2>
+<p>Cinque esercizi, carta e penna, soluzioni chiuse fino alla fine. Ognuno rimanda alla lezione in cui trovi la soluzione. Fonte: testi d'esame del corso di Fondamenti di Informatica, Politecnico di Milano.</p>
+<table><tr><th>#</th><th>Esercizio</th><th>Lezione</th></tr>
+<tr><td>1</td><td>Che cosa stampa: l'array di puntatori <code>parr</code></td><td><span class="chip" data-go="puntatori">13</span></td></tr>
+<tr><td>2</td><td>La più lunga sequenza comune a due testi</td><td><span class="chip" data-go="stringhe">10</span></td></tr>
+<tr><td>3</td><td>Correttore ortografico: tipi, prototipi, funzioni</td><td><span class="chip" data-go="parametri">14</span></td></tr>
+<tr><td>4</td><td>Almeno N minuscole consecutive, ricorsiva</td><td><span class="chip" data-go="progric">17</span></td></tr>
+<tr><td>5</td><td>Liste: cancella tutte le occorrenze, iterativa e ricorsiva</td><td><span class="chip" data-go="liste">19</span></td></tr></table>
+<p>Seconda simulazione: cicli for del tema 2011 (5), valore comune a tutte le colonne (11), compressione con riferimenti (15), InvertiCond (17), imballi (20).</p>
+
+<h2>Prima di consegnare</h2>
+<table><tr><th>Controlla</th><th>Errore che previene</th></tr>
+<tr><td>Dichiarazioni in cima ai blocchi, niente <code>//</code> né <code>for (int …)</code></td><td>non è C89</td></tr>
+<tr><td>Ogni divisione: gli operandi sono interi?</td><td>media troncata</td></tr>
+<tr><td>Ogni condizione: <code>==</code> o <code>=</code>? Il controllo dell'indice o di NULL sta a sinistra?</td><td>assegnamento nascosto, accesso fuori array</td></tr>
+<tr><td>Letture con terminatore: lettura prima del ciclo, poi in fondo al corpo</td><td>terminatore elaborato come dato</td></tr>
+<tr><td>Ogni ciclo: inizializzazione, condizione, aggiornamento; nessun <code>;</code> dopo la parentesi</td><td>cicli infiniti o vuoti</td></tr>
+<tr><td>Stringhe costruite: c'è <code>'\0'</code>?</td><td>stampe con caratteri a caso</td></tr>
+<tr><td>Funzioni: chi deve vedere la modifica? Allora puntatore, o <code>x = f(x)</code></td><td>modifiche perse</td></tr>
+<tr><td>Ricorsione: casi base nell'ordine giusto, parametro che si riduce</td><td>ricorsione infinita</td></tr>
+<tr><td>Liste: lista vuota, primo nodo, ordine dei collegamenti, nessun prox dopo free</td><td>nodi persi, crash</td></tr>
+<tr><td>File: fopen controllata, lettura controllata, fclose</td><td>dati doppi, file vuoti</td></tr>
+<tr><td>Esecuzione a mano: caso normale, caso vuoto, elemento critico in prima e ultima posizione</td><td>quasi tutto il resto</td></tr></table>
+
+<h2>Sviste nel materiale del corso</h2>
+<p>La colonna "Dove" usa i nomi dei file e la numerazione di lezioni ed esercizi <strong>del corso</strong>, non quella di questo sito; l'ultima colonna rimanda invece alle lezioni di questo sito.</p>
+<table><tr><th>Dove (numerazione del corso)</th><th>C'è scritto</th><th>Corretto (lezioni di questo sito)</th></tr>
+<tr><td>ALGORITMI.txt, logaritmo</td><td><code>R &lt;-- R / N</code></td><td><code>R / B</code> (lezione 7)</td></tr>
+<tr><td>ALGORITMI.txt, primo e secondo</td><td>il secondo dato è elaborato due volte, manca la stampa</td><td>il primo e secondo massimo della lezione 6</td></tr>
+<tr><td>ALGORITMI.txt, massimi locali</td><td><code>printf("\n %d" 0)</code></td><td><code>printf("\n %d", 0)</code></td></tr>
+<tr><td>ALGORITMI.txt, copia dei pari</td><td><code>A[i] % 2 == 1</code></td><td><code>A[i] % 2 == 0</code> (lezione 9)</td></tr>
+<tr><td>ALGORITMI.txt, palindrome</td><td><code>printf("… %s …")</code> senza argomento; <code>inizio</code> non dichiarata</td><td>aggiungere <code>Parola</code>; dichiarare <code>int inizio;</code></td></tr>
+<tr><td>Esercizio 1.08</td><td><code>while(n &gt; 0)</code></td><td><code>while(p &gt; 0)</code> (lezione 7, esercizio 7.3.1)</td></tr>
+<tr><td>Lezione 3</td><td><code>int main{</code>, virgolette «…»</td><td><code>int main()</code>, virgolette dritte</td></tr>
+<tr><td>Lezione 4, massimi locali</td><td>manca il corpo del ciclo degli elementi intermedi</td><td>lezione 6</td></tr>
+<tr><td>Lezione 10, ricorsione</td><td>AlmenoN senza casi base, <code>if(A &lt; 0)</code>; InvertiCond senza chiamata; MaxLocRic senza <code>successivo</code></td><td>lezione 17</td></tr>
+<tr><td>Dispensa scanf</td><td><code>%s</code> si ferma a <code>'\n'</code></td><td>si ferma al primo spazio bianco qualunque</td></tr></table>
+
+<div class="sum"><b>In sintesi.</b> Metodo, tracciamento, casi limite. Se una cosa non torna, torna alla lezione indicata e riesegui l'esempio passo per passo.</div>
+</div>

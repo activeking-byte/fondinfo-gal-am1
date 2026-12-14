@@ -1,0 +1,9 @@
+<!--schema {"id": "binaria", "nome": "Ricerca binaria", "lez": "09_algarray", "cosa": "Trovare un valore in un array ordinato dimezzando la ricerca"}-->
+<div class="read">
+<div class="key"><b>QUANDO RICONOSCERLO</b>Il testo dice che l'array è ordinato e chiede di cercare un valore, spesso con un limite sul numero di confronti.</div>
+<table><tr><th>Stato</th><th>Inizio</th><th>Passo</th><th>Fine</th></tr>
+<tr><td>l'intervallo [inf, sup] in cui x, se c'è, deve trovarsi</td><td><code>inf = 0</code>, <code>sup = n - 1</code></td><td>confronta x con l'elemento medio e scarta la metà che non può contenerlo</td><td>trovato, oppure <code>inf &gt; sup</code>: intervallo vuoto, x assente</td></tr></table>
+<!--code:schemi/binaria.c#main|Ricerca binaria in un array crescente-->
+<div class="pq"><b>PERCHÉ med + 1</b>Se <code>V[med] &lt; x</code>, x non è in med né prima, perché l'array è crescente: il nuovo intervallo comincia dopo med. Escludere med garantisce anche che l'intervallo si restringa a ogni giro, quindi il ciclo termina.</div>
+<div class="trap"><b>Errori tipici.</b> Scrivere <code>inf = med</code> invece di <code>med + 1</code>: con un intervallo di due elementi il ciclo non avanza più. Usarla su un array non ordinato. Fermarsi con <code>inf &lt; sup</code> e perdere il caso di un solo elemento.</div>
+</div>

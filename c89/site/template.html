@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C89 a piramide</title>
+<style>
+/* VOICE: un manuale di laboratorio, calmo e preciso
+   IDEA: un percorso a tappe, come una linea della metro: dove sei, cosa hai fatto, qual e' la prossima fermata
+   PICTURE: la linea del percorso con la tappa attuale che pulsa; lo stepper (codice a sinistra, memoria a destra)
+   COLOUR and TYPE: blu notte, testo bianco pieno, giallo per "sei qui", verde per "fatto"; solo font di sistema
+   LAYOUT: una lezione in tre tappe, barra laterale sticky, colonna di lettura stretta, strumenti larghi */
+:root{
+  --bg:#141821; --bg0:#0f131b; --p1:#1c2230; --p2:#252c3c; --ln:#3a4358; --tx:#fff; --t2:#d5d9e1; --t3:#c0c7d4;
+  --acc:#ffcc33; --ok:#3ddc84; --bad:#ff8b82; --blu:#9cc0ff; --vio:#cdb6ff;
+  --topH:56px; --stripH:0px;
+  --sans:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"Cascadia Code",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:calc(var(--topH) + var(--stripH) + 14px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.62 var(--sans);overflow-x:clip}
+a{color:var(--blu)}
+.top{position:sticky;top:0;z-index:6;display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;padding:10px max(4vw,16px);background:#141821ee;backdrop-filter:blur(6px);border-bottom:1px solid var(--ln)}
+.top .lg{font:700 17px var(--sans);color:var(--tx);background:none;border:0;padding:6px 0;cursor:pointer;margin-right:6px}
+.nv{display:flex;gap:4px;flex-wrap:wrap}
+.nv button{font:600 14px var(--sans);color:var(--t2);background:none;border:0;border-radius:8px;padding:8px 12px;min-height:40px;cursor:pointer;transition:background .15s,color .15s}
+.nv button:hover{background:var(--p1);color:var(--tx)}
+.nv button.on{background:var(--p2);color:var(--tx)}
+.top .sp{flex:1}
+.prog{display:flex;align-items:center;gap:10px}
+.btn{font:600 14px var(--sans);color:var(--tx);background:var(--p2);border:1px solid var(--ln);border-radius:10px;padding:8px 14px;min-height:40px;cursor:pointer;transition:transform .15s,border-color .15s}
+.btn:hover{border-color:var(--acc)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#141821;font-weight:700;padding:11px 20px}
+.btn.pri:hover{transform:translateY(-2px)}
+.btn.ghost{background:none;border-color:transparent;color:var(--t2)}
+.btn.ghost:hover{color:var(--tx);border-color:var(--ln)}
+.bar{width:120px;height:6px;background:var(--p2);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .9s ease-out}
+.ptx{font-size:13px;color:var(--t2);white-space:nowrap}
+.view{display:none}.view.on{display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:28px max(4vw,16px) 80px}
+.read{max-width:760px}
+.fade{animation:in .55s ease-out both}
+.fade:nth-child(2){animation-delay:.1s}.fade:nth-child(3){animation-delay:.2s}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+/* home: percorso */
+.home{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:start}
+.next{background:linear-gradient(135deg,#2c2610,var(--p1) 62%);border:1px solid #6a5a1c;border-radius:16px;padding:22px}
+.next small{color:var(--acc);font-weight:700;letter-spacing:.04em}
+.next h1{font-size:clamp(26px,3.6vw,36px);line-height:1.12;margin:6px 0 8px;text-wrap:balance}
+.next p{color:var(--t2);margin:0 0 16px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.intro{color:var(--t2);margin:0 0 14px;max-width:62ch}
+.trio{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.tile{display:block;text-decoration:none;color:var(--tx);background:var(--p1);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;cursor:pointer;transition:transform .15s,background .15s,border-color .15s}
+.tile:hover{transform:translateY(-3px);background:var(--p2);border-color:var(--acc)}
+.tile b{display:block;font-size:16px}
+.tile span{font-size:13.5px;color:var(--t2);line-height:1.35;display:block}
+.line{position:relative}
+.lvh{font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--t2);font-weight:700;margin:18px 0 2px 34px}
+.lvh:first-child{margin-top:0}
+.st{position:relative;display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:8px 10px 8px 34px;color:var(--tx);text-decoration:none;border-radius:8px;transition:background .15s}
+.st:hover{background:var(--p1)}
+.st::before{content:"";position:absolute;left:5px;top:13px;width:16px;height:16px;border-radius:50%;background:var(--p2);border:3px solid var(--bg);box-shadow:0 0 0 2px var(--ln);z-index:1}
+.st::after{content:"";position:absolute;left:11px;top:29px;bottom:-13px;width:4px;background:var(--p2)}
+.st.ok::after{background:var(--ok)}
+.line .st:last-child::after{display:none}
+.st.ok::before{background:var(--ok);box-shadow:0 0 0 2px var(--ok)}
+.st.now::before{background:var(--acc);box-shadow:0 0 0 2px var(--acc);animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 2px var(--acc),0 0 0 2px #ffcc3388}70%{box-shadow:0 0 0 2px var(--acc),0 0 0 14px #ffcc3300}100%{box-shadow:0 0 0 2px var(--acc),0 0 0 2px #ffcc3300}}
+.st b{font-weight:600}
+.st.now b{color:var(--acc)}
+.st span{font-size:13px;color:var(--t2);white-space:nowrap}
+.st.now span{color:var(--acc);font-weight:700}
+@media(max-width:860px){.home{grid-template-columns:1fr}}
+@media(max-width:560px){.trio{grid-template-columns:1fr}.st b{white-space:normal}}
+/* lezione */
+
+.lay{display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px;align-items:start;margin-top:8px}
+.tsb{position:sticky;top:calc(var(--topH) + 14px);max-height:calc(100vh - var(--topH) - 28px);overflow-y:auto;background:var(--p1);border:1px solid var(--ln);border-radius:14px;padding:14px 12px}
+.tsb h4{margin:0;font-size:16px;line-height:1.25}
+.tsb small{color:var(--t2);font-size:13px}
+.tps{display:flex;flex-direction:column;gap:2px;margin-top:12px}
+.tp{display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:9px;font-size:14.5px;color:var(--t2);text-decoration:none;cursor:pointer;transition:background .15s}
+.tp:hover{background:var(--p2);color:var(--tx)}
+.tp::before{content:"○";width:16px;text-align:center}
+.tp.done{color:var(--tx)}.tp.done::before{content:"✓";color:var(--ok);font-weight:700}
+.tp.now{background:var(--p2);color:var(--tx);font-weight:700}.tp.now::before{content:"●";color:var(--acc);animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.55}}
+.secs{list-style:none;margin:2px 0 6px 18px;padding:0 0 0 12px;border-left:2px solid var(--ln)}
+.secs a{display:block;padding:5px 8px;font-size:13.5px;line-height:1.3;color:var(--t2);text-decoration:none;border-radius:6px;border-left:3px solid transparent;margin-left:-14px;padding-left:12px}
+.secs a:hover{color:var(--tx)}
+.secs a.on{color:var(--acc);border-left-color:var(--acc);background:#ffcc3312;font-weight:600}
+.tmain{min-width:0}
+.tmain>section{animation:fadein .5s ease-out both}
+@keyframes fadein{from{opacity:0}}
+.tmain>section>h2:first-child{margin-top:4px}
+.tnav{margin-top:30px;padding-top:18px;border-top:1px solid var(--ln);justify-content:flex-end}
+.lnav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px}
+details.gr{margin:16px 0;border:1px solid var(--ln);border-radius:14px;padding:0 16px 6px}
+details.gr>summary{font:700 14px var(--sans);letter-spacing:.05em;text-transform:uppercase;color:var(--acc);padding:14px 0;min-height:48px;list-style:none;display:flex;align-items:center;gap:10px}
+details.gr>summary::-webkit-details-marker{display:none}
+details.gr>summary::before{content:"▸";transition:transform .2s}
+details.gr[open]>summary::before{transform:rotate(90deg)}
+details.gr[open]>summary{border-bottom:1px solid var(--ln);margin-bottom:6px}
+@media(max-width:760px){
+  .lay{grid-template-columns:1fr;gap:14px}
+  .tsb{top:var(--topH);z-index:5;max-height:none;overflow:visible;margin:0 calc(-1 * max(4vw,16px));border-radius:0;border-width:1px 0;padding:6px max(4vw,16px)}
+  .tsb h4,.tsb small,.secs{display:none}
+  .tps{flex-direction:row;margin:0;gap:4px;overflow-x:auto}
+  .tp{flex:1 1 0;justify-content:center;white-space:nowrap;padding:8px 6px;min-height:40px}
+}
+.lh .meta{font-size:13px;color:var(--t2);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{display:inline-block;font:600 12px var(--sans);padding:3px 9px;border-radius:20px;background:var(--p2);border:1px solid var(--ln);color:var(--t2);cursor:pointer}
+.chip:hover{border-color:var(--acc);color:var(--tx)}
+.lh h1{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:8px 0 6px;text-wrap:balance}
+.goal{color:var(--t2);font-size:17px;margin:0 0 18px}
+h2{font-size:23px;line-height:1.2;margin:38px 0 8px}
+h3{font-size:18px;margin:26px 0 4px;color:#f2f3f6}
+p{margin:10px 0}
+code{font:13.5px var(--mono);background:#1b2030;border:1px solid #273046;border-radius:5px;padding:1px 5px;color:#f3d8a8;overflow-wrap:anywhere}
+.key{border-left:4px solid var(--acc);background:linear-gradient(90deg,#f0b45c14,transparent 70%);padding:12px 18px;border-radius:0 10px 10px 0;margin:18px 0;font-size:18px}
+.key b{display:block;font-size:12px;color:var(--acc);letter-spacing:.04em;margin-bottom:2px}
+.why{background:var(--p1);border:1px solid var(--ln);border-radius:10px;padding:10px 16px;font-size:15px;color:var(--t2)}
+.trap{border:1px solid #5a2f2c;background:#1f1514;border-radius:10px;padding:10px 16px;margin:16px 0;font-size:15.5px}
+.trap b{color:var(--bad)}
+.note{border:1px solid #3e3459;background:#17141f;border-radius:10px;padding:10px 16px;margin:16px 0;font-size:15px}
+.note b{color:var(--vio)}
+.sum{border:1px solid #24503f;background:#111b17;border-radius:12px;padding:14px 18px;margin:30px 0 10px}
+.sum b{color:var(--ok)}
+figure.code{margin:14px 0;background:#090b0e;border:1px solid var(--ln);border-radius:10px;overflow:hidden}
+figure.code figcaption{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--t2);background:var(--p1);padding:6px 12px;border-bottom:1px solid var(--ln)}
+pre{margin:0;padding:12px 14px;overflow-x:auto;font:13.5px/1.55 var(--mono);color:#cfd6e2;tab-size:3}
+pre code{background:none;border:0;padding:0;color:inherit;font-size:inherit}
+.k_{color:#e7a0d6}.l_{color:#86c9ea}.m_{color:#f0b45c}.c_{color:#9fb0c8;font-style:italic}.p_{color:#a6d77f}.s_{color:#eac27e}.n_{color:#f59f7c}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px}
+th,td{border:1px solid var(--ln);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--p2);font-size:13px;color:var(--t2)}
+.scroll{overflow-x:auto}
+.fig{background:var(--p1);border:1px solid var(--ln);border-radius:12px;padding:12px;margin:16px 0;text-align:center}
+.fig svg{max-width:100%;height:auto}
+.fig .cap{font-size:13px;color:var(--t3);margin-top:4px}
+
+function initBits(w){let v=+(w.dataset.v||0);
+  w.innerHTML='<div class="bits"></div><div class="rd"><div><span>come naturale (senza segno)</span><strong class="u"></strong></div><div class="sg"><span>in complemento a 2</span><strong class="c"></strong></div><div><span>esadecimale</span><strong class="h"></strong></div></div>'+
+   '<div class="bb"><button class="btn" data-x="-1">− 1</button><button class="btn" data-x="1">+ 1</button><button class="btn" data-x="inv">inverti i bit</button><button class="btn" data-x="neg">inverti e somma 1</button><button class="btn" data-x="0">azzera</button></div>'+
+   '<div class="cap">Clicca sui bit per accenderli. I pulsanti fanno i conti su 8 bit: il riporto oltre l\'ottavo bit si perde.</div>';
+  const B=w.querySelector('.bits');
+  for(let i=7;i>=0;i--){const b=document.createElement('button');b.className='bit'+(i===7?' msb':'');b.dataset.i=i;
+    b.innerHTML='<b>0</b><small>'+(i===7?'128 / −128':(1<<i))+'</small>';b.onclick=()=>{v^=(1<<i);r()};B.appendChild(b)}
+  w.querySelectorAll('.bb button').forEach(b=>b.onclick=()=>{const x=b.dataset.x;
+    if(x==='inv')v=255-v;else if(x==='neg')v=(256-v)&255;else if(x==='0')v=0;else v=(v+ +x+256)&255;r()});
+  function r(){B.querySelectorAll('.bit').forEach(b=>{const on=(v>>b.dataset.i)&1;b.classList.toggle('on',!!on);b.querySelector('b').textContent=on});
+    w.querySelector('.u').textContent=v;w.querySelector('.c').textContent=v>127?v-256:v;w.querySelector('.h').textContent=v.toString(16).toUpperCase().padStart(2,'0')}
+  r()}
+/* stepper */
+.vista{display:inline-flex;border:1px solid #6a5a33;border-radius:8px;overflow:hidden;flex:none}
+.vista button{font:600 13px var(--sans);color:var(--t2);background:none;border:0;padding:6px 12px;min-height:34px;cursor:pointer}
+.vista button:hover{color:var(--tx)}
+.vista button[aria-pressed=true]{background:var(--acc);color:#141821}
+.vista button:focus-visible{outline:2px solid var(--tx);outline-offset:-3px}
+.sc3{position:relative;height:min(400px,48vh,100vw);background:radial-gradient(ellipse at 50% 42%,#2b2960,#1a1938 62%,#141330);border-bottom:1px solid var(--ln)}
+.sc3 canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+.sc3 canvas:active{cursor:grabbing}
+.sc3 .inq{position:absolute;right:10px;top:10px;font:600 13px var(--sans);color:var(--tx);background:#1c2230cc;border:1px solid var(--ln);border-radius:8px;padding:6px 12px;min-height:34px;cursor:pointer}
+.sc3 .avv{position:absolute;inset:0;display:grid;place-items:center;margin:0;padding:20px;text-align:center;color:var(--t2)}
+.sc3 .sug{position:absolute;z-index:1;max-width:300px;padding:8px 10px;white-space:pre-line;font:13px/1.45 var(--sans);color:var(--tx);background:#0f131bf2;border:1px solid var(--ln);border-radius:8px;pointer-events:none}
+.sc3 [hidden]{display:none}
+.leg3{display:flex;flex-wrap:wrap;gap:4px 18px;padding:8px 14px;font-size:13px;color:var(--t2);border-bottom:1px solid var(--ln)}
+.leg3 i{display:inline-block;width:16px;height:11px;border-radius:3px;margin-right:7px}
+.leg3 .f{height:3px;vertical-align:middle;background:#eef3ff}.leg3 .r{height:3px;vertical-align:middle;background:#ff4658}
+.trace.in3d .tb{grid-template-columns:1fr}
+.trace.in3d .src{position:relative;max-height:150px;overflow-y:auto;border-right:0}
+.trace .mem[hidden],.leg3[hidden],.sc3[hidden]{display:none}
+.trace{margin:18px 0;border:1px solid #3a3322;border-radius:14px;background:var(--p1);overflow:hidden}
+.trace .th{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 14px;background:#1a1810;border-bottom:1px solid #3a3322;font-size:13px;color:var(--acc)}
+.trace .tb{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+@media(max-width:820px){.trace .tb{grid-template-columns:1fr}}
+.trace .src{font:13px/1.6 var(--mono);padding:8px 0;background:#090b0e;overflow-x:auto;border-right:1px solid var(--ln)}
+.trace .src div{white-space:pre;padding:0 12px 0 6px;border-left:3px solid transparent}
+.trace .src div i{display:inline-block;width:22px;color:#8d98ad;font-style:normal;text-align:right;margin-right:10px;user-select:none}
+.trace .src div.cur{background:#f0b45c22;border-left-color:var(--acc)}
+.trace .src div.prev{background:#ffffff08}
+.trace .mem{padding:10px 12px;display:flex;flex-direction:column;gap:8px;font-size:13.5px}
+.fr{border:1px solid var(--ln);border-radius:9px;background:var(--p2)}
+.fr.top_{border-color:#6a5a33}
+.fr .fn{font:600 12px var(--mono);color:var(--t2);padding:4px 10px;border-bottom:1px solid var(--ln);display:flex;justify-content:space-between}
+.fr.top_ .fn{color:var(--acc)}
+.vr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;padding:7px 10px;align-items:center}
+.vn{font:600 13px var(--mono);color:#cbb7f2}
+.vv{font:13px var(--mono);color:var(--ok);display:flex;flex-wrap:wrap;gap:3px;align-items:center}
+.vv .g{color:#aab3c4}
+.cells{display:flex;flex-wrap:wrap;gap:2px}
+.cell{display:flex;flex-direction:column;align-items:center;min-width:30px;border:1px solid #2f3646;border-radius:4px;background:#0f1218;padding:1px 4px}
+.cell small{font-size:9.5px;color:#aab3c4}
+.ptr{color:var(--blu)}
+.chg{animation:fl 1s ease}
+@keyframes fl{0%{background:#f0b45c55}100%{background:transparent}}
+@media (prefers-reduced-motion:reduce){.chg{animation:none;outline:1px solid var(--acc)}}
+.heap{border:1px dashed #3a4a6a;border-radius:9px;padding:6px 10px}
+.heap .hl{font:600 12px var(--mono);color:var(--blu);margin-bottom:4px}
+.nodes{display:flex;flex-wrap:wrap;gap:8px}
+.node{display:flex;border:1px solid #3a4a6a;border-radius:6px;font:12.5px var(--mono);overflow:hidden}
+.node span{padding:3px 7px;border-right:1px solid #3a4a6a}.node span:last-child{border-right:0}
+.node .nl{background:#1a2234;color:var(--blu);font-weight:700}
+.node.freed{opacity:.55;border-style:dashed}
+.io{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-top:1px solid var(--ln)}
+.io div{padding:7px 12px;font:12.5px var(--mono);white-space:pre-wrap;min-height:34px}
+.io div:first-child{border-right:1px solid var(--ln);color:var(--t2)}
+.io div:last-child{color:#a9e3a0}
+.io b{font:600 11px var(--sans);color:var(--t3);display:block}
+.tn{padding:8px 14px;border-top:1px solid var(--ln);font-size:14.5px;color:#e8dcc4;min-height:38px;background:#16140e}
+.ctl{display:flex;gap:8px;align-items:center;padding:8px 12px;border-top:1px solid var(--ln);flex-wrap:wrap}
+.ctl button{font:600 14px var(--sans);background:var(--p2);color:var(--tx);border:1px solid var(--ln);border-radius:8px;min-width:44px;min-height:40px;cursor:pointer}
+.ctl button.main{background:#3a2e14;border-color:#6a5a33;color:var(--acc);padding:0 16px}
+.ctl input{flex:1;accent-color:var(--acc);min-width:120px}
+.ctl .cnt{font:12px var(--mono);color:var(--t3)}
+/* quiz ed esercizi */
+.quiz{border:1px solid var(--ln);border-radius:12px;padding:12px 16px;margin:14px 0;background:var(--p1)}
+.quiz .qq{font-weight:600;margin:0 0 8px}
+.quiz .opts{display:flex;flex-direction:column;gap:6px}
+.quiz button{text-align:left;font:15px var(--sans);color:var(--tx);background:var(--p2);border:1px solid var(--ln);border-radius:8px;padding:8px 12px;min-height:42px;cursor:pointer}
+.quiz button code{font-size:13px}
+.quiz button.r{border-color:var(--ok);background:#143324}.quiz button.w{border-color:var(--bad);background:#2a1716}
+.quiz .qe{display:none;margin-top:8px;font-size:15px;color:var(--t2)}.quiz.ans .qe{display:block}
+.ex{border:1px solid var(--ln);border-radius:12px;padding:12px 16px;margin:16px 0;background:var(--p1)}
+.ex .et{font-weight:700;font-size:15px}.ex .et span{color:var(--acc);margin-right:6px}
+details{margin-top:8px}
+summary{cursor:pointer;color:var(--ok);font-weight:600;font-size:14.5px;min-height:32px}
+#sch .why{border-left:4px solid var(--acc);background:var(--p1);color:var(--tx);font-size:16px;padding:12px 16px;border-radius:0 12px 12px 0;margin:14px 0 6px}
+#sch .why b{color:var(--acc)}
+#sch h3.lz{font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--acc);margin:26px 0 8px}
+.sr{display:flex;justify-content:space-between;align-items:center;gap:12px;text-decoration:none;color:var(--tx);background:var(--p1);border:1px solid var(--ln);border-radius:10px;padding:11px 14px;margin:6px 0;transition:transform .15s,background .15s,border-color .15s}
+.sr:hover{transform:translateY(-2px);background:var(--p2);border-color:var(--acc)}
+.sr .n{display:block;font-weight:650;font-size:16px}
+.sr .d{display:block;color:var(--t2);font-size:14.5px}
+.sr .c{color:var(--t2);font-size:13px;white-space:nowrap}
+@media(max-width:600px){.sr{flex-direction:column;align-items:flex-start;gap:4px}}
+details.how{margin:6px 0 4px}
+details.how>summary{color:var(--blu);font-size:14px}
+details.how p{color:var(--t2);font-size:15.5px;margin:6px 0}
+.exl{display:flex;flex-direction:column;gap:6px;margin:10px 0}
+.exl .chip{font-weight:500;font-size:14px;padding:5px 12px;border-radius:8px}
+.schref{font-size:14.5px;color:var(--t2)}
+.nav2{display:flex;justify-content:space-between;gap:12px;margin-top:36px;flex-wrap:wrap}
+.done-b{background:#16301f;border-color:#2f6b52;color:var(--ok)}
+
+.bw{border:1px solid var(--ln);border-radius:12px;background:var(--p1);padding:14px 16px;margin:16px 0}
+.bw .bits{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+.bw .bit{display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--p2);border:1px solid var(--ln);border-radius:8px;padding:6px 0;cursor:pointer;font:inherit;color:var(--tx);min-height:64px}
+.bw .bit b{font:700 22px var(--mono)}
+.bw .bit.on{border-color:var(--acc);background:#2a2216}.bw .bit.on b{color:var(--acc)}
+.bw .bit small{font:11px var(--mono);color:var(--t3)}
+.bw .bit.msb small{color:var(--vio)}
+.bw .rd{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:12px}
+.bw .rd div{background:var(--bg0);border:1px solid var(--ln);border-radius:8px;padding:6px 10px}
+.bw .rd span{display:block;font-size:12px;color:var(--t3)}
+.bw .rd strong{font:700 20px var(--mono);color:var(--ok)}
+.bw .rd div.sg strong{color:var(--vio)}
+.bw .bb{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.bw .cap{font-size:13px;color:var(--t3);margin-top:8px}
+.pq{border-left:3px solid #3e4a63;padding:2px 0 2px 14px;margin:14px 0;color:#c9cfdb;font-size:16px}
+.pq>b{display:block;font-size:12px;letter-spacing:.04em;color:var(--blu)}
+
+.ladder{color:var(--t2);font-size:16px}
+h3.step{font-size:15px;letter-spacing:.05em;text-transform:uppercase;color:var(--acc);border-top:1px solid var(--ln);padding-top:16px;margin-top:30px}
+.ex.final{border-color:#6a5a33;background:linear-gradient(180deg,#1a1810,#13161d)}
+.ex .uses{font-size:13.5px;color:var(--blu);margin:4px 0}
+.prova{background:var(--bg0);border:1px dashed #4a5670;border-radius:8px;padding:6px 12px;margin:8px 0;font-size:14px}
+.prova>b{display:block;font-size:12px;color:var(--t3);letter-spacing:.04em}
+.prova div{margin:2px 0}
+pre.out{background:#090b0e;border:1px solid var(--ln);border-radius:8px;color:#e8b4ae;font-size:12.5px;white-space:pre-wrap;margin:10px 0}
+/* laboratorio: a sinistra si scrive, a destra si guarda */
+#v-lab .wrap{max-width:1500px}
+.lab{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start;margin-top:18px}
+.labd .trace{margin:0}
+.labd .trace .src,.labd .trace.in3d .src{display:none}
+.labd .trace .tb{grid-template-columns:1fr}
+.labd .sc3{height:clamp(270px,100vh - 470px,620px)}
+.labd .mem{min-height:260px}
+.labd .tn{height:60px;overflow:auto}
+.labb{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.labb select{flex:1 1 180px;font:15px var(--sans);color:var(--tx);background:var(--p2);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;min-height:44px}
+.edt{display:grid;grid-template-columns:44px minmax(0,1fr);height:min(560px,60vh);border:1px solid var(--ln);border-radius:12px;background:#090b0e;overflow:hidden}
+.edt:focus-within{border-color:var(--acc)}
+.edt pre,.edt textarea{font:13.5px/21px var(--mono);padding:10px 0;margin:0;tab-size:3;overflow:hidden;font-variant-ligatures:none}
+.edt .num{color:#8d98ad;text-align:right;padding-right:10px;user-select:none}
+.edt .fog{position:relative;overflow:hidden}
+.edt .fog pre{position:absolute;left:0;top:0;min-width:100%;padding-left:8px;pointer-events:none;will-change:transform}
+.edt textarea{position:absolute;inset:0;width:100%;height:100%;padding-left:8px;border:0;outline:0;resize:none;background:none;color:transparent;caret-color:var(--acc);white-space:pre;overflow:auto}
+.edt textarea::selection{background:#4a78d866}
+.edt .qui{position:absolute;left:0;right:0;height:21px;background:#ffcc3326;border-left:3px solid var(--acc)}
+.edt .qui.male{background:#ff465833;border-color:#ff4658}
+.labi{margin:10px 0 0}
+.labi>summary{color:var(--blu);font-size:15px;min-height:32px}
+.labi label{display:block;font-size:13.5px;color:var(--t2);margin:8px 0}
+.labi textarea,.labi input{display:block;width:100%;margin-top:3px;font:14px/1.5 var(--mono);color:var(--tx);background:var(--bg0);border:1px solid var(--ln);border-radius:8px;padding:8px 10px;resize:vertical}
+.labm{display:grid;gap:6px;margin:0 0 12px;padding:0;list-style:none}
+.labm[hidden],.labm:empty{display:none}
+.labm button{display:block;width:100%;text-align:left;font:15px/1.4 var(--sans);color:var(--tx);background:var(--p1);border:1px solid var(--ln);border-left:3px solid var(--blu);border-radius:0 10px 10px 0;padding:8px 14px;cursor:pointer}
+.labm button:hover{background:var(--p2)}
+.labm .e{border-left-color:#ff4658}.labm .m{border-left-color:var(--acc)}
+.labv{border:1px dashed var(--ln);border-radius:14px;padding:36px 26px;color:var(--t2)}
+.labv p{max-width:56ch}
+.labf{margin:12px 0 0}
+.labf pre{border:1px solid var(--ln);border-radius:8px;background:#090b0e;margin-top:4px;max-height:180px;overflow:auto}
+.trace .prv{font:600 13px var(--sans);color:var(--blu);background:none;border:0;padding:6px 8px;min-height:34px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.trace .th .az{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:980px){.lab{grid-template-columns:1fr}.labd .sc3{height:clamp(270px,100vh - 420px,460px)}.labd{scroll-margin-top:8px}.edt{height:min(420px,52vh)}}
+@media(max-width:600px){.nv button{padding:8px 9px}}
+/* palestra */
+.pf{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 6px}
+.pf label{display:flex;flex-direction:column;gap:2px;font-size:12px;color:var(--t3);flex:1 1 150px}
+.pf select{font:15px var(--sans);color:var(--tx);background:var(--p2);border:1px solid var(--ln);border-radius:8px;padding:8px 10px;min-height:42px;width:100%}
+.pf .btn{align-self:flex-end;min-height:42px}
+.pcnt{font-size:14px;color:var(--t2);margin:10px 0}
+.pli{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:8px 14px;border:1px solid var(--ln);border-radius:10px;background:var(--p1);margin:4px 0;transition:transform .15s,border-color .15s}
+.pli:hover{transform:translateY(-2px);border-color:var(--acc)}
+.pli .t{flex:1 1 220px;font-weight:650;font-size:15.5px;color:var(--tx);text-decoration:none;line-height:1.35}
+.pli .t:hover{color:var(--acc)}
+.pli .gs{font:600 12px var(--mono);color:var(--acc);white-space:nowrap}
+.pli .ch{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 100%}
+.pli.fatto{border-color:#2f6b52}.pli.fatto .t::before{content:"✓ ";color:var(--ok)}
+.pli .chip,.pex .chip{text-decoration:none}
+.pli .chip.sc,.pex .chip.sc{color:var(--vio)}
+.plempty{border:1px dashed var(--ln);border-radius:10px;padding:18px;color:var(--t2);text-align:center;margin:10px 0}
+.pex .ex .et{display:none}
+.pex .ex{margin-top:6px}
+.hints{margin:16px 0}
+.hint{border-left:3px solid var(--acc);background:var(--p1);border-radius:0 10px 10px 0;padding:8px 16px;margin:10px 0;font-size:16px}
+.hint>b{display:block;font-size:12px;letter-spacing:.04em;color:var(--acc)}
+.hint details.sol{margin:0}
+.hint details.sol>summary{display:none}
+.hbtn{border-color:#6a5a33;color:var(--acc)}
+@media(max-width:600px){.top{padding-block:6px;gap:2px 10px}.top .sp{display:none}.top .lg{order:1;flex:1 1 auto;text-align:left}.prog{order:2}.nv{order:3;flex:1 1 100%}.bar{width:64px}.nav2 .btn{flex:1 1 100%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="top">
+  <button class="lg" id="toMap" data-go="mappa" type="button">C89 a piramide</button>
+  <nav class="nv"><button data-go="mappa" data-v="map" type="button">Percorso</button><button data-go="schemi" data-v="sch" type="button">Schemi</button><button data-go="palestra" data-v="pal" type="button">Palestra</button><button data-go="laboratorio" data-v="lab" type="button">Laboratorio</button></nav>
+  <span class="sp"></span>
+  <span class="prog"><span class="ptx" id="ptx"></span><div class="bar"><i id="pbar"></i></div></span>
+</div>
+
+<section class="view" id="v-map"><div class="wrap"><div class="home" id="home"></div></div></section>
+
+<section class="view" id="v-les"><div class="wrap" id="les"></div></section>
+
+<section class="view" id="v-sch"><div class="wrap" id="sch"></div></section>
+
+<section class="view" id="v-pal"><div class="wrap" id="pal"></div></section>
+
+<section class="view" id="v-lab"><div class="wrap" id="labor"></div></section>
+
+<section class="view" id="v-pex"><div class="wrap pex" id="pex"></div></section>
+
+{{LESSONS}}
+
+<script type="text/plain" id="tre-d">{{TRE_D}}</script>
+
+<script>
+const META={{META}};
+const TR={{TRACES}};
+const SCHEMI={{SCHEMI}};
+const EX={{EX}};
+const PALESTRA={{PALESTRA}};
+{
+const M={};
+const S={get(k){let v=null;try{v=localStorage.getItem(k)}catch(e){}return v===null&&k in M?M[k]:v},set(k,v){M[k]=v;try{localStorage.setItem(k,v)}catch(e){}}};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const done=id=>S.get('c89v2:'+id)==='1';
+const byId=Object.create(null);META.forEach(m=>byId[m.id]=m);
+const LV=["","Fondamenta: la macchina e le prime istruzioni","Ripetere: cicli e metodo","Collezioni: array, stringhe, matrici","Organizzare: funzioni, puntatori, struct","Strutture: ricorsione e memoria dinamica","Persistenza e verifica"];
+const TAPPE=['capire','vedere','allenarsi'],TN={capire:'Capire',vedere:'Vedere',allenarsi:'Allenarsi'};
+function nextId(){return (META.find(m=>!done(m.id)&&m.req.every(done))||META.find(m=>!done(m.id))||{}).id}
+/* dopo aver finito la lezione id: la prossima non fatta (prima quelle con i prerequisiti soddisfatti) */
+function nextAfter(id){const i=META.findIndex(m=>m.id===id),L=META.slice(i+1).concat(META.slice(0,i)).filter(m=>!done(m.id));
+  return (L.find(m=>m.req.every(done))||L[0]||{}).id}
+function firstTappa(id){const x=document.getElementById('L-'+id).content.querySelector('section[data-tappa]');return x?x.dataset.tappa:'capire'}
+function prog(){const d=META.filter(m=>done(m.id)).length;document.getElementById('ptx').textContent=d+' di '+META.length+' lezioni';document.getElementById('pbar').style.width=(100*d/META.length)+'%'}
+function topH(){document.documentElement.style.setProperty('--topH',document.querySelector('.top').offsetHeight+'px')}
+function chrome(v){document.querySelectorAll('.nv button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));topH()}
+function map(){const nx=nextId(),any=META.some(m=>done(m.id));let h;
+  if(nx){const m=byId[nx];h='<div class="next fade"><small>'+(any?'PROSSIMA TAPPA':'PRIMA TAPPA')+' · LEZIONE '+m.n+'</small><h1>'+m.t+'</h1><p>'+m.goal+'</p>'+
+    '<button class="btn pri" id="go" data-go="'+nx+'">Continua da qui →</button> <span class="ptx">circa '+m.min+' minuti</span></div>'}
+  else h='<div class="next fade"><small>PERCORSO COMPLETATO</small><h1>Hai finito tutte le lezioni</h1><p>Mettiti alla prova con la simulazione d\'esame, oppure allenati ancora con la palestra.</p>'+
+    '<button class="btn pri" id="go" data-go="esame">Continua da qui: l\'esame →</button></div>';
+  h='<div>'+h+'<div class="trio">'+
+    '<a class="tile fade" href="#schemi" data-go="schemi"><b>Schemi</b><span>I '+SCHEMI.length+' trucchi che tornano in ogni esercizio</span></a>'+
+    '<a class="tile fade" href="#palestra" data-go="palestra"><b>Palestra</b><span>'+PALESTRA.length+' esercizi liberi con indizi</span></a>'+
+    '<a class="tile fade" href="#laboratorio" data-go="laboratorio"><b>Laboratorio</b><span>Scrivi un programma e guardalo girare</span></a>'+
+    '<a class="tile fade" href="#esame" data-go="esame"><b>Esame</b><span>Simulazioni nello stile dello scritto</span></a></div></div>';
+  let l='<div class="line">';
+  for(let v=1;v<=6;v++){const ms=META.filter(m=>m.lv===v);if(!ms.length)continue;
+    l+='<div class="lvh">Livello '+v+' · '+LV[v]+'</div>'+ms.map(m=>'<a class="st'+(done(m.id)?' ok':m.id===nx?' now':'')+'" href="#'+m.id+'" data-go="'+m.id+'"><b>'+m.n+' · '+m.t+'</b><span>'+(done(m.id)?'fatta':m.id===nx?'sei qui':m.min+' min')+'</span></a>').join('')}
+  document.getElementById('home').innerHTML=h+l+'</div>'}
+const schById=Object.create(null);SCHEMI.forEach(s=>schById[s.id]=s);
+function exLabel(e){const p=e.split('.');if(p.length<3)return e;return (+p[0]||p[0])+'.'+(p[1]==='F'?'F'+(p[2]==='1'?'':p[2]):p[1]==='R'?'R'+p[2]:p[1]+'.'+p[2])}
+function showSchemi(){
+  const g=META.map(m=>[m,SCHEMI.filter(x=>x.lez===m.id)]).filter(x=>x[1].length);
+  const h='<div class="read lh"><h1>Schemi di soluzione</h1><p class="goal">Uno schema è una soluzione che ritorna in molti esercizi: una scheda per ciascuno.</p></div>'+
+   '<div class="read why"><b>A cosa servono.</b> Molti esercizi d\'esame si risolvono con pochi «trucchi» che tornano sempre: contare, sommare, trovare il massimo. Ogni scheda ne spiega uno in poche righe. Quando un esercizio ti blocca, cerca qui lo schema giusto.</div>'+
+   g.map(([m,l])=>'<h3 class="lz">Lezione '+m.n+' · '+esc(m.t)+'</h3>'+l.map(s=>'<a class="sr" href="#schema-'+s.id+'" data-go="schema-'+s.id+'"><span><span class="n">'+esc(s.nome)+'</span><span class="d">'+esc(s.cosa)+'</span></span><span class="c">'+s.usatoDa.length+(s.usatoDa.length===1?' esercizio':' esercizi')+'</span></a>').join('')).join('');
+  document.getElementById('sch').innerHTML=h;document.getElementById('v-sch').classList.add('on');chrome('sch');window.scrollTo(0,0);prog()}
+function showSchema(sid){
+  const s=schById[sid],m=byId[s.lez];
+  const ex=s.usatoDa.map(e=>{const x=EX[e],to=x[0]==='palestra'?e:x[0]+'/ex-'+e;return '<a class="chip" href="#'+to+'" data-go="'+to+'">'+exLabel(e)+' · '+esc(x[1])+'</a>'}).join('');
+  document.getElementById('sch').innerHTML='<div class="read lh"><div class="meta"><span class="chip" data-go="schemi">← tutti gli schemi</span><span>introdotto nella lezione</span><span class="chip" data-go="'+m.id+'">'+m.n+' '+esc(m.t)+'</span></div><h1>'+esc(s.nome)+'</h1></div>'+
+   '<div class="body">'+document.getElementById('S-'+sid).innerHTML+'</div><div class="read"><h2>Esercizi che lo usano</h2>'+(ex?'<div class="exl">'+ex+'</div>':'<p>Nessun esercizio lo dichiara ancora.</p>')+'</div>';
+  document.getElementById('v-sch').classList.add('on');chrome('sch');window.scrollTo(0,0);prog()}
+/* palestra */
+const palById=Object.create(null);PALESTRA.forEach(e=>palById[e.id]=e);
+const mem={};
+function pget(k){const v=S.get(k);return v===null||v===undefined?(k in mem?mem[k]:null):v}
+function pset(k,v){mem[k]=v;S.set(k,v)}
+const pFatto=id=>pget('c89p:fatto:'+id)==='1';
+const pAiuto=id=>+pget('c89p:aiuto:'+id)||0;
+const GL={'0':'0 · base base','1':'1 · mattoni','2':'2 · combinare','3':'3 · ragionare','F':'F · da esame'};
+const F={lez:'',sch:'',g:'',st:''};
+function pFiltrati(){return PALESTRA.filter(e=>(!F.lez||e.lez.indexOf(F.lez)>=0)&&(!F.sch||e.schemi.indexOf(F.sch)>=0)&&(!F.g||e.g===F.g)&&
+  (!F.st||(F.st==='fatti')===pFatto(e.id)))}
+function pChips(e){return e.lez.map(l=>'<a class="chip" href="#'+l+'" data-go="'+l+'">lezione '+byId[l].n+'</a>').join('')+
+  e.schemi.filter(x=>schById[x]).map(x=>'<a class="chip sc" href="#schema-'+x+'" data-go="schema-'+x+'">'+esc(schById[x].nome)+'</a>').join('')}
+function pLista(){
+  const l=pFiltrati(),n=l.length;
+  document.getElementById('pl-cnt').textContent=n+' '+(n===1?'esercizio':'esercizi');
+  document.getElementById('pl-list').innerHTML=n?l.map(e=>'<div class="pli'+(pFatto(e.id)?' fatto':'')+'"><a class="t" href="#'+e.id+'" data-go="'+e.id+'">'+esc(e.titolo)+'</a>'+
+    '<span class="gs">difficoltà '+esc(e.g)+'</span><div class="ch">'+pChips(e)+'</div></div>').join(''):
+    '<div class="plempty">nessun esercizio con questi filtri</div>'}
+function showPal(){
+  const lez=META.filter(m=>PALESTRA.some(e=>e.lez.indexOf(m.id)>=0)),sch=SCHEMI.filter(s=>PALESTRA.some(e=>e.schemi.indexOf(s.id)>=0));
+  const sel=(id,lab,ops,v)=>'<label>'+lab+'<select id="'+id+'"><option value="">tutti</option>'+ops.map(o=>'<option value="'+o[0]+'"'+(o[0]===v?' selected':'')+'>'+esc(o[1])+'</option>').join('')+'</select></label>';
+  document.getElementById('pal').innerHTML='<div class="read lh"><h1>Palestra</h1><p class="goal">Esercizi nuovi, in ordine sparso e senza blocchi: parti da dove vuoi. Filtra per lezione, per schema o per difficoltà.</p><details class="how"><summary>Come funziona</summary><p>Ogni esercizio ha due indizi e la soluzione: aprili solo quando serve, uno alla volta. Ogni esercizio chiede un programma completo, in un solo file. Quando il testo dice che tipi, funzioni o main sono «già scritti», il codice non è riportato: rifallo come nelle lezioni (è codice già visto) e aggiungi le righe <code>#include</code> in cima; la funzione richiesta va scritta prima del codice che la usa.</p></details></div>'+
+   '<div class="pf">'+sel('f-lez','Lezione',lez.map(m=>[m.id,m.n+' · '+m.t]),F.lez)+sel('f-sch','Schema',sch.map(s=>[s.id,s.nome]),F.sch)+
+   sel('f-g','Difficoltà',['0','1','2','3','F'].map(g=>[g,GL[g]]),F.g)+sel('f-st','Stato',[['dafare','da fare'],['fatti','fatti']],F.st)+'<button class="btn" id="f-reset" type="button">Azzera filtri</button></div>'+
+   '<div class="pcnt" id="pl-cnt" aria-live="polite"></div><div id="pl-list"></div>';
+  [['f-lez','lez'],['f-sch','sch'],['f-g','g'],['f-st','st']].forEach(([id,k])=>document.getElementById(id).onchange=function(){F[k]=this.value;pLista()});
+  document.getElementById('f-reset').onclick=()=>{[['f-lez','lez'],['f-sch','sch'],['f-g','g'],['f-st','st']].forEach(([id,k])=>{F[k]='';document.getElementById(id).value=''});pLista()};
+  pLista();document.getElementById('v-pal').classList.add('on');chrome('pal');window.scrollTo(0,0);prog()}
+function showP(id){
+  const e=palById[id],box=document.createElement('div');
+  box.innerHTML=document.getElementById('P-'+id).innerHTML;
+  const hint=['ind1','ind2','sol'].map(c=>{const x=box.querySelector('.'+c);if(x)x.remove();return x});
+  let l=pFiltrati();if(l.indexOf(e)<0)l=PALESTRA;
+  const i=l.indexOf(e),pv=l[i-1],nx=l[i+1];
+  const nome=['Indizio 1','Indizio 2','Soluzione'];
+  document.getElementById('pex').innerHTML='<div class="read lh"><div class="meta"><span class="chip" data-go="palestra">← palestra</span><span>difficoltà '+esc(GL[e.g]||e.g)+'</span>'+pChips(e)+'</div><h1>'+esc(e.titolo)+'</h1></div>'+
+   '<div class="read">'+box.innerHTML+'<div class="hints" id="hints"></div><div><button class="btn" id="pdone"></button></div></div>'+
+   '<div class="nav2">'+(pv?'<button class="btn pv" aria-label="Precedente: '+esc(pv.titolo)+'" data-go="'+pv.id+'">← '+esc(pv.titolo)+'</button>':'<span></span>')+
+   (nx?'<button class="btn nx" aria-label="Successivo: '+esc(nx.titolo)+'" data-go="'+nx.id+'">'+esc(nx.titolo)+' →</button>':'<span></span>')+'</div>';
+  function hints(){
+    const n=pAiuto(id);let h='';
+    for(let k=0;k<n&&k<3;k++){const x=hint[k];if(!x)continue;if(k===2)x.open=true;
+      h+='<div class="hint"><b>'+nome[k]+'</b>'+x.outerHTML+'</div>'}
+    if(n<3)h+='<button class="btn hbtn" data-h="'+(n+1)+'">'+nome[n]+'</button>';
+    const el=document.getElementById('hints');el.innerHTML=h;
+    const b=el.querySelector('[data-h]');if(b)b.onclick=()=>{pset('c89p:aiuto:'+id,String(+b.dataset.h));hints()}}
+  function done(){const b=document.getElementById('pdone'),f=pFatto(id);b.classList.toggle('done-b',f);b.textContent=f?'Fatto ✓':'Segna come fatto'}
+  document.getElementById('pdone').onclick=()=>{pset('c89p:fatto:'+id,pFatto(id)?'0':'1');done()};
+  hints();done();
+  document.getElementById('v-pex').classList.add('on');chrome('pal');window.scrollTo(0,0);prog()}
+function show(h){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));
+  if(h==='schemi'){showSchemi();return}
+  if(h==='palestra'){showPal();return}
+  if(h==='laboratorio'||(h||'').indexOf('laboratorio/')===0){showLab(h.slice(12));return}
+  if(palById[h]){showP(h);return}
+  if(h&&h.indexOf('schema-')===0&&schById[h.slice(7)]){showSchema(h.slice(7));return}
+  const sl=(h||'').indexOf('/'),id=sl<0?h:h.slice(0,sl),anc=sl<0?'':h.slice(sl+1);
+  if(!id||!byId[id]){map();document.getElementById('v-map').classList.add('on');chrome('map');prog();window.scrollTo(0,0);return}
+  lezione(id,anc)}
+let spy=null;
+function lezione(id,anc){
+  chiudi3d();
+  const m=byId[id],tpl=document.getElementById('L-'+id),i=META.indexOf(m),pv=META[i-1],nx=META[i+1];
+  const box=document.createElement('div');box.innerHTML=tpl.innerHTML;
+  const secs={};box.querySelectorAll(':scope>section[data-tappa]').forEach(x=>secs[x.dataset.tappa]=x);
+  const pres=TAPPE.filter(t=>secs[t]);
+  let cur=null;
+  if(TAPPE.indexOf(anc)>=0)cur=anc;
+  else if(anc){const e=box.querySelector('[id="'+anc.replace(/["\\]/g,'')+'"]'),x=e&&e.closest('section[data-tappa]');if(x)cur=x.dataset.tappa}
+  if(!cur||pres.indexOf(cur)<0){const sv=done(id)?null:S.get('c89v2:tappa:'+id);cur=pres.indexOf(sv)>=0?sv:pres[0]}
+  S.set('c89v2:tappa:'+id,cur);
+  const ci=pres.indexOf(cur),last=ci===pres.length-1;
+  const tps=pres.map((t,k)=>'<a class="tp '+(t===cur?'now':(done(id)||k<ci)?'done':'')+'" href="#'+id+'/'+t+'" data-go="'+id+'/'+t+'">'+(k+1)+' · '+TN[t]+'</a>'+(t===cur?'<ul class="secs"></ul>':'')).join('');
+  document.getElementById('les').innerHTML='<div class="read lh"><div class="meta"><span>Livello '+m.lv+' · lezione '+m.n+' · circa '+m.min+' minuti</span>'+
+   (m.req.length?'<span>richiede:</span>'+m.req.map(r=>'<span class="chip" data-go="'+r+'">'+byId[r].n+' '+byId[r].t+'</span>').join(''):'')+
+   '</div><h1>'+m.t+'</h1><p class="goal">'+m.goal+'</p></div>'+
+   '<div class="lay"><aside class="tsb" aria-label="Tappe della lezione"><h4>'+m.n+' · '+m.t+'</h4><small>circa '+m.min+' minuti</small><nav class="tps">'+tps+'</nav></aside>'+
+   '<div class="tmain"><div class="body" id="tb"></div><div class="nav2 tnav" id="tnav"></div>'+
+   '<div class="lnav">'+(pv?'<button class="btn ghost" data-go="'+pv.id+'">← '+pv.n+' '+pv.t+'</button>':'<span></span>')+(nx?'<button class="btn ghost" data-go="'+nx.id+'">'+nx.n+' '+nx.t+' →</button>':'<span></span>')+'</div></div></div>';
+  document.getElementById('tb').appendChild(secs[cur]);
+  const tn=document.getElementById('tnav');
+  if(ci>0)tn.insertAdjacentHTML('beforeend','<button class="btn ghost" data-go="'+id+'/'+pres[ci-1]+'">← '+TN[pres[ci-1]]+'</button>');
+  if(!last)tn.insertAdjacentHTML('beforeend','<button class="btn pri" data-go="'+id+'/'+pres[ci+1]+'">Avanti: '+TN[pres[ci+1]]+' →</button>');
+  else{tn.insertAdjacentHTML('beforeend',(done(id)?'<button class="btn ghost" id="undo">Segna come non completata</button>':'')+'<button class="btn pri fin" id="fin">Lezione completata · vai alla prossima →</button>');
+    document.getElementById('fin').onclick=()=>{S.set('c89v2:'+id,'1');prog();const t=nextAfter(id);location.hash=t?t+'/'+firstTappa(t):'mappa'};
+    const u=document.getElementById('undo');if(u)u.onclick=()=>{S.set('c89v2:'+id,'0');prog();lezione(id,cur)}}
+  document.getElementById('v-les').classList.add('on');chrome('map');
+  document.querySelectorAll('#les .trace').forEach(initTrace);
+  document.querySelectorAll('#les .quiz').forEach(initQuiz);
+  document.querySelectorAll('#les .bw').forEach(initBits);
+  /* sezioni della tappa corrente nella barra laterale */
+  const tg=[...document.querySelectorAll('#tb h2, #tb details.gr>summary')],ul=document.querySelector('.secs');
+  tg.forEach((x,k)=>{if(!x.id)x.id='sz-'+k});
+  ul.innerHTML=tg.map(x=>'<li><a href="#" data-sec="'+x.id+'">'+esc(x.textContent.trim())+'</a></li>').join('');
+  ul.onclick=e=>{const a=e.target.closest('[data-sec]');if(!a)return;e.preventDefault();const t=document.getElementById(a.dataset.sec);const d=t.closest('details');if(d)d.open=true;t.scrollIntoView()};
+  spy=()=>{const lim=(+getComputedStyle(document.documentElement).getPropertyValue('--topH').replace('px','')||56)+80;let on=tg.length?tg[0].id:null;
+    tg.forEach(x=>{if(x.getBoundingClientRect().top<=lim)on=x.id});
+    if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4&&tg.length)on=tg[tg.length-1].id;
+    ul.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.dataset.sec===on))};
+  const t=anc&&document.getElementById(anc);
+  if(t){for(let d=t.closest('details');d;d=d.parentElement&&d.parentElement.closest('details'))d.open=true;t.scrollIntoView()}else window.scrollTo(0,0);
+  setStrip();spy();prog()}
+function setStrip(){const ts=document.querySelector('.tsb'),mob=window.matchMedia('(max-width:760px)').matches;
+  document.documentElement.style.setProperty('--stripH',ts&&mob?ts.offsetHeight+'px':'0px')}
+window.addEventListener('scroll',()=>{if(spy&&document.getElementById('v-les').classList.contains('on'))spy()},{passive:true});
+window.addEventListener('resize',()=>{topH();setStrip()});
+function route(){chiudi3d();show(location.hash.slice(1))}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){location.hash=g.dataset.go}});
+window.addEventListener('hashchange',route);
+/* quiz */
+function initQuiz(q){q.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(q.classList.contains('ans'))return;q.classList.add('ans');
+  b.classList.add(b.hasAttribute('data-ok')?'r':'w');q.querySelector('[data-ok]').classList.add('r')})}
+
+function initBits(w){let v=+(w.dataset.v||0);
+  w.innerHTML='<div class="bits"></div><div class="rd"><div><span>come naturale (senza segno)</span><strong class="u"></strong></div><div class="sg"><span>in complemento a 2</span><strong class="c"></strong></div><div><span>esadecimale</span><strong class="h"></strong></div></div>'+
+   '<div class="bb"><button class="btn" data-x="-1">− 1</button><button class="btn" data-x="1">+ 1</button><button class="btn" data-x="inv">inverti i bit</button><button class="btn" data-x="neg">inverti e somma 1</button><button class="btn" data-x="0">azzera</button></div>'+
+   '<div class="cap">Clicca sui bit per accenderli. I pulsanti fanno i conti su 8 bit: il riporto oltre l\'ottavo bit si perde.</div>';
+  const B=w.querySelector('.bits');
+  for(let i=7;i>=0;i--){const b=document.createElement('button');b.className='bit'+(i===7?' msb':'');b.dataset.i=i;
+    b.innerHTML='<b>0</b><small>'+(i===7?'128 / −128':(1<<i))+'</small>';b.onclick=()=>{v^=(1<<i);r()};B.appendChild(b)}
+  w.querySelectorAll('.bb button').forEach(b=>b.onclick=()=>{const x=b.dataset.x;
+    if(x==='inv')v=255-v;else if(x==='neg')v=(256-v)&255;else if(x==='0')v=0;else v=(v+ +x+256)&255;r()});
+  function r(){B.querySelectorAll('.bit').forEach(b=>{const on=(v>>b.dataset.i)&1;b.classList.toggle('on',!!on);b.querySelector('b').textContent=on});
+    w.querySelector('.u').textContent=v;w.querySelector('.c').textContent=v>127?v-256:v;w.querySelector('.h').textContent=v.toString(16).toUpperCase().padStart(2,'0')}
+  r()}
+/* stepper */
+function fmt(d){
+  if(d===null||d===undefined)return '<span class="g">?</span>';
+  if(typeof d==='number')return String(d);
+  if(d.p!==undefined)return '<span class="ptr">'+(d.p==='NULL'?'NULL':'→ '+esc(d.p))+'</span>';
+  if(d.c!==undefined)return "'"+esc(d.c)+"'";
+  if(d.s)return '<span class="cells">'+d.s.map((c,i)=>'<span class="cell">'+(c==='\\0'?'<span class="g">\\0</span>':esc(c))+'<small>'+i+'</small></span>').join('')+'</span>';
+  if(d.a)return '<span class="cells">'+d.a.map((x,i)=>'<span class="cell">'+(x&&x.a?fmt(x):fmt(x))+'<small>'+i+'</small></span>').join('')+'</span>';
+  if(d.st)return Object.keys(d.st).map(k=>'<span><span class="vn">'+esc(k)+'</span> '+fmt(d.st[k])+'</span>').join(' &nbsp; ');
+  return esc(JSON.stringify(d));
+}
+/* vista 3D: facoltativa. Il codice si scompatta al primo uso; i passi sono gli stessi della vista classica */
+const aperte=new Set();let mod3d=null;
+const puo3d=typeof DecompressionStream==='function'&&typeof WebGL2RenderingContext==='function';
+function chiudi3d(){fermaLab();aperte.forEach(x=>x.chiudi());aperte.clear()}
+/* scena 3D e interprete C viaggiano compressi; ogni pezzo si apre al primo uso */
+let pezzi=null;
+function modulo(){return pezzi||(pezzi=(async()=>{
+  const b=Uint8Array.from(atob(document.getElementById('tre-d').textContent),c=>c.charCodeAt(0));
+  const m=JSON.parse(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
+  const url=(nome,dip)=>URL.createObjectURL(new Blob([m[nome].replace(/(from\s*)(['"])([^'"]+)\2/g,(t,f,q,d)=>dip&&dip[d]?f+q+dip[d]+q:t)],{type:'text/javascript'}));
+  return {m,url}})())}
+let interprete=null;
+function caricaC(){return interprete||(interprete=modulo().then(({url})=>import(url('c89'))))}
+function carica3d(){return mod3d||(mod3d=(async()=>{
+  const {url}=await modulo();
+  const core=url('three.core'),three=url('three.module',{'./three.core.js':core}),orb=url('OrbitControls',{three});
+  return (await import(url('scena',{three,'./lib/addons/OrbitControls.js':orb,'./disposizione.js':url('disposizione')}))).Scena})())}
+/* in legenda solo cio' che c'e' nell'esempio: niente heap prima della lezione che lo spiega */
+function leg3(d){
+  if(!d)return '';
+  const s=JSON.stringify(d.oggetti),heap=d.passi.some(p=>p.b.length);
+  return (heap?'<span><i style="background:#c98636"></i>blocco nello heap</span>':'')+(s.includes('"k":"p"')?'<span><i class="f"></i>puntatore</span>':'')+
+   (/"s":"(libero|morto)"/.test(s)?'<span><i class="r"></i>puntatore a memoria liberata</span>':'')+
+   (s.includes('"s":"casuale"')?'<span><i class="r"></i>puntatore senza un indirizzo valido</span>':'')}
+/* lab: {t, titolo, passo(k,s), frase(k)} quando il programma arriva dal Laboratorio */
+function initTrace(el,lab){
+  lab=lab&&lab.t?lab:null;
+  const t=lab?lab.t:TR[el.dataset.t];if(!t){el.textContent='traccia mancante';return}
+  const notes=JSON.parse(el.querySelector('script')?el.querySelector('script').textContent:'{}');
+  const N=lab?t.n:t.steps.length,passo=lab?t.passo:i=>t.steps[i];
+  const title=lab?lab.titolo:el.dataset.title||'Esecuzione passo per passo';
+  el.innerHTML='<div class="th"><span>▶ '+esc(title)+'</span><span class="az">'+(lab?'':'<button class="prv" type="button" data-go="laboratorio/'+el.dataset.t+'">Modifica il codice</button>')+(t.d3&&puo3d?'<span class="vista" role="group" aria-label="Come vedere la memoria"><button type="button" data-w="classica">Classica</button><button type="button" data-w="3d">3D</button></span>':'<span>valori reali, registrati con gdb</span>')+'</span></div>'+
+   '<div class="sc3" hidden><canvas role="img" aria-label="La memoria del programma in 3D"></canvas><button class="inq" type="button">Inquadra tutto</button><div class="sug" hidden></div><p class="avv">Preparo la scena…</p></div>'+
+   '<div class="leg3" hidden><span><i style="background:#4a78d8"></i>funzione in corso</span>'+leg3(t.d3)+'<span>Trascina per girare la scena.</span></div>'+
+   '<div class="tb"><div class="src">'+t.lines.map((l,i)=>'<div data-l="'+(i+1)+'"><i>'+(i+1)+'</i>'+l+'</div>').join('')+'</div><div class="mem"></div></div>'+
+   '<div class="tn"></div><div class="io"><div><b>INPUT (tastiera)</b>'+(t.in?esc(t.in):'—')+'</div><div><b>OUTPUT (video)</b><span class="o"></span></div></div>'+
+   '<div class="ctl"><button data-a="0" title="inizio">⏮</button><button data-a="-1" title="indietro">◀</button><button class="main" data-a="1">Passo ▶</button><button data-a="9" title="fine">⏭</button>'+(lab?'<button class="gio" type="button">Riproduci</button>':'')+'<input type="range" aria-label="Passo" min="0" max="'+(N-1)+'" value="0"><span class="cnt"></span></div>';
+  const src=el.querySelector('.src'),mem=el.querySelector('.mem'),out=el.querySelector('.o'),tn=el.querySelector('.tn'),rg=el.querySelector('input'),cnt=el.querySelector('.cnt');
+  let k=0,prevL=null,scena=null,vista='classica';
+  function key(f,depth,name){return depth+':'+f.fn+':'+name}
+  function render(){
+    const s=passo(k),p=k>0?passo(k-1):null;
+    src.querySelectorAll('div').forEach(d=>{d.classList.toggle('cur',+d.dataset.l===s.l);d.classList.toggle('prev',p&&+d.dataset.l===p.l&&p.l!==s.l)});
+    const cur=src.querySelector('.cur');if(cur){const top=cur.offsetTop-src.clientHeight/2;if(src.scrollHeight>src.clientHeight)src.scrollTop=top}
+    const pm={};if(p){p.f.forEach((f,i)=>{const d=p.f.length-1-i;f.v.forEach(v=>pm[key(f,d,v[0])]=JSON.stringify(v[1]))})}
+    let h='';
+    s.f.forEach((f,i)=>{const d=s.f.length-1-i;
+      h+='<div class="fr'+(i===0?' top_':'')+'"><div class="fn"><span>'+esc(f.fn)+(f.g?'':'()')+'</span><span>'+(f.g?'sempre presenti':i===0?'in esecuzione':'in attesa')+'</span></div><div class="vr">'+
+      f.v.map(v=>{const kk=key(f,d,v[0]);const ch=p&&pm[kk]!==undefined&&pm[kk]!==JSON.stringify(v[1]);
+        return '<span class="vn">'+esc(v[0])+'</span><span class="vv'+(ch?' chg':'')+'">'+fmt(v[1])+'</span>'}).join('')+'</div></div>'});
+    const hs=s.h||{},hk=[],seen={};
+    function walk(d){if(!d||typeof d!=='object')return;if(d.p!==undefined){const l=d.p;if(hs[l]&&!seen[l]){seen[l]=1;hk.push(l);hs[l].forEach(x=>walk(x[1]))}return}
+      if(d.a)d.a.forEach(walk);if(d.st)Object.values(d.st).forEach(walk)}
+    s.f.slice().reverse().forEach(f=>f.v.forEach(v=>walk(v[1])));
+    Object.keys(hs).forEach(l=>{if(!seen[l])hk.push(l)});
+    if(hk.length){h+='<div class="heap"><div class="hl">HEAP (memoria dinamica)</div><div class="nodes">'+hk.map(n=>{const fs=s.h[n];
+      if(fs[0][0]==='liberato')return '<div class="node freed"><span class="nl">'+n+'</span><span>liberato</span></div>';
+      return '<div class="node"><span class="nl">'+n+'</span>'+fs.map(x=>'<span>'+esc(x[0])+' '+fmt(x[1])+'</span>').join('')+'</div>'}).join('')+'</div></div>'}
+    mem.innerHTML=h;
+    out.textContent=s.o;
+    const nt=notes[s.l];if(lab){tn.textContent=lab.frase(k);lab.passo(k,s)}else tn.innerHTML=k===N-1?'Fine dell\'esecuzione.':(nt?esc(nt):'<span style="color:#d8cfb2">La riga evidenziata è la prossima da eseguire; la memoria mostra lo stato prima di eseguirla.</span>');
+    if(scena)scena.mostra(k);
+    rg.value=k;cnt.textContent=(k+1)+' / '+N;
+  }
+  el.querySelectorAll('.ctl button[data-a]').forEach(b=>b.onclick=()=>{fermaLab();const a=+b.dataset.a;k=a===0?0:a===9?N-1:Math.max(0,Math.min(N-1,k+a));render()});
+  rg.oninput=()=>{fermaLab();k=+rg.value;render()};
+  if(lab){
+    const g=el.querySelector('.gio');
+    const gioca=()=>{if(k>=N-1)k=0;g.textContent='Ferma';render();const tic=()=>{if(k>=N-1){fermaLab();return}k++;render();if(k>=N-1){fermaLab();return}orologio=setTimeout(tic,N>120?450:850)};orologio=setTimeout(tic,850);
+      suFermo=()=>{g.textContent='Riproduci'}};
+    g.onclick=()=>{if(orologio)fermaLab();else gioca()};
+    lab.vai=i=>{fermaLab();k=Math.max(0,Math.min(N-1,i));render()}}
+  render();
+  if(!t.d3||!puo3d)return;
+  const box=el.querySelector('.sc3'),avv=box.querySelector('.avv');
+  async function scegli(v){
+    vista=v;
+    el.querySelectorAll('.vista button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===v));
+    const su=v==='3d';box.hidden=!su;el.querySelector('.leg3').hidden=!su;mem.hidden=su;el.classList.toggle('in3d',su);
+    if(!su){if(scena){aperte.delete(scena);scena.chiudi();scena=null;box.querySelector('canvas').replaceWith(box.querySelector('canvas').cloneNode())}render();return}
+    avv.hidden=false;
+    try{
+      const Scena=await carica3d();
+      if(vista!=='3d'||scena||!el.isConnected)return;
+      scena=new Scena(box.querySelector('canvas'),box.querySelector('.sug'),{inPagina:true});
+      aperte.add(scena);scena.carica(t.d3);avv.hidden=true;render();
+    }catch(e){console.error(e);avv.textContent='Questo browser non riesce a mostrare la scena 3D. La vista classica contiene le stesse informazioni.'}
+  }
+  box.querySelector('.inq').onclick=()=>{if(scena)scena.inquadra()};
+  el.querySelectorAll('.vista button').forEach(b=>b.onclick=()=>{if(b.dataset.w===vista)return;S.set('c89v2:vista',b.dataset.w);scegli(b.dataset.w)});
+  scegli((S.get('c89v2:vista')||(lab?'3d':''))==='3d'?'3d':'classica');
+}
+/* laboratorio: il programma gira nella pagina (site/tre_d/c89.js), niente viene spedito altrove */
+let orologio=0,suFermo=null;
+function fermaLab(){clearTimeout(orologio);orologio=0;if(suFermo)suFermo();suFermo=null}
+const MIO='#include <stdio.h>\n\nint main()\n{\n   int n, somma;\n\n   somma = 0;\n   scanf("%d", &n);\n   while (n != 0)\n   {\n      somma = somma + n;\n      scanf("%d", &n);\n   }\n   printf("somma: %d\\n", somma);\n   return 0;\n}\n';
+const COLORI=/(\/\/[^\n]*|\/\*[\s\S]*?(?:\*\/|$))|("(?:\\.|[^"\\\n])*"?|'(?:\\.|[^'\\\n])*'?|<\w+\.h>)|\b(auto|break|case|char|const|continue|default|do|double|else|enum|extern|float|for|goto|if|int|long|register|return|short|signed|sizeof|static|struct|switch|typedef|union|unsigned|void|volatile|while)\b|(#\s*\w+)|\b(\d[\w.]*)\b/g;
+function colora(s){let h='',f=0;for(const m of s.matchAll(COLORI)){h+=esc(s.slice(f,m.index))+'<span class="'+(m[1]?'c_':m[2]?'s_':m[3]?'k_':m[4]?'p_':'n_')+'">'+esc(m[0])+'</span>';f=m.index+m[0].length}return h+esc(s.slice(f))+'\n'}
+function sorgenteDi(t){const d=document.createElement('div');return t.lines.map(l=>{d.innerHTML=l;return d.textContent}).join('\n')+'\n'}
+function showLab(nome){
+  if(!TR[nome])nome=S.get('c89v2:lab')||'mio';
+  if(nome!=='mio'&&!TR[nome])nome='mio';
+  let gr='';
+  META.forEach(m=>{const l=[...document.getElementById('L-'+m.id).content.querySelectorAll('.trace')];
+    if(l.length)gr+='<optgroup label="'+esc(m.n+' · '+m.t)+'">'+l.map(x=>'<option value="'+x.dataset.t+'">'+esc(x.dataset.title||x.dataset.t)+'</option>').join('')+'</optgroup>'});
+  const R=document.getElementById('labor');
+  R.innerHTML='<div class="read lh"><h1>Laboratorio</h1><p class="goal">Scrivi un programma in C89, eseguilo e guarda che cosa succede in memoria, una riga alla volta.</p></div>'+
+   '<div class="lab"><div class="labs"><div class="labb"><select id="lq" aria-label="Programma"><option value="mio">Il mio programma</option>'+gr+'</select>'+
+   '<button class="btn ghost" id="lrip" type="button" hidden>Torna all\'originale</button><button class="btn pri" id="lgo" type="button" title="Ctrl+Invio">Esegui</button></div>'+
+   '<div class="edt"><pre class="num" aria-hidden="true"></pre><div class="fog"><div class="qui" hidden></div><pre class="col" aria-hidden="true"></pre><textarea id="lsrc" spellcheck="false" wrap="off" autocomplete="off" autocapitalize="off" aria-label="Codice C. Tab inserisce il rientro; premi Esc e poi Tab per uscire."></textarea></div></div>'+
+   '<details class="labi" id="lin"><summary>Dati da tastiera (per scanf)</summary><label>Scrivi qui, prima di eseguire, quello che digiteresti<textarea id="ling" rows="3" spellcheck="false"></textarea></label></details>'+
+   '<details class="labi" id="lfi"><summary>File e argomenti</summary><label>Argomenti sulla riga di comando (argv), separati da spazi<input id="larg" spellcheck="false" autocomplete="off"></label>'+
+   '<label>Nome di un file di testo da far trovare al programma<input id="lfn" placeholder="dati.txt" spellcheck="false" autocomplete="off"></label><label>Contenuto del file<textarea id="lfc" rows="3" spellcheck="false"></textarea></label></details></div>'+
+   '<div class="labd" id="lde"></div></div>';
+  const $=id=>document.getElementById(id),src=$('lsrc'),dx=$('lde'),num=R.querySelector('.num'),col=R.querySelector('.col'),qui=R.querySelector('.qui');
+  const campi=[['lsrc','s'],['ling','i'],['larg','a'],['lfn','fn'],['lfc','fc']];
+  const origine=()=>nome==='mio'?{s:MIO,i:'3 5 2 0',a:'',fn:'',fc:''}:{s:sorgenteDi(TR[nome]),i:TR[nome].in||'',a:'',fn:'',fc:''};
+  let riga=0,eseguito=null,libero=false;
+  const stato=()=>Object.fromEntries(campi.map(([id,k])=>[k,$(id).value]));
+  const uguali=(a,b)=>campi.every(([,k])=>a[k]===b[k]);
+  function scorri(){col.style.transform='translate('+-src.scrollLeft+'px,'+-src.scrollTop+'px)';num.scrollTop=src.scrollTop;qui.style.top=10+(riga-1)*21-src.scrollTop+'px'}
+  function dipingi(){col.innerHTML=colora(src.value);num.textContent=src.value.split('\n').map((_,i)=>i+1).join('\n')+'\n\n\n';scorri()}
+  function segna(r,male){riga=r;qui.hidden=!r;qui.classList.toggle('male',!!male);if(!r)return;
+    const y=10+(r-1)*21;if(y<src.scrollTop+21||y>src.scrollTop+src.clientHeight-63)src.scrollTop=Math.max(0,y-src.clientHeight/2);scorri()}
+  function cambiato(){const s=stato(),o=origine(),ug=uguali(s,o);S.set('c89v2:lab:'+nome,ug?'':JSON.stringify(s));$('lrip').hidden=ug;
+    if(eseguito){fermaLab();segna(eseguito.s===s.s?riga:0);const v=dx.querySelector('.vecchio');if(v)v.hidden=uguali(eseguito,s)}
+    else segna(0)}
+  function vuoto(testo){dx.innerHTML='<div class="labv"><p>'+testo+'</p></div>'}
+  function apri(){
+    let s=null;try{s=JSON.parse(S.get('c89v2:lab:'+nome)||'null')}catch(e){}
+    const o=origine();s=s&&typeof s.s==='string'?Object.assign({},o,s):o;
+    campi.forEach(([id,k])=>$(id).value=s[k]);
+    $('lq').value=nome;S.set('c89v2:lab',nome);$('lrip').hidden=uguali(s,o);
+    $('lin').open=/\b(scanf|getchar|gets)\s*\(/.test(s.s)||!!s.i;$('lfi').open=!!(s.a||s.fn);
+    chiudi3d();eseguito=null;segna(0);src.scrollTop=src.scrollLeft=0;dipingi();
+    vuoto('Premi <b>Esegui</b> e qui compariranno le funzioni in corso, le loro variabili e i puntatori. Il programma gira in questa pagina: resta sul tuo computer, anche senza rete.')}
+  const voce=(classe,testo,fa)=>{const li=document.createElement('li'),b=document.createElement('button');b.type='button';b.className=classe;b.textContent=testo;b.onclick=fa;li.append(b);return li};
+  const vaiRiga=(r,male)=>{segna(r,male);const l=src.value.split('\n');let i=0;for(let k=0;k<r-1&&k<l.length;k++)i+=l[k].length+1;src.focus({preventScroll:true});src.setSelectionRange(i,i+(l[r-1]||'').length)};
+  async function esegui(){
+    if($('lgo').disabled)return;
+    $('lgo').disabled=true;$('lgo').textContent='Eseguo…';chiudi3d();
+    const q=stato();
+    try{
+      const C=await caricaC();
+      await new Promise(f=>setTimeout(f,20));
+      if(!src.isConnected)return;
+      const r=C.esegui(q.s,{ingresso:q.i&&!q.i.endsWith('\n')?q.i+'\n':q.i,argomenti:q.a.split(/\s+/).filter(Boolean),file:q.fn.trim()?{[q.fn.trim()]:q.fc}:{}});
+      eseguito=q;mostra(r,C,q);
+    }catch(e){console.error(e);eseguito=null;segna(0);vuoto('Non riesco a eseguire questo programma qui. '+(typeof DecompressionStream==='function'?'':'Serve un browser più recente.'))}
+    finally{if(src.isConnected){$('lgo').disabled=false;$('lgo').textContent='Esegui'}}
+  }
+  function mostra(r,C,q){
+    const ul=document.createElement('ul');ul.className='labm';
+    dx.replaceChildren(ul);
+    r.errori.forEach(e=>ul.append(voce('e','Riga '+e.riga+': '+e.testo,()=>vaiRiga(e.riga,true))));
+    if(r.errori.length){segna(r.errori[0].riga,true);r.avvisi.forEach(a=>ul.append(voce('','Riga '+a.riga+': '+a.testo,()=>vaiRiga(a.riga))));
+      dx.insertAdjacentHTML('beforeend','<div class="labv"><p>Il programma non può partire finché c\'è questo errore. La riga è evidenziata nel codice.</p></div>');
+      ul.setAttribute('role','alert');if(innerWidth<981)ul.scrollIntoView({block:'center'});return}
+    const u=r.passi.length-1,c=C.classica(r),el=document.createElement('div');el.className='trace';
+    const lab={t:{n:c.n,passo:c.passo,lines:[],in:q.i,d3:r},titolo:nome==='mio'?'Il mio programma':$('lq').selectedOptions[0].textContent,
+      passo(k,s){segna(src.value===q.s?s.l:0,r.fine.motivo==='guasto'&&k===u&&!r.tagliata)},
+      frase(k){const p=r.passi[k];
+        if(k===u&&r.fine.motivo!=='fine')return r.fine.testo;
+        if(k===u&&!r.tagliata)return r.fine.testo;
+        return (k===0?'La riga evidenziata è la prossima da eseguire. Vai avanti con Passo, oppure premi Riproduci.':(p.e?'Riga '+p.e+' eseguita: ':'')+(p.n.join('; ')||'niente cambia in memoria')+'.')}};
+    if(r.fine.motivo==='limite')ul.append(voce('m',r.fine.testo,()=>lab.vai(u)));
+    r.problemi.forEach(p=>ul.append(voce(p.tipo==='grave'?'e':'m',(p.tipo==='perso'?'':'Riga '+p.riga+': ')+p.testo,()=>lab.vai(p.passo))));
+    r.avvisi.forEach(a=>ul.append(voce('','Riga '+a.riga+': '+a.testo,()=>vaiRiga(a.riga))));
+    if(r.tagliata)ul.append(voce('m',r.tagliata+' L\'uscita completa è qui sotto.',()=>lab.vai(u)));
+    dx.insertAdjacentHTML('beforeend','<ul class="labm vecchio" hidden><li><button type="button" class="m">Hai cambiato il programma: esegui di nuovo per vedere la versione nuova.</button></li></ul>');
+    dx.querySelector('.vecchio button').onclick=esegui;
+    dx.append(el);initTrace(el,lab);
+    if(r.tagliata)dx.insertAdjacentHTML('beforeend','<div class="labf"><b>Uscita completa</b><pre>'+esc(r.uscita.slice(0,20000))+'</pre></div>');
+    if(r.erroreStd)dx.insertAdjacentHTML('beforeend','<div class="labf"><b>Scritto su stderr</b><pre>'+esc(r.erroreStd)+'</pre></div>');
+    const prima=q.fn.trim();
+    Object.keys(r.file).forEach(n=>{const b=r.file[n],t=new TextDecoder().decode(b);if(n===prima&&t===q.fc)return;
+      const bin=b.some(x=>x<9||x>13&&x<32);
+      dx.insertAdjacentHTML('beforeend','<div class="labf"><b>File '+esc(n)+'</b>, '+b.length+' byte<pre>'+(bin?[...b.slice(0,256)].map(x=>x.toString(16).padStart(2,'0')).join(' ')+(b.length>256?' …':''):esc(t.slice(0,20000)))+'</pre></div>')});
+    if(innerWidth<981)dx.scrollIntoView();
+  }
+  src.addEventListener('scroll',scorri);
+  R.oninput=e=>{if(e.target===src)dipingi();if(e.target.id!=='lq'&&!e.target.closest('.trace'))cambiato()};
+  src.onkeydown=e=>{
+    if(e.key==='Escape'){libero=true;return}
+    if(e.key==='Tab'&&!libero&&!e.shiftKey&&!e.ctrlKey&&!e.altKey){e.preventDefault();document.execCommand('insertText',false,'   ')}
+    else if(e.key==='Enter'&&!e.ctrlKey&&!e.metaKey&&!e.isComposing){e.preventDefault();const p=src.value.slice(0,src.selectionStart),l=p.slice(p.lastIndexOf('\n')+1);
+      document.execCommand('insertText',false,'\n'+/^ */.exec(l)[0]+(/\{\s*$/.test(l)?'   ':''))}
+    else if(e.key==='}'){const p=src.value.slice(0,src.selectionStart),l=p.slice(p.lastIndexOf('\n')+1);
+      if(/^ {3,}$/.test(l)&&src.selectionStart===src.selectionEnd){e.preventDefault();src.setSelectionRange(p.length-3,p.length);document.execCommand('insertText',false,'}')}}
+    if(e.key!=='Shift')libero=false};
+  R.onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();esegui()}};
+  $('lq').onchange=()=>{const n=$('lq').value;if(location.hash==='#laboratorio/'+n||n==='mio'){nome=n;history.replaceState(null,'','#laboratorio'+(n==='mio'?'':'/'+n));apri()}else location.hash='laboratorio/'+n};
+  $('lrip').onclick=()=>{S.set('c89v2:lab:'+nome,'');apri()};
+  $('lgo').onclick=esegui;
+  document.getElementById('v-lab').classList.add('on');chrome('lab');apri();window.scrollTo(0,0);prog()}
+route();
+}
+</script>
+</body>
+</html>

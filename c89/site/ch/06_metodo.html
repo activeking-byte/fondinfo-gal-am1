@@ -1,0 +1,61 @@
+<!--meta {"id":"metodo","n":"6","lv":2,"t":"Pensare un ciclo: il progetto per differenza","min":45,"req":["cicli"],"goal":"Avere un metodo per inventare il ciclo giusto invece di tirare a indovinare. È la lezione più importante del corso."}-->
+<div class="read">
+<div class="key"><b>IDEA CHIAVE</b>Non immaginare tutta l'esecuzione. Fotografa un momento qualsiasi a metà: <em>che cosa so dopo aver esaminato k dati?</em> Poi chiediti che cosa cambia quando arriva il dato k+1. Quelle operazioni sono il corpo del ciclo.</div>
+
+<h2>Lo schema</h2>
+<div class="fig"><svg viewBox="0 0 760 170" xmlns="http://www.w3.org/2000/svg" font-family="Inter,Arial,sans-serif">
+<defs><marker id="a6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#f0b45c"/></marker></defs>
+<rect x="10" y="20" width="220" height="110" rx="12" fill="#191d26" stroke="#6fd0a0"/><text x="120" y="48" fill="#6fd0a0" font-size="15" text-anchor="middle" font-weight="700">STATO k</text>
+<text x="120" y="74" fill="#dde1e8" font-size="13" text-anchor="middle">k dati esaminati</text><text x="120" y="96" fill="#dde1e8" font-size="13" text-anchor="middle">soluzione parziale</text><text x="120" y="118" fill="#a2aabb" font-size="12" text-anchor="middle">es. somma dei k dati</text>
+<rect x="530" y="20" width="220" height="110" rx="12" fill="#191d26" stroke="#6fd0a0"/><text x="640" y="48" fill="#6fd0a0" font-size="15" text-anchor="middle" font-weight="700">STATO k+1</text>
+<text x="640" y="74" fill="#dde1e8" font-size="13" text-anchor="middle">k+1 dati esaminati</text><text x="640" y="96" fill="#dde1e8" font-size="13" text-anchor="middle">soluzione aggiornata</text><text x="640" y="118" fill="#a2aabb" font-size="12" text-anchor="middle">es. somma + nuovo dato</text>
+<path d="M236,75 L524,75" stroke="#f0b45c" stroke-width="2.5" marker-end="url(#a6)"/><text x="380" y="62" fill="#f0b45c" font-size="14" text-anchor="middle" font-weight="700">un giro del ciclo</text>
+<text x="120" y="158" fill="#a2aabb" font-size="12" text-anchor="middle">all'inizio: soluzione del problema vuoto</text><text x="640" y="158" fill="#a2aabb" font-size="12" text-anchor="middle">alla fine: è il risultato</text>
+</svg></div>
+<p>Restano due bordi. Lo <strong>stato iniziale</strong> è la soluzione quando non hai ancora esaminato nulla: 0 per una somma, 1 per un prodotto, 0 per un conteggio, il primo dato per un massimo. Lo <strong>stato finale</strong> è quello in cui la condizione del ciclo diventa falsa: lì la soluzione parziale è il risultato, o va completata dopo il ciclo.</p>
+<p class="schref">Schede degli schemi: <a href="#schema-contatore" data-go="schema-contatore">Contatore</a> e <a href="#schema-accumulatore" data-go="schema-accumulatore">Accumulatore</a> (lezione 5), <a href="#schema-massimo" data-go="schema-massimo">Massimo e minimo</a>.</p>
+
+<h2>Leggere fino a un terminatore</h2>
+<p>Problema: sommare interi positivi letti finché arriva un negativo. Lo stato è "somma dei dati validi letti finora". Un giro deve (a) leggere un dato e (b) sommarlo, ma solo se non è il terminatore. Con l'ordine (a)(b) la condizione cadrebbe in mezzo al corpo. La soluzione standard: <strong>una lettura prima del ciclo, e nel corpo prima elabori, poi leggi il successivo</strong>. Così la condizione del <code>while</code> controlla sempre il dato appena letto.</p>
+<p class="schref">Scheda dello schema: <a href="#schema-terminatore" data-go="schema-terminatore">Lettura fino a un terminatore</a>.</p>
+</div>
+<!--trace:t05_somma|Somma fino al terminatore|{"5":"Stato iniziale: nessun dato sommato, somma 0.","6":"Prima lettura, fuori dal ciclo.","7":"La condizione controlla il dato appena letto.","9":"Elabora il dato già letto…","10":"…poi leggi il successivo, che verrà controllato dalla condizione.","12":"Letto -1: si esce senza sommarlo."}-->
+<div class="read">
+<h2>Più valori nello stato: oro e argento</h2>
+<p>Per trovare i due valori più grandi lo stato contiene due cose: il primo e il secondo massimo dei dati letti finora. Arriva n: se supera il primo, il vecchio primo scala al secondo posto; altrimenti, se supera il secondo, prende il suo posto; altrimenti nulla cambia. Lo stato iniziale si costruisce con i primi due dati messi in ordine.</p>
+<p>Un altro stato con due valori serve quando conta l'ordine dei dati: salite, corse di valori uguali, sequenze crescenti. Lo stato contiene il dato precedente, che il primo dato inizializza prima del ciclo; a ogni giro si confronta il dato nuovo con il precedente e solo dopo il nuovo diventa il precedente.</p>
+<p class="schref">Scheda dello schema: <a href="#schema-precedente" data-go="schema-precedente">Confronto con il precedente</a>.</p>
+</div>
+<!--trace:t05_oro|I due valori più grandi|{"6":"Stato iniziale: i primi due dati, messi in ordine.","17":"n supera il primo: il vecchio primo diventa secondo.","21":"n sta tra secondo e primo: sostituisce solo il secondo."}-->
+<div class="read">
+<div class="trap"><b>Errori tipici.</b> Sommare anche il terminatore (lettura in cima al corpo). Inizializzare il massimo a 0 quando i dati possono essere negativi. Dimenticare il caso "nessun dato valido". Per non sbagliare: esegui a mano il caso normale, il caso con il terminatore subito, e il caso con il dato critico in prima e in ultima posizione.</div>
+
+<h2>Verifica</h2>
+<div class="quiz"><p class="qq">Leggendo fino a un terminatore, quale corpo è corretto (con una lettura già fatta prima del ciclo)?</p><div class="opts">
+<button><code>scanf(…, &amp;n); somma = somma + n;</code></button><button data-ok><code>somma = somma + n; scanf(…, &amp;n);</code></button><button>sono equivalenti</button></div>
+<p class="qe">Con la lettura in cima si perde il primo dato e si somma il terminatore.</p></div>
+<div class="quiz"><p class="qq">I dati sono interi qualsiasi, anche negativi. Come si inizializza il massimo?</p><div class="opts">
+<button><code>max = 0;</code></button><button data-ok>con il primo dato letto</button><button><code>max = -1;</code></button></div>
+<p class="qe">Con dati tutti negativi, 0 o −1 non verrebbero mai superati e il risultato sarebbe sbagliato.</p></div>
+
+<h2>Esercizi</h2>
+<div class="ex"><div class="et"><span>★</span>Media reale</div><p>Leggi interi positivi fino a un negativo e stampa la media reale, oppure un messaggio se non c'è alcun dato.</p>
+<details><summary>Soluzione</summary><p>Lo stato contiene somma e conteggio, aggiornati insieme. Il calcolo si fa solo se il conteggio è positivo, con la divisione resa reale.</p><pre class="c">somma = 0; cont = 0;
+scanf("%d", &amp;n);
+while (n &gt;= 0)
+{
+   somma = somma + n;
+   cont++;
+   scanf("%d", &amp;n);
+}
+if (cont &gt; 0)
+   printf("%f\n", (float) somma / cont);
+else
+   printf("nessun dato\n");</pre></details></div>
+<div class="ex"><div class="et"><span>★★</span>Corsa più lunga</div><p>Leggi interi fino al terminatore 0 e stampa la lunghezza della più lunga corsa di valori uguali consecutivi (3 3 5 5 5 2 5 0 → 3).</p>
+<details><summary>Soluzione</summary><p>Stato: il dato precedente, la lunghezza della corsa che termina con lui, il massimo finora. Il nuovo dato allunga la corsa se è uguale al precedente, altrimenti ne apre una di lunghezza 1.</p><!--code:pre/p_corsa.c#main--></details></div>
+<div class="ex"><div class="et"><span>★★★</span>Massimi locali senza array</div><p>Leggi positivi fino a un negativo. Per ogni dato stampa il dato stesso se è maggiore dei vicini immediati (il primo e l'ultimo ne hanno uno solo), altrimenti 0. Nessun array.</p>
+<details><summary>Soluzione</summary><p>Il trucco: per giudicare un dato serve conoscere anche il successivo, quindi in ogni giro si giudica il <em>penultimo</em> dato letto. Lo stato è una finestra di tre valori (precedente, candidato, successivo) che scorre di una posizione a ogni lettura. I primi due dati e l'ultimo si trattano a parte, contando i dati letti con k. Con 3 2 5 4 1 7 3 6 −2 si stampa 3 0 5 0 0 7 0 6.</p><!--code:pre/p_maxloc.c#main--></details></div>
+
+<div class="sum"><b>In sintesi.</b> Definisci lo stato a metà dell'opera, progetta un solo passaggio di stato, poi sistema inizio e fine. Con un terminatore: leggi prima del ciclo, nel corpo elabora e poi leggi.</div>
+</div>

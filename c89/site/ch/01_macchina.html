@@ -1,0 +1,52 @@
+<!--meta {"id":"macchina","n":"1","lv":1,"t":"La macchina, le variabili, l'assegnamento","min":25,"req":[],"goal":"Capire che cosa fa davvero un programma: legge e scrive valori in scatole di memoria con un nome."}-->
+<div class="read">
+<div class="key"><b>IDEA CHIAVE</b>Una variabile è una scatola in memoria con un nome, un tipo e un valore. L'assegnamento <code>x = espressione;</code> calcola il valore a destra e lo scrive nella scatola a sinistra, cancellando quello che c'era.</div>
+
+<h2>Il computer visto dal C</h2>
+<p>Per il C il computer è una macchina semplice: un processore che esegue istruzioni una dopo l'altra, una memoria fatta di celle numerate, una tastiera da cui leggere e uno schermo su cui scrivere. Tutto ciò che un programma fa si riduce a leggere valori, calcolare, e scrivere valori in memoria o sullo schermo.</p>
+<div class="fig"><svg viewBox="0 0 760 210" xmlns="http://www.w3.org/2000/svg" font-family="Inter,Arial,sans-serif">
+<rect x="20" y="40" width="150" height="80" rx="10" fill="#191d26" stroke="#f0b45c"/><text x="95" y="86" fill="#f0b45c" font-size="18" text-anchor="middle" font-weight="700">CPU</text>
+<rect x="230" y="20" width="250" height="170" rx="10" fill="#191d26" stroke="#6fd0a0"/><text x="355" y="44" fill="#6fd0a0" font-size="14" text-anchor="middle" font-weight="700">MEMORIA</text>
+<g font-family="JetBrains Mono,Menlo,monospace" font-size="13"><rect x="250" y="58" width="210" height="34" fill="#0c0e12" stroke="#262c39"/><text x="262" y="80" fill="#6e778b">1000</text><text x="340" y="80" fill="#dde1e8">5</text><text x="410" y="80" fill="#bda2ef">a</text>
+<rect x="250" y="92" width="210" height="34" fill="#0c0e12" stroke="#262c39"/><text x="262" y="114" fill="#6e778b">1004</text><text x="340" y="114" fill="#dde1e8">9</text><text x="410" y="114" fill="#bda2ef">b</text>
+<rect x="250" y="126" width="210" height="34" fill="#0c0e12" stroke="#262c39"/><text x="262" y="148" fill="#6e778b">1008</text><text x="340" y="148" fill="#6e778b">?</text><text x="410" y="148" fill="#bda2ef">t</text></g>
+<text x="355" y="180" fill="#a2aabb" font-size="11.5" text-anchor="middle">indirizzo · valore · nome</text>
+<rect x="540" y="30" width="200" height="60" rx="10" fill="#191d26" stroke="#86aef0"/><text x="640" y="58" fill="#86aef0" font-size="14" text-anchor="middle" font-weight="700">tastiera</text><text x="640" y="77" fill="#a2aabb" font-size="12" text-anchor="middle">scanf legge da qui</text>
+<rect x="540" y="120" width="200" height="60" rx="10" fill="#191d26" stroke="#86aef0"/><text x="640" y="148" fill="#86aef0" font-size="14" text-anchor="middle" font-weight="700">schermo</text><text x="640" y="167" fill="#a2aabb" font-size="12" text-anchor="middle">printf scrive qui</text>
+</svg><div class="cap">La "macchina C". Una variabile appena dichiarata contiene un valore casuale: il "?" della scatola t.</div></div>
+
+<h2>Variabili: nome, tipo, valore</h2>
+<p><code>int a, b, t;</code> chiede tre scatole capaci di contenere interi. Il <strong>tipo</strong> decide quali valori ci stanno (<code>int</code> interi, <code>float</code> reali, <code>char</code> caratteri) e quanta memoria serve. Appena dichiarata, una variabile contiene <strong>quello che c'era prima in quella memoria</strong>: un valore indeterminato. Va sempre inizializzata prima di leggerla.</p>
+<div class="pq"><b>PERCHÉ NON PARTE DA ZERO</b>La memoria non è mai vuota: ogni cella contiene sempre dei bit, magari lasciati da un programma precedente. Dichiarare una variabile significa solo riservare delle celle e dar loro un nome; azzerarle costerebbe tempo, e il C non lo fa se non glielo chiedi.</div>
+
+<h2>L'assegnamento non è un'uguaglianza</h2>
+<p>In <code>a = a + 2;</code> il nome <code>a</code> ha due ruoli: a destra significa "il valore che c'è adesso in a", a sinistra significa "la scatola a". La macchina prima calcola il valore di destra, poi lo scrive. Il valore precedente è perso per sempre.</p>
+<p>L'insieme dei valori di tutte le variabili in un certo istante si chiama <strong>stato</strong> del programma. Ogni assegnamento trasforma lo stato in uno nuovo, e il programma è la sequenza di queste trasformazioni. Per questo l'ordine delle istruzioni conta: le stesse istruzioni in un altro ordine producono stati diversi. Questa idea di stato sarà lo strumento principale per progettare i cicli (lezione 6).</p>
+<p>Il problema più semplice che lo mostra è lo <strong>scambio</strong> di due variabili. Scrivere <code>a = b; b = a;</code> non funziona: dopo il primo assegnamento il vecchio valore di a non esiste più. Serve una terza scatola che lo conservi.</p>
+<p class="schref">Scheda dello schema: <a href="#schema-scambio" data-go="schema-scambio">Scambio con variabile ausiliaria</a>.</p>
+<p>La traccia mostra un programma completo. Le righe intorno allo scambio sono la cornice che ogni programma C deve avere, e la lezione 2 le spiega una per una: <code>#include &lt;stdio.h&gt;</code> rende disponibili le istruzioni di ingresso e uscita, <code>printf("a=%d b=%d\n", a, b);</code> scrive sullo schermo il testo mettendo al posto di ogni <code>%d</code> il valore di una variabile e al posto di <code>\n</code> un a capo, <code>return 0;</code> chiude il programma. Per ora basta guardare le tre righe centrali.</p>
+</div>
+
+<!--trace:t01_scambio|Scambio di due variabili|{"5":"Le tre scatole esistono già ma contengono valori casuali: qui sono mostrati come ?.","7":"Prima di sovrascrivere a, ne salviamo il valore in t.","8":"Ora a può essere sovrascritta: il suo vecchio valore è al sicuro in t.","9":"b riceve il vecchio valore di a, preso da t."}-->
+
+<div class="read">
+<div class="trap"><b>Errore tipico.</b> Usare una variabile prima di averle dato un valore. Il compilatore spesso non protesta, il programma "funziona" a volte sì e a volte no, perché il valore iniziale dipende da cosa c'era in memoria.</div>
+
+<h2>Verifica</h2>
+<div class="quiz"><p class="qq">Dopo <code>x = 3; y = x; x = x + 4;</code> quanto vale y?</p><div class="opts">
+<button data-ok>3</button><button>7</button><button>4</button></div>
+<p class="qe">y riceve una <em>copia</em> del valore di x nel momento dell'assegnamento (3). Cambiare x dopo non tocca y: sono due scatole diverse.</p></div>
+<div class="quiz"><p class="qq">Quale sequenza scambia i valori di m e n?</p><div class="opts">
+<button><code>m = n; n = m;</code></button><button data-ok><code>t = n; n = m; m = t;</code></button><button><code>t = m; m = n; n = m;</code></button></div>
+<p class="qe">Si salva in t il valore che sta per essere sovrascritto (n), poi si copia m in n, infine si rimette in m il valore salvato. Nella terza opzione l'ultimo passo copia il nuovo m, non il valore salvato.</p></div>
+
+<h2>Esercizi</h2>
+<div class="ex"><div class="et"><span>★</span>Rotazione di tre variabili</div>
+<p>Con <code>a = 1, b = 2, c = 3</code>, scrivi gli assegnamenti che portano ad <code>a = 2, b = 3, c = 1</code>, usando una sola variabile in più.</p>
+<details><summary>Soluzione</summary><p><code>t = a; a = b; b = c; c = t;</code>. Si salva il primo valore che verrà distrutto, poi ogni scatola prende il valore della successiva, e l'ultima riceve quello salvato.</p></details></div>
+<div class="ex"><div class="et"><span>★★</span>Tracciare a mano</div>
+<p>Con <code>x = 5, y = 2</code> esegui: <code>x = x + y; y = x - y; x = x - y;</code>. Quanto valgono x e y? Che cosa fa questa sequenza?</p>
+<details><summary>Soluzione</summary><p>x = 7; y = 7 − 2 = 5; x = 7 − 5 = 2. Ha scambiato x e y senza variabile ausiliaria. È un trucco interessante ma meno chiaro dello scambio con t, e con valori molto grandi può superare i limiti degli int: all'esame si usa la versione con t.</p></details></div>
+
+<div class="sum"><b>In sintesi.</b> Il programma lavora su scatole con nome. L'assegnamento calcola a destra e scrive a sinistra, distruggendo il valore precedente. Per non perdere un valore che sta per essere sovrascritto bisogna salvarlo prima.</div>
+</div>

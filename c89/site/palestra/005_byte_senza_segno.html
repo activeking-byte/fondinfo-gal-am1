@@ -1,0 +1,13 @@
+<div class="ex" data-id="P.005" data-g="1" data-lez="03,04" data-schemi="" data-usa=""><div class="et"><span>P.005</span>Lo stesso byte, senza segno</div>
+<p>Un byte in complemento a 2 contiene un intero tra -128 e 127. Leggi un intero <code>n</code> in questo intervallo e stampa il numero naturale, da 0 a 255, che si ottiene leggendo gli stessi 8 bit come numero senza segno. Per esempio -1 si scrive <code>11111111</code> e il risultato è 255; 5 si scrive <code>00000101</code> e il risultato è 5.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>-1</code> → <code>255</code></div>
+<div><code>5</code> → <code>5</code></div>
+<div><code>-128</code> → <code>128</code></div>
+<div><code>127</code> → <code>127</code></div>
+<div><code>0</code> → <code>0</code></div>
+</div>
+<div class="ind1"><p>Nessuno schema del catalogo serve qui. Rileggi nella <a href="#bit" data-go="bit">lezione 3</a> come il complemento a 2 rappresenta i negativi e nella <a href="#decisioni" data-go="decisioni">lezione 4</a> come far scegliere al programma tra due calcoli con un <code>if</code>.</p></div>
+<div class="ind2"><p>Variabili: <code>n</code>. Un naturale non cambia: stessi bit, stesso valore. Un negativo ha il bit di segno a 1: nella lettura senza segno quel bit pesa +128 invece di -128. Quanto vale la differenza tra le due letture? Passo: se <code>n</code> è negativo, correggilo con quella differenza.</p></div>
+<details class="sol"><summary>Soluzione</summary><p>Se <code>n</code> è 0 o positivo il bit di segno è 0 e le due letture coincidono. Se <code>n</code> è negativo il bit di segno vale -128 nella lettura con segno e +128 in quella senza segno; gli altri sette bit pesano uguale. La differenza tra le due letture è 256, cioè 2⁸, quindi il valore senza segno è <code>n + 256</code>. Verifica: -1 + 256 = 255, che è <code>11111111</code>; -128 + 256 = 128, che è <code>10000000</code>.</p><!--code:palestra/005.c#main--></details>
+</div>

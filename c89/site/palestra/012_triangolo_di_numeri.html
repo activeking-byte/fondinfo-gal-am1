@@ -1,0 +1,12 @@
+<div class="ex" data-id="P.012" data-g="3" data-lez="05" data-schemi="contatore" data-usa=""><div class="et"><span>P.012</span>Triangolo di numeri</div>
+<p>Leggi un intero <code>n</code> maggiore o uguale a 1. Stampa i numeri da 1 a <code>n</code> disposti in righe: la prima riga contiene un numero, la seconda due, la terza tre e così via. I numeri di una riga sono separati da uno spazio, senza spazi in fondo; l'ultima riga può restare incompleta. Per esempio con <code>n = 8</code> si stampa:</p><p><code>1</code></p><p><code>2 3</code></p><p><code>4 5 6</code></p><p><code>7 8</code></p><p>Usa un solo ciclo: i cicli annidati non sono ancora stati spiegati.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>8</code> → <code>1↵2 3↵4 5 6↵7 8</code></div>
+<div><code>1</code> → <code>1</code></div>
+<div><code>6</code> → <code>1↵2 3↵4 5 6</code></div>
+<div><code>10</code> → <code>1↵2 3↵4 5 6↵7 8 9 10</code></div>
+</div>
+<div class="ind1"><p>Serve contare quanti numeri sono già stati stampati nella riga corrente: è lo schema <a href="#schema-contatore" data-go="schema-contatore">Contatore</a>, che però qui si azzera a ogni riga e si confronta con la lunghezza della riga.</p></div>
+<div class="ind2"><p>Stato: <code>lung</code> = lunghezza della riga che si sta riempiendo e <code>c</code> = quanti numeri contiene già. Inizio: <code>lung = 1</code>, <code>c = 0</code>. Passo: per ogni <code>k</code> da 1 a <code>n</code> stampa uno spazio se <code>c &gt; 0</code>, poi <code>k</code>, poi <code>c</code> aumenta di 1; se <code>c == lung</code> la riga è piena: vai a capo, <code>lung</code> aumenta di 1 e <code>c</code> torna a 0. Fine: se <code>c &gt; 0</code> l'ultima riga è incompleta e manca ancora l'a capo.</p></div>
+<details class="sol"><summary>Soluzione</summary><p>Un solo ciclo basta se lo stato ricorda a che punto della riga ci si trova. Il contatore <code>c</code> non è azzerato una volta per tutte, come nello schema, ma ogni volta che la riga si riempie, e nello stesso momento la lunghezza richiesta <code>lung</code> cresce di uno. Lo spazio si stampa prima di ogni numero tranne il primo della riga, così non resta uno spazio in fondo. Dopo il ciclo l'a capo manca soltanto se l'ultima riga è incompleta: con <code>n = 6</code> l'ultima riga è piena e l'a capo è già stato stampato, con <code>n = 8</code> il <code>c &gt; 0</code> finale lo aggiunge.</p><!--code:palestra/012.c#main--></details>
+</div>

@@ -1,0 +1,9 @@
+<!--schema {"id": "fusione", "nome": "Fusione di due sequenze ordinate", "lez": "09_algarray", "cosa": "Unire due array ordinati in un'unica sequenza ordinata"}-->
+<div class="read">
+<div class="key"><b>QUANDO RICONOSCERLO</b>Il testo dà due array già ordinati e chiede un'unica sequenza ordinata, oppure i valori comuni o quelli presenti in uno solo.</div>
+<table><tr><th>Stato</th><th>Inizio</th><th>Passo</th><th>Fine</th></tr>
+<tr><td>i e j: primo elemento non ancora usato di A e di B; k: prima cella libera del risultato</td><td><code>i = j = k = 0</code></td><td>copia il minore tra <code>A[i]</code> e <code>B[j]</code> e fai avanzare il suo indice</td><td>quando uno dei due finisce, copia il resto dell'altro</td></tr></table>
+<!--code:schemi/fusione.c#main|Fusione di due array crescenti-->
+<p>Per l'intersezione si avanza su entrambi solo quando gli elementi sono uguali, e si scrive solo in quel caso.</p>
+<div class="trap"><b>Errori tipici.</b> Dimenticare di copiare la parte rimasta dell'array non finito. Far avanzare entrambi gli indici a ogni giro. Dimensionare il risultato come uno dei due array e non come la loro somma.</div>
+</div>

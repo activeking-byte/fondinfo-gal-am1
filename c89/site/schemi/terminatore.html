@@ -1,0 +1,9 @@
+<!--schema {"id": "terminatore", "nome": "Lettura fino a un terminatore", "lez": "06_metodo", "cosa": "Leggere dati finché non compare il valore che chiude l'elenco"}-->
+<div class="read">
+<div class="key"><b>QUANDO RICONOSCERLO</b>Il testo dice "si leggono interi finché non arriva…", "terminati da", "il valore … non fa parte dei dati".</div>
+<table><tr><th>Stato</th><th>Inizio</th><th>Passo</th><th>Fine</th></tr>
+<tr><td>il dato appena letto, più lo stato del problema</td><td>una lettura prima del ciclo</td><td>elabora il dato, poi leggi il successivo, in fondo al corpo</td><td>la condizione del ciclo vede il terminatore e si esce senza elaborarlo</td></tr></table>
+<!--code:schemi/terminatore.c#main|Somma fino a un negativo-->
+<div class="pq"><b>PERCHÉ UNA LETTURA PRIMA DEL CICLO</b>La condizione del <code>while</code> si controlla all'inizio di ogni giro e deve riguardare un dato già letto. Se la lettura stesse in cima al corpo, la decisione "è il terminatore?" cadrebbe a metà del giro. Spostando la lettura in fondo, ogni dato viene controllato dalla condizione prima di essere elaborato.</div>
+<div class="trap"><b>Errori tipici.</b> Leggere in cima al corpo: il terminatore viene elaborato come un dato. Dimenticare la seconda lettura: il ciclo non termina. Non provare il caso con il terminatore come primo dato.</div>
+</div>

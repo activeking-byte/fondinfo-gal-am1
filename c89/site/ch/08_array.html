@@ -1,0 +1,52 @@
+<!--meta {"id":"array","n":"8","lv":3,"t":"Array","min":35,"req":["metodo"],"goal":"Memorizzare molti dati dello stesso tipo e scorrerli senza mai uscire dai bordi."}-->
+<div class="read">
+<div class="key"><b>IDEA CHIAVE</b>Un array è una fila di scatole consecutive con un nome solo: <code>V[0]</code> … <code>V[DIM-1]</code>. Il C non controlla gli indici: garantire che stiano tra 0 e DIM−1 è compito tuo.</div>
+
+<h2>Perché gli indici partono da 0</h2>
+<p>Gli elementi stanno uno dopo l'altro in memoria. Se il primo inizia all'indirizzo a e ogni elemento occupa d byte, l'elemento i inizia a <strong>a + i·d</strong>. L'indice è quindi la <em>distanza dal primo elemento</em>, misurata in elementi: il primo è a distanza 0. Con questa formula raggiungere <code>V[500]</code> costa quanto raggiungere <code>V[0]</code>: una moltiplicazione e una somma, senza scorrere nulla.</p>
+<div class="pq"><b>PERCHÉ NESSUN CONTROLLO SUGLI INDICI</b>La formula a + i·d dà un indirizzo per qualunque i, anche 10 in un array di 10 o −1. Controllare ogni accesso costerebbe un confronto in più ogni volta, e il C sceglie la velocità: l'indirizzo viene calcolato e usato, anche se cade su altre variabili.</div>
+<h2>Dichiarare e inizializzare</h2>
+<p><code>int V[DIM];</code> con DIM costante (un numero o una <code>#define</code>, mai una variabile letta). Inizializzazione solo nella dichiarazione: <code>int V[5] = {1, 2, 3, 4, 5};</code>; con meno valori i restanti valgono 0, quindi <code>{0}</code> azzera tutto. Se i dati utili sono meno di DIM si tiene a parte un intero con quanti sono.</p>
+<p>Una cella <code>V[i]</code> si usa come una variabile qualsiasi, anche in scanf: <code>scanf("%d", &amp;V[i]);</code> legge un intero e lo scrive nella cella i. La <code>&amp;</code> serve per la stessa ragione della lezione 2: scanf deve sapere <em>dove</em> scrivere, e <code>&amp;V[i]</code> è l'indirizzo di quella cella. Per riempire tutto l'array la lettura sta in un <code>for (i = 0; i &lt; DIM; i++)</code>.</p>
+<p>L'indice può essere un'espressione intera: <code>V[i + 1]</code> è la cella che segue <code>V[i]</code>. Il valore dell'espressione deve comunque stare tra 0 e DIM−1: per questo, scorrendo coppie di celle adiacenti, <code>i</code> si ferma una cella prima della fine.</p>
+<div class="trap"><b>Gli array non si assegnano e non si confrontano.</b> <code>A = B;</code> non compila; <code>A == B</code> compila ma confronta indirizzi (lezione 13). Copia e confronto si fanno elemento per elemento con un ciclo.</div>
+
+<h2>Scorrere: il massimo parziale</h2>
+<p>Lungo una strada il sole dell'alba illumina un grattacielo solo se è più alto di tutti quelli alla sua sinistra. Lo stato è <code>ombra</code>, l'altezza massima vista finora: un edificio la supera? È illuminato e diventa la nuova ombra. Al tramonto si scorre da destra, con <code>for (i = DIM - 1; i &gt;= 0; i--)</code>.</p>
+</div>
+<!--trace:t07_gratt|Grattacieli illuminati all'alba|{"8":"Nessun edificio visto: ombra 0.","11":"Il grattacielo supera l'ombra? Allora è illuminato.","14":"Diventa la nuova ombra per tutti i successivi."}-->
+<div class="read">
+<h2>Cercare senza uscire dall'array</h2>
+<pre class="c">i = 0;
+while (i &lt; DIM &amp;&amp; V[i] != x)   /* PRIMA il controllo dell'indice */
+   i++;
+if (i &lt; DIM)  printf("trovato in %d\n", i);
+else          printf("assente\n");</pre>
+<p>Il ciclo ha due uscite, "trovato" e "finito l'array", e dopo il ciclo il valore di <code>i</code> dice quale. L'ordine dentro la condizione è essenziale: quando <code>i</code> vale DIM, il cortocircuito impedisce di leggere <code>V[DIM]</code>, che non esiste.</p>
+<p>La stessa forma risponde alle domande "tutti gli elementi hanno la proprietà?" ed "esiste un elemento che la ha?". Si tiene una variabile di esito, per esempio <code>uguali = 1</code> finché non si trova un controesempio, e la si mette nella condizione del ciclo: al primo controesempio diventa 0 e il ciclo si ferma, perché la risposta è già nota.</p>
+<p class="schref">Schede degli schemi: <a href="#schema-ricerca" data-go="schema-ricerca">Ricerca lineare</a>, <a href="#schema-flag" data-go="schema-flag">Verifica "per ogni" ed "esiste"</a>.</p>
+<p>Quando ogni elemento va confrontato con tutti gli altri (per esempio per contare i valori ripetuti) servono due cicli <strong>annidati</strong>, uno dentro il corpo dell'altro, con due indici diversi, di solito i e j. Per ogni giro del ciclo esterno il ciclo interno viene eseguito tutto, da capo: con DIM elementi le coppie (i, j) esaminate sono DIM · DIM. Il ciclo interno deve avere un suo indice perché, se usasse i, ne cambierebbe il valore e il ciclo esterno perderebbe il segno.</p>
+
+<h2>Verifica</h2>
+<div class="quiz"><p class="qq">Dopo <code>int V[5] = {7};</code> quanto vale V[3]?</p><div class="opts">
+<button>7</button><button data-ok>0</button><button>indeterminato</button></div>
+<p class="qe">Con un'inizializzazione parziale gli elementi non specificati valgono 0.</p></div>
+<div class="quiz"><p class="qq">Quale condizione è sicura?</p><div class="opts">
+<button><code>V[i] != x &amp;&amp; i &lt; DIM</code></button><button data-ok><code>i &lt; DIM &amp;&amp; V[i] != x</code></button><button>sono equivalenti</button></div>
+<p class="qe">Nella prima, con i = DIM, si legge V[DIM] prima di accorgersi che l'indice non è valido.</p></div>
+
+<h2>Esercizi</h2>
+<div class="ex"><div class="et"><span>★</span>Maggiori del successivo</div><p>Dato un array di 10 interi, stampa gli elementi maggiori dell'elemento che li segue.</p>
+<details><summary>Soluzione</summary><pre class="c">for (i = 0; i &lt; 10 - 1; i++)    /* l'ultimo non ha successivo */
+   if (vet[i] &gt; vet[i + 1])
+      printf("%d\n", vet[i]);</pre></details></div>
+<div class="ex"><div class="et"><span>★★</span>Uguaglianza di due array</div><p>Scrivi il frammento che pone <code>uguali</code> a 1 se due array di 10 interi hanno lo stesso contenuto, 0 altrimenti, fermandosi alla prima differenza.</p>
+<details><summary>Soluzione</summary><pre class="c">uguali = 1;
+for (i = 0; i &lt; 10 &amp;&amp; uguali; i++)
+   if (A[i] != B[i])
+      uguali = 0;</pre><p>La variabile <code>uguali</code> nella condizione interrompe il ciclo appena la risposta è nota.</p></details></div>
+<div class="ex"><div class="et"><span>★★</span>Oro e argento su array</div><p>Trova i due valori più grandi di un array di L ≥ 2 interi.</p>
+<details><summary>Soluzione</summary><p>È l'algoritmo della lezione 6 con <code>V[i]</code> al posto del dato letto: stato iniziale dai primi due elementi ordinati, poi <code>for (i = 2; i &lt; L; i++)</code>. Niente terminatore: la lunghezza è nota.</p></details></div>
+
+<div class="sum"><b>In sintesi.</b> Indici da 0 a DIM−1, mai controllati dal C. Il controllo dell'indice va a sinistra del <code>&amp;&amp;</code>. Copiare e confrontare array richiede un ciclo.</div>
+</div>

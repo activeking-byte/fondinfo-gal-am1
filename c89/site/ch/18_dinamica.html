@@ -1,0 +1,30 @@
+<!--meta {"id":"dinamica","n":"18","lv":5,"t":"Memoria dinamica: malloc e free","min":30,"req":["struct"],"goal":"Chiedere memoria mentre il programma gira, usarla attraverso puntatori e restituirla senza errori."}-->
+<div class="read">
+<div class="key"><b>IDEA CHIAVE</b>La memoria ottenuta con <code>malloc</code> sta nello <strong>heap</strong>: non ha un nome, si raggiunge solo con un puntatore e resta viva finché non la liberi con <code>free</code>, anche dopo che la funzione che l'ha creata è terminata.</div>
+
+<h2>Pila e heap</h2>
+<div class="pq"><b>PERCHÉ SERVE UNO HEAP</b>La pila funziona perché i record nascono e muoiono in ordine rigoroso: l'ultimo creato è il primo distrutto. Ma certi dati devono vivere più a lungo della funzione che li crea (il nodo aggiunto a una lista deve esistere anche dopo il ritorno da <code>InsInTesta</code>). Per loro serve una zona separata, dove creazione e distruzione avvengono quando lo decide il programmatore.</div>
+<p>Le variabili locali vivono nella pila (stack) e spariscono con la loro funzione. <code>p = malloc(sizeof(Tipo));</code> riserva nello heap lo spazio per un dato di quel tipo e ne restituisce l'indirizzo, oppure <code>NULL</code> se la memoria è finita (va controllato). <code>free(p);</code> lo restituisce. Nella memoria qui sotto i blocchi dello heap sono N1, N2…</p>
+<p><code>malloc</code>, <code>free</code> e la costante <code>NULL</code> sono dichiarate in <code>stdlib.h</code> (standard library): un programma che le usa comincia con <code>#include &lt;stdlib.h&gt;</code> accanto a <code>#include &lt;stdio.h&gt;</code>, per la stessa ragione vista nella lezione 2 per printf.</p>
+<p>Lo stesso meccanismo crea un array la cui dimensione si conosce solo durante l'esecuzione. <code>V = malloc(n * sizeof(int));</code>, con <code>V</code> dichiarato <code>int *V;</code>, riserva n celle intere consecutive e ne restituisce l'indirizzo della prima. Da quel momento si scrive <code>V[i]</code> esattamente come per un array dichiarato, con i da 0 a n − 1, e alla fine si libera tutto con un solo <code>free(V);</code>.</p>
+<div class="pq"><b>PERCHÉ V[i] FUNZIONA ANCHE SU UN BLOCCO DELLO HEAP</b>Nella lezione 13 si è visto che <code>V[i]</code> significa <code>*(V + i)</code>: l'indirizzo di partenza più i celle. Per calcolarlo servono solo l'indirizzo della prima cella e il tipo degli elementi, e un puntatore <code>int *</code> che punta a n interi consecutivi li fornisce entrambi. Il calcolo non sa, e non ha bisogno di sapere, se quelle celle stanno nella pila o nello heap; per questo nessuno controlla che i sia minore di n, e superarlo è un errore come negli array normali.</div>
+</div>
+<!--trace:t17_malloc|Due puntatori, un blocco|{"7":"malloc crea un blocco senza nome nello heap: lo si raggiunge solo tramite p.","9":"q = p copia l'indirizzo: ora due puntatori indicano lo STESSO blocco.","10":"Modificare attraverso q cambia anche ciò che si legge con p.","12":"Il blocco viene liberato…","13":"…p torna sicuro (NULL), ma q punta ancora a memoria liberata: riferimento fluttuante."}-->
+<div class="read">
+<h2>I due errori della gestione manuale</h2>
+<table><tr><th></th><th>Spazzatura (garbage)</th><th>Riferimento fluttuante (dangling)</th></tr>
+<tr><td>Che cos'è</td><td>memoria allocata che nessun puntatore raggiunge più</td><td>puntatore a memoria già liberata</td></tr>
+<tr><td>Come nasce</td><td><code>p = malloc(…); p = q;</code> senza liberare prima</td><td><code>q = p; free(p);</code> e poi si usa q</td></tr>
+<tr><td>Conseguenza</td><td>spreco; nei programmi lunghi la memoria finisce</td><td>errore: si legge o scrive memoria che può essere di altri</td></tr></table>
+<p>Un'abitudine prudente: <code>free(p); p = NULL;</code>, e non tenere altri puntatori al blocco liberato.</p>
+
+<h2>Verifica</h2>
+<div class="quiz"><p class="qq">Una funzione esegue <code>int *p = malloc(sizeof(int)); *p = 5; return p;</code>. Il chiamante può usare il valore?</p><div class="opts">
+<button data-ok>sì: il blocco è nello heap e sopravvive</button><button>no: p era locale</button><button>solo se p è static</button></div>
+<p class="qe">p muore con la funzione, ma il suo valore (l'indirizzo del blocco) viene restituito, e il blocco resta finché qualcuno non lo libera.</p></div>
+<div class="quiz"><p class="qq">Dopo <code>p = malloc(…); p = malloc(…);</code> che cosa è successo al primo blocco?</p><div class="opts">
+<button>è stato liberato</button><button data-ok>è diventato spazzatura</button><button>è stato riusato</button></div>
+<p class="qe">Nessuno ne conosce più l'indirizzo: resta occupato fino alla fine del programma.</p></div>
+
+<div class="sum"><b>In sintesi.</b> malloc dà un indirizzo nello heap, free lo restituisce. Due puntatori possono indicare lo stesso blocco. Non perdere l'ultimo puntatore a un blocco vivo, e non usare un puntatore a un blocco liberato.</div>
+</div>

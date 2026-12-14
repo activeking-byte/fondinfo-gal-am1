@@ -1,0 +1,9 @@
+<!--schema {"id": "eof", "nome": "Lettura di un file fino alla fine", "lez": "20_file", "cosa": "Leggere un file finché i dati non finiscono"}-->
+<div class="read">
+<div class="key"><b>QUANDO RICONOSCERLO</b>Il testo dice che un file contiene dati "in numero non noto" o "uno per riga", senza un terminatore.</div>
+<table><tr><th>Stato</th><th>Inizio</th><th>Passo</th><th>Fine</th></tr>
+<tr><td>il dato appena letto, più lo stato del problema</td><td><code>fopen</code> e controllo che non restituisca NULL</td><td>la lettura sta nella condizione: <code>while (fscanf(f, "%d", &amp;n) == 1)</code></td><td>fscanf non riesce più a leggere un dato; poi <code>fclose</code></td></tr></table>
+<!--code:schemi/eof.c#main|Somma dei numeri di un file-->
+<p>È la lettura fino a un terminatore della lezione 6 in cui il terminatore è la fine del file: la lettura nella condizione fa da "lettura prima del ciclo" e da "lettura in fondo al corpo" insieme.</p>
+<div class="trap"><b>Errori tipici.</b> Scrivere <code>while (!feof(f))</code>: l'ultimo dato viene elaborato due volte. Confrontare con <code>!= EOF</code>: con un dato non numerico il ciclo non termina. Non controllare il risultato di fopen.</div>
+</div>

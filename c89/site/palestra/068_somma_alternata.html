@@ -1,0 +1,12 @@
+<div class="ex" data-id="P.068" data-g="1" data-lez="08,17" data-schemi="ricorsione" data-usa=""><div class="et"><span>P.068</span>Somma alternata</div>
+<p>Scrivi la funzione prima del main. La funzione ricorsiva <code>int Alterna(int V[], int n)</code> restituisce V[0] - V[1] + V[2] - V[3] + ... calcolata sui primi <code>n</code> elementi di <code>V</code>: somma gli elementi di posizione pari e sottrae quelli di posizione dispari. Con <code>n</code> = 0 vale 0. Usa la riduzione <code>V + 1</code>, <code>n - 1</code>, senza cicli e senza parametri in più per ricordare il segno. Il main legge <code>n</code> (da 0 a 100), poi <code>n</code> interi, e stampa il risultato seguito da un a capo. Per esempio con 4 10 3 5 1 si stampa 11, perché 10 - 3 + 5 - 1 = 11.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>4 10 3 5 1</code> → <code>11</code></div>
+<div><code>3 1 2 3</code> → <code>2</code></div>
+<div><code>1 -7</code> → <code>-7</code></div>
+<div><code>0</code> → <code>0</code></div>
+</div>
+<div class="ind1"><p>Vedi lo schema <a href="#schema-ricorsione" data-go="schema-ricorsione">Caso base e passo ricorsivo</a>. Nel resto dell'array, che comincia da <code>V[1]</code>, i segni da applicare sono gli stessi di prima o sono cambiati? Se sono cambiati, come si ottiene il risultato giusto dal valore della chiamata?</p></div>
+<div class="ind2"><p>Stato: la parte di array che inizia in <code>V</code>, lunga <code>n</code>. Caso base: <code>n == 0</code>, risultato 0. Passo: <code>Alterna(V + 1, n - 1)</code> calcola <code>V[1] - V[2] + ...</code>, cioè tutti i segni opposti a quelli che servono nel resto; la risposta è allora <code>V[0] - Alterna(V + 1, n - 1)</code>.</p></div>
+<details class="sol"><summary>Soluzione</summary><p>La somma richiesta si può scrivere V[0] - (V[1] - V[2] + V[3] - ...): dentro la parentesi i segni sono quelli che la funzione stessa darebbe a un array che inizia da <code>V[1]</code>, perché il primo elemento ha il segno più. Perciò non serve alcun parametro per il segno: la sottrazione davanti alla chiamata lo inverte a ogni livello. Il caso base è la parte vuota, che vale 0, e anche con <code>n</code> = 1 il risultato è <code>V[0] - 0</code>, cioè <code>V[0]</code>. Con 10 3 5 1 le chiamate si chiudono da destra: l'ultimo elemento dà 1 - 0 = 1, poi 5 - 1 = 4, poi 3 - 4 = -1, infine 10 - (-1) = 11, che è proprio 10 - 3 + 5 - 1.</p><!--code:palestra/068.c#main--></details>
+</div>

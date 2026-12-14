@@ -1,0 +1,228 @@
+<h2>Esercizi: la scala</h2>
+<p class="ladder">Il gradino 0 prende un elemento per volta (una cella, l'inizializzazione, la scansione con il <code>for</code>, la cella successiva, il massimo, il conteggio) su array di 5 o meno celle, sempre con i dati scritti nel testo. Dal gradino 1 in poi, salvo diversa indicazione, ogni programma legge prima il numero n di elementi e poi gli n interi; nel gradino 0 i dati sono quelli del testo o l'input è descritto nell'esercizio. Il primo gradino prende un gesto alla volta (memorizzare e scorrere, scegliere le posizioni, cercare il massimo, cercare un valore, confrontare due array); il secondo li combina nei grattacieli e nelle ricerche ripetute; il terzo chiede di interrogare, per ogni elemento, il resto dell'array; il problema finale riunisce conteggio e ricerca.</p>
+
+<h3 class="step">Gradino 0 · base base</h3>
+
+<div class="ex" data-id="08.0.1" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.1</span>Le celle di un array</div>
+<p>Dichiara <code>int V[3];</code> e leggi tre interi, uno per volta, nelle celle <code>V[0]</code>, <code>V[1]</code> e <code>V[2]</code> con tre <code>scanf</code> distinte. Stampa poi le tre celle da <code>V[2]</code> a <code>V[0]</code>, separate da uno spazio. Per esempio, letti 1 2 3, stampa <code>3 2 1</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>1 2 3</code> → <code>3 2 1</code></div>
+<div><code>5 5 5</code> → <code>5 5 5</code></div>
+<div><code>-1 0 7</code> → <code>7 0 -1</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Ogni cella <code>V[k]</code> si usa come una variabile qualsiasi, anche in <code>scanf</code> con l'indirizzo <code>&amp;V[k]</code>. Gli indici partono da 0: un array di tre celle ha <code>V[0]</code>, <code>V[1]</code> e <code>V[2]</code>, e la cella <code>V[3]</code> non esiste.</p><!--code:ex/08_0_1.c#main--></details>
+</div>
+
+<div class="ex" data-id="08.0.2" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.2</span>Inizializzare un array</div>
+<p>Dichiara <code>int V[5] = {3, 1, 4};</code> e stampa le cinque celle su una riga, nell'ordine, separate da uno spazio. Il programma non legge nulla. Prima di eseguire, prevedi che cosa contengono le ultime due celle.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>(il programma non legge nulla)</code> → <code>3 1 4 0 0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Con meno valori di quanti sono le celle, l'inizializzazione riempie le prime posizioni e porta a 0 tutte le altre: <code>V[3]</code> e <code>V[4]</code> valgono 0. Questo vale solo nella dichiarazione: più avanti nel programma <code>V</code> non si può più assegnare con le graffe.</p><!--code:ex/08_0_2.c#main--></details>
+</div>
+
+<div class="ex" data-id="08.0.3" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.3</span>Riempire e scorrere</div>
+<p>Con <code>#define DIM 5</code>, leggi cinque interi in un array con un <code>for</code>. Poi, con un secondo <code>for</code>, stampa una riga per cella nella forma <code>i v</code>, dove i è l'indice della cella e v il suo contenuto. Per esempio, letti 3 1 4 1 5, la prima riga è <code>0 3</code> e l'ultima <code>4 5</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>3 1 4 1 5</code> → <code>0 3↵1 1↵2 4↵3 1↵4 5</code></div>
+<div><code>0 0 0 0 0</code> → <code>0 0↵1 0↵2 0↵3 0↵4 0</code></div>
+<div><code>9 8 7 6 5</code> → <code>0 9↵1 8↵2 7↵3 6↵4 5</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Il primo <code>for</code> scrive nella cella <code>V[i]</code> con <code>scanf</code>, il secondo la rilegge. Gli indici vanno da 0 a DIM − 1, quindi la condizione è <code>i &lt; DIM</code>, non <code>i &lt;= DIM</code>. L'indice e il contenuto sono due cose diverse: nell'ultima riga dell'esempio l'indice è 4 e il contenuto è 5.</p><!--code:ex/08_0_3.c#main--></details>
+</div>
+
+<div class="ex" data-id="08.0.4" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.4</span>La cella successiva</div>
+<p>Con <code>#define DIM 5</code>, leggi cinque interi in un array. Per ogni cella tranne l'ultima stampa, su una riga, la somma del suo contenuto e di quello della cella che la segue. Per esempio, letti 1 2 3 4 5, si stampano 3, 5, 7 e 9.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>1 2 3 4 5</code> → <code>3↵5↵7↵9</code></div>
+<div><code>0 0 0 0 0</code> → <code>0↵0↵0↵0</code></div>
+<div><code>5 -5 5 -5 5</code> → <code>0↵0↵0↵0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>L'indice può essere un'espressione: <code>V[i + 1]</code> è la cella dopo <code>V[i]</code>. L'ultima cella, <code>V[DIM - 1]</code>, non ha un successivo: con <code>i = DIM - 1</code> la lettura di <code>V[i + 1]</code> andrebbe fuori dall'array. Per questo il ciclo si ferma prima, con <code>i &lt; DIM - 1</code>, e produce DIM − 1 somme.</p><!--code:ex/08_0_4.c#main--></details>
+</div>
+
+<div class="ex" data-id="08.0.5" data-g="0" data-usa="" data-schemi="massimo"><div class="et"><span>0.5</span>Il massimo di un array</div>
+<p>Con <code>#define DIM 5</code>, leggi cinque interi, anche negativi, in un array e stampa il maggiore. Per esempio, letti 3 −7 9 2 9, stampa <code>9</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>3 -7 9 2 9</code> → <code>9</code></div>
+<div><code>-4 -2 -9 -8 -6</code> → <code>-2</code></div>
+<div><code>5 5 5 5 5</code> → <code>5</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Lo stato è il maggiore tra le celle esaminate finora. Parte da <code>V[0]</code>, la soluzione per una cella sola, non da 0, perché i dati possono essere tutti negativi. La scansione può allora cominciare da <code>i = 1</code> e sostituisce <code>max</code> quando trova una cella strettamente maggiore.</p><!--code:ex/08_0_5.c#main--></details>
+</div>
+
+<div class="ex" data-id="08.0.6" data-g="0" data-usa="" data-schemi="contatore"><div class="et"><span>0.6</span>Quante celle valgono x</div>
+<p>Con <code>#define DIM 5</code>, leggi cinque interi in un array e poi un intero x. Stampa quante celle dell'array valgono x. Per esempio, letti 1 2 1 3 1 e poi x = 1, stampa <code>3</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>1 2 1 3 1↵1</code> → <code>3</code></div>
+<div><code>4 5 6 7 8↵9</code> → <code>0</code></div>
+<div><code>7 7 7 7 7↵7</code> → <code>5</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Si esaminano tutte le celle, senza fermarsi alla prima: il contatore <code>c</code> parte da 0 e aumenta di 1 per ogni cella uguale a x. Il confronto si scrive con <code>==</code>. Se x non compare il contatore resta 0, se tutte le celle sono uguali a x arriva a DIM.</p><!--code:ex/08_0_6.c#main--></details>
+</div>
+
+<h3 class="step">Gradino 1 · mattoni</h3>
+<div class="ex" data-id="08.1.1" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.1</span>Stampa al contrario</div>
+<p>Il programma legge un intero n (1 ≤ n ≤ 100) e poi n interi, e li stampa in ordine inverso su una sola riga, separati da uno spazio, senza spazio dopo l'ultimo. Per esempio, con n = 4 e i numeri 1 2 3 4 stampa <code>4 3 2 1</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>4↵1 2 3 4</code> → <code>4 3 2 1</code></div>
+<div><code>1↵7</code> → <code>7</code></div>
+<div><code>3↵5 -2 8</code> → <code>8 -2 5</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Prima di stampare il primo numero bisogna averli letti tutti, quindi vanno conservati: un array di DIM celle, di cui si usano le prime n. La lettura riempie <code>V[0]</code> … <code>V[n-1]</code>; <code>&amp;V[i]</code> si scrive come per qualunque variabile int. La stampa scorre gli indici da n−1 fino a 0 compreso. Per non lasciare uno spazio finale, lo spazio si stampa <em>prima</em> di ogni numero tranne il primo stampato, che è quello con i = n−1. Questo modo di separare gli elementi si riusa in tutta la scala.</p><!--code:ex/08_1_1.c#main--></details>
+</div>
+
+<div class="ex" data-id="08.1.2" data-g="1" data-usa="" data-schemi="accumulatore"><div class="et"><span>1.2</span>Somma nelle posizioni pari</div>
+<p>Il programma legge n (1 ≤ n ≤ 100) e poi n interi, e stampa la somma degli elementi che stanno in posizione pari, cioè <code>V[0] + V[2] + V[4] + …</code>. Conta la posizione, non il valore. Per esempio, con i numeri 10 3 20 7 1 la somma è 10 + 20 + 1 = 31.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>5↵10 3 20 7 1</code> → <code>31</code></div>
+<div><code>1↵-4</code> → <code>-4</code></div>
+<div><code>4↵1 100 1 100</code> → <code>2</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Basta far avanzare l'indice di 2 a ogni giro partendo da 0. La condizione <code>i &lt; n</code> funziona sia con n pari sia con n dispari: l'ultimo indice visitato è il più grande indice pari minore di n. L'accumulatore parte da 0, come nella lezione 6. In alternativa si scorrono tutti gli indici e si somma solo quando <code>i % 2 == 0</code>: il risultato è lo stesso, con il doppio dei giri.</p><!--code:ex/08_1_2.c#main--></details>
+</div>
+
+<div class="ex" data-id="08.1.3" data-g="1" data-usa="" data-schemi="massimo"><div class="et"><span>1.3</span>Il massimo e la sua posizione</div>
+<p>Il programma legge n (1 ≤ n ≤ 100) e poi n interi, e stampa il valore massimo e la posizione della sua <em>prima</em> occorrenza, nel formato <code>max 9 in posizione 2</code>. Per esempio, con 3 1 9 2 9 il massimo 9 compare nelle posizioni 2 e 4, e si stampa la 2.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>5↵3 1 9 2 9</code> → <code>max 9 in posizione 2</code></div>
+<div><code>1↵-5</code> → <code>max -5 in posizione 0</code></div>
+<div><code>3↵-7 -2 -3</code> → <code>max -2 in posizione 1</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Rispetto al massimo della lezione 6 basta ricordare la posizione <code>imax</code>: il valore si ricava sempre come <code>V[imax]</code>. Lo stato iniziale è il primo elemento (imax = 0), che esiste perché n ≥ 1; poi si confrontano gli elementi da 1 a n−1. Il confronto è stretto (<code>&gt;</code>): un valore uguale al massimo corrente non lo sostituisce, e così resta la prima occorrenza. Partire da imax = 0 invece che da un valore fisso come 0 rende corretto il programma anche con tutti i numeri negativi.</p><!--code:ex/08_1_3.c#main--></details>
+</div>
+
+<div class="ex" data-id="08.1.4" data-g="1" data-usa="" data-schemi="ricerca"><div class="et"><span>1.4</span>Ricerca lineare</div>
+<p>Il programma legge n (0 ≤ n ≤ 100), poi n interi, poi un intero x. Se x compare nell'array stampa <code>trovato in posizione p</code>, dove p è la posizione della prima occorrenza; altrimenti stampa <code>assente</code>. Per esempio, cercando 8 in 4 8 15 16 8 si stampa <code>trovato in posizione 1</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>5↵4 8 15 16 8↵8</code> → <code>trovato in posizione 1</code></div>
+<div><code>3↵1 2 3↵3</code> → <code>trovato in posizione 2</code></div>
+<div><code>0↵5</code> → <code>assente</code></div>
+</div>
+<details><summary>Soluzione</summary><p>È lo schema della lezione: il ciclo avanza finché ci sono elementi <em>e</em> l'elemento corrente non è x. Ha due uscite, e dopo il ciclo il valore di i dice quale: se <code>i &lt; n</code> ci si è fermati su x, altrimenti l'array è finito senza trovarlo. Il controllo <code>i &lt; n</code> sta a sinistra del <code>&amp;&amp;</code>, così quando i vale n il cortocircuito impedisce di leggere <code>V[n]</code>. Con n = 0 la condizione è falsa subito e si stampa <code>assente</code>.</p><!--code:ex/08_1_4.c#main--></details>
+</div>
+
+<div class="ex" data-id="08.1.5" data-g="1" data-usa="" data-schemi="flag"><div class="et"><span>1.5</span>Due array uguali</div>
+<p>Il programma legge n (1 ≤ n ≤ 100), poi gli n interi di un array A, poi gli n interi di un array B. Stampa <code>uguali</code> se <code>A[i] == B[i]</code> per ogni i, altrimenti <code>diversi in posizione p</code>, dove p è la prima posizione in cui differiscono. Per esempio, con A = 1 2 3 4 e B = 1 2 0 4 si stampa <code>diversi in posizione 2</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>3↵1 2 3↵1 2 3</code> → <code>uguali</code></div>
+<div><code>4↵1 2 3 4↵1 2 0 4</code> → <code>diversi in posizione 2</code></div>
+<div><code>1↵5↵6</code> → <code>diversi in posizione 0</code></div>
+</div>
+<details><summary>Soluzione</summary><p><code>A == B</code> non confronta i contenuti (confronta indirizzi), quindi si confronta elemento per elemento. È una ricerca lineare come in 1.4, in cui si cerca la prima posizione con <code>A[i] != B[i]</code>: il ciclo avanza finché gli elementi coincidono, e si ferma alla prima differenza oppure alla fine. Se alla fine <code>i == n</code> non c'è stata nessuna differenza.</p><!--code:ex/08_1_5.c#main--></details>
+</div>
+
+<h3 class="step">Gradino 2 · combinare</h3>
+<div class="ex" data-id="08.2.1" data-g="2" data-usa="08.1.3" data-schemi="massimo,contatore"><div class="et"><span>2.1</span>Grattacieli all'alba</div>
+<p class="uses">Parte da: 1.3</p>
+<p>Il programma legge n (1 ≤ n ≤ 100) e poi le altezze di n grattacieli (interi positivi), elencati da sinistra a destra. Il sole dell'alba arriva da sinistra: un grattacielo è illuminato se è strettamente più alto di tutti quelli alla sua sinistra; il primo lo è sempre. Stampa su una riga le posizioni dei grattacieli illuminati, separate da uno spazio. Per esempio, con 3 1 4 4 6 2 sono illuminati quelli in posizione 0, 2 e 4: il secondo 4 è nascosto dal primo.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>6↵3 1 4 4 6 2</code> → <code>0 2 4</code></div>
+<div><code>1↵5</code> → <code>0</code></div>
+<div><code>4↵9 8 7 6</code> → <code>0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>In 1.3 interessava solo il massimo finale; qui interessa ogni momento in cui il massimo parziale cambia. Lo stato è <code>ombra</code>, l'altezza massima vista finora, che parte da 0 perché nessun edificio è ancora stato visto. Un grattacielo più alto dell'ombra è illuminato e diventa la nuova ombra; il confronto stretto lascia in ombra un grattacielo alto quanto il massimo precedente. Il grattacielo 0 è sempre il primo stampato (le altezze sono positive), quindi lo spazio va prima di ogni posizione diversa da 0.</p><!--code:ex/08_2_1.c#main--></details>
+</div>
+
+<div class="ex" data-id="08.2.2" data-g="2" data-usa="08.1.1,08.2.1" data-schemi="massimo,contatore"><div class="et"><span>2.2</span>Alba e tramonto</div>
+<p class="uses">Parte da: 1.1, 2.1</p>
+<p>Stessi dati di 2.1. Il programma stampa su due righe quanti grattacieli sono illuminati all'alba (sole da sinistra, come in 2.1) e quanti al tramonto (sole da destra: un grattacielo è illuminato se è strettamente più alto di tutti quelli alla sua destra), nel formato <code>alba: 3</code> e <code>tramonto: 2</code>. Per esempio, con 3 1 4 4 6 2 all'alba sono illuminati 3, 4 e 6, al tramonto 2 e 6.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>6↵3 1 4 4 6 2</code> → <code>alba: 3↵tramonto: 2</code></div>
+<div><code>1↵5</code> → <code>alba: 1↵tramonto: 1</code></div>
+<div><code>4↵1 2 3 4</code> → <code>alba: 4↵tramonto: 1</code></div>
+</div>
+<details><summary>Soluzione</summary><p>All'alba si ripete 2.1 contando invece di stampare. Al tramonto il ragionamento è lo stesso, ma la "sinistra" del sole è la destra dell'array: si scorrono gli indici da n−1 a 0, come nella stampa al contrario di 1.1, con una nuova ombra che riparte da 0. I dati restano nell'array, quindi si possono scorrere due volte in versi opposti: con la sola lettura della lezione 6 non si potrebbe.</p><!--code:ex/08_2_2.c#main--></details>
+</div>
+
+<div class="ex" data-id="08.2.3" data-g="2" data-usa="08.1.1,08.1.5" data-schemi="flag"><div class="et"><span>2.3</span>Array simmetrico</div>
+<p class="uses">Parte da: 1.1, 1.5</p>
+<p>Il programma legge n (1 ≤ n ≤ 100) e poi n interi, e stampa <code>simmetrico</code> se la sequenza letta da destra a sinistra è uguale a quella letta da sinistra a destra (cioè <code>V[i] == V[n-1-i]</code> per ogni i), altrimenti <code>non simmetrico</code>. Per esempio, 1 2 3 2 1 è simmetrico, 1 2 2 3 no.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>5↵1 2 3 2 1</code> → <code>simmetrico</code></div>
+<div><code>4↵1 2 2 3</code> → <code>non simmetrico</code></div>
+<div><code>1↵7</code> → <code>simmetrico</code></div>
+</div>
+<details><summary>Soluzione</summary><p>È il confronto di 1.5 in cui il secondo array è lo stesso letto al contrario, come in 1.1: all'indice i corrisponde l'indice <code>n-1-i</code>. Basta arrivare a metà, <code>i &lt; n/2</code>: oltre, si rifarebbero gli stessi confronti a coppie scambiate; con n dispari l'elemento centrale è confrontato con se stesso e non serve guardarlo. Ci si ferma alla prima differenza; se il ciclo arriva a n/2 tutte le coppie coincidono.</p><!--code:ex/08_2_3.c#main--></details>
+</div>
+
+<div class="ex" data-id="08.2.4" data-g="2" data-usa="08.1.4" data-schemi="ricerca,contatore"><div class="et"><span>2.4</span>Quanti elementi di B stanno in A</div>
+<p class="uses">Parte da: 1.4</p>
+<p>Il programma legge n e gli n interi di A, poi m e gli m interi di B (0 ≤ n, m ≤ 100). Stampa quanti elementi di B compaiono almeno una volta in A; ogni elemento di B si conta per conto suo, anche se è ripetuto. Per esempio, con A = 4 7 1 e B = 1 2 7 7 la risposta è 3: l'1 e i due 7.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>3↵4 7 1↵4↵1 2 7 7</code> → <code>3</code></div>
+<div><code>2↵5 6↵0</code> → <code>0</code></div>
+<div><code>0↵3↵1 2 3</code> → <code>0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Per ogni elemento <code>B[j]</code> si esegue la ricerca lineare di 1.4 con x = <code>B[j]</code>, e se l'esito è "trovato" si incrementa il contatore. La ricerca sta dentro il ciclo su j, quindi il suo indice i va riportato a 0 all'inizio di ogni ricerca: se lo si azzerasse una volta sola prima dei cicli, dalla seconda ricerca in poi si partirebbe dal punto in cui si era fermata la precedente.</p><!--code:ex/08_2_4.c#main--></details>
+</div>
+
+<h3 class="step">Gradino 3 · ragionare</h3>
+<div class="ex" data-id="08.3.1" data-g="3" data-usa="08.1.3" data-schemi="massimo"><div class="et"><span>3.1</span>Oro e argento</div>
+<p class="uses">Parte da: 1.3 e il primo e secondo massimo della lezione 6</p>
+<p>Il programma legge n (2 ≤ n ≤ 100) e poi n interi, e stampa i due valori più grandi nel formato <code>primo 9 secondo 7</code>. Il primo e il secondo vengono da due elementi diversi dell'array: se il massimo compare due volte, il secondo è uguale al primo. Per esempio, con 9 3 9 si stampa <code>primo 9 secondo 9</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>5↵4 9 1 7 3</code> → <code>primo 9 secondo 7</code></div>
+<div><code>3↵9 3 9</code> → <code>primo 9 secondo 9</code></div>
+<div><code>2↵1 2</code> → <code>primo 2 secondo 1</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Lo stato sono due variabili, <code>primo</code> e <code>secondo</code>, con l'invariante "sono i due valori più grandi tra gli elementi già esaminati, con primo ≥ secondo". All'inizio si prendono i primi due elementi, messi in ordine. Per ogni elemento successivo ci sono tre casi: supera il primo (il vecchio primo scende a secondo), supera solo il secondo (lo sostituisce), oppure non cambia nulla. L'ordine dei due test conta: se si controllasse prima il secondo, un nuovo massimo finirebbe al posto sbagliato. Nel caso 9 3 9 il secondo 9 non supera il primo ma supera il 3, quindi diventa il secondo.</p><!--code:ex/08_3_1.c#main--></details>
+</div>
+
+<div class="ex" data-id="08.3.2" data-g="3" data-usa="08.1.4,08.2.4" data-schemi="flag,ricerca"><div class="et"><span>3.2</span>Tutti distinti?</div>
+<p class="uses">Parte da: 1.4, 2.4</p>
+<p>Il programma legge n (1 ≤ n ≤ 100) e poi n interi. Se sono tutti diversi tra loro stampa <code>tutti distinti</code>; altrimenti stampa <code>ripetuto: x</code>, dove x è il valore del primo elemento (quello di indice più piccolo) che ricompare più avanti nell'array. Per esempio, con 3 8 1 8 3 si stampa <code>ripetuto: 3</code>: anche l'8 è ripetuto, ma il 3 sta in posizione 0, prima dell'8.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>5↵3 8 1 8 3</code> → <code>ripetuto: 3</code></div>
+<div><code>3↵2 5 5</code> → <code>ripetuto: 5</code></div>
+<div><code>1↵5</code> → <code>tutti distinti</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Per ogni elemento <code>V[i]</code> ci si chiede se ricompare più avanti: è la ricerca di 1.4, con x = <code>V[i]</code>, fatta solo nelle posizioni da i+1 a n−1, ripetuta per ogni i come in 2.4. Cercare solo a destra basta, perché ogni coppia di posizioni (i, j) con i &lt; j viene esaminata esattamente una volta, quando si è sul suo elemento di sinistra; e garantisce che il primo i trovato sia proprio quello richiesto. La variabile <code>rip</code> nella condizione del ciclo esterno lo ferma appena la risposta è nota; il valore va salvato in x perché, dopo l'ultimo giro, il <code>i++</code> del for sposta già l'indice.</p><!--code:ex/08_3_2.c#main--></details>
+</div>
+
+<div class="ex" data-id="08.3.3" data-g="3" data-usa="08.1.3,08.2.4" data-schemi="contatore,massimo"><div class="et"><span>3.3</span>Il valore più frequente</div>
+<p class="uses">Parte da: 1.3, 2.4</p>
+<p>Il programma legge n (1 ≤ n ≤ 100) e poi n interi, e stampa il valore che compare più volte e il numero delle sue occorrenze, nel formato <code>valore 5, occorrenze 3</code>. In caso di parità vince il valore la cui prima occorrenza viene prima. Per esempio, in 4 5 1 5 4 5 2 il 5 compare 3 volte; in 2 7 7 2 vince il 2.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>7↵4 5 1 5 4 5 2</code> → <code>valore 5, occorrenze 3</code></div>
+<div><code>4↵2 7 7 2</code> → <code>valore 2, occorrenze 2</code></div>
+<div><code>1↵-3</code> → <code>valore -3, occorrenze 1</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Per ogni i si contano le occorrenze di <code>V[i]</code> in tutto l'array, con un contatore azzerato all'inizio di ogni conteggio, come l'indice della ricerca in 2.4. Su questi conteggi si cerca il massimo come in 1.3, ricordando il valore e il conteggio migliori. Il confronto stretto fa vincere, a parità, il primo indice esaminato, cioè il valore che compare per primo. Un valore ripetuto viene contato più volte (una per ogni sua occorrenza) con lo stesso risultato: è uno spreco di tempo, non un errore.</p><!--code:ex/08_3_3.c#main--></details>
+</div>
+
+<h3 class="step">Problema finale</h3>
+<div class="ex final" data-id="08.F.1" data-g="F" data-usa="08.1.1,08.1.4,08.3.3" data-schemi="contatore"><div class="et"><span>F</span>Valori unici e valori distinti</div>
+<p class="uses">Si costruisce con: 1.1, 1.4, 3.3</p>
+<p>Il programma legge n (1 ≤ n ≤ 100) e poi n interi, e stampa due righe. Sulla prima, i valori che compaiono <em>esattamente una volta</em> nell'array, nell'ordine in cui si trovano, separati da uno spazio; se non ce ne sono, la parola <code>nessuno</code>. Sulla seconda, <code>distinti: d</code>, dove d è il numero di valori diversi presenti. Per esempio, in 4 2 4 5 2 4 9 compaiono una sola volta il 5 e il 9, e i valori diversi sono quattro (4, 2, 5, 9): si stampa <code>5 9</code> e poi <code>distinti: 4</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>7↵4 2 4 5 2 4 9</code> → <code>5 9↵distinti: 4</code></div>
+<div><code>4↵3 3 3 3</code> → <code>nessuno↵distinti: 1</code></div>
+<div><code>1↵8</code> → <code>8↵distinti: 1</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Le due richieste sono indipendenti e si risolvono una dopo l'altra. Per la prima riga si conta, per ogni i, quante volte <code>V[i]</code> compare in tutto l'array, esattamente come in 3.3; si stampa <code>V[i]</code> se il conteggio è 1. Il primo valore stampato non ha una posizione nota in anticipo, quindi la regola dello spazio di 1.1 diventa: si stampa lo spazio se è già stato stampato qualcosa, e per saperlo si tiene il contatore <code>stampati</code>, che alla fine dice anche se scrivere <code>nessuno</code>. Per la seconda riga si contano i valori "nuovi": <code>V[i]</code> è nuovo se non compare nelle posizioni da 0 a i−1, cioè se la ricerca di 1.4, limitata a quelle posizioni, fallisce. Ogni valore diverso viene così contato una sola volta, alla sua prima occorrenza.</p><!--code:ex/08_F_1.c#main--></details>
+</div>
+
+<h3 class="step">Ripasso</h3>
+
+<div class="ex" data-id="08.R.1" data-g="R" data-usa="08.1.2,06.2.1" data-schemi="accumulatore,contatore"><div class="et"><span>R1</span>Sopra la media</div>
+<p class="uses">Ti servono: la <a href="#programma">lezione 2</a> (cast e <code>%.2f</code>), la <a href="#metodo">lezione 6</a> (la media reale), la <a href="#cicli">lezione 5</a>, la <a href="#array">lezione 8</a>, gli schemi <a href="#schema-accumulatore">accumulatore</a> e <a href="#schema-contatore">contatore</a>, e gli esercizi <a href="#array/ex-08.1.2">1.2 della lezione 8</a> e <a href="#metodo/ex-06.2.1">2.1 della lezione 6</a>.</p>
+<p>Il programma legge n (1 ≤ n ≤ 100) e poi n interi. Stampa la media dei valori con due decimali, nella forma <code>media: m</code>, e sulla riga successiva quanti valori sono strettamente maggiori della media, nella forma <code>sopra la media: k</code>. Per esempio, in 10 20 30 40 la media è 25,00 e i valori sopra la media sono due (30 e 40).</p>
+<div class="prova"><b>Prova con</b>
+<div><code>4↵10 20 30 40</code> → <code>media: 25.00↵sopra la media: 2</code></div>
+<div><code>1↵5</code> → <code>media: 5.00↵sopra la media: 0</code></div>
+<div><code>3↵-4 0 3</code> → <code>media: -0.33↵sopra la media: 2</code></div>
+</div>
+<details><summary>Soluzione</summary><p>La media si conosce solo dopo aver visto tutti i dati, ma il confronto con ciascun dato richiede di averla: per questo i valori vanno conservati in un array e i passaggi sono due. Nel primo si legge e si accumula la somma (schema dell'accumulatore); poi si calcola la media in modo reale con il cast, <code>(double)somma / n</code>, come in 2.1 della lezione 6. Nel secondo passaggio si scorre l'array con un contatore che cresce quando <code>V[i]</code> supera la media. Il confronto è fra un intero e un <code>double</code>, quindi usa il valore reale della media, non un valore troncato: nell'ultimo esempio la media è −0,33 e lo 0 la supera, mentre una media troncata a 0 non sarebbe superata dallo 0. Con un solo elemento la media è quel valore e nessuno lo supera.</p><!--code:ex/08_R_1.c#main--></details>
+</div>
+
+<div class="ex" data-id="08.R.2" data-g="R" data-usa="06.2.3,08.1.3" data-schemi="precedente,massimo,contatore"><div class="et"><span>R2</span>Corsa crescente più lunga in un array</div>
+<p class="uses">Ti servono: la <a href="#array">lezione 8</a>, gli schemi <a href="#schema-precedente">confronto con il precedente</a>, <a href="#schema-massimo">massimo e minimo</a> e <a href="#schema-contatore">contatore</a>, e gli esercizi <a href="#metodo/ex-06.2.3">2.3 della lezione 6</a> e <a href="#array/ex-08.1.3">1.3 della lezione 8</a>.</p>
+<p>Il programma legge n (1 ≤ n ≤ 100) e poi n interi. Una corsa crescente è una sequenza di posizioni consecutive in cui ogni valore è strettamente maggiore del precedente; un singolo elemento è una corsa di lunghezza 1. Stampa la lunghezza della corsa più lunga e la posizione (da 0) in cui inizia, nella forma <code>lunghezza L, da posizione P</code>; se più corse hanno la lunghezza massima vale la prima. Per esempio, in 1 3 2 4 6 7 1 0 la corsa più lunga è 2 4 6 7, lunga 4, e inizia nella posizione 2.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>8↵1 3 2 4 6 7 1 0</code> → <code>lunghezza 4, da posizione 2</code></div>
+<div><code>1↵5</code> → <code>lunghezza 1, da posizione 0</code></div>
+<div><code>5↵1 2 0 3 1</code> → <code>lunghezza 2, da posizione 0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>È la corsa più lunga di 2.3 della lezione 6, ma sui dati di un array: il precedente non va più ricordato in una variabile, è <code>V[i - 1]</code>. Un contatore <code>lcorr</code> dà la lunghezza della corsa che finisce in posizione i: cresce di uno se <code>V[i] &gt; V[i - 1]</code>, altrimenti torna a 1 perché V[i] apre una nuova corsa. Il massimo si aggiorna con il confronto stretto, che a parità lascia la prima corsa trovata. La posizione d'inizio si ricava senza ricordarla a parte: una corsa lunga lcorr che termina in i comincia in <code>i - lcorr + 1</code>. Il ciclo parte da i = 1, perché V[0] è già una corsa di lunghezza 1 e non ha un precedente.</p><!--code:ex/08_R_2.c#main--></details>
+</div>

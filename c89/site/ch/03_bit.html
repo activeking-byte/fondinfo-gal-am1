@@ -1,0 +1,84 @@
+<!--meta {"id":"bit","n":"3","lv":1,"t":"Bit, numeri e caratteri","min":40,"req":["programma"],"goal":"Capire come una fila di 0 e 1 diventa un numero, un negativo, un reale o un carattere, e perché le regole di conversione funzionano."}-->
+<div class="read">
+<div class="key"><b>IDEA CHIAVE</b>Con n bit esistono esattamente 2<sup>n</sup> configurazioni diverse, e nient'altro. Rappresentare dei numeri significa decidere quale numero associare a ciascuna configurazione: naturali, negativi e reali sono tre scelte diverse fatte sugli stessi bit.</div>
+
+<h2>1. Contare con due simboli</h2>
+<p>Nel sistema decimale hai dieci simboli. Quando li hai usati tutti (dopo il 9) non inventi un simbolo nuovo: torni a 0 e aggiungi 1 nella posizione a sinistra. Per questo ogni posizione vale dieci volte quella alla sua destra, e <code>304</code> significa 3·100 + 0·10 + 4·1.</p>
+<p>In base 2 si fa la stessa cosa con due soli simboli. Dopo 1 si torna a 0 con un riporto, quindi ogni posizione vale il <strong>doppio</strong> di quella a destra: 1, 2, 4, 8, 16, 32, 64, 128. <code>1101</code> significa 8 + 4 + 0 + 1 = 13.</p>
+</div>
+<div class="bw" data-v="13"></div>
+<div class="read">
+<h2>2. Da decimale a binario, e perché funziona</h2>
+<p>Ogni naturale si può scrivere come <strong>n = 2·q + r</strong>, con r uguale a 0 o 1. Ma in binario moltiplicare per 2 significa spostare tutti i bit di una posizione a sinistra, esattamente come moltiplicare per 10 in decimale aggiunge uno zero. Quindi:</p>
+<p>r è l'ultimo bit di n (dice se n è pari o dispari), e q è il numero formato da <em>tutti gli altri bit</em>. Dividendo q per 2 si ottiene il bit successivo, e così via fino a q = 0. I resti escono dal bit meno significativo al più significativo, per questo si leggono al contrario.</p>
+<table><tr><th>n</th><th>156</th><th>78</th><th>39</th><th>19</th><th>9</th><th>4</th><th>2</th><th>1</th></tr>
+<tr><td>n % 2</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td></tr></table>
+<p>Letti da destra: <code>10011100</code> = 128 + 16 + 8 + 4 = 156. È lo stesso ragionamento che ritroverai nel programma che stampa le cifre di un numero in qualunque base (lezioni 7 e 17).</p>
+<div class="pq"><b>PERCHÉ L'ESADECIMALE</b>16 = 2<sup>4</sup>, quindi una cifra esadecimale corrisponde esattamente a 4 bit, sempre gli stessi. Le cifre oltre il 9 sono le lettere <code>A</code>, <code>B</code>, <code>C</code>, <code>D</code>, <code>E</code>, <code>F</code>, che valgono 10, 11, 12, 13, 14, 15; ogni cifra, lettera compresa, si scrive su 4 bit come le altre. <code>1001 1100</code> è <code>9C</code>: si traduce a gruppi senza fare conti. L'ottale fa lo stesso con gruppi di 3 bit.</div>
+
+<h2>3. Il limite: il contachilometri</h2>
+<p>Con n bit il numero più grande è quello con tutti i bit a 1, e vale 2<sup>n</sup> − 1: aggiungendogli 1 i riporti attraversano tutti i bit e si otterrebbe un 1 seguito da n zeri, cioè 2<sup>n</sup>. Ma quel bit in più non c'è posto per scriverlo: <strong>si perde</strong>. Con 8 bit, 255 + 1 dà 0, proprio come un contachilometri a sei cifre che passa da 999999 a 000000. Questo è l'<em>overflow</em>: il circuito non segnala nulla, semplicemente il risultato riparte da zero.</p>
+<p>Prova nel riquadro sopra: porta i bit a <code>11111111</code> e premi "+ 1".</p>
+
+<h2>4. I negativi vengono gratis dal contachilometri</h2>
+<p>Sul contachilometri, partendo da 000000 e tornando indietro di 1 si legge 999999. E 999999 + 1 dà 000000: quel numero <em>si comporta come −1</em>. Con 8 bit vale lo stesso: <code>11111111</code> + 1 = <code>00000000</code>, quindi <code>11111111</code> può rappresentare −1. In generale −x è la configurazione che sommata a x dà 0 perdendo il riporto, cioè <strong>256 − x</strong>.</p>
+<p>Il <strong>complemento a 2</strong> è proprio questa convenzione: le configurazioni da 0 a 127 (primo bit 0) restano positive, quelle da 128 a 255 (primo bit 1) rappresentano i negativi da −128 a −1. Il vantaggio è enorme: la somma si fa con lo stesso circuito dei naturali, perché i negativi sono stati scelti apposta perché i conti tornino.</p>
+<div class="fig"><svg viewBox="0 0 520 330" xmlns="http://www.w3.org/2000/svg" font-family="Inter,Arial,sans-serif">
+<path d="M260,40 A125,125 0 0 1 260,290" fill="none" stroke="#6fd0a0" stroke-width="14" stroke-linecap="butt"/>
+<path d="M260,290 A125,125 0 0 1 260,40" fill="none" stroke="#bda2ef" stroke-width="14"/>
+<g font-family="JetBrains Mono,Menlo,monospace" font-size="12.5">
+<circle cx="260" cy="40" r="5" fill="#dde1e8"/><text x="268" y="26" fill="#dde1e8">00000000</text><text x="268" y="62" fill="#6fd0a0">0</text>
+<circle cx="347" cy="76" r="4" fill="#dde1e8"/><text x="360" y="72" fill="#dde1e8">00000001  → 1</text>
+<circle cx="173" cy="76" r="4" fill="#dde1e8"/><text x="10" y="72" fill="#dde1e8">−1 ← 11111111</text>
+<circle cx="276" cy="289" r="4" fill="#dde1e8"/><text x="292" y="306" fill="#dde1e8">01111111 → 127</text>
+<circle cx="244" cy="289" r="4" fill="#dde1e8"/><text x="40" y="306" fill="#dde1e8">−128 ← 10000000</text>
+</g>
+<text x="415" y="175" fill="#6fd0a0" font-size="14" font-weight="700">positivi</text><text x="415" y="194" fill="#a2aabb" font-size="12">primo bit 0</text>
+<text x="40" y="175" fill="#bda2ef" font-size="14" font-weight="700">negativi</text><text x="40" y="194" fill="#a2aabb" font-size="12">primo bit 1</text>
+<text x="260" y="160" fill="#a2aabb" font-size="12.5" text-anchor="middle">+1 = un passo</text><text x="260" y="178" fill="#a2aabb" font-size="12.5" text-anchor="middle">in senso orario</text>
+<path d="M232,274 Q260,262 288,274" fill="none" stroke="#ec7b72" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="260" y="250" fill="#ec7b72" font-size="12" text-anchor="middle">overflow: 127 + 1 = −128</text>
+</svg><div class="cap">Le 256 configurazioni di 8 bit disposte su un cerchio. Sommare k significa avanzare di k passi.</div></div>
+
+<h3>Perché "inverti e somma 1"</h3>
+<p>Invertire tutti i bit di x dà 255 − x: ogni bit 0 diventa 1 e viceversa, quindi x e il suo inverso sommati fanno <code>11111111</code> = 255. Aggiungendo 1 si ottiene 256 − x, che è proprio la rappresentazione di −x. Per −37: 37 = <code>00100101</code>, inverso <code>11011010</code>, più 1: <code>11011011</code> = 219 = 256 − 37.</p>
+<div class="pq"><b>PERCHÉ IL PRIMO BIT "PESA" −128</b>Se il primo bit è 1, il numero rappresentato è il valore senza segno meno 256. Il primo bit contribuisce quindi 128 − 256 = −128, gli altri il loro peso normale. Per questo <code>11011011</code> si legge anche direttamente: −128 + 64 + 16 + 8 + 2 + 1 = −37.</div>
+
+<h3>Quando c'è overflow</h3>
+<p>Sul cerchio, l'overflow è il salto tra 127 e −128 (sommando) o tra −128 e 127 (sottraendo). Un positivo e un negativo, sommati, danno un risultato compreso tra i due: non possono mai attraversare quel punto. Due numeri dello stesso segno sì: <strong>c'è overflow quando gli addendi hanno lo stesso segno e il risultato ha il segno opposto</strong>. 100 + 50 su 8 bit dà <code>10010110</code>, che si legge −106.</p>
+<p>Gli <code>int</code> del C funzionano allo stesso modo su 32 bit, da −2147483648 a 2147483647. In più, lo standard dichiara il loro overflow "comportamento non definito": non si deve mai contare su un risultato particolare.</p>
+
+<h2>5. I reali: la virgola in base 2</h2>
+<p>Dopo la virgola le posizioni continuano a dimezzarsi: 1/2, 1/4, 1/8… Quindi <code>0,101</code> = 0,5 + 0,125 = 0,625.</p>
+<p>Per convertire si usa il ragionamento del punto 2 al contrario. Moltiplicare per 2 sposta la virgola di un posto a destra: il primo bit dopo la virgola passa nella parte intera. Quindi si moltiplica per 2, la parte intera (0 o 1) è il bit successivo, e si prosegue con la parte frazionaria. 0,625 → 1,25 (1) → 0,5 (0) → 1,0 (1): <code>0,101</code>.</p>
+<p>Con 0,1 il procedimento non finisce mai: <code>0,000110011001100…</code>. Il motivo è lo stesso per cui 1/3 in decimale è 0,333…: una frazione ha un numero finito di cifre in base 2 solo se il suo denominatore (ridotto ai minimi termini) è una potenza di 2. 1/10 contiene il fattore 5, quindi in binario è periodico, e con un numero finito di bit va <strong>arrotondato</strong>.</p>
+
+<h3>float: la notazione scientifica in base 2</h3>
+<p>Un <code>float</code> scrive il numero come ±1,<em>mantissa</em> × 2<sup><em>esponente</em></sup>, con 1 bit per il segno, 8 per l'esponente (memorizzato aggiungendo 127, così non serve un segno) e 23 per la mantissa (l'1 prima della virgola è sottinteso). −6,25 = −110,01<sub>2</sub> = −1,1001 × 2<sup>2</sup>: segno 1, esponente 2 + 127 = <code>10000001</code>, mantissa <code>1001000…0</code>.</p>
+<p>Poiché la mantissa ha un numero fisso di bit, i float rappresentabili sono un insieme finito, sempre più radi man mano che crescono: oltre 16.777.216 (2<sup>24</sup>) due float consecutivi distano già 2, e 16.777.217 non è rappresentabile. Ogni operazione arrotonda al float più vicino, e gli arrotondamenti si accumulano: sommando dieci volte <code>0.1f</code> si ottiene 1,00000012, non 1.</p>
+<div class="trap"><b>Conseguenza.</b> Due reali non si confrontano con <code>==</code>. Si controlla che la loro distanza sia minore di una soglia: <code>if (x - y &lt; 1e-6 &amp;&amp; y - x &lt; 1e-6)</code>.</div>
+
+<h2>6. I caratteri sono numeri piccoli</h2>
+<p>Un <code>char</code> contiene il codice ASCII del carattere. Il codice è stato progettato con cifre, maiuscole e minuscole in blocchi consecutivi e ordinati: '0'…'9' sono 48…57, 'A'…'Z' 65…90, 'a'…'z' 97…122. Per questo <code>c - '0'</code> è il valore della cifra c, <code>c - 'a'</code> è la posizione di una minuscola nell'alfabeto, e <code>c - 'a' + 'A'</code> è la sua maiuscola. Il terminatore di stringa <code>'\0'</code> vale 0, l'a capo <code>'\n'</code> vale 10.</p>
+
+<h2>Verifica</h2>
+<div class="quiz"><p class="qq">Su 8 bit in complemento a 2, quanto vale <code>11111110</code>?</p><div class="opts">
+<button>254</button><button data-ok>−2</button><button>−126</button></div>
+<p class="qe">Come naturale vale 254, e i negativi sono "valore − 256": 254 − 256 = −2. Sul cerchio è due passi prima dello 0.</p></div>
+<div class="quiz"><p class="qq">Perché −100 + 50 non può dare overflow su 8 bit?</p><div class="opts">
+<button>perché 50 è piccolo</button><button data-ok>perché la somma di due numeri di segno opposto sta sempre tra i due</button><button>può darlo, dipende dai bit</button></div>
+<p class="qe">Il risultato (−50) è compreso tra −100 e 50, quindi dentro l'intervallo rappresentabile.</p></div>
+<div class="quiz"><p class="qq">Quale di questi numeri è rappresentato esattamente in un float?</p><div class="opts">
+<button>0,1</button><button>0,2</button><button data-ok>0,375</button></div>
+<p class="qe">0,375 = 3/8: il denominatore è una potenza di 2, quindi in binario è finito (0,011). 1/10 e 1/5 contengono il fattore 5.</p></div>
+
+<h2>Esercizi</h2>
+<div class="ex"><div class="et"><span>★</span>Conversioni</div><p>Converti 45 in binario su 8 bit e in esadecimale; rappresenta −100 in complemento a 2 su 8 bit; converti 0,375 in binario.</p>
+<details><summary>Soluzione</summary><p>45: resti 1, 0, 1, 1, 0, 1 → <code>00101101</code> = <code>2D</code>. −100: 256 − 100 = 156 = <code>10011100</code> (oppure: 100 = <code>01100100</code>, inverti <code>10011011</code>, più 1). 0,375 → 0,75 (0) → 1,5 (1) → 1,0 (1): <code>0,011</code>.</p></details></div>
+<div class="ex"><div class="et"><span>★★</span>Overflow sui bit</div><p>Somma −100 e −50 in complemento a 2 su 8 bit, colonna per colonna, e spiega il risultato.</p>
+<details><summary>Soluzione</summary><p>−50 = 256 − 50 = 206 = <code>11001110</code>. <code>10011100 + 11001110</code> = <code>1 01101010</code>: il riporto finale si perde e resta <code>01101010</code> = 106. Due negativi hanno dato un positivo: overflow, perché −150 è oltre −128. Sul cerchio, la somma ha superato il punto tra −128 e 127.</p></details></div>
+<div class="ex"><div class="et"><span>★★</span>Il segno senza fare conti</div><p>Spiega perché, con n bit in complemento a 2, l'intervallo non è simmetrico (con 8 bit, −128…127).</p>
+<details><summary>Soluzione</summary><p>Le configurazioni sono 256, un numero pari. Lo zero ne occupa una, ne restano 255 da dividere tra positivi e negativi: una parte deve averne una in più. La convenzione "primo bit 1 = negativo" assegna 128 configurazioni ai negativi e 127 ai positivi. Per questo −128 non ha un opposto rappresentabile: invertendo e sommando 1 si ottiene di nuovo <code>10000000</code>.</p></details></div>
+
+<div class="sum"><b>In sintesi.</b> n bit = 2<sup>n</sup> configurazioni, e una regola per leggerle. Base 2: ogni posizione vale il doppio, e le conversioni si ricavano da n = 2q + r. I conti perdono il riporto oltre l'ultimo bit, come un contachilometri: da qui vengono sia l'overflow sia il complemento a 2, in cui −x è 2<sup>n</sup> − x. I reali sono una notazione scientifica in base 2 con mantissa finita: quasi sempre arrotondati, quindi niente <code>==</code>.</div>
+</div>

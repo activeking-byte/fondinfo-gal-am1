@@ -1,0 +1,9 @@
+<!--schema {"id": "matrice", "nome": "Scansione di una matrice", "lez": "11_matrici", "cosa": "Visitare righe, colonne e diagonali di una matrice"}-->
+<div class="read">
+<div class="key"><b>QUANDO RICONOSCERLO</b>Il testo parla di righe, colonne, diagonali, "per ogni riga", "la colonna con…", simmetria.</div>
+<table><tr><th>Stato</th><th>Inizio</th><th>Passo</th><th>Fine</th></tr>
+<tr><td>i e j; un risultato per l'intera matrice, oppure uno per riga o per colonna</td><td>un risultato per riga: azzeralo all'inizio del corpo del ciclo esterno</td><td>per righe i fuori e j dentro; per colonne j fuori e i dentro; diagonale principale <code>M[i][i]</code>, secondaria <code>M[i][n-1-i]</code></td><td>il ciclo esterno chiude una riga (o colonna) a ogni giro</td></tr></table>
+<!--code:schemi/matrice.c#main|Somme per riga, per colonna e della diagonale-->
+<p>Le domande "per ogni riga esiste…" combinano questo schema con la verifica per ogni / esiste, una variabile di esito per ciclo.</p>
+<div class="trap"><b>Errori tipici.</b> Azzerare il risultato prima di entrambi i cicli quando ne serve uno per riga: si accumulano i totali. Scambiare i limiti, usando il numero di righe per le colonne. Per la simmetria, confrontare tutta la matrice invece del solo triangolo sotto la diagonale.</div>
+</div>

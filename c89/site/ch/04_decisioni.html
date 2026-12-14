@@ -1,0 +1,51 @@
+<!--meta {"id":"decisioni","n":"4","lv":1,"t":"Condizioni e decisioni: if, else, switch","min":30,"req":["lab"],"goal":"Far scegliere al programma che cosa eseguire, scrivendo condizioni corrette anche nei casi limite."}-->
+<div class="read">
+<div class="key"><b>IDEA CHIAVE</b>In C una condizione è un numero: 0 è falso, qualunque altro valore è vero. <code>&amp;&amp;</code> e <code>||</code> si fermano appena conoscono il risultato (cortocircuito), e questo si usa per proteggere gli accessi pericolosi.</div>
+
+<h2>Confronti e connettivi</h2>
+<p><code>== != &lt; &gt; &lt;= &gt;=</code> producono 1 (vero) o 0 (falso). Si combinano con <code>&amp;&amp;</code> (e), <code>||</code> (o), <code>!</code> (non). Per negare una condizione composta si usa De Morgan: <code>!(A &amp;&amp; B)</code> equivale a <code>!A || !B</code>. Serve continuamente per passare dalla condizione "quando fermarsi" a quella "quando continuare".</p>
+<p>Il resto <code>%</code> è il test di divisibilità: <code>n % 2 == 0</code> significa "n è pari". Attenzione ai negativi: in C89 <code>-3 % 2</code> può valere −1, quindi "dispari" si scrive <code>n % 2 != 0</code>.</p>
+
+<div class="pq"><b>PERCHÉ IL CORTOCIRCUITO È UNA GARANZIA</b>Se A è falsa, <code>A &amp;&amp; B</code> è falsa qualunque cosa valga B; se A è vera, <code>A || B</code> è vera comunque. Il linguaggio non si limita a poter saltare B: <em>promette</em> di non valutarla. Proprio perché è una promessa, si può scrivere B contando sul fatto che verrà eseguita solo quando A la rende sicura.</div>
+<h2>if ed else</h2>
+<p><code>if (condizione) A else B</code> esegue A se la condizione è vera, altrimenti B. Ogni ramo è una sola istruzione: per eseguirne di più servono le graffe. Il programma seguente trova il massimo di tre numeri con una tecnica da imparare subito, perché tornerà in ogni ciclo: <strong>si parte da un candidato e lo si migliora</strong>.</p>
+</div>
+<!--trace:t03_max3|Massimo di tre numeri e parità|{"6":"Il primo numero è il massimo provvisorio.","7":"Ogni nuovo numero viene confrontato con il massimo provvisorio, non con tutti gli altri.","11":"11 % 2 vale 1: la condizione è falsa e si esegue il ramo else."}-->
+<div class="read">
+<p>Le selezioni si concatenano con <code>else if</code>: si prova una condizione dopo l'altra e si esegue solo il primo ramo vero. Un <code>else</code> si lega sempre all'<code>if</code> più vicino che ne è privo, indipendentemente da come il codice è indentato: nel dubbio, graffe.</p>
+
+<h2>switch</h2>
+<p>Quando si sceglie in base al valore di un intero o di un carattere tra pochi casi costanti, <code>switch</code> è più leggibile. Il controllo salta al <code>case</code> giusto e prosegue fino al primo <code>break</code>: dimenticarlo fa "cadere" nei casi successivi.</p>
+<!--code:pre/p_switch.c#main|switch: casi raggruppati e break-->
+<p>Il ramo <code>default:</code> si esegue quando il valore non coincide con nessun <code>case</code>; è facoltativo, ma conviene scriverlo sempre, perché altrimenti un valore imprevisto non produce nessun effetto e l'errore passa inosservato. Si mette in fondo e non ha bisogno di <code>break</code>, dato che dopo di lui non c'è altro in cui cadere.</p>
+
+<h2>Il cortocircuito</h2>
+<p>In <code>A &amp;&amp; B</code>, se A è falsa B non viene nemmeno valutata; in <code>A || B</code>, se A è vera neppure. Quindi l'ordine conta: <code>if (n != 0 &amp;&amp; tot / n &gt; 5)</code> non divide mai per zero, l'ordine inverso sì. Con gli array (lezione 8) questa regola diventerà <code>i &lt; DIM &amp;&amp; V[i] …</code>: prima si controlla che l'indice esista, poi lo si usa.</p>
+
+<div class="trap"><b>Errori tipici.</b> <code>if (x = 0)</code> assegna 0 a x e vale 0, quindi è sempre falso: il confronto è <code>==</code>. Un <code>;</code> dopo la parentesi, <code>if (x &gt; 0);</code>, rende vuoto il ramo. <code>if (0 &lt; x &lt; 10)</code> non significa "x tra 0 e 10": si scrive <code>0 &lt; x &amp;&amp; x &lt; 10</code>.</div>
+
+<h2>Verifica</h2>
+<div class="quiz"><p class="qq">Con <code>x = 15</code>, quanto vale <code>0 &lt; x &lt; 10</code> in C?</p><div class="opts">
+<button>0, perché 15 non è minore di 10</button><button data-ok>1</button><button>errore di compilazione</button></div>
+<p class="qe">Si valuta da sinistra: <code>0 &lt; 15</code> vale 1, poi <code>1 &lt; 10</code> vale 1. Il C non conosce le catene di confronti.</p></div>
+<div class="quiz"><p class="qq">Quale condizione è la negazione di <code>(a &gt; 0 &amp;&amp; b == 5)</code>?</p><div class="opts">
+<button><code>a &lt; 0 || b != 5</code></button><button data-ok><code>a &lt;= 0 || b != 5</code></button><button><code>a &lt;= 0 &amp;&amp; b != 5</code></button></div>
+<p class="qe">De Morgan: si negano le singole condizioni e <code>&amp;&amp;</code> diventa <code>||</code>. La negazione di <code>&gt;</code> è <code>&lt;=</code>.</p></div>
+
+<h2>Esercizi</h2>
+<div class="ex"><div class="et"><span>★</span>Anno bisestile</div><p>Leggi un anno e stampa se è bisestile: divisibile per 4 ma non per 100, oppure divisibile per 400.</p>
+<details><summary>Soluzione</summary><pre class="c">if ((a % 4 == 0 &amp;&amp; a % 100 != 0) || a % 400 == 0)
+   printf("bisestile\n");
+else
+   printf("non bisestile\n");</pre><p>Le parentesi rendono esplicito il raggruppamento: <code>&amp;&amp;</code> ha comunque precedenza su <code>||</code>.</p></details></div>
+<div class="ex"><div class="et"><span>★★</span>Equazione di secondo grado</div><p>Letti a, b, c reali con a ≠ 0, stampa il numero di soluzioni reali distinte di ax² + bx + c = 0.</p>
+<details><summary>Soluzione</summary><pre class="c">d = b * b - 4 * a * c;
+if (d &gt; 0)
+   printf("2\n");
+else if (d == 0)
+   printf("1\n");
+else
+   printf("0\n");</pre><p>Il confronto <code>d == 0</code> tra reali è delicato (lezione 3): in un programma vero si userebbe una soglia, <code>d &lt; 1e-9 &amp;&amp; d &gt; -1e-9</code>.</p></details></div>
+
+<div class="sum"><b>In sintesi.</b> Le condizioni sono numeri. Massimo e minimo si trovano migliorando un candidato. <code>&amp;&amp;</code> e <code>||</code> valutano da sinistra e si fermano appena possono: la condizione che protegge va a sinistra.</div>
+</div>

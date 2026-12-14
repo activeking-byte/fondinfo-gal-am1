@@ -1,0 +1,221 @@
+<h2>Esercizi: la scala</h2>
+<p class="ladder">Il gradino 0 prende un elemento per volta (il confronto come numero, <code>if</code>, <code>else</code>, <code>||</code>, la condizione numerica, <code>switch</code>) in programmi di poche righe. Il primo gradino introduce uno alla volta il test con il resto, la scelta tra due rami, la condizione con <code>&amp;&amp;</code>, la catena di <code>else if</code> e lo <code>switch</code>; il secondo combina questi pezzi (candidato da migliorare, condizioni composte, cortocircuito); il terzo chiede di progettare la sequenza dei confronti; il problema finale, la data del giorno dopo, si ottiene montando i programmi già scritti.</p>
+
+<h3 class="step">Gradino 0 · base base</h3>
+
+<div class="ex" data-id="04.0.1" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.1</span>Un confronto è un numero</div>
+<p>Leggi due interi a e b e stampa il valore del confronto <code>a &gt; b</code>: <code>1</code> se è vero, <code>0</code> se è falso. Per esempio, letti <code>5 3</code>, stampa <code>1</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>5 3</code> → <code>1</code></div>
+<div><code>3 5</code> → <code>0</code></div>
+<div><code>4 4</code> → <code>0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>In C un confronto non è una parola ma un numero: vale 1 quando è vero e 0 quando è falso, e si può passare a <code>printf</code> con <code>%d</code> come qualunque altro intero. Nel terzo caso 4 non è maggiore di 4, quindi il confronto è falso: <code>&gt;</code> esclude l'uguaglianza.</p><!--code:ex/04_0_1.c#main--></details>
+</div>
+
+<div class="ex" data-id="04.0.2" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.2</span>Un if senza else</div>
+<p>Leggi un intero n. Se n è negativo stampa <code>negativo</code>; poi, in ogni caso, stampa <code>fine</code>. Ogni parola va su una riga. Per esempio, letto <code>-3</code>, stampa <code>negativo</code> e poi <code>fine</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>-3</code> → <code>negativo↵fine</code></div>
+<div><code>5</code> → <code>fine</code></div>
+<div><code>0</code> → <code>fine</code></div>
+</div>
+<details><summary>Soluzione</summary><p>L'<code>if</code> esegue l'istruzione che lo segue solo se la condizione è vera; se è falsa la salta e il programma prosegue. La riga con <code>fine</code> non è un ramo dell'<code>if</code>: viene dopo ed è eseguita sempre. Lo zero non è negativo, quindi per 0 il programma stampa solo <code>fine</code>.</p><!--code:ex/04_0_2.c#main--></details>
+</div>
+
+<div class="ex" data-id="04.0.3" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.3</span>if ed else</div>
+<p>Leggi l'età di una persona, un intero non negativo, e stampa <code>maggiorenne</code> se è almeno 18, <code>minorenne</code> altrimenti. Per esempio, letto <code>20</code>, stampa <code>maggiorenne</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>20</code> → <code>maggiorenne</code></div>
+<div><code>18</code> → <code>maggiorenne</code></div>
+<div><code>17</code> → <code>minorenne</code></div>
+<div><code>0</code> → <code>minorenne</code></div>
+</div>
+<details><summary>Soluzione</summary><p>La condizione <code>eta &gt;= 18</code> divide i valori in due insiemi che non si sovrappongono e coprono tutto: se è vera si esegue il ramo dell'<code>if</code>, altrimenti quello dell'<code>else</code>, mai entrambi. Il caso limite è 18: l'operatore <code>&gt;=</code> lo include, mentre <code>&gt;</code> lo avrebbe escluso.</p><!--code:ex/04_0_3.c#main--></details>
+</div>
+
+<div class="ex" data-id="04.0.4" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.4</span>Il connettivo o</div>
+<p>Leggi un intero g tra 1 e 7, il giorno della settimana con 1 = lunedì. Stampa <code>weekend</code> se g vale 6 o 7, <code>feriale</code> altrimenti. Per esempio, letto <code>6</code>, stampa <code>weekend</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>6</code> → <code>weekend</code></div>
+<div><code>7</code> → <code>weekend</code></div>
+<div><code>1</code> → <code>feriale</code></div>
+<div><code>5</code> → <code>feriale</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Il connettivo <code>||</code> si legge &laquo;o&raquo; ed è vero se almeno una delle due condizioni è vera: <code>g == 6 || g == 7</code>. Il confronto di uguaglianza si scrive con due segni <code>==</code>; con uno solo si assegnerebbe un valore a g invece di confrontarlo. I casi 5 e 6 sono i due lati del confine tra giorni feriali e weekend.</p><!--code:ex/04_0_4.c#main--></details>
+</div>
+
+<div class="ex" data-id="04.0.5" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.5</span>Un numero come condizione</div>
+<p>Leggi un intero n e stampa <code>falso</code> se n vale 0, <code>vero</code> per qualunque altro valore, anche negativo. Nella condizione dell'<code>if</code> scrivi soltanto <code>n</code>, senza confronti. Per esempio, letto <code>7</code>, stampa <code>vero</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>7</code> → <code>vero</code></div>
+<div><code>0</code> → <code>falso</code></div>
+<div><code>-2</code> → <code>vero</code></div>
+</div>
+<details><summary>Soluzione</summary><p>In C la condizione di un <code>if</code> è un numero: 0 significa falso e qualunque altro valore significa vero. Per questo <code>if (n)</code> equivale a <code>if (n != 0)</code>. Il caso con n negativo mostra che &laquo;vero&raquo; non vuol dire &laquo;positivo&raquo;: tutto ciò che non è zero è vero.</p><!--code:ex/04_0_5.c#main--></details>
+</div>
+
+<div class="ex" data-id="04.0.6" data-g="0" data-usa="" data-schemi=""><div class="et"><span>0.6</span>Il primo switch</div>
+<p>Leggi un intero n e stampa <code>uno</code> se vale 1, <code>due</code> se vale 2, <code>tre</code> se vale 3, <code>altro</code> per ogni altro valore. Usa uno <code>switch</code>. Per esempio, letto <code>2</code>, stampa <code>due</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>2</code> → <code>due</code></div>
+<div><code>3</code> → <code>tre</code></div>
+<div><code>1</code> → <code>uno</code></div>
+<div><code>0</code> → <code>altro</code></div>
+<div><code>9</code> → <code>altro</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Lo <code>switch</code> salta al <code>case</code> che coincide con il valore di n e prosegue fino al primo <code>break</code>: senza <code>break</code> si eseguirebbero anche i casi successivi. Il ramo <code>default</code> raccoglie i valori che non coincidono con nessun <code>case</code>; essendo l'ultimo non ha bisogno di <code>break</code>.</p><!--code:ex/04_0_6.c#main--></details>
+</div>
+
+<h3 class="step">Gradino 1 · mattoni</h3>
+
+<div class="ex" data-id="04.1.1" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.1</span>Pari o dispari</div>
+<p>Leggi un intero n, anche negativo, e stampa <code>pari</code> se è pari, <code>dispari</code> altrimenti. Per esempio, letto <code>4</code>, stampa <code>pari</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>4</code> → <code>pari</code></div>
+<div><code>-3</code> → <code>dispari</code></div>
+<div><code>0</code> → <code>pari</code></div>
+</div>
+<details><summary>Soluzione</summary><p>n è pari quando il resto della divisione per 2 è zero. Per i dispari conviene scrivere la condizione come <code>n % 2 != 0</code> e non come <code>n % 2 == 1</code>: con n = −3 il resto in C89 può valere −1, e il secondo test lo classificherebbe come pari. Lo zero è pari, e il programma lo tratta correttamente perché 0 % 2 vale 0.</p><!--code:ex/04_1_1.c#main--></details>
+</div>
+
+<div class="ex" data-id="04.1.2" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.2</span>Il maggiore di due</div>
+<p>Leggi due interi e stampa il maggiore; se sono uguali stampa il loro valore una volta sola. Per esempio, letti <code>3 9</code>, stampa <code>9</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>3 9</code> → <code>9</code></div>
+<div><code>5 5</code> → <code>5</code></div>
+<div><code>-2 -7</code> → <code>-2</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Un solo confronto divide i casi in due: se <code>a &gt;= b</code> il maggiore è a, altrimenti è b. Il caso di parità finisce nel primo ramo e stampa a, che è uguale a b, quindi non richiede un ramo a parte.</p><!--code:ex/04_1_2.c#main--></details>
+</div>
+
+<div class="ex" data-id="04.1.3" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.3</span>Dentro o fuori</div>
+<p>Leggi un intero x e stampa <code>dentro</code> se 1 ≤ x ≤ 10, <code>fuori</code> altrimenti. Gli estremi 1 e 10 sono compresi. Per esempio, letto <code>7</code>, stampa <code>dentro</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>1</code> → <code>dentro</code></div>
+<div><code>10</code> → <code>dentro</code></div>
+<div><code>11</code> → <code>fuori</code></div>
+</div>
+<details><summary>Soluzione</summary><p>"x sta tra 1 e 10" sono due condizioni che devono valere insieme, quindi si collegano con <code>&amp;&amp;</code>: <code>x &gt;= MIN &amp;&amp; x &lt;= MAX</code>. La scrittura <code>1 &lt;= x &lt;= 10</code> compila ma è sbagliata: vale sempre 1, perché confronta con 10 il risultato (0 o 1) del primo confronto. I casi di prova controllano proprio gli estremi, dove un <code>&lt;</code> al posto di <code>&lt;=</code> darebbe la risposta sbagliata.</p><!--code:ex/04_1_3.c#main--></details>
+</div>
+
+<div class="ex" data-id="04.1.4" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.4</span>Il segno</div>
+<p>Leggi un intero e stampa <code>positivo</code>, <code>negativo</code> o <code>zero</code>. Per esempio, letto <code>-8</code>, stampa <code>negativo</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>5</code> → <code>positivo</code></div>
+<div><code>-8</code> → <code>negativo</code></div>
+<div><code>0</code> → <code>zero</code></div>
+</div>
+<details><summary>Soluzione</summary><p>I casi sono tre e si escludono a vicenda, quindi si usa una catena <code>if … else if … else</code>: viene eseguito solo il primo ramo la cui condizione è vera. All'ultimo ramo si arriva solo se x non è né maggiore né minore di zero, quindi non serve scrivere la condizione <code>x == 0</code>.</p><!--code:ex/04_1_4.c#main--></details>
+</div>
+
+<div class="ex" data-id="04.1.5" data-g="1" data-usa="" data-schemi=""><div class="et"><span>1.5</span>Giorni del mese</div>
+<p>Leggi il numero di un mese e stampa quanti giorni ha in un anno non bisestile: 28 per febbraio, 30 per aprile, giugno, settembre e novembre, 31 per gli altri. Se il numero non è compreso tra 1 e 12 stampa <code>mese non valido</code>. Usa uno <code>switch</code>. Per esempio, letto <code>4</code>, stampa <code>30</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>2</code> → <code>28</code></div>
+<div><code>11</code> → <code>30</code></div>
+<div><code>12</code> → <code>31</code></div>
+<div><code>0</code> → <code>mese non valido</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Lo <code>switch</code> salta al <code>case</code> con il valore del mese e prosegue fino al primo <code>break</code>. Scrivendo più <code>case</code> uno sotto l'altro senza istruzioni in mezzo, tutti quei valori arrivano alla stessa stampa: è il modo di raggruppare i mesi da 30 e quelli da 31. Il <code>default</code> raccoglie ogni valore non elencato, compresi 0 e i negativi.</p><!--code:ex/04_1_5.c#main--></details>
+</div>
+
+<h3 class="step">Gradino 2 · combinare</h3>
+
+<div class="ex" data-id="04.2.1" data-g="2" data-usa="04.1.2" data-schemi=""><div class="et"><span>2.1</span>Il massimo di tre</div>
+<p class="uses">Parte da: 1.2</p>
+<p>Leggi tre interi e stampa il maggiore. Per esempio, letti <code>3 9 4</code>, stampa <code>9</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>3 9 4</code> → <code>9</code></div>
+<div><code>1 2 3</code> → <code>3</code></div>
+<div><code>7 7 7</code> → <code>7</code></div>
+</div>
+<details><summary>Suggerimento</summary><p>Non confrontare ogni numero con tutti gli altri. Tieni un massimo provvisorio e confrontalo con ciascun nuovo numero.</p></details>
+<details><summary>Soluzione</summary><p>Si parte da un candidato, il primo numero, e lo si migliora: ogni numero successivo viene confrontato con il massimo provvisorio, come in 1.2, e se è maggiore prende il suo posto. Dopo l'ultimo confronto il candidato è maggiore o uguale a tutti e tre. I due <code>if</code> sono indipendenti e non hanno <code>else</code>: il secondo confronto va fatto in ogni caso. Lo stesso schema, ripetuto in un ciclo, troverà il massimo di una sequenza nella lezione 6.</p><!--code:ex/04_2_1.c#main--></details>
+</div>
+
+<div class="ex" data-id="04.2.2" data-g="2" data-usa="04.1.1,04.1.3" data-schemi=""><div class="et"><span>2.2</span>Anno bisestile</div>
+<p class="uses">Parte da: 1.1, 1.3</p>
+<p>Leggi un anno (intero positivo) e stampa <code>bisestile</code> se lo è, <code>non bisestile</code> altrimenti. Un anno è bisestile se è divisibile per 4 ma non per 100, oppure se è divisibile per 400. Per esempio, letto <code>2024</code>, stampa <code>bisestile</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>2024</code> → <code>bisestile</code></div>
+<div><code>1900</code> → <code>non bisestile</code></div>
+<div><code>2000</code> → <code>bisestile</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Ogni "divisibile per k" è un test sul resto come in 1.1: <code>a % k == 0</code>. La regola si traduce parola per parola: "divisibile per 4 ma non per 100" è una congiunzione, come in 1.3, e "oppure divisibile per 400" la collega con <code>||</code>. Le parentesi rendono visibile il raggruppamento, anche se <code>&amp;&amp;</code> ha già precedenza su <code>||</code>. Il 1900 è divisibile per 4 e per 100 ma non per 400; il 2000 è bisestile grazie alla seconda parte della condizione.</p><!--code:ex/04_2_2.c#main--></details>
+</div>
+
+<div class="ex" data-id="04.2.3" data-g="2" data-usa="04.1.1,04.1.3" data-schemi=""><div class="et"><span>2.3</span>Divisibilità protetta</div>
+<p class="uses">Parte da: 1.1, 1.3</p>
+<p>Leggi due interi a e b e stampa <code>si</code> se b è diverso da zero e divide a esattamente, <code>no</code> in tutti gli altri casi, compreso b = 0. Il programma non deve mai calcolare un resto con divisore zero. Per esempio, letti <code>12 4</code>, stampa <code>si</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>12 4</code> → <code>si</code></div>
+<div><code>12 5</code> → <code>no</code></div>
+<div><code>12 0</code> → <code>no</code></div>
+</div>
+<details><summary>Soluzione</summary><p>La condizione è la congiunzione di 1.3 con un test sul resto come in 1.1, ma l'ordine dei due termini non è indifferente. In <code>b != 0 &amp;&amp; a % b == 0</code>, se b vale 0 il primo termine è falso e, per il cortocircuito, il secondo non viene valutato: la divisione per zero non avviene. Scritta nell'ordine inverso, la condizione calcolerebbe <code>a % 0</code>, che è un errore a tempo di esecuzione.</p><!--code:ex/04_2_3.c#main--></details>
+</div>
+
+<div class="ex" data-id="04.2.4" data-g="2" data-usa="04.1.4" data-schemi=""><div class="et"><span>2.4</span>Equazione di secondo grado</div>
+<p class="uses">Parte da: 1.4</p>
+<p>Leggi tre reali a, b, c, con a ≠ 0, e stampa il numero di soluzioni reali distinte dell'equazione ax² + bx + c = 0, cioè 2, 1 o 0. Un discriminante di valore assoluto minore di 10<sup>−9</sup> va considerato nullo. Per esempio, letti <code>1 -3 2</code>, stampa <code>2</code> (le soluzioni sono 1 e 2).</p>
+<div class="prova"><b>Prova con</b>
+<div><code>1 -3 2</code> → <code>2</code></div>
+<div><code>1 2 1</code> → <code>1</code></div>
+<div><code>1 0 1</code> → <code>0</code></div>
+</div>
+<details><summary>Soluzione</summary><p>Il numero di soluzioni dipende dal segno del discriminante d = b² − 4ac, quindi è di nuovo la classificazione in tre casi di 1.4. La differenza è che d è un reale, e i reali non si confrontano con <code>==</code> (lezione 3): il caso "zero" diventa "d compreso tra −EPS ed EPS". La catena controlla prima <code>d &gt; EPS</code>; nel secondo ramo si sa già che d ≤ EPS, quindi basta verificare <code>d &gt;= -EPS</code>.</p><!--code:ex/04_2_4.c#main--></details>
+</div>
+
+<h3 class="step">Gradino 3 · ragionare</h3>
+
+<div class="ex" data-id="04.3.1" data-g="3" data-usa="04.1.2,04.2.1" data-schemi="scambio"><div class="et"><span>3.1</span>Tre numeri in ordine</div>
+<p class="uses">Parte da: 1.2, 2.1, e lo scambio con variabile ausiliaria della lezione 1</p>
+<p>Leggi tre interi in tre variabili a, b, c e stampali in ordine crescente, separati da spazi. Il programma deve riordinare i valori nelle variabili stesse con degli scambi, in modo che alla fine valga a ≤ b ≤ c, e poi stampare a, b, c. Per esempio, letti <code>3 1 2</code>, stampa <code>1 2 3</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>3 1 2</code> → <code>1 2 3</code></div>
+<div><code>3 2 1</code> → <code>1 2 3</code></div>
+<div><code>5 5 1</code> → <code>1 5 5</code></div>
+</div>
+<details><summary>Suggerimento</summary><p>Con un confronto e, se serve, uno scambio si mette in ordine una coppia di variabili vicine. Quante volte bisogna farlo, e su quali coppie, perché il massimo finisca in c?</p></details>
+<details><summary>Soluzione</summary><p>Il mattone è "metti in ordine due variabili": se <code>a &gt; b</code>, scambiale con la variabile ausiliaria t, altrimenti non fare nulla. Applicandolo alla coppia (a, b) e poi alla coppia (b, c), il massimo dei tre viene spinto in c, proprio come il candidato di 2.1 sopravvive a ogni confronto. A quel punto c è sistemata, ma a e b possono essere ancora in disordine (nel caso <code>3 2 1</code>, dopo i primi due passi si ha 2 1 3), e un terzo confronto sulla coppia (a, b) li ordina. Tre confronti bastano in ogni caso, e il caso con valori uguali non richiede scambi, perché si scambia solo con <code>&gt;</code> stretto.</p><!--code:ex/04_3_1.c#main--></details>
+</div>
+
+<div class="ex" data-id="04.3.2" data-g="3" data-usa="04.1.5,04.2.3" data-schemi=""><div class="et"><span>3.2</span>Calcolatrice intera</div>
+<p class="uses">Parte da: 1.5, 2.3</p>
+<p>Leggi un'espressione nella forma <code>a op b</code>, dove a e b sono interi e op è uno dei caratteri <code>+ - * / %</code>, con spazi facoltativi tra i tre elementi. Stampa il risultato intero dell'operazione. Se op è <code>/</code> o <code>%</code> e b vale 0 stampa <code>divisione per zero</code>; se op non è uno dei cinque operatori stampa <code>operatore non valido</code>. Per esempio, letto <code>7 / 2</code>, stampa <code>3</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>7 / 2</code> → <code>3</code></div>
+<div><code>-4 * 5</code> → <code>-20</code></div>
+<div><code>7 % 0</code> → <code>divisione per zero</code></div>
+<div><code>3 ^ 2</code> → <code>operatore non valido</code></div>
+</div>
+<details><summary>Soluzione</summary><p>La lettura è <code>scanf("%d %c%d", …)</code>: lo spazio prima di <code>%c</code> salta gli spazi dopo il primo numero, altrimenti op conterrebbe uno spazio. La scelta tra cinque valori costanti di un carattere è il caso tipico dello <code>switch</code> di 1.5, con <code>default</code> per gli operatori sconosciuti. Divisione e resto condividono il controllo sul divisore, quindi i loro due <code>case</code> sono raggruppati e dentro si decide con un <code>if</code>: prima si esclude b = 0, come in 2.3, poi si distingue l'operatore. Senza quel controllo <code>7 % 0</code> interromperebbe il programma.</p><!--code:ex/04_3_2.c#main--></details>
+</div>
+
+<div class="ex" data-id="04.3.3" data-g="3" data-usa="04.1.5,04.2.2" data-schemi=""><div class="et"><span>3.3</span>Giorni del mese in un anno qualsiasi</div>
+<p class="uses">Parte da: 1.5, 2.2</p>
+<p>Leggi un mese m e un anno a e stampa quanti giorni ha quel mese in quell'anno, tenendo conto degli anni bisestili. Se m non è compreso tra 1 e 12 stampa <code>mese non valido</code>. Per esempio, letti <code>2 2024</code>, stampa <code>29</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>2 2024</code> → <code>29</code></div>
+<div><code>2 1900</code> → <code>28</code></div>
+<div><code>12 2023</code> → <code>31</code></div>
+<div><code>13 2024</code> → <code>mese non valido</code></div>
+</div>
+<details><summary>Suggerimento</summary><p>Una condizione in C vale 1 o 0. Che cosa vale <code>28 + bis</code> se bis contiene il risultato della condizione di 2.2?</p></details>
+<details><summary>Soluzione</summary><p>Lo scheletro è lo <code>switch</code> di 1.5; cambia solo il ramo di febbraio, che deve sapere se l'anno è bisestile. Invece di annidare un <code>if</code>, si salva in una variabile intera il valore della condizione di 2.2: in C un confronto o una combinazione di confronti vale 1 se è vera e 0 se è falsa, quindi <code>bis</code> vale 1 negli anni bisestili e 0 negli altri, e febbraio ha <code>28 + bis</code> giorni. La condizione viene calcolata una volta sola, prima dello <code>switch</code>, ed è pronta per essere riusata.</p><!--code:ex/04_3_3.c#main--></details>
+</div>
+
+<h3 class="step">Problema finale</h3>
+
+<div class="ex final" data-id="04.F.1" data-g="F" data-usa="04.1.4,04.2.2,04.3.3" data-schemi=""><div class="et"><span>F</span>Il giorno dopo</div>
+<p class="uses">Si costruisce con: 1.4, 2.2, 3.3</p>
+<p>Leggi una data nel formato <code>giorno mese anno</code> (tre interi separati da spazi) e stampa, nello stesso formato, la data del giorno successivo. Si può assumere che la data letta sia valida, cioè che il mese sia tra 1 e 12 e il giorno esista in quel mese di quell'anno. Bisogna gestire il cambio di mese, il cambio di anno e gli anni bisestili. Per esempio, letto <code>28 2 2024</code>, stampa <code>29 2 2024</code>; letto <code>31 12 2023</code>, stampa <code>1 1 2024</code>.</p>
+<div class="prova"><b>Prova con</b>
+<div><code>28 2 2024</code> → <code>29 2 2024</code></div>
+<div><code>28 2 2023</code> → <code>1 3 2023</code></div>
+<div><code>31 12 2023</code> → <code>1 1 2024</code></div>
+</div>
+<details><summary>Suggerimento</summary><p>Separa il problema in due passi: prima calcola quanti giorni ha il mese della data letta, poi decidi come cambiano giorno, mese e anno.</p></details>
+<details><summary>Soluzione</summary><p>Il problema si scompone in due passi già risolti. Il primo è sapere quanti giorni ha il mese della data: è il programma di 3.3 (che a sua volta usa la condizione di 2.2), con la differenza che il numero di giorni viene salvato nella variabile <code>giorni</code> invece di essere stampato; poiché la data è valida, il <code>default</code> può raccogliere i mesi da 31. Il secondo passo è una classificazione in tre casi che si escludono a vicenda, come in 1.4: se il giorno non è l'ultimo del mese basta aumentarlo di uno; se è l'ultimo ma il mese non è dicembre, si passa al primo giorno del mese successivo; altrimenti è il 31 dicembre e si passa al primo gennaio dell'anno successivo. L'ordine dei rami conta: il secondo e il terzo controllano solo il mese, perché quando vengono raggiunti si sa già che <code>g &gt;= giorni</code>.</p><!--code:ex/04_F_1.c#main--></details>
+</div>
