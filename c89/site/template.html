@@ -384,7 +384,7 @@ function topH(){document.documentElement.style.setProperty('--topH',document.que
 function chrome(v){document.querySelectorAll('.nv button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));topH()}
 function map(){const nx=nextId(),any=META.some(m=>done(m.id));let h;
   if(nx){const m=byId[nx];h='<div class="next fade"><small>'+(any?'PROSSIMA TAPPA':'PRIMA TAPPA')+' · LEZIONE '+m.n+'</small><h1>'+m.t+'</h1><p>'+m.goal+'</p>'+
-    '<button class="btn pri" id="go" data-go="'+nx+'">Continua da qui →</button> <span class="ptx">circa '+m.min+' minuti</span></div>'}
+    '<button class="btn pri" id="go" data-go="'+nx+'">Continua da qui →</button></div>'}
   else h='<div class="next fade"><small>PERCORSO COMPLETATO</small><h1>Hai finito tutte le lezioni</h1><p>Mettiti alla prova con la simulazione d\'esame, oppure allenati ancora con la palestra.</p>'+
     '<button class="btn pri" id="go" data-go="esame">Continua da qui: l\'esame →</button></div>';
   h='<div>'+h+'<div class="trio">'+
@@ -394,7 +394,7 @@ function map(){const nx=nextId(),any=META.some(m=>done(m.id));let h;
     '<a class="tile fade" href="#esame" data-go="esame"><b>Esame</b><span>Simulazioni nello stile dello scritto</span></a></div></div>';
   let l='<div class="line">';
   for(let v=1;v<=6;v++){const ms=META.filter(m=>m.lv===v);if(!ms.length)continue;
-    l+='<div class="lvh">Livello '+v+' · '+LV[v]+'</div>'+ms.map(m=>'<a class="st'+(done(m.id)?' ok':m.id===nx?' now':'')+'" href="#'+m.id+'" data-go="'+m.id+'"><b>'+m.n+' · '+m.t+'</b><span>'+(done(m.id)?'fatta':m.id===nx?'sei qui':m.min+' min')+'</span></a>').join('')}
+    l+='<div class="lvh">Livello '+v+' · '+LV[v]+'</div>'+ms.map(m=>'<a class="st'+(done(m.id)?' ok':m.id===nx?' now':'')+'" href="#'+m.id+'" data-go="'+m.id+'"><b>'+m.n+' · '+m.t+'</b><span>'+(done(m.id)?'fatta':m.id===nx?'sei qui':'')+'</span></a>').join('')}
   document.getElementById('home').innerHTML=h+l+'</div>'}
 const schById=Object.create(null);SCHEMI.forEach(s=>schById[s.id]=s);
 function exLabel(e){const p=e.split('.');if(p.length<3)return e;return (+p[0]||p[0])+'.'+(p[1]==='F'?'F'+(p[2]==='1'?'':p[2]):p[1]==='R'?'R'+p[2]:p[1]+'.'+p[2])}
@@ -485,10 +485,10 @@ function lezione(id,anc){
   S.set('c89v2:tappa:'+id,cur);
   const ci=pres.indexOf(cur),last=ci===pres.length-1;
   const tps=pres.map((t,k)=>'<a class="tp '+(t===cur?'now':(done(id)||k<ci)?'done':'')+'" href="#'+id+'/'+t+'" data-go="'+id+'/'+t+'">'+(k+1)+' · '+TN[t]+'</a>'+(t===cur?'<ul class="secs"></ul>':'')).join('');
-  document.getElementById('les').innerHTML='<div class="read lh"><div class="meta"><span>Livello '+m.lv+' · lezione '+m.n+' · circa '+m.min+' minuti</span>'+
+  document.getElementById('les').innerHTML='<div class="read lh"><div class="meta"><span>Livello '+m.lv+' · lezione '+m.n+'</span>'+
    (m.req.length?'<span>richiede:</span>'+m.req.map(r=>'<span class="chip" data-go="'+r+'">'+byId[r].n+' '+byId[r].t+'</span>').join(''):'')+
    '</div><h1>'+m.t+'</h1><p class="goal">'+m.goal+'</p></div>'+
-   '<div class="lay"><aside class="tsb" aria-label="Tappe della lezione"><h4>'+m.n+' · '+m.t+'</h4><small>circa '+m.min+' minuti</small><nav class="tps">'+tps+'</nav></aside>'+
+   '<div class="lay"><aside class="tsb" aria-label="Tappe della lezione"><h4>'+m.n+' · '+m.t+'</h4><nav class="tps">'+tps+'</nav></aside>'+
    '<div class="tmain"><div class="body" id="tb"></div><div class="nav2 tnav" id="tnav"></div>'+
    '<div class="lnav">'+(pv?'<button class="btn ghost" data-go="'+pv.id+'">← '+pv.n+' '+pv.t+'</button>':'<span></span>')+(nx?'<button class="btn ghost" data-go="'+nx.id+'">'+nx.n+' '+nx.t+' →</button>':'<span></span>')+'</div></div></div>';
   document.getElementById('tb').appendChild(secs[cur]);

@@ -1,4 +1,4 @@
-<!--meta {"id":"file","n":"20","lv":6,"t":"File e argomenti da riga di comando","min":80,"req":["struct","stringhe"],"goal":"Scrivere e leggere file di testo e binari con il ciclo di lettura corretto, accedere direttamente a un record e ricevere nomi di file dalla riga di comando."}-->
+<!--meta {"id":"file","n":"20","lv":6,"t":"File e argomenti da riga di comando","req":["struct","stringhe"],"goal":"Scrivere e leggere file di testo e binari con il ciclo di lettura corretto, accedere direttamente a un record e ricevere nomi di file dalla riga di comando."}-->
 <div class="read">
 <div class="key"><b>IDEA CHIAVE</b>Un file è una sequenza di byte che resta sul disco quando il programma finisce. Il programma lo raggiunge attraverso un <code>FILE *</code> ottenuto con <code>fopen</code>, e ogni funzione che legge <strong>restituisce un valore che dice se la lettura è riuscita</strong>: il ciclo di lettura si regge su quel valore, mai su <code>feof</code>.</div>
 
