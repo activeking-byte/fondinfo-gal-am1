@@ -1,0 +1,274 @@
+<!--meta {"id": "hopital", "n": 16, "t": "Teorema di De l'Hôpital", "fonte": "Lezioni (Sezione 5) · Esercitazione 11 · Biagi-Punzo, regola di De l'Hôpital", "req": ["limiti_funzioni", "teoremi_derivabili", "taylor"]}-->
+<section data-tappa="capire">
+<p class="apertura">Nella tappa 8 hai calcolato \(\lim_{x\to0}\tfrac{\sin x}x=1\) con una dimostrazione geometrica, e in quella precedente \(\lim_{x\to0}\tfrac{1-\cos x}{x^2}\) con gli sviluppi di Taylor. Esiste un terzo strumento, spesso più rapido: se \(\tfrac{f(x)}{g(x)}\) è una forma indeterminata \(\tfrac00\) o \(\tfrac\infty\infty\), si può provare a derivare numeratore e denominatore <i>separatamente</i> e calcolare il limite del nuovo rapporto. È il teorema di De l'Hôpital. Ma è uno strumento con ipotesi precise e con trappole note: questa tappa risponde a quattro domande.</p>
+<ul>
+<li>perché derivare numeratore e denominatore separatamente può dare il limite giusto?</li>
+<li>quali sono tutte le ipotesi, e che cosa succede se una manca?</li>
+<li>come si riconducono a \(\tfrac00\) o \(\tfrac\infty\infty\) le altre forme indeterminate?</li>
+<li>quando conviene De l'Hôpital e quando conviene Taylor?</li>
+</ul>
+
+<h2>L'idea: due funzioni vicine a due rette</h2>
+<p>Siano \(f\) e \(g\) due funzioni derivabili che tendono a \(0\) per \(x\to x_0\), cioè \(f(x_0)=g(x_0)=0\) se le prolunghiamo per continuità. Vicino a \(x_0\) il grafico di ciascuna è quasi la sua tangente: \(f(x)\approx f'(x_0)(x-x_0)\) e \(g(x)\approx g'(x_0)(x-x_0)\). Nel rapporto il fattore \((x-x_0)\), che rende il quoziente \(\tfrac00\), si semplifica:
+\[\frac{f(x)}{g(x)}\approx\frac{f'(x_0)(x-x_0)}{g'(x_0)(x-x_0)}=\frac{f'(x_0)}{g'(x_0)}.\]
+Per esempio \(f=1-\cos x\), \(g=x^2\) in \(x_0=0\): \(f'=\sin x\) e \(g'=2x\) valgono entrambe \(0\) in \(0\), quindi la prima approssimazione non basta; ma il rapporto \(\tfrac{f'}{g'}=\tfrac{\sin x}{2x}\) è ancora \(\tfrac00\) e tende a \(\tfrac12\), che è proprio il limite di \(\tfrac{1-\cos x}{x^2}\). Il teorema dice che questa coincidenza non è un caso. Nella figura sono disegnati il rapporto \(\tfrac fg\) (blu) e il rapporto delle derivate \(\tfrac{f'}{g'}\) (giallo), con la retta verde del limite comune.
+<b>Cosa osservare:</b> scegli i diversi esempi e stringi la finestra con il cursore: le due curve arrivano allo stesso valore, anche se partono da posti diversi (e in qualche esempio il rapporto delle derivate converge più in fretta, cosa che rende il metodo comodo).</p>
+<div class="viz" data-viz="rapporti_16"><p class="cap">Il rapporto \(f/g\) e il rapporto \(f'/g'\) hanno lo stesso limite.</p></div>
+
+<h2>Un ingrediente: il teorema di Cauchy</h2>
+<p>Serve prima un ingrediente: la versione di Lagrange per un <i>rapporto</i>, il teorema di Cauchy. Si dimostra con Rolle.</p>
+<div class="thm" id="t-cauchy" data-tipo="teo" data-req="t-rolle"><span class="nome">Teorema di Cauchy</span>
+<div class="enunciato">Siano \(f,g\) continue in \([a,b]\) e derivabili in \((a,b)\), con \(g'(x)\ne0\) per ogni \(x\in(a,b)\). Allora \(g(a)\ne g(b)\) ed esiste \(\xi\in(a,b)\) tale che
+\[\frac{f(b)-f(a)}{g(b)-g(a)}=\frac{f'(\xi)}{g'(\xi)}.\]</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>Se fosse \(g(a)=g(b)\), per Rolle esisterebbe \(c\in(a,b)\) con \(g'(c)=0\), contro l'ipotesi: quindi \(g(a)\ne g(b)\).
+<span class="why">Rolle applicato a \(g\) (continua in \([a,b]\), derivabile in \((a,b)\), valori uguali agli estremi).</span></li>
+<li>Poniamo \(\lambda=\dfrac{f(b)-f(a)}{g(b)-g(a)}\) e \(h(x)=f(x)-\lambda g(x)\).
+<span class="why">Si cerca una funzione che prenda lo stesso valore in \(a\) e in \(b\), per poter usare Rolle.</span></li>
+<li>\(h(b)-h(a)=\bigl(f(b)-f(a)\bigr)-\lambda\bigl(g(b)-g(a)\bigr)=0\): quindi \(h(a)=h(b)\). \(h\) è continua in \([a,b]\) e derivabile in \((a,b)\).
+<span class="why">Per la definizione di \(\lambda\); somma di funzioni continue e derivabili.</span></li>
+<li>Per Rolle esiste \(\xi\in(a,b)\) con \(h'(\xi)=0\), cioè \(f'(\xi)=\lambda g'(\xi)\). Poiché \(g'(\xi)\ne0\), \(\dfrac{f'(\xi)}{g'(\xi)}=\lambda\).
+<span class="why">Si divide per \(g'(\xi)\), che per ipotesi non è nullo.</span></li>
+</ol>
+<ul class="falsi"><li data-perche="Applicare Lagrange a f e g separatamente dà due punti diversi xi1 e xi2 (f(b)-f(a) = f'(xi1)(b-a) e g(b)-g(a) = g'(xi2)(b-a)), e non c'è motivo che coincidano: per questo serve il teorema di Cauchy, con un solo punto xi.">Basta applicare Lagrange a \(f\) e a \(g\) e dividere: \(\tfrac{f(b)-f(a)}{g(b)-g(a)}=\tfrac{f'(\xi)(b-a)}{g'(\xi)(b-a)}\).</li></ul></div>
+<h2>L'enunciato, con tutte le ipotesi</h2>
+<p>Il lavoro sta nel controllare le ipotesi, e sono quattro. Il limite si può fare per \(x\to x_0\) con \(x_0\in\R\) (anche da un solo lato, \(x\to x_0^\pm\)) oppure per \(x\to\pm\infty\).</p>
+<div class="thm" id="t-hopital" data-tipo="teo" data-req="d-limite-funzione d-infinitesimi-infiniti t-cauchy"><span class="nome">Teorema di De l'Hôpital</span>
+<div class="enunciato">Siano \(f,g\) due funzioni definite in un intorno (o intorno destro/sinistro, o semiretta) di \(x_0\in\R\cup\{\pm\infty\}\), escluso al più \(x_0\). Supponiamo che:
+<ol>
+<li>\(f\) e \(g\) siano derivabili in tutto l'intorno, escluso al più \(x_0\);</li>
+<li>\(g'(x)\ne0\) per ogni \(x\) dell'intorno, escluso al più \(x_0\);</li>
+<li>il limite del rapporto sia una forma indeterminata \(\tfrac00\) (\(f(x)\to0\) e \(g(x)\to0\)) oppure \(\tfrac\infty\infty\) (\(|g(x)|\to+\infty\), e di solito anche \(|f(x)|\to+\infty\));</li>
+<li>esista il limite \(\displaystyle\lim_{x\to x_0}\frac{f'(x)}{g'(x)}=L\), con \(L\in\R\cup\{+\infty,-\infty\}\).</li>
+</ol>
+Allora esiste anche \(\displaystyle\lim_{x\to x_0}\frac{f(x)}{g(x)}\) e vale \(L\).</div>
+<p class="dim-titolo">Dimostrazione (caso \(\tfrac00\), \(x\to x_0^+\) con \(x_0\in\R\), \(L\in\R\))</p>
+<ol class="dim">
+<li>Prolunghiamo \(f\) e \(g\) ponendo \(f(x_0)=g(x_0)=0\): diventano continue in \(x_0\) da destra e continue (perché derivabili) in tutti i punti dell'intervallo \((x_0,x_0+\delta)\).
+<span class="why">\(f(x)\to0\) e \(g(x)\to0\) per \(x\to x_0^+\) per l'ipotesi 3: il valore \(0\) in \(x_0\) è quello che rende la funzione continua.</span></li>
+<li>Fissiamo \(x\in(x_0,x_0+\delta)\). Applichiamo il teorema di Cauchy a \(f\) e \(g\) nell'intervallo \([x_0,x]\): esiste \(\xi\in(x_0,x)\) con \(\dfrac{f(x)-f(x_0)}{g(x)-g(x_0)}=\dfrac{f'(\xi)}{g'(\xi)}\), cioè \(\dfrac{f(x)}{g(x)}=\dfrac{f'(\xi)}{g'(\xi)}\).
+<span class="why">Le ipotesi di Cauchy sono: \(f,g\) continue in \([x_0,x]\), derivabili in \((x_0,x)\), con \(g'\neq0\) (ipotesi 1 e 2). In più \(g(x)-g(x_0)=g(x)\neq0\), cioè anche il denominatore del rapporto è non nullo.</span></li>
+<li>Fissiamo \(\eps>0\). Per l'ipotesi 4 esiste \(\delta'\le\delta\) tale che \(\left|\dfrac{f'(t)}{g'(t)}-L\right|&lt;\eps\) per \(x_0&lt;t&lt;x_0+\delta'\).
+<span class="why">Definizione di \(\lim_{t\to x_0^+}\tfrac{f'(t)}{g'(t)}=L\).</span></li>
+<li>Se \(x_0&lt;x&lt;x_0+\delta'\), anche \(\xi\) sta in \((x_0,x_0+\delta')\), quindi \(\left|\dfrac{f(x)}{g(x)}-L\right|=\left|\dfrac{f'(\xi)}{g'(\xi)}-L\right|&lt;\eps\).
+<span class="why">\(\xi\) è compreso tra \(x_0\) e \(x\), quindi più vicino a \(x_0\) di \(x\): la stima del passo 3 vale per lui.</span></li>
+<li>Per l'arbitrarietà di \(\eps\), \(\dfrac{f(x)}{g(x)}\to L\) per \(x\to x_0^+\).
+<span class="why">È la definizione di limite.</span></li>
+</ol>
+<p class="senza">Gli altri casi (\(x\to x_0^-\), \(x\to\pm\infty\) con la sostituzione \(t=\tfrac1x\), \(L=\pm\infty\), \(\tfrac\infty\infty\)) hanno una dimostrazione più lunga con lo stesso schema; non è richiesta per l'esame scritto.</p>
+<ul class="falsi"><li data-perche="Il teorema richiede che esista il limite del rapporto delle derivate. Se questo limite non esiste non si può concludere niente sul limite originale, che può esistere: lim (x + sin x)/x = 1 per x che tende a +oo, ma il rapporto delle derivate (1 + cos x) non ha limite.">Se \(\lim\tfrac{f'}{g'}\) non esiste, allora nemmeno \(\lim\tfrac fg\) esiste.</li>
+<li data-perche="Va verificato che sia una forma indeterminata 0/0 oppure infinito su infinito. Per x che tende a 0 il rapporto (x + 1)/(x + 2) tende a 1/2, ma il rapporto delle derivate vale sempre 1: la regola non si applica perché non è 0/0.">De l'Hôpital vale per ogni quoziente: \(\lim\tfrac fg=\lim\tfrac{f'}{g'}\).</li>
+<li data-perche="Il teorema non dice di derivare il quoziente con la regola del quoziente, ma di derivare numeratore e denominatore separatamente e poi dividere. (f/g)' non è f'/g'.">Si calcola il limite della derivata del quoziente: \(\lim\bigl(\tfrac fg\bigr)'\).</li></ul></div>
+<div class="qq" data-id="q16-ipotesi"><div class="d">Elenca le quattro ipotesi del teorema di De l'Hôpital e di' quale è di solito dimenticata.</div>
+<div class="r">(1) \(f,g\) derivabili vicino a \(x_0\); (2) \(g'\ne0\) vicino a \(x_0\); (3) forma \(\tfrac00\) o \(\tfrac\infty\infty\); (4) esiste \(\lim\tfrac{f'}{g'}\) (finito o infinito). Le più dimenticate sono la (3), cioè controllare la forma indeterminata, e la (4): dopo aver derivato bisogna sapere che il limite c'è.</div></div>
+
+<h2>Quando NON si può usare</h2>
+<p><b>1. Non è una forma indeterminata.</b> \(\displaystyle\lim_{x\to0}\frac{x+1}{x+2}={{hopital.n1}}\). Se si derivasse a caso si otterrebbe \(\tfrac11=1\): sbagliato. Prima si sostituisce il valore, e si usa il teorema solo se esce \(\tfrac00\) o \(\tfrac\infty\infty\).</p>
+<p><b>2. Il limite del rapporto delle derivate non esiste.</b> È la trappola più classica. Per \(x\to+\infty\), \(\dfrac{x+\sin x}{x}=1+\dfrac{\sin x}x\to{{hopital.n2}}\) (infinitesima per limitata). Ma \(\tfrac{f'}{g'}=\tfrac{1+\cos x}{1}\) oscilla tra \(0\) e \(2\) e non ha limite: il teorema non si può applicare, e il fatto che \(\tfrac{f'}{g'}\) non abbia limite non dice niente sul limite originale.
+Un esempio vicino a \(0\): \(f(x)=x^2\sin\tfrac1x\) e \(g(x)=\sin x\) (\(x\to0^+\)). \(f\to0\) e \(g\to0\), e \(g'=\cos x\ne0\) vicino a \(0\). Poiché \(\left|\tfrac{x^2\sin(1/x)}{\sin x}\right|=\tfrac{x}{\sin x}\cdot x\left|\sin\tfrac1x\right|\le\tfrac x{\sin x}\cdot x\to0\), il limite è \({{hopital.c1}}\). Il rapporto delle derivate è invece \(\dfrac{2x\sin\frac1x-\cos\frac1x}{\cos x}\): il primo pezzo tende a \(0\) ma \(\cos\tfrac1x\) oscilla tra \(-1\) e \(1\) e non ha limite. La figura mostra i due rapporti: <b>cosa osservare:</b> la curva blu (\(f/g\)) si schiaccia verso \(0\), la gialla (\(f'/g'\)) continua a oscillare con ampiezza \(1\), sempre più fitta vicino a \(0\).</p>
+<div class="viz" data-viz="controesempio_16"><p class="cap">Il limite di \(f/g\) esiste, quello di \(f'/g'\) no: il teorema non si applica.</p></div>
+<p><b>3. \(g'\) si annulla vicino a \(x_0\).</b> Se in ogni intorno di \(x_0\) cade uno zero di \(g'\), il rapporto \(\tfrac{f'}{g'}\) non è nemmeno definito: l'ipotesi 2 è violata.
+<b>4. Si usa per dimostrare ciò da cui dipende.</b> Per calcolare \(\lim\tfrac{\sin x}x=1\) con De l'Hôpital si userebbe \((\sin x)'=\cos x\), che a sua volta si dimostra con quel limite notevole: è un ragionamento circolare (e per questo i limiti notevoli di base si dimostrano in altro modo).</p>
+<div class="qq" data-id="q16-controesempio"><div class="d">Per \(\lim_{x\to+\infty}\tfrac{x+\sin x}{x}\) un compagno deriva e scrive \(\lim(1+\cos x)\), che non esiste, e conclude che il limite non esiste. Dov'è l'errore?</div>
+<div class="r">Il teorema dice: se \(\lim\tfrac{f'}{g'}\) <i>esiste</i>, allora \(\lim\tfrac fg\) esiste ed è uguale. Non dice il viceversa. Qui il limite originale esiste e vale \(1\), come si vede riscrivendo \(\tfrac{x+\sin x}x=1+\tfrac{\sin x}x\) e usando "infinitesima per limitata".</div></div>
+
+<h2>Ripetere De l'Hôpital e le altre forme</h2>
+<p>Dopo aver derivato si può ottenere ancora \(\tfrac00\) o \(\tfrac\infty\infty\): allora si controlla di nuovo le ipotesi e si deriva un'altra volta. \(\displaystyle\lim_{x\to0}\frac{1-\cos x}{x^2}\overset{\frac00}{=}\lim\frac{\sin x}{2x}\overset{\frac00}{=}\lim\frac{\cos x}{2}={{hopital.v1}}\), con il simbolo \(=\) valido solo perché alla fine il limite esiste.
+Con \(\tfrac\infty\infty\): \(\displaystyle\lim_{x\to+\infty}\frac{\log x}{\sqrt x}\overset{\frac\infty\infty}{=}\lim\frac{1/x}{1/(2\sqrt x)}=\lim\frac2{\sqrt x}={{hopital.v2}}\). Con la stessa idea ripetuta \(n\) volte si dimostra \(\tfrac{x^n}{e^x}\to0\) (esempio: \(\tfrac{x^3}{e^x}\to{{hopital.v7}}\)): il confronto tra infiniti della tappa 5.</p>
+<p>Le altre forme indeterminate si trasformano in \(\tfrac00\) o \(\tfrac\infty\infty\) prima di derivare.</p>
+<ul>
+<li><b>\(0\cdot\infty\)</b>: \(f\cdot g=\dfrac{f}{1/g}\) (oppure \(\dfrac g{1/f}\)). Esempio: \(\displaystyle\lim_{x\to0^+}x\log x=\lim\frac{\log x}{1/x}\overset{\frac\infty\infty}{=}\lim\frac{1/x}{-1/x^2}=\lim(-x)={{hopital.v3}}\).</li>
+<li><b>\(+\infty-\infty\)</b>: si porta a denominatore comune o si raccoglie. Esempio: \(\displaystyle\lim_{x\to0}\Bigl(\frac1x-\frac1{\sin x}\Bigr)=\lim\frac{\sin x-x}{x\sin x}\overset{\frac00}{=}\lim\frac{\cos x-1}{\sin x+x\cos x}\overset{\frac00}{=}\lim\frac{-\sin x}{2\cos x-x\sin x}={{hopital.v4}}\).</li>
+<li><b>\(1^\infty,\ 0^0,\ \infty^0\)</b>: si scrive \(f^g=e^{g\log f}\) e si calcola il limite dell'esponente, che è una forma \(0\cdot\infty\). Esempio: \(\displaystyle\lim_{x\to0^+}x^x=e^{\lim x\log x}=e^0={{hopital.v5}}\), e \(\displaystyle\lim_{x\to+\infty}\Bigl(1+\frac1x\Bigr)^x=e^{L}\) con \(L=\lim\frac{\log(1+1/x)}{1/x}\overset{\frac00}{=}\lim\frac1{1+1/x}=1\), quindi il limite è \({{hopital.v6}}\).</li>
+</ul>
+<p>Il passaggio dal limite dell'esponente al limite della potenza usa la continuità dell'esponenziale (tappa 9): se \(g\log f\to L\), allora \(e^{g\log f}\to e^L\).</p>
+
+<div class="qq" data-id="q16-forme"><div class="d">Come si calcola \(\lim_{x\to0^+}x^x\) con De l'Hôpital? Quale forma indeterminata è?</div>
+<div class="r">È \(0^0\). Si scrive \(x^x=e^{x\log x}\), si calcola \(\lim x\log x=0\) (forma \(0\cdot\infty\), riscritta \(\tfrac{\log x}{1/x}\)) e si conclude \(x^x\to e^0=1\) per la continuità dell'esponenziale.</div></div>
+
+<h2>De l'Hôpital o Taylor?</h2>
+<p>Sono due strumenti per la stessa famiglia di limiti, e conviene saper scegliere.</p>
+<ul>
+<li><b>De l'Hôpital conviene</b> quando le derivate semplificano: funzioni "elementari" da una sola parte (\(\tfrac{\log x}{x^\alpha}\), \(x\log x\), \(\tfrac{x^n}{e^x}\), \(\tfrac{\pi/2-\arctan x}{1/x}\)), oppure quando una delle due funzioni è un'espressione complicata la cui derivata è semplice (come un integrale, o una funzione definita per ricorrenza). Non richiede di conoscere sviluppi.</li>
+<li><b>Taylor conviene</b> quando ci sono composizioni, cancellazioni di più termini, o ordini alti. Esempio: \(\displaystyle\lim_{x\to0}\frac{\cos x-e^{-x^2/2}}{x^4}\). Con De l'Hôpital servono quattro derivazioni di un'espressione che si complica a ogni passo; con Taylor basta scrivere \(\cos x=1-\tfrac{x^2}2+\tfrac{x^4}{24}\), \(e^{-x^2/2}=1-\tfrac{x^2}2+\tfrac{x^4}8\) e il limite è \({{hopital.t1}}\) in una riga.
+Quando il limite va calcolato in modo che \(f'/g'\) resti \(\tfrac00\) per molte volte, Taylor è quasi sempre più breve. Per \(\displaystyle\lim_{x\to0}\tfrac{\sin x-x\cos x}{x^3}\): derivando una volta il numeratore diventa \(x\sin x\) e il rapporto \(\tfrac{x\sin x}{3x^2}=\tfrac{\sin x}{3x}\to{{hopital.t2}}\): qui l'Hôpital è rapido. Taylor dà lo stesso risultato \(\tfrac13\).</li>
+<li><b>Occhio ai parametri</b>: quando il valore del limite dipende da un parametro (per esempio \(\tfrac{\sin x-x+\alpha x^3}{x^5}\)) Taylor mostra subito quale \(\alpha\) cancella i termini; con De l'Hôpital bisogna derivare cinque volte e discutere a ogni passo.</li>
+<li><b>Gli asintotici</b> (tappa 5) restano la scelta più rapida nei prodotti e quozienti: non si usano nelle somme.</li>
+</ul>
+<div class="qq" data-id="q16-scelta"><div class="d">Per \(\lim_{x\to0}\tfrac{\log(1+x)-x}{x^2}\) conviene De l'Hôpital o Taylor? Calcolalo con entrambi.</div>
+<div class="r">Con Taylor: \(\log(1+x)-x=-\tfrac{x^2}2+o(x^2)\), limite \(-\tfrac12\). Con De l'Hôpital: \(\tfrac00\), \(\tfrac{\frac1{1+x}-1}{2x}=\tfrac{-x/(1+x)}{2x}=-\tfrac1{2(1+x)}\to-\tfrac12\). Qui sono equivalenti: dipende da quale ti viene meglio.</div></div>
+
+<h2>Il procedimento d'esame, in ordine</h2>
+<ol>
+<li>Sostituisci il valore: se non è una forma indeterminata, hai finito (algebra dei limiti).</li>
+<li>Se è \(0\cdot\infty\), \(\infty-\infty\), \(1^\infty\), \(0^0\), \(\infty^0\), trasformala in \(\tfrac00\) o \(\tfrac\infty\infty\): quoziente, denominatore comune, \(e^{g\log f}\).</li>
+<li>Prima di derivare, controlla le ipotesi: \(f,g\) derivabili vicino a \(x_0\), \(g'\ne0\) vicino a \(x_0\), forma \(\tfrac00\) o \(\tfrac\infty\infty\).</li>
+<li>Calcola \(\lim\tfrac{f'}{g'}\). Se esiste, è il limite cercato. Se è ancora \(\tfrac00\) o \(\tfrac\infty\infty\), ripeti.</li>
+<li>Se \(\lim\tfrac{f'}{g'}\) non esiste, il teorema non dice niente: prova con altri mezzi (carabinieri, asintotici, Taylor).</li>
+<li>Se dopo due derivazioni l'espressione si complica, passa a Taylor.</li>
+</ol>
+
+<h2>In sintesi</h2>
+<ul class="sintesi">
+<li><b>De l'Hôpital</b>: se \(\tfrac fg\) è \(\tfrac00\) o \(\tfrac\infty\infty\), \(f,g\) derivabili vicino a \(x_0\), \(g'\ne0\), e \(\lim\tfrac{f'}{g'}\) esiste (finito o infinito), allora \(\lim\tfrac fg=\lim\tfrac{f'}{g'}\).</li>
+<li>Si dimostra con il teorema di Cauchy (Rolle su \(f-\lambda g\)): \(\tfrac{f(x)}{g(x)}=\tfrac{f'(\xi)}{g'(\xi)}\) con \(\xi\) tra \(x_0\) e \(x\).</li>
+<li>Non si può usare se non è una forma indeterminata, se \(\lim\tfrac{f'}{g'}\) non esiste (esempio: \(\tfrac{x+\sin x}x\)), se \(g'\) ha zeri vicino a \(x_0\). Non dice che \(\lim\tfrac{f'}{g'}\) non esistente implichi \(\lim\tfrac fg\) non esistente.</li>
+<li>Le altre forme si riconducono: \(0\cdot\infty\to\tfrac\infty\infty\); \(\infty-\infty\) con denominatore comune; \(1^\infty,0^0,\infty^0\) con \(e^{g\log f}\).</li>
+<li>Taylor conviene per composizioni, cancellazioni e parametri; De l'Hôpital per rapporti semplici (\(\tfrac{\log x}{x^\alpha}\), \(x\log x\)).</li>
+</ul>
+</section>
+
+<section data-tappa="vedere">
+<h2>Una forma \(\infty\cdot0\) con De l'Hôpital</h2>
+<p>Calcoliamo \(\displaystyle\lim_{x\to+\infty}x\Bigl(\frac\pi2-\arctan x\Bigr)\).</p>
+<p><b>Passo 1: la forma.</b> \(x\to+\infty\) e \(\tfrac\pi2-\arctan x\to0\): è \(\infty\cdot0\). Si riscrive come quoziente: \(\dfrac{\frac\pi2-\arctan x}{1/x}\), forma \(\tfrac00\).</p>
+<p><b>Passo 2: ipotesi.</b> Numeratore e denominatore sono derivabili per \(x>0\); \(\bigl(\tfrac1x\bigr)'=-\tfrac1{x^2}\ne0\). Forma \(\tfrac00\) per \(x\to+\infty\).</p>
+<p><b>Passo 3: derivate.</b> \(\dfrac{-\frac1{1+x^2}}{-\frac1{x^2}}=\dfrac{x^2}{1+x^2}\to1\). Poiché questo limite esiste, per il teorema il limite cercato vale \(1\).</p>
+<p class="sympy">Verificato con SymPy.</p>
+<div class="qq tuo"><div class="d">Perché prima di derivare era necessario riscrivere \(x(\tfrac\pi2-\arctan x)\) come quoziente?</div>
+<div class="r">Il teorema riguarda solo quozienti. Un prodotto \(\infty\cdot0\) si trasforma in \(\tfrac{f}{1/g}\) o \(\tfrac g{1/f}\), e si sceglie la forma che rende le derivate più semplici (qui \(\tfrac1x\) si deriva meglio dell'arcotangente nel denominatore).</div></div>
+
+<h2>Una forma \(1^\infty\)</h2>
+<p>Calcoliamo \(\displaystyle\lim_{x\to+\infty}\Bigl(1+\frac2x\Bigr)^x\). Forma \(1^\infty\): scriviamo \(\bigl(1+\tfrac2x\bigr)^x=e^{x\log(1+2/x)}\) e calcoliamo l'esponente \(\displaystyle\lim_{x\to+\infty}\frac{\log(1+2/x)}{1/x}\) (forma \(\tfrac00\)). Il rapporto delle derivate è \(\dfrac{\frac{-2/x^2}{1+2/x}}{-1/x^2}=\dfrac2{1+2/x}\to2\). Quindi l'esponente tende a \(2\) e il limite è \({{hopital.e23}}\).</p>
+<p class="sympy">Verificato con SymPy.</p>
+<div class="qq tuo"><div class="d">Lo stesso limite si può fare con Taylor: scrivi lo sviluppo di \(x\log(1+\tfrac2x)\) con \(y=\tfrac1x\).</div>
+<div class="r">\(x\log(1+2y)\) con \(y=\tfrac1x\): \(\log(1+2y)=2y-2y^2+o(y^2)\), quindi \(\tfrac1y\bigl(2y-2y^2+o(y^2)\bigr)=2-2y+o(y)\to2\). Stesso risultato.</div></div>
+
+<h2>Un caso in cui il teorema non si può usare</h2>
+<p>Studiamo \(\displaystyle\lim_{x\to+\infty}\frac{2x+\sin x}{x}\). Forma \(\tfrac\infty\infty\). Derivando: \(\tfrac{2+\cos x}1\), che oscilla tra \(1\) e \(3\) e non ha limite. Quindi De l'Hôpital <b>non</b> si applica: l'ipotesi 4 non vale. Per un'altra via: \(\tfrac{2x+\sin x}x=2+\tfrac{\sin x}x\to{{hopital.e24}}\), perché \(\tfrac1x\to0\) e \(\sin x\) è limitata.</p>
+<p class="sympy">Verificato con SymPy.</p>
+<div class="qq tuo"><div class="d">Che cosa avresti concluso sbagliando, e perché sarebbe stato sbagliato?</div>
+<div class="r">Che il limite non esiste, perché \(2+\cos x\) oscilla. Ma il teorema è un'implicazione (se \(\tfrac{f'}{g'}\) ha limite allora \(\tfrac fg\) ha lo stesso limite): dal non esistere di \(\lim\tfrac{f'}{g'}\) non segue nulla.</div></div>
+</section>
+
+<section data-tappa="allenarsi">
+<h2>Esercizi</h2>
+
+<div class="ex" data-id="16.0.1" data-g="0"><div class="titolo"><span class="g">0</span>Una derivata al numeratore e al denominatore</div>
+<div class="testo">Calcola \(\displaystyle\lim_{x\to0}\frac{e^x-1}{2x}\) con De l'Hôpital.</div>
+<div class="auto" data-chiede="limite:" data-val="1/2|0.5|0,5"></div>
+<div class="hint">Forma \(\tfrac00\). Deriva numeratore e denominatore.</div>
+<div class="sol">\(\tfrac{e^x}{2}\to{{hopital.e01}}\) per \(x\to0\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="16.1.1" data-g="1"><div class="titolo"><span class="g">1</span>Due volte</div>
+<div class="testo">Calcola \(\displaystyle\lim_{x\to0}\frac{1-\cos x}{x^2}\) con De l'Hôpital.</div>
+<div class="auto" data-chiede="limite:" data-val="1/2|0.5|0,5"></div>
+<div class="hint">Dopo la prima derivazione si ha ancora \(\tfrac00\).</div>
+<div class="sol">\(\tfrac{\sin x}{2x}\to\tfrac12\) (si può anche derivare ancora: \(\tfrac{\cos x}2\)). Limite: \({{hopital.e11}}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="16.1.2" data-g="1"><div class="titolo"><span class="g">1</span>Logaritmo contro potenza</div>
+<div class="testo">Calcola \(\displaystyle\lim_{x\to+\infty}\frac{\log x}{x^{1/3}}\).</div>
+<div class="auto" data-chiede="limite:" data-val="0"></div>
+<div class="hint">Forma \(\tfrac\infty\infty\): \(\tfrac{1/x}{\frac13x^{-2/3}}\).</div>
+<div class="sol">\(\dfrac{1/x}{\frac13x^{-2/3}}=\dfrac3{x^{1/3}}\to{{hopital.e12}}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="16.1.3" data-g="1"><div class="titolo"><span class="g">1</span>Un prodotto</div>
+<div class="testo">Calcola \(\displaystyle\lim_{x\to0^+}\sqrt x\,\log x\).</div>
+<div class="auto" data-chiede="limite:" data-val="0"></div>
+<div class="hint">Riscrivi come \(\dfrac{\log x}{x^{-1/2}}\), forma \(\tfrac\infty\infty\).</div>
+<div class="sol">\(\dfrac{1/x}{-\frac12x^{-3/2}}=-2\sqrt x\to{{hopital.e13}}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="16.2.1" data-g="2"><div class="titolo"><span class="g">2</span>Differenza di frazioni</div>
+<div class="testo">Calcola \(\displaystyle\lim_{x\to0}\Bigl(\frac1x-\frac1{\sin x}\Bigr)\).</div>
+<div class="auto" data-chiede="limite:" data-val="0"></div>
+<div class="hint">Denominatore comune: \(\dfrac{\sin x-x}{x\sin x}\), forma \(\tfrac00\).</div>
+<div class="sol">\(\dfrac{\cos x-1}{\sin x+x\cos x}\) è ancora \(\tfrac00\): \(\dfrac{-\sin x}{2\cos x-x\sin x}\to{{hopital.e21}}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="16.2.2" data-g="2"><div class="titolo"><span class="g">2</span>Una potenza \(0^0\)</div>
+<div class="testo">Calcola \(\displaystyle\lim_{x\to0^+}x^{\sin x}\).</div>
+<div class="auto" data-chiede="limite:" data-val="1"></div>
+<div class="hint">\(x^{\sin x}=e^{\sin x\log x}\). Poi \(\sin x\log x=\tfrac{\sin x}{x}\cdot x\log x\).</div>
+<div class="sol">\(\sin x\log x=\tfrac{\sin x}x\cdot x\log x\to1\cdot0=0\), quindi il limite è \(e^0={{hopital.e22}}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="16.2.3" data-g="2"><div class="titolo"><span class="g">2</span>Una forma \(1^\infty\)</div>
+<div class="testo">Calcola \(\displaystyle\lim_{x\to+\infty}\Bigl(1+\frac3x\Bigr)^x\).</div>
+<div class="auto" data-chiede="limite:" data-val="e^3|e3|exp(3)"></div>
+<div class="hint">Passa al logaritmo: \(\dfrac{\log(1+3/x)}{1/x}\).</div>
+<div class="sol">Esponente: \(\dfrac{\frac{-3/x^2}{1+3/x}}{-1/x^2}=\dfrac3{1+3/x}\to3\). Il limite è \(e^3\).</div>
+<p class="sympy">Verificato con SymPy: \(\lim(1+3/x)^x=e^3\).</p></div>
+
+<div class="ex" data-id="16.2.4" data-g="2"><div class="titolo"><span class="g">2</span>Il teorema non si può applicare</div>
+<div class="testo">Calcola \(\displaystyle\lim_{x\to+\infty}\frac{2x+\sin x}{x}\) e spiega perché De l'Hôpital non è utilizzabile.</div>
+<div class="auto" data-chiede="limite:" data-val="2"></div>
+<div class="hint">Riscrivi come \(2+\tfrac{\sin x}x\).</div>
+<div class="sol">\(2+\tfrac{\sin x}x\to{{hopital.e24}}\). Il rapporto delle derivate \(2+\cos x\) non ha limite: l'ipotesi 4 non vale, quindi il teorema non dice nulla, anche se il limite originale esiste.</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="16.3.1" data-g="3"><div class="titolo"><span class="g">3</span>Un oscillante al numeratore</div>
+<div class="testo">Calcola, se esiste, \(\displaystyle\lim_{x\to0^+}\frac{x^2\sin\frac1x}{\sin x}\). De l'Hôpital è utilizzabile?</div>
+<div class="auto" data-chiede="limite:" data-val="0"></div>
+<div class="hint">Maggiora con \(\tfrac x{\sin x}\cdot x\), e studia \(\tfrac{f'}{g'}\).</div>
+<div class="sol">\(0\le\left|\tfrac{x^2\sin(1/x)}{\sin x}\right|\le\tfrac x{\sin x}\cdot x\to1\cdot0\): limite \({{hopital.c1}}\) per i due carabinieri. \(\tfrac{f'}{g'}=\tfrac{2x\sin\frac1x-\cos\frac1x}{\cos x}\) non ha limite (\(\cos\tfrac1x\) oscilla): De l'Hôpital non è utilizzabile.</div>
+<p class="sympy">Verificato con SymPy: limite e oscillazione numerica di \(f'/g'\).</p></div>
+
+<div class="ex" data-id="16.F.1" data-g="F" data-esame data-pt="8"><div class="titolo"><span class="g">F</span>Problema d'esame: limiti con più strumenti</div>
+<div class="testo">Calcola, se esistono, i seguenti limiti, indicando quale strumento usi:
+(a) \(\displaystyle\lim_{x\to0^+}\frac{x^x-1}{x\log x}\);
+(b) \(\displaystyle\lim_{x\to+\infty}x\Bigl(\frac\pi2-\arctan x\Bigr)\);
+(c) \(\displaystyle\lim_{x\to0}\Bigl(\frac{\sin x}x\Bigr)^{1/x^2}\).</div>
+<div class="auto" data-chiede="(b) limite:" data-val="1"></div>
+<div class="hint">(a) \(x^x-1=e^{x\log x}-1\sim x\log x\). (b) riscrivi come \(\tfrac00\). (c) logaritmo e Taylor di \(\sin x\).</div>
+<div class="sol">(a) \(x^x=e^{x\log x}\) e \(x\log x\to0\): \(e^{x\log x}-1\sim x\log x\), quindi il limite è \({{hopital.eFa}}\) (asintotico \(e^y-1\sim y\), tappa 5).
+(b) \(\dfrac{\frac\pi2-\arctan x}{1/x}\) è \(\tfrac00\); \(\dfrac{-\frac1{1+x^2}}{-\frac1{x^2}}=\dfrac{x^2}{1+x^2}\to{{hopital.eFb}}\), De l'Hôpital applicabile: il limite del rapporto delle derivate esiste.
+(c) \(\log\bigl(\tfrac{\sin x}x\bigr)/x^2\): \(\tfrac{\sin x}x=1-\tfrac{x^2}6+o(x^2)\) e \(\log(1+u)\sim u\): \(\tfrac{-x^2/6+o(x^2)}{x^2}\to-\tfrac16\). Il limite è \({{hopital.eFc}}\).</div>
+<p class="fonte">Esercizio nello stile dei temi d'esame, costruito per il sito.</p>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="16.F.2" data-g="F" data-esame data-pt="8"><div class="titolo"><span class="g">F</span>Problema d'esame: parametro, Hôpital contro Taylor</div>
+<div class="testo">Sia \(L_\alpha=\displaystyle\lim_{x\to0}\dfrac{\sin x-x+\alpha x^3}{x^5}\).
+(a) Per quali \(\alpha\) il limite è finito? Quanto vale?
+(b) Per gli altri \(\alpha\) determina \(L_\alpha\) (può essere infinito).
+(c) Spiega perché con De l'Hôpital lo stesso problema richiederebbe molti più passaggi.</div>
+<div class="auto" data-chiede="(a) α =" data-val="1/6|0.1667|0.167"></div>
+<div class="hint">\(\sin x=x-\tfrac{x^3}6+\tfrac{x^5}{120}+o(x^5)\).</div>
+<div class="sol">(a) Il numeratore è \(\bigl(\alpha-\tfrac16\bigr)x^3+\tfrac{x^5}{120}+o(x^5)\). Il limite è finito se e solo se il termine in \(x^3\) si annulla, cioè \(\alpha={{hopital.eF2_a}}\), e allora \(L_\alpha={{hopital.eF2_b}}\).
+(b) Se \(\alpha\ne\tfrac16\): \(\dfrac{\alpha-\frac16}{x^2}+\dfrac1{120}+o(1)\), che tende a \(+\infty\) se \(\alpha>\tfrac16\) e a \(-\infty\) se \(\alpha&lt;\tfrac16\) (da entrambi i lati, perché \(x^2>0\)).
+(c) Con De l'Hôpital servirebbero cinque derivazioni del numeratore e del denominatore, con discussione del parametro a ogni passo; Taylor risolve in un unico sviluppo.</div>
+<p class="fonte">Esercizio nello stile dei temi d'esame, costruito per il sito.</p>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="16.R.1" data-g="R"><div class="titolo"><span class="g">R</span>Ripasso: continuità e derivabilità</div>
+<div class="testo">Sia \(f(x)=x\log x\) per \(x>0\) e \(f(0)=0\). Mostra che \(f\) è continua in \(0\) e studia la derivabilità in \(0\) (derivata destra).</div>
+<div class="hint">Continuità: \(\lim_{x\to0^+}x\log x\). Derivata: rapporto incrementale in \(0\).</div>
+<div class="sol">\(\lim_{x\to0^+}x\log x={{hopital.eR}}=f(0)\) (De l'Hôpital sul quoziente \(\tfrac{\log x}{1/x}\)): continua in \(0\). Rapporto incrementale: \(\dfrac{f(x)-f(0)}{x}=\log x\to-\infty\) per \(x\to0^+\): non è derivabile in \(0\), la tangente è verticale.</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<h2>Crocette</h2>
+<div class="mc" data-id="16.c.1" data-ans="C" data-sim><div class="q">In quale dei seguenti limiti è lecito applicare De l'Hôpital?</div>
+<ol><li>\(\displaystyle\lim_{x\to0}\frac{x+1}{x+2}\)</li><li>\(\displaystyle\lim_{x\to+\infty}\frac{x+\sin x}{x}\)</li><li>\(\displaystyle\lim_{x\to0}\frac{1-\cos x}{x^2}\)</li><li>\(\displaystyle\lim_{x\to1}\frac{x^2-1}{x+1}\)</li></ol>
+<div class="spieg">(C) è \(\tfrac00\) e il rapporto delle derivate ha limite. (A) e (D) non sono forme indeterminate (valgono \(\tfrac12\) e \(0\)). (B) è \(\tfrac\infty\infty\) ma \(\tfrac{f'}{g'}=1+\cos x\) non ha limite.</div></div>
+<div class="mc" data-id="16.c.2" data-ans="B" data-sim><div class="q">\(\displaystyle\lim_{x\to0}\frac{e^x-1-x}{x^2}=\)</div>
+<ol><li>\(0\)</li><li>\(\tfrac12\)</li><li>\(1\)</li><li>\(+\infty\)</li></ol>
+<div class="spieg">Due volte De l'Hôpital: \(\tfrac{e^x-1}{2x}\to\tfrac{e^x}2\to\tfrac12\). (A) è \(\tfrac{e^x-1-x}{x}\); (C) dimentica il \(2\) del denominatore derivato; (D) non vede la cancellazione.</div></div>
+<div class="mc" data-id="16.c.3" data-ans="A" data-sim><div class="q">\(\displaystyle\lim_{x\to+\infty}\frac{x^2}{e^x}=\)</div>
+<ol><li>\(0\)</li><li>\(+\infty\)</li><li>\(1\)</li><li>non esiste</li></ol>
+<div class="spieg">\(\tfrac{2x}{e^x}\to\tfrac2{e^x}\to0\): l'esponenziale batte la potenza. (B) scambia i ruoli; (C) è il limite di \(\tfrac{e^x}{e^x}\); (D) non vale: il limite esiste.</div></div>
+<div class="mc" data-id="16.c.4" data-ans="D" data-sim><div class="q">\(\displaystyle\lim_{x\to0^+}x\log x=\)</div>
+<ol><li>\(-\infty\)</li><li>\(1\)</li><li>\(-1\)</li><li>\(0\)</li></ol>
+<div class="spieg">\(\tfrac{\log x}{1/x}\to\tfrac{1/x}{-1/x^2}=-x\to0\). (A) dimentica che \(x\) tende a \(0\) più in fretta; (B) e (C) sono valori che non c'entrano con il limite.</div></div>
+<div class="mc" data-id="16.c.5" data-ans="B"><div class="q">\(\displaystyle\lim_{x\to+\infty}\frac{x+\sin x}{x}\) vale</div>
+<ol><li>non esiste, perché \(1+\cos x\) non ha limite</li><li>\(1\)</li><li>\(2\)</li><li>\(0\)</li></ol>
+<div class="spieg">\(1+\tfrac{\sin x}x\to1\) (infinitesima per limitata). (A) applica male De l'Hôpital; (C) ha il valore della derivata massima; (D) è il limite di \(\tfrac{\sin x}x\).</div></div>
+<div class="mc" data-id="16.c.6" data-ans="C"><div class="q">\(\displaystyle\lim_{x\to0}(1+x)^{1/x}=\)</div>
+<ol><li>\(1\)</li><li>\(+\infty\)</li><li>\(e\)</li><li>\(0\)</li></ol>
+<div class="spieg">È \(1^\infty\): \(\tfrac{\log(1+x)}x\to1\), quindi il limite è \(e^1=e\). (A) è l'errore di chi pensa che \(1^\infty=1\); (B) e (D) non vedono la forma indeterminata.</div></div>
+<div class="mc" data-id="16.c.7" data-ans="A"><div class="q">Quale ipotesi di De l'Hôpital è violata nel calcolo di \(\displaystyle\lim_{x\to0^+}\frac{x^2\sin(1/x)}{\sin x}\) con il rapporto delle derivate?</div>
+<ol><li>l'esistenza del limite di \(\tfrac{f'}{g'}\)</li><li>la derivabilità di \(g\)</li><li>\(g'\ne0\) vicino a \(0\)</li><li>la forma \(\tfrac00\)</li></ol>
+<div class="spieg">\(f'/g'=\tfrac{2x\sin(1/x)-\cos(1/x)}{\cos x}\) non ha limite: manca l'ipotesi 4. Le altre valgono: \(g=\sin x\) è derivabile con \(g'=\cos x\ne0\) vicino a \(0\), e la forma è \(\tfrac00\).</div></div>
+
+<h2>Esempi (Parte C)</h2>
+<div class="esc" data-id="16.e.1"><div class="testo">Si dia un esempio di due funzioni \(f,g\) per cui \(\lim\tfrac fg\) esiste, ma \(\lim\tfrac{f'}{g'}\) non esiste. Che cosa mostra?</div>
+<div class="hint">Pensa a \(x+\sin x\) divisa per \(x\).</div>
+<div class="sol">\(f(x)=x+\sin x\), \(g(x)=x\), \(x\to+\infty\): \(\tfrac fg\to1\), \(\tfrac{f'}{g'}=1+\cos x\) non ha limite. Mostra che nel teorema di De l'Hôpital l'esistenza del limite delle derivate è un'ipotesi, e non il viceversa.</div></div>
+<div class="esc" data-id="16.e.2"><div class="testo">Si dia un esempio in cui applicare De l'Hôpital senza controllare la forma dà un risultato sbagliato.</div>
+<div class="sol">\(\displaystyle\lim_{x\to0}\frac{x+1}{x+2}=\tfrac12\), ma \(\tfrac{(x+1)'}{(x+2)'}=1\). La forma non è indeterminata (numeratore e denominatore non tendono a \(0\)): il teorema non si applica.</div></div>
+<div class="esc" data-id="16.e.3"><div class="testo">Per \(\displaystyle\lim_{x\to0}\frac{\cos x-e^{-x^2/2}}{x^4}\) spiega perché Taylor è più comodo di De l'Hôpital. Quanto vale?</div>
+<div class="sol">De l'Hôpital richiede quattro derivazioni: ogni passo è ancora \(\tfrac00\) e le derivate si complicano (prodotti di \(x\) ed \(e^{-x^2/2}\)). Taylor: \(\cos x=1-\tfrac{x^2}2+\tfrac{x^4}{24}\), \(e^{-x^2/2}=1-\tfrac{x^2}2+\tfrac{x^4}8\), differenza \(-\tfrac{x^4}{12}\): limite \({{hopital.t1}}\).</div></div>
+</section>

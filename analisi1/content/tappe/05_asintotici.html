@@ -1,0 +1,367 @@
+<!--meta {"id": "asintotici", "n": 5, "t": "Limiti notevoli, asintotici e o-piccolo", "fonte": "Lezioni (Sezione 2) · Esercitazioni 4-5 · Formulario degli asintotici · Biagi-Punzo, successioni", "req": ["insiemi", "successioni"]}-->
+<section data-tappa="capire">
+<p class="apertura">Nella tappa precedente hai calcolato limiti raccogliendo la potenza dominante e razionalizzando. Funziona finché nella successione compaiono solo polinomi e radici. Ora guarda \(\displaystyle n\,\sin\frac1n\): per \(n\) grande \(\tfrac1n\) è piccolissimo e \(\sin\tfrac1n\) gli è quasi uguale, quindi il prodotto è quasi \(n\cdot\tfrac1n=1\). Questa tappa serve a rendere precisa e sicura questa idea: <i>sostituire una quantità con una più semplice che le somiglia</i>, senza sbagliare il limite.</p>
+<p>Gli strumenti sono quattro. I <i>limiti notevoli</i> dicono a quale quantità semplice somiglia \(\sin\varepsilon_n\), \(\log(1+\varepsilon_n)\) e le altre, quando \(\varepsilon_n\to0\). L'<i>equivalenza asintotica</i> \(\sim\) è il modo preciso di dire "somiglia". L'<i>o-piccolo</i> misura ciò che si può trascurare. Il <i>confronto tra infiniti</i> dice chi vince tra \(n^3\), \(2^n\), \(n!\). Alla fine c'è il caso \(1^{\infty}\), che si riconduce a tutto il resto. C'è anche una regola da imparare bene, perché all'esame si perdono punti proprio lì: <b>gli asintotici si possono usare nei prodotti e nei quozienti, non nelle somme, negli esponenziali e nei logaritmi</b> (se non sotto condizioni precise).</p>
+<p>Un avvertimento per capire la posta in gioco. Per \(n^3\bigl(\sin\tfrac1n-\tfrac1n+\tfrac1{3n^3}\bigr)\) viene voglia di scrivere \(\sin\tfrac1n\sim\tfrac1n\), sostituire, e ottenere \(n^3\cdot\tfrac1{3n^3}\to{{asintotici.av_3}}\). Il limite vero è \({{asintotici.av_6}}\): la sostituzione dentro una somma ha dato un risultato sbagliato, e senza accorgersene. Più avanti vedrai perché.</p>
+<p class="sympy">Verificato con SymPy.</p>
+
+<h2>Il numero di Nepero</h2>
+<p>Un capitale di \(1\) euro cresce del \(100\%\) in un anno. Se l'interesse viene pagato a fine anno hai \(2\) euro. Se lo paghi due volte, al \(50\%\) ogni sei mesi, hai \(\bigl(1+\tfrac12\bigr)^2=\tfrac94\). Se lo paghi \(n\) volte, a \(\tfrac1n\) ogni volta, hai \(a_n=\bigl(1+\tfrac1n\bigr)^n\). Spezzare di più conviene (\(a_1=2\), \(a_2=\tfrac94\), \(a_3={{asintotici.nep3}}\)), ma sempre meno: con \(n=10\) si ha \({{asintotici.nep10}}\), con \(n=100\) si ha \({{asintotici.nep100}}\), con \(n=1000\) si ha \({{asintotici.nep1000}}\). Sembra che la successione si fermi da qualche parte, poco sopra \(2{,}7\). Il teorema sulle successioni monotone (tappa 4) permette di dimostrarlo senza sapere dove: basta vedere che sale sempre e che non supera una soglia.</p>
+<div class="thm" id="t-nepero" data-tipo="teo" data-req="t-monotone t-bernoulli"><span class="nome">Il numero di Nepero</span>
+<div class="enunciato">La successione \(a_n=\bigl(1+\tfrac1n\bigr)^n\) è crescente e limitata, con \(2\le a_n&lt;3\). Quindi converge. Il suo limite si indica con \(e\) ed è il <i>numero di Nepero</i>: \(2&lt;e\le3\), e \(e\approx2{,}718\).</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li><b>Crescente.</b> Scriviamo il rapporto: \(\dfrac{a_{n+1}}{a_n}=\Bigl(\dfrac{n+2}{n+1}\Bigr)^{n+1}\Bigl(\dfrac n{n+1}\Bigr)^{n}=\Bigl(\dfrac{(n+2)\,n}{(n+1)^2}\Bigr)^{n+1}\dfrac{n+1}n\).
+<span class="why">Si è scritto \(\bigl(\tfrac n{n+1}\bigr)^n=\bigl(\tfrac n{n+1}\bigr)^{n+1}\cdot\tfrac{n+1}n\) per avere lo stesso esponente \(n+1\) e poter unire le basi.</span></li>
+<li>Poiché \((n+2)n=(n+1)^2-1\), si ha \(\dfrac{(n+2)n}{(n+1)^2}=1-\dfrac1{(n+1)^2}\).
+<span class="why">Basta sviluppare \((n+1)^2=n^2+2n+1\).</span></li>
+<li>Per la disuguaglianza di Bernoulli, \((1+h)^m\ge1+mh\) per \(h\ge-1\), con \(h=-\tfrac1{(n+1)^2}\) e \(m=n+1\): \(\Bigl(1-\dfrac1{(n+1)^2}\Bigr)^{n+1}\ge1-\dfrac1{n+1}=\dfrac n{n+1}\).
+<span class="why">\(h\ge-1\) è soddisfatta perché \(\tfrac1{(n+1)^2}\le1\).</span></li>
+<li>Quindi \(\dfrac{a_{n+1}}{a_n}\ge\dfrac n{n+1}\cdot\dfrac{n+1}n=1\), cioè \(a_{n+1}\ge a_n\).
+<span class="why">I termini sono positivi, per cui "rapporto maggiore o uguale a \(1\)" equivale a "\(a_{n+1}\ge a_n\)".</span></li>
+<li><b>Limitata.</b> Per il binomio di Newton \(a_n=\displaystyle\sum_{k=0}^n\binom nk\frac1{n^k}\), e \(\dbinom nk\dfrac1{n^k}=\dfrac1{k!}\cdot\dfrac nn\cdot\dfrac{n-1}n\cdots\dfrac{n-k+1}n\le\dfrac1{k!}\).
+<span class="why">Ognuna delle \(k\) frazioni \(\tfrac{n-j}n\) è tra \(0\) e \(1\).</span></li>
+<li>Per \(k\ge1\) vale \(k!\ge2^{k-1}\), perché \(k!=1\cdot2\cdot3\cdots k\) ha \(k-1\) fattori (dal secondo in poi) tutti \(\ge2\). Quindi \(a_n\le1+\displaystyle\sum_{k=1}^n\frac1{2^{k-1}}=1+2-\frac1{2^{n-1}}&lt;3\).
+<span class="why">È la somma di una progressione geometrica di ragione \(\tfrac12\), con primo termine \(1\).</span></li>
+<li>La successione è crescente e limitata superiormente da \(3\), quindi per il teorema sulle monotone converge, e il limite \(e\) soddisfa \(a_2=\tfrac94\le e\le3\).
+<span class="why">Il limite di una successione crescente è il suo estremo superiore, che è maggiore di ogni termine (in particolare \(a_2\), che è maggiore di \(2\)) e non supera il maggiorante \(3\).</span></li>
+</ol>
+<ul class="falsi"><li data-perche="Nella base 1 + 1/n il termine 1/n tende a 0 ma l'esponente n tende a +∞: è una forma indeterminata 1^∞. Con 1^n = 1 si ignora che l'esponente cresce proprio mentre la base si avvicina a 1; il limite è e, non 1.">Poiché \(1+\tfrac1n\to1\) e \(1^n=1\), il limite di \(\bigl(1+\tfrac1n\bigr)^n\) è \(1\).</li></ul></div>
+<div class="qq" data-id="q05-1inf"><div class="d">Perché \(\bigl(1+\tfrac1n\bigr)^n\) non tende a \(1\), anche se la base tende a \(1\)?</div>
+<div class="r">Perché \(1^{\infty}\) è una forma indeterminata: la base supera sempre \(1\) di poco, e poco moltiplicato per tanti fattori dà qualcosa di visibile. Numeri: \(a_{100}\approx{{asintotici.nep100}}\). Il guadagno \(\tfrac1n\) per ogni fattore e il numero \(n\) di fattori si compensano esattamente.</div></div>
+<p>Nella figura sono disegnati i termini \(a_n\) e, in rosso, i termini \(\bigl(1+\tfrac1n\bigr)^{n+1}\), che con un fattore in più stanno sopra. <b>Cosa osservare:</b> i punti blu salgono, quelli rossi scendono, e il numero \(e\) (la retta verde) sta in mezzo. Con il cursore \(\alpha\) vedi che \(\bigl(1+\tfrac\alpha n\bigr)^n\) tende a \(e^{\alpha}\): per \(\alpha=1\) è la successione di Nepero, per \(\alpha=-1\) tende a \(e^{-1}\), e così via.</p>
+<div class="viz" data-viz="nepero05"><p class="cap">\(\bigl(1+\tfrac\alpha n\bigr)^n\to e^{\alpha}\).</p></div>
+
+<h2>Somigliarsi: l'equivalenza asintotica</h2>
+<p>Prendi \(a_n=n^2+n\) e \(b_n=n^2\). Per \(n=100\) valgono \(10100\) e \(10000\): la differenza è \({{asintotici.as_diff100}}\), non è piccola. Eppure il rapporto è \(\tfrac{10100}{10000}=1{,}01\), quasi \(1\): in percentuale i due numeri sono quasi uguali, e lo sono sempre di più al crescere di \(n\). Quello che conta per i limiti, quando si moltiplica e si divide, è questo rapporto, non la differenza.</p>
+<div class="def" id="d-asintotico" data-req="d-limite-finito d-definitivamente"><span class="nome">Successioni asintotiche</span>
+Siano \(\{a_n\}\) e \(\{b_n\}\) con \(b_n\neq0\) definitivamente. Si dice che \(a_n\) è <i>asintotica</i> a \(b_n\), e si scrive \(a_n\sim b_n\) (per \(n\to+\infty\)), se
+\[\lim_{n\to+\infty}\frac{a_n}{b_n}=1.\]</div>
+<p>Si legge "\(a_n\) si comporta come \(b_n\)". Tre osservazioni. Primo, non si richiede che \(a_n\) o \(b_n\) abbiano limite: \((-1)^n\sim(-1)^n\) (il rapporto è \(1\)) senza che nessuna delle due abbia limite. Secondo, non si richiede che la differenza \(a_n-b_n\) tenda a \(0\): lo abbiamo visto con \(n^2+n\sim n^2\). Terzo, è utile quando \(b_n\) è più semplice di \(a_n\): per esempio \(\sqrt{n^2+n}\sim n\), perché \(\dfrac{\sqrt{n^2+n}}n=\sqrt{1+\tfrac1n}\to1\).</p>
+<p>Un caso da tenere sempre presente: se \(a_n\to\ell\) con \(\ell\in\R\), \(\ell\neq0\), allora \(a_n\sim\ell\), perché \(\tfrac{a_n}\ell\to1\). Per esempio \(\arctan n\to\tfrac\pi2\), quindi \(\arctan n\sim\tfrac\pi2\). Se invece \(\ell=0\) non vale: \(\tfrac1n\) non è asintotica a \(0\) (e dividere per \(0\) non ha senso).</p>
+<p>Nella figura scegli due successioni \(a_n\) e \(b_n\) e guarda il rapporto \(\tfrac{a_n}{b_n}\) (punti blu) avvicinarsi a \(1\), cioè entrare nella fascia \(1\pm\varepsilon\). <b>Cosa osservare:</b> con \(n^2+n\) e \(n^2\) il rapporto va a \(1\) ma sotto, nel testo della figura, la differenza cresce. Con \(2n\) e \(n\) il rapporto va a \(2\): <i>non</i> sono asintotiche, anche se hanno lo stesso ordine di grandezza. Con \(n+\sqrt n\) e \(n\) la convergenza è lenta: serve un \(n\) grande per entrare nella fascia.</p>
+<div class="viz" data-viz="asint05"><p class="cap">Il rapporto \(a_n/b_n\) e la fascia \(1\pm\varepsilon\).</p></div>
+<div class="qq" data-id="q05-differenza"><div class="d">Se \(a_n\sim b_n\), è vero che \(a_n-b_n\to0\)?</div>
+<div class="r">No. \(a_n=n^2+n\) e \(b_n=n^2\) sono asintotiche (rapporto \(1+\tfrac1n\to1\)) ma \(a_n-b_n=n\to+\infty\). Quello che si può dire è che la differenza è piccola <i>rispetto a</i> \(b_n\): è proprio l'o-piccolo, nel prossimo paragrafo.</div></div>
+
+<h2>Le equivalenze notevoli</h2>
+<p>I limiti notevoli sono tutti la stessa affermazione: se \(\varepsilon_n\to0\) (con \(\varepsilon_n\neq0\) definitivamente), allora certe funzioni di \(\varepsilon_n\) si comportano come funzioni più semplici. Per esempio \(\dfrac{\sin\varepsilon_n}{\varepsilon_n}\to1\) è esattamente \(\sin\varepsilon_n\sim\varepsilon_n\). Perché valga, \(\varepsilon_n\) può essere qualunque successione infinitesima: \(\tfrac1n\), \(\tfrac3{n^2}\), \(\tfrac1{\log n}\)...</p>
+<p>Guarda un caso a numeri piccoli: \(\varepsilon=0{,}1\) dà \(\sin0{,}1\approx0{,}0998\), vicinissimo a \(0{,}1\); \(\varepsilon=0{,}01\) dà \(0{,}0099998\). Per angoli molto piccoli il seno e l'angolo sono praticamente lo stesso numero. Un'idea simile vale per le altre.</p>
+<div class="thm" id="t-notevoli-succ" data-tipo="teo" data-req="d-asintotico t-nepero"><span class="nome">Equivalenze notevoli (formulario degli asintotici)</span>
+<div class="enunciato">Sia \(\varepsilon_n\to0\), \(\varepsilon_n\neq0\). Allora, per \(n\to+\infty\):
+<ul>
+<li>(1) \(\sin\varepsilon_n\sim\varepsilon_n\); (2) \(\arcsin\varepsilon_n\sim\varepsilon_n\); (3) \(\tan\varepsilon_n\sim\varepsilon_n\); (4) \(\arctan\varepsilon_n\sim\varepsilon_n\);</li>
+<li>(5) \(1-\cos\varepsilon_n\sim\dfrac{\varepsilon_n^2}2\); (6) \(\sinh\varepsilon_n\sim\varepsilon_n\); (7) \(\tanh\varepsilon_n\sim\varepsilon_n\); (8) \(\cosh\varepsilon_n-1\sim\dfrac{\varepsilon_n^2}2\);</li>
+<li>(9) \((1+\varepsilon_n)^{1/\varepsilon_n}\to e\); (10) \(e^{\varepsilon_n}-1\sim\varepsilon_n\);</li>
+<li>(11.a) \(\log(1+\varepsilon_n)\sim\varepsilon_n\); (11.b) \(\log a_n\sim a_n-1\) se \(a_n\to1\);</li>
+<li>(12.a) \((1+\varepsilon_n)^{\alpha}-1\sim\alpha\,\varepsilon_n\) (\(\alpha\in\R\), \(\alpha\neq0\)); (12.b) \((1+\varepsilon_n)^{a_n}-1\sim a_n\varepsilon_n\) se \(a_n\varepsilon_n\to0\) e \(a_n\varepsilon_n\neq0\).</li>
+</ul>
+Valgono inoltre, senza bisogno di \(\varepsilon_n\): (13) \(n!\sim e^{-n}n^n\sqrt{2\pi n}\) (formula di de Moivre-Stirling); (14) \(\log n!\sim n\log n\); (15) \(\displaystyle\sum_{k=1}^n\frac1k\sim\log n\) (Eulero-Mascheroni).</div>
+<p class="senza">Senza dimostrazione in questa tappa. Le equivalenze (1)-(12) si dimostrano con i limiti di <i>funzione</i> (limiti notevoli per \(x\to0\), tappa 8) applicati a \(x=\varepsilon_n\): è il motivo per cui qui le usiamo come strumento. La (9) è la definizione di \(e\) data sopra, vista con \(\varepsilon_n=\tfrac1{m}\). La (13) e la (15) sono date dal formulario.</p></div>
+<p>Come si leggono. Le prime quattro e la (6), (7) dicono "per angoli piccoli, la funzione è l'angolo". La (5) dice che \(\cos\varepsilon_n\) è vicino a \(1\) e la distanza da \(1\) è \(\tfrac{\varepsilon_n^2}2\): perciò si usa su \(1-\cos\varepsilon_n\), mai su \(\cos\varepsilon_n\) da sola. La (10) e la (11.a) dicono che \(e^{\varepsilon}\) è circa \(1+\varepsilon\), e che \(\log(1+\varepsilon)\) è circa \(\varepsilon\). La (12.a) generalizza: \(\sqrt{1+\varepsilon}-1\sim\tfrac12\varepsilon\), \(\tfrac1{1+\varepsilon}-1\sim-\varepsilon\). La (11.b) è la (11.a) in cui \(1+\varepsilon_n\) è stata chiamata \(a_n\). Le ultime tre si usano per fattoriali e somme armoniche.</p>
+<p>Alcune cose da non dimenticare. L'argomento della funzione deve tendere a \(0\): \(\sin\varepsilon_n\sim\varepsilon_n\) non vale se \(\varepsilon_n\to3\). Nelle forme \(\log(1+\varepsilon_n)\) e \((1+\varepsilon_n)^{\alpha}-1\) bisogna riconoscere "\(1+\)" davanti alla quantità piccola, e per questo conviene sempre riscrivere: \(\log\bigl(1+\tfrac3{n^2}\bigr)\sim\tfrac3{n^2}\), \(\sqrt[3]{1+\tfrac2{n^3}}-1\sim\tfrac13\cdot\tfrac2{n^3}=\tfrac2{3n^3}\). Infine la (9) si usa quasi sempre per dedurre i limiti del tipo \(1^{\infty}\), come vedremo.</p>
+
+<h2>Ciò che si può trascurare: l'o-piccolo</h2>
+<p>Nell'esempio \(n^2+n\) il termine \(n\) è piccolo <i>rispetto a</i> \(n^2\): \(\tfrac n{n^2}=\tfrac1n\to0\). Per dirlo si usa un simbolo. Si scrive \(n=o(n^2)\), che si legge "\(n\) è o-piccolo di \(n^2\)". Lo scopo è tenere nota di ciò che stiamo trascurando.</p>
+<div class="def" id="d-o-piccolo" data-req="d-limite-finito d-definitivamente"><span class="nome">o-piccolo</span>
+Siano \(\{a_n\}\) e \(\{b_n\}\) con \(b_n\neq0\) definitivamente. Si dice che \(a_n\) è <i>o-piccolo</i> di \(b_n\), e si scrive \(a_n=o(b_n)\), se
+\[\lim_{n\to+\infty}\frac{a_n}{b_n}=0.\]
+In particolare \(a_n=o(1)\) significa \(a_n\to0\): "\(o(1)\)" indica una qualunque successione infinitesima.</div>
+<p>Il simbolo \(o(b_n)\) non è una successione precisa: indica <i>una qualunque</i> successione \(a_n\) con \(\tfrac{a_n}{b_n}\to0\). Per questo il segno "\(=\)" va letto in un verso solo: \(n=o(n^2)\) è vero, \(o(n^2)=n\) non ha senso. Per esempio \(n^2=o(n^3)\), \(\log n=o(n)\), \(\tfrac1{n^2}=o\bigl(\tfrac1n\bigr)\). Attenzione a non confondere "più piccolo" con "o-piccolo": \(1000\,n=o(n^2)\) anche se per \(n=10\) il primo è molto più grande del secondo. Conta la coda, come sempre per i limiti.</p>
+<p>Il legame con gli asintotici è questo: \(a_n\sim b_n\) equivale a \(a_n=b_n+o(b_n)\), cioè \(a_n\) è \(b_n\) più qualcosa di trascurabile rispetto a \(b_n\) (dimostrazione tra poco). Per esempio \(n^2+n=n^2+o(n^2)\). Nelle notazioni più usate: \(\sin\varepsilon_n=\varepsilon_n+o(\varepsilon_n)\), \(e^{\varepsilon_n}=1+\varepsilon_n+o(\varepsilon_n)\), \(\log(1+\varepsilon_n)=\varepsilon_n+o(\varepsilon_n)\) (dalle equivalenze (1), (10), (11.a)).</p>
+<div class="qq" data-id="q05-o-asint"><div class="d">Scrivi con l'o-piccolo l'equivalenza \(\log(1+\tfrac3{n^2})\sim\tfrac3{n^2}\).</div>
+<div class="r">\(\log\bigl(1+\tfrac3{n^2}\bigr)=\tfrac3{n^2}+o\bigl(\tfrac1{n^2}\bigr)\). Si può scrivere \(o\bigl(\tfrac3{n^2}\bigr)\) oppure \(o\bigl(\tfrac1{n^2}\bigr)\): il fattore \(3\) non cambia la classe delle successioni \(o(\cdot)\), per la regola \(c\cdot o(b_n)=o(b_n)\) qui sotto.</div></div>
+<p><b>L'algebra degli o-piccoli.</b> Vale con \(c\in\R\), \(c\neq0\), e ogni regola si controlla con il limite del rapporto. Se \(a_n=o(b_n)\) e \(a'_n=o(b_n)\):</p>
+<ul>
+<li>\(c\cdot o(b_n)=o(b_n)\) e \(o(b_n)+o(b_n)=o(b_n)\): \(\tfrac{ca_n}{b_n}\to0\) e \(\tfrac{a_n+a'_n}{b_n}=\tfrac{a_n}{b_n}+\tfrac{a'_n}{b_n}\to0\).</li>
+<li>\(c_n\cdot o(b_n)=o(c_nb_n)\) e \(o(b_n)\cdot o(c_n)=o(b_nc_n)\): il rapporto \(\tfrac{c_na_n}{c_nb_n}=\tfrac{a_n}{b_n}\to0\), e nel prodotto \(\tfrac{a_na'_n}{b_nc_n}=\tfrac{a_n}{b_n}\cdot\tfrac{a'_n}{c_n}\to0\cdot0\).</li>
+<li>Se \(a_n=o(b_n)\) e \(b_n=o(c_n)\) allora \(a_n=o(c_n)\): \(\tfrac{a_n}{c_n}=\tfrac{a_n}{b_n}\cdot\tfrac{b_n}{c_n}\to0\). In particolare \(o(o(b_n))=o(b_n)\).</li>
+<li>Se \(\alpha&lt;\beta\), \(n^{\alpha}=o(n^{\beta})\), quindi \(o(n^{\alpha})+o(n^{\beta})=o(n^{\beta})\): in una somma di o-piccoli comanda quello con l'esponente più grande. Attenzione al verso: per \(n\to+\infty\) una potenza più grande domina.</li>
+</ul>
+<p>Una conseguenza utile: in una somma, il termine con l'o-piccolo "assorbe" tutto ciò che è più trascurabile, per esempio \(n^2+n+3=n^2+o(n^2)\), perché \(n=o(n^2)\) e \(3=o(n^2)\).</p>
+
+<h2>Che cosa si può fare con gli asintotici, e che cosa no</h2>
+<p>Ora le proprietà. Le prime sono quelle che ci si aspetta da un "somigliare": vale in entrambi i versi, ed è transitiva. Le altre dicono dove si può usare nei limiti.</p>
+<div class="thm" id="t-prop-asintotici" data-tipo="prop" data-req="d-asintotico d-o-piccolo t-algebra t-notevoli-succ"><span class="nome">Proprietà degli asintotici</span>
+<div class="enunciato">Siano \(a_n,b_n,c_n,a'_n,b'_n\) successioni con denominatori non nulli definitivamente.
+(a) \(a_n\sim a_n\); se \(a_n\sim b_n\) allora \(b_n\sim a_n\); se \(a_n\sim b_n\) e \(b_n\sim c_n\) allora \(a_n\sim c_n\).
+(b) \(a_n\sim b_n\iff a_n=b_n+o(b_n)\).
+(c) Se \(a_n\sim b_n\) ed esiste \(\lim a_n=\ell\in\R\cup\{\pm\infty\}\), allora esiste anche \(\lim b_n\) e vale \(\ell\). Se \(a_n\to\ell\in\R\), \(\ell\neq0\), allora \(a_n\sim\ell\).
+(d) Se \(a_n\sim a'_n\) e \(b_n\sim b'_n\), allora \(a_nb_n\sim a'_nb'_n\) e \(\dfrac{a_n}{b_n}\sim\dfrac{a'_n}{b'_n}\); se \(a_n,b_n>0\) e \(a_n\sim b_n\), allora \(a_n^{\alpha}\sim b_n^{\alpha}\) per ogni \(\alpha\in\R\).
+(e) Se \(a_n\sim b_n\) e \(a_n\to\ell\in\R\), allora \(e^{a_n}\sim e^{b_n}\).
+(f) Se \(a_n\sim b_n\), \(a_n,b_n>0\) e \(a_n\to\ell\in[0,+\infty]\) con \(\ell\neq1\), allora \(\log a_n\sim\log b_n\).</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>(a) Il rapporto \(\tfrac{a_n}{a_n}\) vale \(1\). Se \(\tfrac{a_n}{b_n}\to1\) allora \(\tfrac{b_n}{a_n}=\bigl(\tfrac{a_n}{b_n}\bigr)^{-1}\to1\). Se \(\tfrac{a_n}{b_n}\to1\) e \(\tfrac{b_n}{c_n}\to1\), allora \(\tfrac{a_n}{c_n}=\tfrac{a_n}{b_n}\cdot\tfrac{b_n}{c_n}\to1\).
+<span class="why">Algebra dei limiti (tappa 4): il reciproco di un limite \(\neq0\) e il prodotto.</span></li>
+<li>(b) \(a_n=b_n+o(b_n)\) significa \(a_n-b_n=o(b_n)\), cioè \(\tfrac{a_n-b_n}{b_n}=\tfrac{a_n}{b_n}-1\to0\), cioè \(\tfrac{a_n}{b_n}\to1\).
+<span class="why">È la definizione di o-piccolo applicata alla successione \(a_n-b_n\): tutti i passi sono equivalenze.</span></li>
+<li>(c) Per ipotesi \(\tfrac{b_n}{a_n}\to1\) (per (a)). Allora \(b_n=a_n\cdot\tfrac{b_n}{a_n}\to\ell\cdot1=\ell\).
+<span class="why">\(\ell\cdot1\) non è una forma indeterminata, neppure se \(\ell=0\) o \(\ell=\pm\infty\). Per scrivere \(\tfrac{b_n}{a_n}\) serve \(a_n\neq0\) definitivamente: è vero perché \(\tfrac{a_n}{b_n}\to1\) è definitivamente positivo (permanenza del segno) e quindi non nullo.</span></li>
+<li>Se \(a_n\to\ell\in\R\setminus\{0\}\), allora \(\tfrac{a_n}\ell\to\tfrac\ell\ell=1\).
+<span class="why">Algebra dei limiti, con una costante a denominatore.</span></li>
+<li>(d) \(\tfrac{a_nb_n}{a'_nb'_n}=\tfrac{a_n}{a'_n}\cdot\tfrac{b_n}{b'_n}\to1\cdot1\) e \(\tfrac{a_n/b_n}{a'_n/b'_n}=\tfrac{a_n}{a'_n}\cdot\tfrac{b'_n}{b_n}\to1\cdot1\).
+<span class="why">Basta ricordare che \(\tfrac{b'_n}{b_n}\to1\) per (a).</span></li>
+<li>Per le potenze: \(\tfrac{a_n^{\alpha}}{b_n^{\alpha}}=\bigl(\tfrac{a_n}{b_n}\bigr)^{\alpha}=\bigl(1+\varepsilon_n\bigr)^{\alpha}\), con \(\varepsilon_n=\tfrac{a_n}{b_n}-1\to0\), e \((1+\varepsilon_n)^{\alpha}\to1\) perché \((1+\varepsilon_n)^{\alpha}-1\sim\alpha\varepsilon_n\to0\) (equivalenza (12.a)).
+<span class="why">Si usa la tabella, che è stata data per qualsiasi \(\varepsilon_n\to0\).</span></li>
+<li>(e) Per (c), \(b_n\to\ell\) e quindi \(a_n-b_n\to\ell-\ell=0\). Allora \(\dfrac{e^{a_n}}{e^{b_n}}=e^{a_n-b_n}\to e^0=1\).
+<span class="why">\(e^{\varepsilon_n}-1\sim\varepsilon_n\to0\) (equivalenza (10)) dice che \(e^{\varepsilon_n}\to1\) quando \(\varepsilon_n\to0\). L'ipotesi \(\ell\in\R\) serve a garantire \(a_n-b_n\to0\).</span></li>
+<li>(f) Scriviamo \(\dfrac{\log a_n}{\log b_n}=\dfrac{\log b_n+\log(a_n/b_n)}{\log b_n}=1+\dfrac{\log(a_n/b_n)}{\log b_n}\).
+<span class="why">\(\log a_n=\log\bigl(b_n\cdot\tfrac{a_n}{b_n}\bigr)=\log b_n+\log\tfrac{a_n}{b_n}\).</span></li>
+<li>\(\log\tfrac{a_n}{b_n}\to0\) perché \(\tfrac{a_n}{b_n}\to1\) (equivalenza (11.b): \(\log\tfrac{a_n}{b_n}\sim\tfrac{a_n}{b_n}-1\to0\)). Per (c), \(b_n\to\ell\), quindi \(\log b_n\to\log\ell\in\R\setminus\{0\}\) se \(\ell\in(0,+\infty)\), \(\ell\neq1\); oppure \(\log b_n\to-\infty\) se \(\ell=0\); oppure \(+\infty\) se \(\ell=+\infty\).
+<span class="why">In tutti i casi \(\log b_n\) tende a un numero diverso da \(0\) o all'infinito: questa è la ragione per cui si esclude \(\ell=1\) (allora \(\log b_n\to0\) e il quoziente \(\tfrac{\log(a_n/b_n)}{\log b_n}\) è del tipo \(\tfrac00\)).</span></li>
+<li>Quindi \(\tfrac{\log(a_n/b_n)}{\log b_n}\to0\) e \(\tfrac{\log a_n}{\log b_n}\to1\).
+<span class="why">Un numero che tende a \(0\) diviso per uno che tende a un valore non nullo, o all'infinito, tende a \(0\).</span></li>
+</ol>
+<ul class="falsi"><li data-perche="Gli asintotici non si possono sommare: a_n = n+1 e a'_n = n+2 sono asintotiche (entrambe a n), b_n = b'_n = -n, ma a_n + b_n = 1 e a'_n + b'_n = 2 non sono asintotiche (il rapporto è 1/2).">Se \(a_n\sim a'_n\) e \(b_n\sim b'_n\), allora \(a_n+b_n\sim a'_n+b'_n\).</li>
+<li data-perche="Con a_n = n^2 + n e b_n = n^2, il rapporto e^{a_n}/e^{b_n} = e^n tende a +∞: manca l'ipotesi che a_n abbia limite reale, qui vale +∞.">Se \(a_n\sim b_n\) allora \(e^{a_n}\sim e^{b_n}\).</li>
+<li data-perche="Con a_n = 1 + 1/n e b_n = 1 + 1/n^2 si ha a_n ~ b_n (entrambe tendono a 1), ma log a_n ~ 1/n e log b_n ~ 1/n^2: il rapporto è n, non 1. Qui ℓ = 1, il caso escluso.">Se \(a_n\sim b_n\) allora \(\log a_n\sim\log b_n\).</li></ul></div>
+<p>In pratica, la regola per i limiti è questa. <b>Fattori e quozienti</b>: si può sostituire ogni fattore con un asintotico, uno alla volta. <b>Somme e differenze</b>: no. Il motivo è lo stesso di \(n^2+n\sim n^2\) con \(n\) non trascurabile rispetto alla differenza: se in una somma i termini principali si cancellano, quello che resta è quello che avevi buttato. L'esempio classico è \(\sqrt{n^2+n}-n\). Sostituendo \(\sqrt{n^2+n}\) con \(n\) si otterrebbe \(n-n=0\), mentre il limite è \({{asintotici.rad_diff}}\): la differenza è \(\tfrac{n}{\sqrt{n^2+n}+n}\to\tfrac12\). La via giusta è trasformare la somma in un prodotto: \(\sqrt{n^2+n}-n=n\bigl(\sqrt{1+\tfrac1n}-1\bigr)\), e adesso \(\sqrt{1+\tfrac1n}-1\sim\tfrac1{2n}\) per (12.a), quindi il tutto è \(\sim n\cdot\tfrac1{2n}=\tfrac12\). <b>Esponenziali e logaritmi</b>: solo con le condizioni di (e) e (f), altrimenti no.</p>
+<p class="sympy">Verificato con SymPy.</p>
+<p>E quando una somma ha termini di ordine diverso? Se \(p_n=c_1n^{\alpha_1}+c_2n^{\alpha_2}+\dots+c_kn^{\alpha_k}\) con \(c_1\neq0\) e \(\alpha_1>\alpha_2>\dots>\alpha_k\), allora \(p_n\sim c_1n^{\alpha_1}\) (qui <i>non</i> c'è cancellazione: il primo termine domina tutti gli altri). Anzi, i coefficienti \(c_2,\dots,c_k\) possono essere rimpiazzati da successioni limitate: per esempio \(2n^2+(1+\cos n)\,n\sqrt n-6\sim2n^2\), perché il secondo termine è \(O(n^{3/2})\), cioè \(o(n^2)\).</p>
+<div class="qq" data-id="q05-somme"><div class="d">Perché \(n^2+n\sim n^2\) è legittimo, mentre in \(\bigl(n^2+n\bigr)-n^2\) non si può sostituire \(n^2+n\) con \(n^2\)?</div>
+<div class="r">La prima è un'equivalenza fra due successioni: il rapporto \(1+\tfrac1n\to1\). Nella seconda l'equivalenza viene usata dentro una <i>differenza</i> di successioni che hanno lo stesso termine principale: i termini principali si cancellano e resta proprio il termine \(n\) che si era buttato via. Il limite vero è \(+\infty\), non \(0\).</div></div>
+
+<h2>Il caso \(1^{\infty}\)</h2>
+<p>Quando la base tende a \(1\) e l'esponente a \(\pm\infty\) non si può dire nulla senza lavorare, lo hai visto con \(\bigl(1+\tfrac1n\bigr)^n\). Il trucco è passare ai logaritmi: \((1+a_n)^{b_n}=e^{\,b_n\log(1+a_n)}\). Qui \(a_n\to0\) e \(b_n\to\pm\infty\). Per la (11.a), \(\log(1+a_n)\sim a_n\), e dentro un <i>prodotto</i> si può sostituire: \(b_n\log(1+a_n)\sim b_na_n\). Se \(b_na_n\to\lambda\in\R\), allora \(b_n\log(1+a_n)\to\lambda\) (per (c) delle proprietà), e l'esponenziale tende a \(e^{\lambda}\).</p>
+<p><b>Il procedimento per \(1^{\infty}\).</b> (1) Riscrivi la base come \(1+a_n\), con \(a_n\to0\). (2) Calcola \(\lambda=\lim b_na_n\). (3) Il limite è \(e^{\lambda}\) (con \(e^{+\infty}=+\infty\), \(e^{-\infty}=0\)).</p>
+<p>Esempio: \(\Bigl(1+\dfrac3n\Bigr)^n\): \(a_n=\tfrac3n\), \(b_n=n\), \(b_na_n=3\), limite \(e^3\). In generale \(\bigl(1+\tfrac\alpha n\bigr)^n\to e^{\alpha}\), come mostra la figura di prima. Esempio più lavorato: \(\cos(\tfrac1n)^{n^2}\). La base tende a \(1\); scrivo \(\cos\tfrac1n=1-\bigl(1-\cos\tfrac1n\bigr)=1+a_n\) con \(a_n=-\bigl(1-\cos\tfrac1n\bigr)\sim-\tfrac1{2n^2}\) per (5). Allora \(b_na_n=n^2a_n\to-\tfrac12\) e il limite è \(e^{-1/2}\).</p>
+<div class="qq" data-id="q05-1inf-proc"><div class="d">Calcola \(\bigl(\tfrac{n+1}{n+3}\bigr)^{2n}\) con il procedimento per \(1^{\infty}\).</div>
+<div class="r">\(\tfrac{n+1}{n+3}=1-\tfrac2{n+3}\), quindi \(a_n=-\tfrac2{n+3}\to0\), \(b_n=2n\). Allora \(b_na_n=-\tfrac{4n}{n+3}\to-4\) e il limite è \(e^{-4}\).</div></div>
+
+<h2>Chi vince tra infiniti</h2>
+<p>Quando si calcola \(\tfrac{a_n}{b_n}\) con entrambe che tendono a \(+\infty\), dipende da chi cresce più in fretta. Ti serve una gerarchia. Un esempio a numeri piccoli: \(n^3\) e \(2^n\). Per \(n=5\) è \(125\) contro \(32\); per \(n=10\) è \(1000\) contro \(1024\), e da lì in poi \(2^n\) resta sopra (il rapporto raddoppia quasi a ogni passo, mentre \(n^3\) cresce di poco). Analogamente, \(n!\) supera \(2^n\) da \(n=4\) in poi (\(24\) contro \(16\)) e per ogni base \(q\) alla fine \(q^n\) perde. Tutte queste affermazioni hanno una stessa dimostrazione, che passa dal rapporto di due termini successivi.</p>
+<div class="thm" id="t-rapporto-succ" data-tipo="teo" data-req="d-limite-finito d-limite-infinito t-geometrica"><span class="nome">Criterio del rapporto per successioni</span>
+<div class="enunciato">Sia \(a_n>0\) definitivamente e supponiamo che \(\dfrac{a_{n+1}}{a_n}\to\ell\in[0,+\infty]\). Se \(\ell&lt;1\), allora \(a_n\to0\). Se \(\ell>1\), allora \(a_n\to+\infty\). Se \(\ell=1\), non si può concludere.</div>
+<p class="dim-titolo">Dimostrazione</p>
+<ol class="dim">
+<li>Sia \(\ell&lt;1\). Scegliamo \(q\) con \(\ell&lt;q&lt;1\). Poiché \(\tfrac{a_{n+1}}{a_n}\to\ell&lt;q\), esiste \(N\) con \(\tfrac{a_{n+1}}{a_n}&lt;q\) per \(n\ge N\), cioè \(a_{n+1}&lt;q\,a_n\).
+<span class="why">Il limite \(\ell\) è minore di \(q\): da un certo punto in poi i termini della successione dei rapporti sono minori di \(q\) (definizione di limite con \(\varepsilon=q-\ell\)).</span></li>
+<li>Applicando la disuguaglianza più volte: \(a_{N+k}&lt;q^k\,a_N\) per ogni \(k\ge0\).
+<span class="why">Si ripete \(k\) volte il passo \(a_{m+1}&lt;q\,a_m\); i termini sono positivi, quindi le disuguaglianze si possono moltiplicare.</span></li>
+<li>Perciò \(0&lt;a_{N+k}&lt;a_N\,q^k\to0\) per \(k\to+\infty\), perché \(0&lt;q&lt;1\). Per il teorema dei due carabinieri, \(a_n\to0\).
+<span class="why">La successione geometrica \(q^k\) tende a \(0\) se \(|q|&lt;1\) (tappa 4).</span></li>
+<li>Sia \(\ell>1\) (anche \(\ell=+\infty\)). Scegliamo \(q\) con \(1&lt;q&lt;\ell\): definitivamente \(a_{n+1}>q\,a_n\), quindi \(a_{N+k}>q^k\,a_N\to+\infty\) (successione geometrica con \(q>1\)), e per il confronto \(a_n\to+\infty\).
+<span class="why">Stessa idea, con le disuguaglianze nel verso opposto; \(a_N>0\) serve a far tendere \(q^ka_N\) a \(+\infty\).</span></li>
+<li>Se \(\ell=1\) esistono entrambi i comportamenti: \(a_n=\tfrac1n\) ha \(\tfrac{a_{n+1}}{a_n}=\tfrac n{n+1}\to1\) ed è infinitesima; \(a_n=n\) ha rapporto \(\tfrac{n+1}n\to1\) e va a \(+\infty\).
+<span class="why">Due controesempi bastano a dire che il criterio non decide: il risultato dipende dalla successione.</span></li>
+</ol>
+<ul class="falsi"><li data-perche="Se il rapporto tende a 1 il criterio non permette di concludere: a_n = 1/n tende a 0 mentre a_n = n tende a +∞, entrambe con rapporto che tende a 1.">Se \(\tfrac{a_{n+1}}{a_n}\to1\), allora \(a_n\to1\).</li></ul></div>
+<p>Con il criterio del rapporto si mettono in ordine gli infiniti. Il risultato è la scala seguente: <b>logaritmo \(\prec\) potenza \(\prec\) esponenziale \(\prec\) fattoriale \(\prec n^n\)</b>.</p>
+<div class="thm" id="t-confronto-infiniti" data-tipo="teo" data-req="t-rapporto-succ t-nepero t-notevoli-succ"><span class="nome">Confronto tra infiniti</span>
+<div class="enunciato">Per ogni \(b>0\), \(c>0\), \(q>1\), per \(n\to+\infty\):
+\[(\log n)^c=o(n^b),\qquad n^b=o(q^n),\qquad q^n=o(n!),\qquad n!=o(n^n).\]
+Cioè \(\dfrac{(\log n)^c}{n^b}\to0\), \(\dfrac{n^b}{q^n}\to0\), \(\dfrac{q^n}{n!}\to0\), \(\dfrac{n!}{n^n}\to0\).</div>
+<p class="dim-titolo">Dimostrazione (le ultime tre)</p>
+<ol class="dim">
+<li>Per \(\dfrac{n^b}{q^n}\): il rapporto di due termini consecutivi è \(\dfrac{(n+1)^b/q^{n+1}}{n^b/q^n}=\Bigl(1+\dfrac1n\Bigr)^b\cdot\dfrac1q\to\dfrac1q&lt;1\).
+<span class="why">\((1+\tfrac1n)^b\to1\) perché \((1+\tfrac1n)^b-1\sim\tfrac bn\to0\) (equivalenza (12.a)). La successione è positiva.</span></li>
+<li>Per il criterio del rapporto, \(\tfrac{n^b}{q^n}\to0\).
+<span class="why">È il caso \(\ell=\tfrac1q&lt;1\).</span></li>
+<li>Per \(\dfrac{q^n}{n!}\): il rapporto è \(\dfrac{q^{n+1}/(n+1)!}{q^n/n!}=\dfrac q{n+1}\to0&lt;1\), quindi \(\tfrac{q^n}{n!}\to0\).
+<span class="why">\(\tfrac{(n+1)!}{n!}=n+1\).</span></li>
+<li>Per \(\dfrac{n!}{n^n}\): il rapporto è \(\dfrac{(n+1)!/(n+1)^{n+1}}{n!/n^n}=\dfrac{n^n}{(n+1)^n}=\dfrac1{\bigl(1+\frac1n\bigr)^n}\to\dfrac1e&lt;1\), quindi \(\tfrac{n!}{n^n}\to0\).
+<span class="why">\((n+1)!/n!=n+1\), e \((n+1)^{n+1}=(n+1)^n(n+1)\) semplifica il fattore \(n+1\). Qui compare il numero di Nepero.</span></li>
+</ol>
+<p class="senza">La relazione \((\log n)^c=o(n^b)\) richiede i limiti di funzione e il teorema di De l'Hôpital (tappe 8 e 16), e per ora si assume. Idea: \(\log\) cresce, ma così lentamente che anche una radice \(n^{0{,}001}\) lo supera, alla lunga.</p>
+<ul class="falsi"><li data-perche="L'ordine tra esponenziale e fattoriale è il contrario: n! cresce più in fretta di q^n per ogni q (rapporto q/(n+1) tende a 0), anche se per i primi valori di n può essere q^n a essere più grande.">Per \(q>1\) grande, \(q^n\) cresce più in fretta di \(n!\).</li></ul></div>
+<p>Nella figura vedi questa scala in azione. Scegli una coppia, muovi i parametri \(b\) e \(q\) (per il logaritmo, \(c\) e \(b\)) e guarda quando la curva più veloce supera l'altra. <b>Cosa osservare:</b> i valori sono disegnati con una scala logaritmica (si legge \(\log_{10}\), cioè il numero di cifre): con \(q\) vicino a \(1\) o \(b\) grande, l'esponenziale parte sotto la potenza e aspetta molto prima di superarla, ma il sorpasso c'è sempre. Il fattoriale supera qualunque esponenziale, anche \(10^n\) (dopo \(n=25\), circa); \(n^n\) è sempre sopra \(n!\).</p>
+<div class="viz" data-viz="crescita05"><p class="cap">Quando una successione supera l'altra, e per sempre.</p></div>
+<p>Si usa così nei limiti: si raccoglie il termine che vince e si lasciano come resto i termini che tendono a \(0\) (cioè i quozienti che sono \(o(1)\)). Per esempio \(\dfrac{n^3\,2^n+3^n}{3^n+n!}\): al numeratore \(n^32^n=o(3^n)\), quindi \(\sim3^n\); al denominatore \(3^n=o(n!)\), quindi \(\sim n!\); in totale \(\sim\dfrac{3^n}{n!}\to0\). Qui le somme si sono semplificate non per un'equivalenza "a pezzi" ma perché in ogni somma uno dei termini è \(o\) dell'altro: \(a_n+o(a_n)\sim a_n\) è proprio la proprietà (b).</p>
+
+<h2>Il procedimento d'esame, in ordine</h2>
+<p>Per un limite di successione in cui compaiono funzioni elementari:</p>
+<ol>
+<li>Sostituisci \(+\infty\): se non è una forma indeterminata, hai finito.</li>
+<li>Se compare \(\sin\), \(\log(1+\cdot)\), \(\arctan\), \(e^{\cdot}-1\), \((1+\cdot)^{\alpha}-1\), \(1-\cos\) di una quantità infinitesima \(\varepsilon_n\), sostituisci quel <i>fattore</i> con l'equivalenza notevole. Se compare una funzione che tende a un numero \(\ell\neq0\) (come \(\arctan n\to\tfrac\pi2\)), sostituiscila con \(\ell\).</li>
+<li>Se la forma indeterminata è una <i>somma</i> (\(+\infty-\infty\), o \(\sqrt{\cdot}-\cdot\)), trasformala prima in un prodotto: raccogli (\(n\bigl(\sqrt{1+\tfrac1n}-1\bigr)\)) o razionalizza. Solo dopo usa gli asintotici sui fattori.</li>
+<li>Se c'è \(1^{\infty}\), passa a \(e^{b_n\log(1+a_n)}\) e calcola \(\lim a_nb_n\).</li>
+<li>Se compaiono potenze, esponenziali, fattoriali, logaritmi che crescono, raccogli il più veloce (scala: \(\log\prec n^b\prec q^n\prec n!\prec n^n\)); se c'è un fattoriale con una potenza, prova il criterio del rapporto.</li>
+<li>Se c'è un parametro, distingui i casi in cui cambia il termine dominante (di solito all'esponente di \(n\)) e scrivi i casi separati.</li>
+<li>Prima di scrivere il risultato, controlla che non hai mai sostituito dentro una somma o dentro un esponenziale o un logaritmo.</li>
+</ol>
+
+<h2>In sintesi</h2>
+<ul class="sintesi">
+<li>\(e=\lim\bigl(1+\tfrac1n\bigr)^n\) esiste perché la successione è crescente e limitata (\(2\le a_n&lt;3\)); \(1^{\infty}\) è una forma indeterminata: \((1+a_n)^{b_n}\to e^{\lambda}\) se \(a_n\to0\) e \(a_nb_n\to\lambda\).</li>
+<li>\(a_n\sim b_n\) vuol dire \(\tfrac{a_n}{b_n}\to1\), non \(a_n-b_n\to0\). Equivale a \(a_n=b_n+o(b_n)\); \(a_n=o(b_n)\) vuol dire \(\tfrac{a_n}{b_n}\to0\).</li>
+<li>Se \(\varepsilon_n\to0\): \(\sin\varepsilon_n\sim\arctan\varepsilon_n\sim\tan\varepsilon_n\sim e^{\varepsilon_n}-1\sim\log(1+\varepsilon_n)\sim\varepsilon_n\); \(1-\cos\varepsilon_n\sim\tfrac{\varepsilon_n^2}2\); \((1+\varepsilon_n)^{\alpha}-1\sim\alpha\varepsilon_n\).</li>
+<li>Gli asintotici si usano in <b>prodotti, quozienti, potenze</b>; <b>non nelle somme</b>; negli esponenziali e nei logaritmi solo con \(a_n\to\ell\in\R\) (esponenziale) o \(a_n\to\ell\neq1\) (logaritmo). Un polinomio in \(n\) è asintotico al termine di grado massimo.</li>
+<li>Algebra degli o-piccoli: \(c\cdot o(b_n)=o(b_n)\), \(o(b_n)+o(b_n)=o(b_n)\), \(o(b_n)\cdot o(c_n)=o(b_nc_n)\), \(o(o(b_n))=o(b_n)\); in una somma di potenze comanda l'esponente maggiore.</li>
+<li>Criterio del rapporto: \(\tfrac{a_{n+1}}{a_n}\to\ell&lt;1\Rightarrow a_n\to0\); \(\ell>1\Rightarrow a_n\to+\infty\); \(\ell=1\) non decide. Scala degli infiniti: \(\log\prec n^b\prec q^n\prec n!\prec n^n\); Stirling \(n!\sim e^{-n}n^n\sqrt{2\pi n}\).</li>
+</ul>
+</section>
+
+<section data-tappa="vedere">
+<h2>Un limite d'esame con funzioni elementari</h2>
+<p>Calcoliamo \(\displaystyle\lim_{n\to+\infty}\frac{\log\bigl(1+\tfrac3{n^2}\bigr)\,\arctan n}{\sin\bigl(\tfrac2n\bigr)\bigl(\sqrt{1+\tfrac1n}-1\bigr)}\).</p>
+<p><b>Passo 1: riconosci i fattori.</b> È un quoziente di prodotti, quindi gli asintotici si possono usare fattore per fattore. Nessun fattore è una somma da dividere in pezzi: \(\sqrt{1+\tfrac1n}-1\) è della forma \((1+\varepsilon_n)^{1/2}-1\), che è già nella tabella.</p>
+<p><b>Passo 2: sostituisci ogni fattore.</b></p>
+<ul>
+<li>\(\log\bigl(1+\tfrac3{n^2}\bigr)\sim\tfrac3{n^2}\) per (11.a), con \(\varepsilon_n=\tfrac3{n^2}\to0\).</li>
+<li>\(\arctan n\to\tfrac\pi2\neq0\), quindi \(\arctan n\sim\tfrac\pi2\). (Non si può usare \(\arctan\varepsilon\sim\varepsilon\): qui l'argomento \(n\) non tende a \(0\).)</li>
+<li>\(\sin\bigl(\tfrac2n\bigr)\sim\tfrac2n\) per (1).</li>
+<li>\(\sqrt{1+\tfrac1n}-1\sim\tfrac12\cdot\tfrac1n=\tfrac1{2n}\) per (12.a) con \(\alpha=\tfrac12\).</li>
+</ul>
+<p><b>Passo 3: semplifica.</b> Il quoziente è asintotico a \(\dfrac{\tfrac3{n^2}\cdot\tfrac\pi2}{\tfrac2n\cdot\tfrac1{2n}}=\dfrac{\tfrac{3\pi}{2n^2}}{\tfrac1{n^2}}=\dfrac{3\pi}2\), che è una costante: quindi il limite è \({{asintotici.A}}\) (proprietà (c)).</p>
+<p class="sympy">Verificato con SymPy.</p>
+<div class="qq tuo"><div class="d">Calcola \(\displaystyle\lim_{n\to+\infty}n\Bigl(\sqrt{1+\tfrac4n}-1\Bigr)\). Quale equivalenza usi, e perché qui puoi?</div>
+<div class="r">\(\sqrt{1+\tfrac4n}-1=(1+\varepsilon_n)^{1/2}-1\sim\tfrac12\varepsilon_n=\tfrac2n\) per (12.a), con \(\varepsilon_n=\tfrac4n\to0\). Si può perché \(n\) e la parentesi sono due fattori: il prodotto è asintotico a \(n\cdot\tfrac2n=2\). Limite \({{asintotici.t1}}\).</div></div>
+
+<h2>Perché non si usa nelle somme</h2>
+<p>Riprendiamo \(\sqrt{n^2+3n}-n\), che nella tappa precedente si faceva razionalizzando. Se scrivessi \(\sqrt{n^2+3n}\sim n\) e sostituissi, otterresti \(n-n=0\): sbagliato.
+Il procedimento giusto è trasformare la somma in prodotto raccogliendo \(n\): \(\sqrt{n^2+3n}-n=n\Bigl(\sqrt{1+\tfrac3n}-1\Bigr)\). Ora è un prodotto, e per (12.a) \(\sqrt{1+\tfrac3n}-1\sim\tfrac12\cdot\tfrac3n\), quindi il prodotto è \(\sim n\cdot\tfrac3{2n}\to{{asintotici.t2}}\).</p>
+<p class="sympy">Verificato con SymPy.</p>
+<div class="qq tuo"><div class="d">Dimostra che \(\sqrt{n^2+n}-n\) non è asintotica a \(0\) e calcola un'equivalenza corretta. (Ricorda che \(a_n\sim0\) non ha senso.)</div>
+<div class="r">\(\sqrt{n^2+n}-n=n\bigl(\sqrt{1+\tfrac1n}-1\bigr)\sim n\cdot\tfrac1{2n}=\tfrac12\), quindi \(\sqrt{n^2+n}-n\to\tfrac12\) e di conseguenza \(\sqrt{n^2+n}-n\sim\tfrac12\) (proprietà (c), limite finito non nullo). Non è \(\sim0\): non ha senso scrivere un'equivalenza con \(0\), perché il rapporto \(\tfrac{a_n}{0}\) non è definito.</div></div>
+
+<h2>Una forma \(1^{\infty}\)</h2>
+<p>Calcoliamo \(\displaystyle\lim_{n\to+\infty}\cos\Bigl(\frac1n\Bigr)^{n^2}\). La base tende a \(1\) e l'esponente a \(+\infty\): forma \(1^{\infty}\).</p>
+<p><b>Passo 1.</b> Scrivo la base come \(1+a_n\): \(a_n=\cos\tfrac1n-1=-\bigl(1-\cos\tfrac1n\bigr)\to0\).</p>
+<p><b>Passo 2.</b> Calcolo \(\lambda=\lim b_na_n\) con \(b_n=n^2\). Per (5), \(1-\cos\tfrac1n\sim\tfrac12\cdot\tfrac1{n^2}\), quindi \(a_n\sim-\tfrac1{2n^2}\) e \(n^2a_n\to-\tfrac12\).</p>
+<p><b>Passo 3.</b> Il limite è \(e^{\lambda}={{asintotici.c_1inf}}\).</p>
+<p class="sympy">Verificato con SymPy.</p>
+<div class="qq tuo"><div class="d">Calcola \(\displaystyle\lim_{n\to+\infty}\Bigl(\frac{n^2+1}{n^2+n}\Bigr)^n\).</div>
+<div class="r">\(\tfrac{n^2+1}{n^2+n}=1+\tfrac{1-n}{n^2+n}\), quindi \(a_n=\tfrac{1-n}{n^2+n}\sim-\tfrac1n\to0\) (quoziente di polinomi: i termini di grado massimo sono \(-n\) e \(n^2\)). Allora \(b_na_n=n\cdot a_n\to-1\) e il limite è \({{asintotici.c2_1inf}}\).</div></div>
+
+<h2>Il criterio del rapporto</h2>
+<p>Studiamo \(a_n=\dfrac{n!\,2^n}{n^n}\). Per \(n\) grande \(n!\) e \(n^n\) crescono in modo simile, c'è anche \(2^n\) a favore del numeratore: serve il criterio. Calcoliamo il rapporto:
+\[\frac{a_{n+1}}{a_n}=\frac{(n+1)!\,2^{n+1}}{(n+1)^{n+1}}\cdot\frac{n^n}{n!\,2^n}=2\cdot\frac{(n+1)}{(n+1)}\cdot\frac{n^n}{(n+1)^n}=2\Bigl(\frac n{n+1}\Bigr)^n=\frac2{\bigl(1+\frac1n\bigr)^n}\to\frac2e.\]
+Poiché \(\tfrac2e\approx{{asintotici.rap_2e_dec}}&lt;1\), \(a_n\to0\). Se invece il numeratore avesse \(3^n\), il rapporto tenderebbe a \({{asintotici.rap_3e}}\approx{{asintotici.rap_3e_dec}}>1\) e la successione andrebbe a \(+\infty\). Il confine tra le due situazioni è \(q=e\).</p>
+<p class="sympy">Verificato con SymPy.</p>
+<div class="qq tuo"><div class="d">Perché nel passaggio sopra \(\tfrac{(n+1)!}{n!}=n+1\) e \(\tfrac{(n+1)^{n+1}}{n^n}\) diventa \(\tfrac{(n+1)^n(n+1)}{n^n}\)?</div>
+<div class="r">\((n+1)!=(n+1)\cdot n!\), quindi il fattore \(n+1\) si può semplificare. \((n+1)^{n+1}=(n+1)^n\cdot(n+1)\): uno dei fattori \(n+1\) cancella quello di \((n+1)!\), restano \(\tfrac{n^n}{(n+1)^n}=\bigl(\tfrac n{n+1}\bigr)^n\), che è il reciproco di \(\bigl(1+\tfrac1n\bigr)^n\) e quindi tende a \(e^{-1}\).</div></div>
+</section>
+
+<section data-tappa="allenarsi">
+<h2>Esercizi</h2>
+
+<div class="ex" data-id="05.0.1" data-g="0"><div class="titolo"><span class="g">0</span>Un seno quasi uguale al suo angolo</div>
+<div class="testo">Calcola \(\displaystyle\lim_{n\to+\infty}n\sin\frac3n\).</div>
+<div class="auto" data-chiede="limite:" data-val="3"></div>
+<div class="hint">\(\tfrac3n\to0\): \(\sin\tfrac3n\sim\tfrac3n\).</div>
+<div class="sol">\(n\sin\tfrac3n\sim n\cdot\tfrac3n=3\), quindi il limite è \({{asintotici.e01}}\). Qui la sostituzione è lecita perché \(n\sin\tfrac3n\) è un prodotto.</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="05.0.2" data-g="0"><div class="titolo"><span class="g">0</span>Il coseno vicino a 1</div>
+<div class="testo">Calcola \(\displaystyle\lim_{n\to+\infty}n^2\Bigl(1-\cos\frac1n\Bigr)\).</div>
+<div class="auto" data-chiede="limite:" data-val="1/2|0.5"></div>
+<div class="hint">Equivalenza (5): \(1-\cos\varepsilon_n\sim\tfrac{\varepsilon_n^2}2\).</div>
+<div class="sol">\(1-\cos\tfrac1n\sim\tfrac1{2n^2}\), quindi \(n^2\bigl(1-\cos\tfrac1n\bigr)\sim\tfrac12\) e il limite è \({{asintotici.e02}}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="05.1.1" data-g="1"><div class="titolo"><span class="g">1</span>Logaritmo di \(1+\) una quantità piccola</div>
+<div class="testo">Calcola \(\displaystyle\lim_{n\to+\infty}n\log\Bigl(1+\frac2n\Bigr)\).</div>
+<div class="auto" data-chiede="limite:" data-val="2"></div>
+<div class="hint">Equivalenza (11.a) con \(\varepsilon_n=\tfrac2n\).</div>
+<div class="sol">\(\log\bigl(1+\tfrac2n\bigr)\sim\tfrac2n\), quindi \(n\log\bigl(1+\tfrac2n\bigr)\sim2\): limite \({{asintotici.e11}}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="05.1.2" data-g="1"><div class="titolo"><span class="g">1</span>Un caso \(1^{\infty}\)</div>
+<div class="testo">Calcola \(\displaystyle\lim_{n\to+\infty}\Bigl(1+\frac3n\Bigr)^n\).</div>
+<div class="auto" data-chiede="limite:" data-val="e^3|e^{3}|e**3|exp(3)"></div>
+<div class="hint">\(a_n=\tfrac3n\), \(b_n=n\): calcola \(a_nb_n\).</div>
+<div class="sol">\(a_nb_n=3\), quindi il limite è \({{asintotici.e12}}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="05.1.3" data-g="1"><div class="titolo"><span class="g">1</span>Un polinomio con un coefficiente che oscilla</div>
+<div class="testo">Calcola \(\displaystyle\lim_{n\to+\infty}\frac{n^2+n\sin n}{2n^2+1}\).</div>
+<div class="auto" data-chiede="limite:" data-val="1/2|0.5"></div>
+<div class="hint">\(n\sin n=o(n^2)\) perché \(\sin n\) è limitata: \(\tfrac{n\sin n}{n^2}=\tfrac{\sin n}n\to0\).</div>
+<div class="sol">Il numeratore è \(n^2+o(n^2)\sim n^2\) e il denominatore \(\sim2n^2\), quindi la frazione \(\sim\tfrac{n^2}{2n^2}=\tfrac12\). Limite \({{asintotici.e13}}\). Non si poteva scrivere "\(\sin n\sim\)" qualcosa: \(\sin n\) non è infinitesima e non ha limite.</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="05.2.1" data-g="2"><div class="titolo"><span class="g">2</span>Chi vince tra infiniti</div>
+<div class="testo">Calcola \(\displaystyle\lim_{n\to+\infty}\frac{n^3\,2^n+3^n}{3^n+n!}\).</div>
+<div class="auto" data-chiede="limite:" data-val="0"></div>
+<div class="hint">Al numeratore \(n^32^n=o(3^n)\): rapporto \(n^3\bigl(\tfrac23\bigr)^n\to0\). Al denominatore \(3^n=o(n!)\).</div>
+<div class="sol">Numeratore: \(\tfrac{n^32^n}{3^n}=n^3\bigl(\tfrac23\bigr)^n\to0\) (potenza contro esponenziale), quindi \(n^32^n+3^n=3^n+o(3^n)\sim3^n\). Denominatore: \(\tfrac{3^n}{n!}\to0\), quindi \(3^n+n!\sim n!\). Il quoziente è \(\sim\tfrac{3^n}{n!}\to{{asintotici.e21}}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="05.2.2" data-g="2"><div class="titolo"><span class="g">2</span>\(1^{\infty}\) con una frazione</div>
+<div class="testo">Calcola \(\displaystyle\lim_{n\to+\infty}\Bigl(\frac{n+1}{n+3}\Bigr)^{2n}\).</div>
+<div class="auto" data-chiede="limite:" data-val="e^-4|e^{-4}|e**-4|e**(-4)|exp(-4)|1/e^4"></div>
+<div class="hint">\(\tfrac{n+1}{n+3}=1-\tfrac2{n+3}\).</div>
+<div class="sol">\(a_n=-\tfrac2{n+3}\to0\), \(b_n=2n\), \(b_na_n=-\tfrac{4n}{n+3}\to-4\): limite \({{asintotici.e22}}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="05.2.3" data-g="2"><div class="titolo"><span class="g">2</span>Criterio del rapporto</div>
+<div class="testo">Calcola \(\displaystyle\lim_{n\to+\infty}\frac{3^n\,n!}{n^n}\).</div>
+<div class="auto" data-chiede="limite:" data-val="+∞|+inf|inf|infinito|∞|+infinito|più infinito"></div>
+<div class="hint">Rapporto \(\tfrac{a_{n+1}}{a_n}=3\bigl(\tfrac n{n+1}\bigr)^n\). Confronta il limite con \(1\).</div>
+<div class="sol">\(\tfrac{a_{n+1}}{a_n}=3\Bigl(\tfrac n{n+1}\Bigr)^n=\tfrac3{(1+1/n)^n}\to\tfrac3e\approx{{asintotici.rap_3e_dec}}>1\). Per il criterio del rapporto il limite è \({{asintotici.e23}}\).</div>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="05.3.1" data-g="3"><div class="titolo"><span class="g">3</span>Perché non si sostituisce nell'esponenziale</div>
+<div class="testo">Dimostra che \(n^2+n\sim n^2\) ma \(e^{n^2+n}\not\sim e^{n^2}\). Quale ipotesi della proprietà (e) è venuta meno?</div>
+<div class="hint">Calcola il rapporto \(e^{n^2+n}/e^{n^2}\).</div>
+<div class="sol">\(\tfrac{n^2+n}{n^2}=1+\tfrac1n\to1\), quindi \(n^2+n\sim n^2\). Ma \(\dfrac{e^{n^2+n}}{e^{n^2}}=e^n\to+\infty\ne1\). La proprietà (e) richiede che \(a_n=n^2+n\) tenda a un numero <i>reale</i> \(\ell\); qui \(a_n\to+\infty\), e la differenza \(a_n-b_n=n\) non tende a \(0\).</div>
+<p class="sympy">Verificato con SymPy: \(e^{n^2+n}/e^{n^2}=e^n\to+\infty\).</p></div>
+
+<div class="ex" data-id="05.3.2" data-g="3"><div class="titolo"><span class="g">3</span>Stirling per un coefficiente binomiale</div>
+<div class="testo">Usa la formula \(n!\sim e^{-n}n^n\sqrt{2\pi n}\) per calcolare \(\displaystyle\lim_{n\to+\infty}\frac{\sqrt n}{4^n}\binom{2n}{n}\).</div>
+<div class="auto" data-chiede="limite:" data-val="1/√π|1/sqrt(pi)|1/sqrtpi|pi^(-1/2)|1/sqrt(π)"></div>
+<div class="hint">\(\binom{2n}{n}=\tfrac{(2n)!}{(n!)^2}\): è un quoziente di fattoriali, quindi vale la (d). Applica Stirling a \((2n)!\) (con \(2n\) al posto di \(n\)) e a \(n!\).</div>
+<div class="sol">\((2n)!\sim e^{-2n}(2n)^{2n}\sqrt{4\pi n}\) e \((n!)^2\sim e^{-2n}n^{2n}\cdot2\pi n\). Il quoziente è \(\sim\dfrac{2^{2n}\sqrt{4\pi n}}{2\pi n}=\dfrac{4^n\cdot2\sqrt{\pi n}}{2\pi n}=\dfrac{4^n}{\sqrt{\pi n}}\). Quindi \(\dfrac{\sqrt n}{4^n}\binom{2n}{n}\sim\dfrac{\sqrt n}{4^n}\cdot\dfrac{4^n}{\sqrt{\pi n}}=\dfrac1{\sqrt\pi}\), e il limite è \({{asintotici.e32}}\).</div>
+<p class="sympy">Verificato con SymPy: l'identità algebrica e il limite numerico con precisione alta.</p></div>
+
+<div class="ex" data-id="05.F.1" data-g="F" data-esame data-pt="8"><div class="titolo"><span class="g">F</span>Problema d'esame: parametro</div>
+<div class="testo">Al variare di \(\alpha\in\R\) si consideri
+\[a_n=n^{\alpha}\Bigl(\sqrt{n^2+1}-n\Bigr)\log\Bigl(1+\frac3n\Bigr).\]
+(a) Si dimostri che \(\sqrt{n^2+1}-n\sim\tfrac1{2n}\).
+(b) Si calcoli il limite di \(a_n\) al variare di \(\alpha\).
+(c) Per \(\alpha=2\) quanto vale il limite?</div>
+<div class="auto" data-chiede="(c) limite per α = 2:" data-val="3/2|1.5"></div>
+<div class="hint">Non sostituire dentro la differenza di radici: razionalizza, oppure scrivi \(\sqrt{n^2+1}-n=\tfrac1{\sqrt{n^2+1}+n}\).</div>
+<div class="sol">(a) \(\sqrt{n^2+1}-n=\dfrac{(n^2+1)-n^2}{\sqrt{n^2+1}+n}=\dfrac1{\sqrt{n^2+1}+n}\), e \(\sqrt{n^2+1}+n=n\Bigl(\sqrt{1+\tfrac1{n^2}}+1\Bigr)\sim2n\) (prodotto di \(n\) per qualcosa che tende a \(2\)). Per il quoziente, \(\sqrt{n^2+1}-n\sim\tfrac1{2n}\).
+(b) \(\log\bigl(1+\tfrac3n\bigr)\sim\tfrac3n\) per (11.a). Quindi \(a_n\sim n^{\alpha}\cdot\tfrac1{2n}\cdot\tfrac3n=\tfrac32\,n^{\alpha-2}\). Se \(\alpha>2\) il limite è \(+\infty\); se \(\alpha=2\) è \(\tfrac32\); se \(\alpha&lt;2\) è \(0\).
+(c) Per \(\alpha=2\): \({{asintotici.F1_2}}\).</div>
+<p class="fonte">Esercizio nello stile dei temi d'esame, costruito per il sito.</p>
+<p class="sympy">Verificato con SymPy: il limite per \(\alpha=1,2,\tfrac52,3\).</p></div>
+
+<div class="ex" data-id="05.F.2" data-g="F" data-esame data-pt="8"><div class="titolo"><span class="g">F</span>Problema d'esame: radice, arctan, seno, logaritmo</div>
+<div class="testo">Calcola
+\[\lim_{n\to+\infty}\frac{\Bigl(\sqrt[3]{1+\tfrac2{n^3}}-1\Bigr)\arctan n}{\sin\bigl(\tfrac1n\bigr)\,\log\bigl(1+\tfrac1{n^2}\bigr)}.\]
+Per ogni equivalenza usata, si dica quale voce del formulario la giustifica.</div>
+<div class="auto" data-chiede="limite:" data-val="π/3|pi/3"></div>
+<div class="hint">È un quoziente di prodotti: sostituisci un fattore alla volta. \(\arctan n\) non tende a \(0\): tende a \(\tfrac\pi2\).</div>
+<div class="sol">\(\sqrt[3]{1+\tfrac2{n^3}}-1\sim\tfrac13\cdot\tfrac2{n^3}=\tfrac2{3n^3}\) per (12.a) con \(\alpha=\tfrac13\) e \(\varepsilon_n=\tfrac2{n^3}\); \(\arctan n\sim\tfrac\pi2\) perché tende a \(\tfrac\pi2\neq0\); \(\sin\tfrac1n\sim\tfrac1n\) per (1); \(\log\bigl(1+\tfrac1{n^2}\bigr)\sim\tfrac1{n^2}\) per (11.a). Il quoziente è asintotico a \(\dfrac{\tfrac2{3n^3}\cdot\tfrac\pi2}{\tfrac1n\cdot\tfrac1{n^2}}=\dfrac{\tfrac{\pi}{3n^3}}{\tfrac1{n^3}}=\dfrac\pi3\). Il limite vale \({{asintotici.F2}}\).</div>
+<p class="fonte">Esercizio nello stile dei temi d'esame, costruito per il sito.</p>
+<p class="sympy">Verificato con SymPy.</p></div>
+
+<div class="ex" data-id="05.R.1" data-g="R"><div class="titolo"><span class="g">R</span>Ripasso: confronto con una successione divergente</div>
+<div class="testo">Stabilisci se esiste \(\displaystyle\lim_{n\to+\infty}\bigl(n+(-1)^n\sqrt n\bigr)\) e, se esiste, calcolalo. (Il termine \((-1)^n\sqrt n\) non ha limite.)</div>
+<div class="hint">Cerca una minorante che tenda a \(+\infty\).</div>
+<div class="sol">Poiché \((-1)^n\ge-1\), \(n+(-1)^n\sqrt n\ge n-\sqrt n=\sqrt n(\sqrt n-1)\to+\infty\). Per il teorema di confronto (punto (b) dei carabinieri) la successione tende a \(+\infty\). Il limite esiste anche se un addendo non ce l'ha: nella somma domina \(n\).</div>
+<p class="sympy">Verificato con SymPy: \(n-\sqrt n\to+\infty\).</p></div>
+
+<h2>Crocette</h2>
+<div class="mc" data-id="05.c.1" data-ans="C" data-sim><div class="q">Siano \(a_n\sim b_n\) per \(n\to+\infty\). Quale delle seguenti affermazioni è sempre vera?</div>
+<ol><li>\(a_n-b_n\to0\)</li><li>\(e^{a_n}\sim e^{b_n}\)</li><li>se \(a_n\) ha limite \(\ell\in\R\cup\{\pm\infty\}\), anche \(b_n\) ha limite \(\ell\)</li><li>\(\log a_n\sim\log b_n\)</li></ol>
+<div class="spieg">(C) è la proprietà (c). (A) è falsa: \(n^2+n\sim n^2\) ma la differenza è \(n\). (B) è falsa con le stesse due successioni: il rapporto vale \(e^n\). (D) è falsa con \(1+\tfrac1n\) e \(1+\tfrac1{n^2}\): i logaritmi sono \(\sim\tfrac1n\) e \(\sim\tfrac1{n^2}\), che non sono asintotici tra loro.</div></div>
+<div class="mc" data-id="05.c.2" data-ans="C" data-sim><div class="q">\(\displaystyle\lim_{n\to+\infty}\frac{\log\bigl(1+\tfrac3n\bigr)}{\sin\bigl(\tfrac2n\bigr)}=\)</div>
+<ol><li>\(3\)</li><li>\(\tfrac23\)</li><li>\(\tfrac32\)</li><li>\(1\)</li></ol>
+<div class="spieg">\(\log\bigl(1+\tfrac3n\bigr)\sim\tfrac3n\) e \(\sin\tfrac2n\sim\tfrac2n\), quindi il rapporto è \(\sim\tfrac32\). (A) dimentica il \(2\) del denominatore. (B) inverte il rapporto. (D) applica i limiti notevoli "\(\tfrac{\log(1+\varepsilon)}\varepsilon\to1\)" e "\(\tfrac{\sin\varepsilon}\varepsilon\to1\)" senza accorgersi che gli argomenti sono diversi.</div></div>
+<div class="mc" data-id="05.c.3" data-ans="C" data-sim><div class="q">\(\displaystyle\lim_{n\to+\infty}\Bigl(1+\frac2n\Bigr)^{3n}=\)</div>
+<ol><li>\(e^2\)</li><li>\(e^3\)</li><li>\(e^6\)</li><li>\(1\)</li></ol>
+<div class="spieg">\(a_n=\tfrac2n\), \(b_n=3n\), \(a_nb_n=6\): limite \(e^6\). (A) dimentica il \(3\) all'esponente, (B) il \(2\) al numeratore. (D) usa "\(1^{\infty}=1\)", che è falso: è una forma indeterminata.</div></div>
+<div class="mc" data-id="05.c.4" data-ans="C" data-sim><div class="q">Quale delle seguenti affermazioni, per \(n\to+\infty\), è vera?</div>
+<ol><li>\(n!=o(2^n)\)</li><li>\(2^n=o(n^{10})\)</li><li>\(\log n=o(\sqrt n)\)</li><li>\(n^n=o(n!)\)</li></ol>
+<div class="spieg">(C) è nella scala: logaritmo contro potenza. (A) e (B) invertono la scala (\(2^n\prec n!\) e \(n^{10}\prec2^n\)). (D) è l'ordine inverso di (\(n!=o(n^n)\)): il rapporto \(\tfrac{n^n}{n!}\to+\infty\).</div></div>
+<div class="mc" data-id="05.c.5" data-ans="C"><div class="q">Sia \(a_n>0\) con \(\dfrac{a_{n+1}}{a_n}\to1\). Allora</div>
+<ol><li>\(a_n\to0\)</li><li>\(a_n\to+\infty\)</li><li>il criterio del rapporto non permette di concludere</li><li>\(a_n\to1\)</li></ol>
+<div class="spieg">Con \(\ell=1\) il criterio non decide: \(a_n=\tfrac1n\to0\), \(a_n=n\to+\infty\), \(a_n=1\to1\) hanno tutte rapporto che tende a \(1\). Quindi (A), (B), (D) non sono vere in generale.</div></div>
+<div class="mc" data-id="05.c.6" data-ans="C"><div class="q">Quale delle seguenti equivalenze asintotiche, per \(n\to+\infty\), è vera?</div>
+<ol><li>\(\log\bigl(1+\tfrac1n\bigr)\sim\log\bigl(1+\tfrac1{n^2}\bigr)\)</li><li>\(e^{n^2+n}\sim e^{n^2}\)</li><li>\(n\log\bigl(1+\tfrac1n\bigr)\sim1\)</li><li>\(\sqrt{n^2+1}-n\sim1\)</li></ol>
+<div class="spieg">(C): \(n\log(1+\tfrac1n)\to1\), limite finito non nullo. (A) è falsa: i due logaritmi sono \(\sim\tfrac1n\) e \(\sim\tfrac1{n^2}\), rapporto \(n\). (B) è falsa: il rapporto è \(e^n\). (D) è falsa: \(\sqrt{n^2+1}-n=\tfrac1{\sqrt{n^2+1}+n}\to0\), quindi il rapporto con \(1\) tende a \(0\).</div></div>
+
+<h2>Esempi (Parte C)</h2>
+<div class="esc" data-id="05.e.1"><div class="testo">Si diano due successioni \(a_n\sim b_n\) tali che \(a_n-b_n\) non tende a \(0\). Poi due successioni asintotiche che non hanno limite.</div>
+<div class="hint">Una soluzione è con le potenze, l'altra con \((-1)^n\).</div>
+<div class="sol">\(a_n=n^2+n\), \(b_n=n^2\): \(\tfrac{a_n}{b_n}=1+\tfrac1n\to1\) ma \(a_n-b_n=n\to+\infty\). Poi \(a_n=b_n=(-1)^n\): il rapporto vale \(1\), quindi \(a_n\sim b_n\), e nessuna delle due ha limite (le sottosuccessioni pari e dispari valgono \(1\) e \(-1\)). Mostra che \(a_n\sim b_n\) non dice né che la differenza è piccola né che i limiti esistono.</div></div>
+<div class="esc" data-id="05.e.2"><div class="testo">Si dia un esempio di \(a_n=o(b_n)\) con \(a_n>b_n\) per i primi mille valori di \(n\). Che cosa mostra?</div>
+<div class="sol">\(a_n=1000\,n\), \(b_n=n^2\): \(\tfrac{a_n}{b_n}=\tfrac{1000}n\to0\), quindi \(a_n=o(b_n)\), ma \(1000n>n^2\) per \(n&lt;1000\). Mostra che l'o-piccolo riguarda il comportamento per \(n\) grande: non dice "più piccolo" per ogni \(n\), né a quale \(n\) comincia a valere.</div></div>
+<div class="esc" data-id="05.e.3"><div class="testo">Si diano \(a_n\sim a'_n\) e \(b_n=b'_n\) tali che \(a_n+b_n\) e \(a'_n+b'_n\) non siano asintotiche. Si commenti.</div>
+<div class="hint">Cerca successioni con termini principali che si cancellano nella somma.</div>
+<div class="sol">\(a_n=n+1\), \(a'_n=n+2\), \(b_n=b'_n=-n\). Entrambe \(a_n,a'_n\sim n\) quindi \(a_n\sim a'_n\). Ma \(a_n+b_n=1\) e \(a'_n+b'_n=2\), con rapporto \(\tfrac12\not\to1\). Mostra che gli asintotici non si possono sommare: quando i termini principali si cancellano, quello che resta dipende proprio da ciò che gli equivalenti avevano trascurato.</div></div>
+</section>
