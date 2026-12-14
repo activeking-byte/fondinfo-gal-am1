@@ -2,7 +2,7 @@
   "name": "analisi1-piramide",
   "private": true,
   "description": "Sito di studio per Analisi Matematica 1: build delle formule",
-  "license": "MIT",
+  "license": "UNLICENSED",
   "devDependencies": {
     "katex": "0.16.47"
   }

@@ -54,11 +54,9 @@ prima di averlo spiegato, ogni esercizio con testo completo, esempio e blocco "P
 soluzioni devono compilare con `gcc -std=c89 -pedantic -Wall -Wextra -Werror`. Non si modifica mai
 `dist/` a mano: si cambiano le sorgenti e `make all` deve uscire con 0.
 
-## Licenze
+## Terze parti
 
-Codice, script e template: MIT (`LICENSE`). Testi di lezioni, esercizi e schemi: CC BY-SA 4.0
-(`LICENSE-contenuti`). I testi d'esame citati restano di chi li ha prodotti. La vista 3D usa three.js, licenza
-MIT (`site/tre_d/LICENSE-three`).
+I testi d'esame citati restano di chi li ha prodotti. La vista 3D usa three.js, licenza MIT (`site/tre_d/LICENSE-three`).
 
 ## Pubblicare il sito
 
